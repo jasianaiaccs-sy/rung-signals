@@ -1,0 +1,6 @@
+{
+ "asOf": "2026-12-01",
+ "dataThrough": "2026-12-01 11:40 ET",
+ "signals": [],
+ "note": "Forward paper tracking (frozen rules, no retuning). Candidates: L20_Q70 and E_ALL3 ensemble. Yahoo NQ=F 5m delayed feed; bars through 2026-12-01 11:40 ET. B5 signals are intraday events \u2014 this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-01 as of 2026-12-01 11:40 ET."
+}
