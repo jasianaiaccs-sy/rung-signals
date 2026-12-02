@@ -1,43 +1,79 @@
 {
-  "source": "rung/RECORD.md and results/BATTERY_REPORT.md (2026-12-01); results/V5_REPORT_20261201_121717.md and PASS_SPEED_V5_2026-12-01.md; results/V13_REPORT_20261201_171635.md (E_ALL3)",
-  "status": "NOT PAPER-READY — L20_Q70 is the owner's chosen primary paper-trading candidate on design-window evidence only. No hold-out or live validation yet; no signal is available.",
+  "source": "rung/RECORD.md and results/BATTERY_REPORT.md (2026-12-01); results/V5_REPORT_20261201_121717.md and PASS_SPEED_V5_2026-12-01.md; results/V13_REPORT_20261201_171635.md (E_ALL3); results/V15_REPORT_20261201_200931.md (E_LQ70_IDB); results/V17_REPORT_20261201_203822.md (V17_SCRATCH8_NOFRI)",
+  "status": "NOT PAPER-READY — V17_SCRATCH8_NOFRI is the owner's chosen primary paper-trading candidate on design-window evidence only. No hold-out or live validation yet; no signal is available.",
   "sample": "Primary design window: MultiAlphas NQ 1-minute sample resampled to 5-minute bars, 132 RTH sessions 2026-05-26 to 2026-11-25, 1 point round-trip cost. v3 battery used Yahoo NQ=F 49 RTH sessions 2026-09-22 to 2026-11-30. Research backtest only; no money traded.",
   "gate": "Design: expectancy after costs > 0, profit factor > 1, and at least 15 trades. Untouched hold-out: at least 8 trades and positive expectancy. A signed risk-desk PASS is also required.",
-  "nextStep": "A daily frozen-rule run will write L20_Q70 signals into data/signals.json. The untouched post-2026-11-30 hold-out is scored once at least 8 qualifying sessions exist (planned around Dec 9-10). No profitability claim before that.",
+  "nextStep": "A daily frozen-rule run will write V17_SCRATCH8_NOFRI signals into data/signals.json. The untouched post-2026-11-30 hold-out is scored once at least 8 qualifying sessions exist (planned around Dec 9-10). No profitability claim before that.",
   "candidates": {
     "primary": {
-      "id": "L20_Q70",
-      "name": "B5 break-continuation + opening-range filter",
-      "role": "Primary paper-trading candidate (owner decision 2026-12-01)",
-      "rule": "After the opening session sets its initial balance (09:30-10:25 ET), L20_Q70 looks for a break of that opening range, but only on days when the opening range is unusually wide: wider than the 70th percentile of the last 20 sessions' opening ranges, and at least 15 points. Entry on the next bar open, stop beyond the range, flat by 15:45 ET. One-point round-trip cost in the test.",
+      "id": "V17_SCRATCH8_NOFRI",
+      "name": "E_LQ70_IDB ensemble + 8-bar scratch exit + no Fridays",
+      "role": "Primary paper-trading candidate (owner decision 2026-12-01; v17 best frozen candidate for holdout scoring)",
+      "rule": "Same entries as the E_LQ70_IDB ensemble — the wide-opening-range break (L20_Q70) plus the inside-day break — with two frozen overlays from RULES_v17: scratch the trade if it isn't working after 8 bars (if best favorable excursion is under +0.25R after 8 completed bars, move the stop to near breakeven), and no Friday trades. One-point round-trip cost in the test.",
       "stats": {
-        "trades": "25",
-        "winRate": "48%",
-        "expectancy": "+29.04 pts/trade",
-        "profitFactor": "2.89",
-        "total": "+725.9 pts",
-        "maxDrawdown": "~110 pts"
+        "trades": "29",
+        "tradesPerWeek": "~1.1",
+        "winRate": "55.2%",
+        "expectancy": "+30.18 pts/trade",
+        "profitFactor": "2.96",
+        "total": "+875.3 pts",
+        "maxDrawdown": "~90 pts"
       },
       "label": "DESIGN-ONLY — NOT PROVEN",
-      "caveat": "Design-window result only. The untouched hold-out has not been scored; planned around Dec 9-10. Not a profitability or payout claim."
+      "caveat": "Design-window result only: highest expectancy and profit factor across the v15-v17 batteries, but this was the final design-mining battery — selection across many comparisons creates overfitting risk. The untouched hold-out score around Dec 9-10 is the real test. Not a profitability or payout claim."
     },
-    "secondary": {
-      "id": "E_ALL3",
-      "name": "Ensemble of three B5 variants (high win rate)",
-      "role": "Secondary variant — trades more often, wins more often, thinner edge",
-      "rule": "Union of three frozen B5 setups: L20_Q50_TP030, B5_L20Q70_TP050, and B5_TP050_ATRHI_ONLY. Overlapping same-day positions count independently; at most one trade per setup per session.",
-      "stats": {
-        "trades": "57",
-        "tradesPerWeek": "~2.2",
-        "winRate": "82.5%",
-        "expectancy": "+4.74 pts/trade",
-        "profitFactor": "1.95",
-        "total": "+270.4 pts",
-        "maxDrawdown": "~124 pts"
+    "secondary": [
+      {
+        "id": "E_LQ70_IDB",
+        "name": "L20_Q70 + inside-day-break ensemble",
+        "role": "Secondary — v15 ensemble champion; base of V17_SCRATCH8_NOFRI",
+        "rule": "Union of two frozen setups scored in the v15 battery: L20_Q70 (break of an unusually wide opening range) and INSIDE_DAY_BREAK (inside-day break). At most one trade per setup per session; overlapping same-day positions count independently. Entries, stops, targets and exits follow the frozen component rules (v5 and v9 trade sets); one-point round-trip cost in the test.",
+        "stats": {
+          "trades": "34",
+          "tradesPerWeek": "~1.3",
+          "winRate": "52.9%",
+          "expectancy": "+26.32 pts/trade",
+          "profitFactor": "2.62",
+          "total": "+894.9 pts",
+          "maxDrawdown": "~92.5 pts"
+        },
+        "label": "DESIGN-ONLY — NOT PROVEN",
+        "caveat": "Design-window result only. The untouched hold-out has not been scored; planned around Dec 9-10. Not a profitability or payout claim."
       },
-      "label": "DESIGN-ONLY — NOT PROVEN",
-      "caveat": "Exploratory design-window result; below the ~3 signals/week target and with thin expectancy per trade. Correlated overlapping setups. Not profitability evidence."
-    }
+      {
+        "id": "L20_Q70",
+        "name": "B5 break-continuation + opening-range filter",
+        "role": "Secondary — former primary candidate; still a frozen component of E_LQ70_IDB",
+        "rule": "After the opening session sets its initial balance (09:30-10:25 ET), L20_Q70 looks for a break of that opening range, but only on days when the opening range is unusually wide: wider than the 70th percentile of the last 20 sessions' opening ranges, and at least 15 points. Entry on the next bar open, stop beyond the range, flat by 15:45 ET. One-point round-trip cost in the test.",
+        "stats": {
+          "trades": "25",
+          "winRate": "48%",
+          "expectancy": "+29.04 pts/trade",
+          "profitFactor": "2.89",
+          "total": "+725.9 pts",
+          "maxDrawdown": "~110 pts"
+        },
+        "label": "DESIGN-ONLY — NOT PROVEN",
+        "caveat": "Design-window result only. The untouched hold-out has not been scored; planned around Dec 9-10. Not a profitability or payout claim."
+      },
+      {
+        "id": "E_ALL3",
+        "name": "Ensemble of three B5 variants (high win rate)",
+        "role": "Secondary variant — trades more often, wins more often, thinner edge",
+        "rule": "Union of three frozen B5 setups: L20_Q50_TP030, B5_L20Q70_TP050, and B5_TP050_ATRHI_ONLY. Overlapping same-day positions count independently; at most one trade per setup per session.",
+        "stats": {
+          "trades": "57",
+          "tradesPerWeek": "~2.2",
+          "winRate": "82.5%",
+          "expectancy": "+4.74 pts/trade",
+          "profitFactor": "1.95",
+          "total": "+270.4 pts",
+          "maxDrawdown": "~124 pts"
+        },
+        "label": "DESIGN-ONLY — NOT PROVEN",
+        "caveat": "Exploratory design-window result; below the ~3 signals/week target and with thin expectancy per trade. Correlated overlapping setups. Not profitability evidence."
+      }
+    ]
   },
   "sizing": {
     "account": "$100,000 account",
