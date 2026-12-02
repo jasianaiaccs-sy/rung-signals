@@ -21,3 +21,6 @@ function record(d){let el=$('#recordContent');if(!d||!Array.isArray(d.rows)){el.
 async function render(){let d=await load();if(d.error){signal(null);record(null);champion(null);ensemble(null);return}signal(d);record(d.record);champion(d.record);ensemble(d.record)}
 
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+
+setInterval(()=>{if(document.visibilityState==='visible'&&sessionStorage.getItem('nq_unlocked')==='1')render()},60000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&sessionStorage.getItem('nq_unlocked')==='1')render()});
