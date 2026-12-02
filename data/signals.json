@@ -1,18 +1,6 @@
 {
  "asOf": "2026-12-01",
- "dataThrough": "2026-12-01 20:30 ET",
- "signals": [
-  {
-   "date": "2026-12-01",
-   "strategy": "E_LQ70_IDB",
-   "side": "TEST â€” LONG NQ (ignore, display check only)",
-   "entry": "21,500.00",
-   "stop": "21,470.00",
-   "target": "21,560.00",
-   "session": "TEST",
-   "sizing": "TEST ONLY â€” not a real signal",
-   "note": "Display test pushed by MausBot at ~20:30 ET to verify live app updates. NOT a real signal â€” cleared automatically."
-  }
- ],
- "note": "TEST SIGNAL â€” verifying live update path. This is not a real signal."
+ "dataThrough": "2026-12-01 11:40 ET",
+ "signals": [],
+ "note": "Forward paper tracking (frozen rules, no retuning). Primary candidate: E_LQ70_IDB (v15). Also tracked: L20_Q70, E_ALL3 ensemble. Yahoo NQ=F 5m delayed feed; bars through 2026-12-01 11:40 ET. B5 signals are intraday events â€” this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-01 as of 2026-12-01 11:40 ET."
 }
