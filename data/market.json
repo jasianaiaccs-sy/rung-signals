@@ -1,0 +1,21 @@
+{
+ "sessionDate": "2026-12-02",
+ "dataThrough": "2026-12-02 15:45 ET",
+ "isFriday": false,
+ "dow": 3,
+ "onExp": false,
+ "overnightRangeVsMedian": 0.641,
+ "atrLo": true,
+ "atrHi": false,
+ "atrVsMedian": 0.645,
+ "rngCon": true,
+ "priorRangeVsMedian": 0.824,
+ "newsAM": false,
+ "newsPM": false,
+ "rngLE60": false,
+ "rngLE70": false,
+ "rngLE75": false,
+ "rngLE85": true,
+ "rngLE90": true,
+ "rngLE95": true
+}
