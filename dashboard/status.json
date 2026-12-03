@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T20:54:20.859795+00:00",
+ "updated": "2026-12-03T20:56:22.950251+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -385,7 +385,7 @@
     {
      "title": "Campaign 31-60: full refinement",
      "busy": true,
-     "updatedAt": 1796331256109
+     "updatedAt": 1796331381496
     },
     {
      "title": "Mining: sustained variant search across all weak regimes",
@@ -449,14 +449,14 @@
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": true,
    "tasks": [
     {
      "title": "Rung signal watcher · Dec 3, 3:53 PM",
-     "busy": true,
-     "updatedAt": 1796331259388
+     "busy": false,
+     "updatedAt": 1796331276893
     },
     {
      "title": "Rung signal watcher · Dec 3, 3:48 PM",
@@ -535,6 +535,11 @@
     "sizing": "1 contract(s) at 1% risk on $100k: risk $800 ($40.0 pts), target ~$1200 (60.0 pts). Scale contracts to your account size.",
     "dsBucket": 1,
     "bookMember": "V17_SCRATCH8_NOFRI",
+    "bookDrops": {
+     "own_v20": false,
+     "eval_ds_ru175": false,
+     "payout_ds_ru200": false
+    },
     "exitRule": "8-bar scratch (v17)",
     "primary": true
    },
@@ -552,6 +557,7 @@
     "sizing": "1 contract(s) at 1% risk on $100k: risk $800 ($40.0 pts), target ~$1200 (60.0 pts). Scale contracts to your account size.",
     "dsBucket": 1,
     "bookMember": "",
+    "bookDrops": {},
     "exitRule": null,
     "primary": false
    }
