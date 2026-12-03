@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "description": "Prop-firm evaluation rules for the Rung app's firm selector. suggestedMaxRiskPerTrade assumes a heavy day of up to 6 simultaneous stop-outs and keeps total daily loss near 60% of the DLL (or 40% of the trailing DD when no DLL exists), leaving headroom for slippage and gap overshoot. It is guidance, not a guarantee; firm rules change — recheck before purchase.",
+    "generated": "2026-12-02",
+    "generatedBy": "Scale (risk desk)",
+    "sources": "rung/FIRMS.md and rung/RISK_LUCID.md; firm rules verified against public help-center pages 2026-10-21 through 2026-12-02"
+  },
+  "firms": [
+    {
+      "id": "lucid",
+      "name": "Lucid Trading — LucidPro",
+      "evalType": "one-step evaluation, no time limit",
+      "checked": "2026-12-02",
+      "sources": [
+        "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account",
+        "https://support.lucidtrading.com/en/articles/12890136-lucidpro-drawdown",
+        "https://support.lucidtrading.com/en/articles/12890122-lucidpro-daily-loss-limit",
+        "https://support.lucidtrading.com/en/articles/16226068-lucidpro-customization"
+      ],
+      "notes": "DLL ON/OFF is chosen at purchase and cannot be changed on an active account. DLL ON is cheaper and unlocks On Demand funded payouts; DLL OFF removes the daily loss limit but payouts follow the end-of-day schedule. suggestedMaxRiskPerTrade assumes DLL ON where a DLL exists; the 25K has no DLL at any setting. EOD trailing MLL locks at initial balance + $100 once the trail balance is reached.",
+      "accounts": [
+        {
+          "size": 25000,
+          "dll": null,
+          "trailingDD": 1000,
+          "target": 1250,
+          "consistency": null,
+          "maxContracts": "2 mini / 20 micro",
+          "suggestedMaxRiskPerTrade": 70,
+          "notes": "No DLL on this size. Risk guidance sized off the $1,000 trailing DD only."
+        },
+        {
+          "size": 50000,
+          "dll": 1200,
+          "trailingDD": 2000,
+          "target": 3000,
+          "consistency": null,
+          "maxContracts": "4 mini / 40 micro",
+          "suggestedMaxRiskPerTrade": 120,
+          "notes": "DLL ON assumed (soft breach: locked out until next session, not a fail). If purchased DLL OFF, the binding constraint becomes the trailing DD and ~$130/trade is the equivalent guide — but with no daily cap, a single bad day can do more damage; the sim showed multi-trade losing days of -$2,000+ at $500-risk sizing."
+        },
+        {
+          "size": 100000,
+          "dll": 1800,
+          "trailingDD": 3000,
+          "target": 6000,
+          "consistency": null,
+          "maxContracts": "6 mini / 60 micro",
+          "suggestedMaxRiskPerTrade": 180,
+          "notes": "DLL ON assumed."
+        },
+        {
+          "size": 150000,
+          "dll": 2700,
+          "trailingDD": 4500,
+          "target": 9000,
+          "consistency": null,
+          "maxContracts": "10 mini / 100 micro",
+          "suggestedMaxRiskPerTrade": 270,
+          "notes": "DLL ON assumed."
+        }
+      ]
+    },
+    {
+      "id": "topstep",
+      "name": "Topstep — Trading Combine",
+      "evalType": "simulated evaluation, min 2 trading days, no time limit",
+      "checked": "2026-12-01",
+      "sources": [
+        "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+        "https://help.topstep.com/en/articles/8284208-consistency-at-topstep"
+      ],
+      "notes": "Only the 50K combine is verified in FIRMS.md — other sizes not included rather than guessed. DLL is optional ($1,000); guidance assumes DLL ON. Consistency rule applies IN the evaluation: best day must stay at or below 55% of the profit target or the target increases. Positions must be flat by 3:10 PM CT; Tier-1 news windows restrict new NQ/MNQ entries.",
+      "accounts": [
+        {
+          "size": 50000,
+          "dll": 1000,
+          "trailingDD": 2000,
+          "target": 3000,
+          "consistency": "best day <= 55% of profit target (eval rule; exceeding it raises the target)",
+          "maxContracts": "5 mini / 50 micro (MNQ capped lower on Tier-1 news days)",
+          "suggestedMaxRiskPerTrade": 100,
+          "notes": "DLL ON assumed. DLL hit flattens positions and pauses until 5 PM CT — not an account violation."
+        }
+      ]
+    },
+    {
+      "id": "apex",
+      "name": "Apex Trader Funding — EOD Evaluation",
+      "evalType": "evaluation, 30 calendar-day access window, no minimum days",
+      "checked": "2026-12-01",
+      "sources": [
+        "https://apextraderfunding.com/help-center/eod-accounts/eod-evaluations/",
+        "https://apextraderfunding.com/help-center/additional-helpful-items/eod-drawdown-explained/"
+      ],
+      "notes": "Only the 50K EOD evaluation is verified in FIRMS.md. $1,000 DLL pauses the session when reached. EOD drawdown is recalculated at close and enforced next session; intraday enforcement varies by platform — UNVERIFIED for live fills. News-chasing and algorithmic automation are listed as prohibited; flat before market close.",
+      "accounts": [
+        {
+          "size": 50000,
+          "dll": 1000,
+          "trailingDD": 2000,
+          "target": 3000,
+          "consistency": null,
+          "maxContracts": "6 contracts",
+          "suggestedMaxRiskPerTrade": 100,
+          "notes": "No consistency rule in evaluation."
+        }
+      ]
+    },
+    {
+      "id": "fundednext",
+      "name": "FundedNext Futures — Rapid Pro Challenge",
+      "evalType": "one-time challenge, no time limit",
+      "checked": "2026-12-01",
+      "sources": [
+        "https://fundednext.com/api_docs/general-rules/futures/trading-objectives",
+        "https://helpfutures.fundednext.com/en/articles/17229677-fundednext-futures-rapid-pro-challenge-all-rules"
+      ],
+      "notes": "No DLL by default (optional $1,000 add-on); guidance assumes the default no-DLL config and is sized off the $2,000 trailing MLL. The 40% consistency rule applies at the FUNDED stage (payout condition), not the challenge. Flat by 3:10 PM CT; news trading allowed.",
+      "accounts": [
+        {
+          "size": 50000,
+          "dll": null,
+          "trailingDD": 2000,
+          "target": 3000,
+          "consistency": "none in challenge; funded Rapid Pro has 40% payout consistency",
+          "maxContracts": "4 e-mini / 40 micro",
+          "suggestedMaxRiskPerTrade": 130,
+          "notes": "No DLL — sized off trailing DD at 40% day-budget. If the optional $1,000 DLL add-on is purchased, ~$100/trade is the equivalent guide."
+        }
+      ]
+    }
+  ],
+  "ownCapital": {
+    "id": "own-capital",
+    "name": "Own capital (no prop firm)",
+    "evalType": "none — personal account",
+    "accounts": [
+      {
+        "size": null,
+        "dll": null,
+        "trailingDD": null,
+        "target": null,
+        "consistency": null,
+        "maxContracts": "exchange/broker limits only",
+        "suggestedMaxRiskPerTrade": null,
+        "notes": "No firm rules apply. suggestedMaxRiskPerTrade is user-set: the app should let the trader pick a risk % of account per trade (project default 1%). The only constraints are the trader's own drawdown tolerance and margin."
+      }
+    ]
+  }
+}
