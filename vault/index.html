@@ -86,6 +86,12 @@
     </div>
 
     <div class="card">
+      <h2>Rung defaults</h2>
+      <div class="sub" style="margin:0 0 10px">Built-in links and codes — tap <b>Hide</b> on any you don't need (hidden on this device only, comes back if you clear browser data).</div>
+      <div id="defList"></div>
+    </div>
+
+    <div class="card">
       <h2>Saved items</h2>
       <div id="itemList"></div>
       <div class="err" id="listErr"></div>
@@ -127,6 +133,16 @@
 <script>
 'use strict';
 const LS='rung_vault_v1';
+const HIDE='rung_vault_hide';
+const DEFAULTS=[
+ {id:'sig',label:'Signals app',value:'https://jasianaiaccs-sy.github.io/rung-signals/',note:'NQ signals PWA — unlock with the access code below, then Add to Home Screen'},
+ {id:'token',label:'Signals app unlock code',value:'5b5db7acbb3e300ee6cf4a824584dcedbc9213e67b3da9397e09c1f72c80af8f',note:'64-character access token for the signals app'},
+ {id:'game',label:'Office game',value:'https://jasianaiaccs-sy.github.io/rung-signals/game/',note:'WASD move · mouse look · E interact · 1–8 rooms · 9 elevator · F fullscreen'},
+ {id:'dashweb',label:'Dashboard (online)',value:'https://jasianaiaccs-sy.github.io/rung-signals/dashboard/',note:'Static snapshot — works on phone, MacBook, anywhere'},
+ {id:'dashlocal',label:'Dashboard (this PC)',value:'http://127.0.0.1:8791/dashboard/index.html',note:'Only works while the dashboard server runs on the Windows PC'},
+ {id:'links',label:'Links hub',value:'https://jasianaiaccs-sy.github.io/rung-signals/links/',note:'All links — works on any device'},
+ {id:'repo',label:'GitHub repo',value:'jasianaiaccs-sy/rung-signals',note:'Pages repo — public-by-link, unlisted'}
+];
 const $=s=>document.querySelector(s);
 const enc=new TextEncoder(),dec=new TextDecoder();
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
@@ -158,6 +174,20 @@ function hide(id){$(id).classList.add('hidden')}
 function err(id,m){$(id).textContent=m||''}
 function ok(id,m){$(id).textContent=m||''}
 
+function hiddenIds(){try{return JSON.parse(localStorage.getItem(HIDE)||'[]')}catch(e){return[]}}
+function hideId(id){const h=hiddenIds();if(!h.includes(id))h.push(id);try{localStorage.setItem(HIDE,JSON.stringify(h))}catch(e){}}
+function renderDefaults(){
+  const el=$('#defList'),hid=hiddenIds();
+  const list=DEFAULTS.filter(d=>!hid.includes(d.id));
+  if(!list.length){el.innerHTML='<div class="sub" style="margin:0">All defaults hidden on this device.</div>';return}
+  el.innerHTML=list.map(d=>'<div class="item"><div class="t"><span>'+esc(d.label)+'</span><span style="display:flex;gap:8px"><button class="ghost small" data-dcopy="'+d.id+'">Copy</button><button class="danger small" data-dhide="'+d.id+'">Hide</button></span></div>'+(d.value?'<div class="v">'+esc(d.value)+'</div>':'')+(d.note?'<div class="n">'+esc(d.note)+'</div>':'')+'</div>').join('');
+}
+$('#defList').addEventListener('click',async e=>{
+  const c=e.target.closest('[data-dcopy]'),h=e.target.closest('[data-dhide]');
+  if(c){const d=DEFAULTS.find(x=>x.id===c.dataset.dcopy);try{await navigator.clipboard.writeText(d.value||'');ok('#listErr','Copied “'+d.label+'”.')}catch(_){err('#listErr','Copy failed — select the text manually.')}}
+  if(h){hideId(h.dataset.dhide);renderDefaults()}
+});
+
 function renderItems(){
   const el=$('#itemList');
   if(!ITEMS.length){el.innerHTML='<div class="sub" style="margin:0">Empty — add your first item below.</div>';return}
@@ -176,7 +206,7 @@ async function saveItems(){
 }
 
 function enterVault(items){
-  ITEMS=items||[];renderItems();
+  ITEMS=items||[];renderItems();renderDefaults();
   hide('#gateCard');show('#vaultUI');ok('#gateOk','');
 }
 async function unlockWith(pw,blob){
@@ -209,7 +239,7 @@ $('#createBtn').addEventListener('click',async()=>{
     const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode('[]'));
     putBlob({v:1,salt:te(salt.buffer||salt),iv:te(iv.buffer||iv),ct:te(ct)});
     KEY=key;ITEMS=[];
-    hide('#gateCard');show('#vaultUI');renderItems();
+    hide('#gateCard');show('#vaultUI');renderItems();renderDefaults();
     ok('#addOk','Vault created — add your first item below.');
   }catch(e){err('#gateErr','Could not create vault: '+e.message)}
 });
