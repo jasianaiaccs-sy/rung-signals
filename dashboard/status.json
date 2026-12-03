@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T20:44:11.511659+00:00",
+ "updated": "2026-12-03T20:49:22.195216+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -201,7 +201,7 @@
     {
      "title": "Penthouse layout rework",
      "busy": true,
-     "updatedAt": 1796330642300
+     "updatedAt": 1796330923103
     },
     {
      "title": "Office game: penthouse upgrade",
@@ -322,14 +322,14 @@
    "id": "adeca43e-299d-4d8a-9cbb-e7f1fe71e2b2",
    "name": "Halo",
    "title": "Product",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Dashboard v2: tabs + bot dispatch",
-     "busy": true,
-     "updatedAt": 1796330623957
+     "busy": false,
+     "updatedAt": 1796330684284
     },
     {
      "title": "Welcome back — your OpenCode limit is behind you. Owner love",
@@ -385,7 +385,7 @@
     {
      "title": "Campaign 31-60: full refinement",
      "busy": true,
-     "updatedAt": 1796330647297
+     "updatedAt": 1796330953067
     },
     {
      "title": "Mining: sustained variant search across all weak regimes",
@@ -454,9 +454,14 @@
    "waitingForTeammates": true,
    "tasks": [
     {
-     "title": "Rung signal watcher · Dec 3, 3:43 PM",
+     "title": "Rung signal watcher · Dec 3, 3:48 PM",
      "busy": true,
-     "updatedAt": 1796330650213
+     "updatedAt": 1796330960903
+    },
+    {
+     "title": "Rung signal watcher · Dec 3, 3:43 PM",
+     "busy": false,
+     "updatedAt": 1796330658945
     },
     {
      "title": "Rung signal watcher · Dec 3, 3:38 PM",
@@ -507,19 +512,14 @@
      "title": "Rung signal watcher · Dec 3, 2:53 PM",
      "busy": false,
      "updatedAt": 1796327660949
-    },
-    {
-     "title": "Rung signal watcher · Dec 3, 2:49 PM",
-     "busy": false,
-     "updatedAt": 1796327378985
     }
    ],
-   "taskTotal": 157
+   "taskTotal": 158
   }
  ],
  "signals": {
   "asOf": "2026-12-03",
-  "dataThrough": "2026-12-03 15:30 ET",
+  "dataThrough": "2026-12-03 15:35 ET",
   "signals": [
    {
     "date": "2026-12-03",
@@ -552,7 +552,7 @@
     "primary": false
    }
   ],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-03 15:30 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. 2 setup(s) for 2026-12-03."
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-03 15:35 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. 2 setup(s) for 2026-12-03."
  },
  "campaign": {
   "campaign": "rung reversal engine mining",
