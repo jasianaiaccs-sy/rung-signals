@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T18:05:47.137357+00:00",
+ "updated": "2026-12-03T18:09:32.444916+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -10,6 +10,11 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Tradovate Friday probe plan",
+     "busy": false,
+     "updatedAt": 1796321186930
+    },
     {
      "title": "Research: SMT divergence ES/NQ",
      "busy": false,
@@ -64,14 +69,9 @@
      "title": "Rung engine: snapshot loader + multi-variant runner",
      "busy": false,
      "updatedAt": 1796162894718
-    },
-    {
-     "title": "Rung v4 data + frozen test",
-     "busy": false,
-     "updatedAt": 1796144700167
     }
    ],
-   "taskTotal": 15
+   "taskTotal": 16
   },
   {
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
@@ -81,6 +81,11 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Firm rules audit for payout push",
+     "busy": false,
+     "updatedAt": 1796321275795
+    },
     {
      "title": "@Vega · Quick consult for an eval-speed study I'm runni…",
      "busy": false,
@@ -124,10 +129,10 @@
     {
      "title": "New thread",
      "busy": false,
-     "updatedAt": 1796308016100
+     "updatedAt": 1796321169834
     }
    ],
-   "taskTotal": 9
+   "taskTotal": 10
   },
   {
    "id": "d32970ee-7dbc-44f7-9d5f-660fba108ebd",
@@ -191,7 +196,7 @@
     {
      "title": "Office game: penthouse upgrade",
      "busy": true,
-     "updatedAt": 1796321146118
+     "updatedAt": 1796321346390
     },
     {
      "title": "#Fix Game Snapshot Display",
@@ -307,14 +312,14 @@
    "id": "adeca43e-299d-4d8a-9cbb-e7f1fe71e2b2",
    "name": "Halo",
    "title": "Product",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Dashboard v2: tabs + bot dispatch",
-     "busy": true,
-     "updatedAt": 1796321146315
+     "busy": false,
+     "updatedAt": 1796321310672
     },
     {
      "title": "Welcome back — your OpenCode limit is behind you. Owner love",
@@ -363,14 +368,14 @@
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Campaign 31-60: full refinement",
-     "busy": true,
-     "updatedAt": 1796321117298
+     "busy": false,
+     "updatedAt": 1796321213033
     },
     {
      "title": "Mining: sustained variant search across all weak regimes",
@@ -434,10 +439,15 @@
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": true,
    "tasks": [
+    {
+     "title": "Rung signal watcher · Dec 3, 1:09 PM",
+     "busy": true,
+     "updatedAt": 1796321371262
+    },
     {
      "title": "Rung signal watcher · Dec 3, 1:03 PM",
      "busy": false,
@@ -492,19 +502,14 @@
      "title": "Rung signal watcher · Dec 3, 12:13 PM",
      "busy": false,
      "updatedAt": 1796318060261
-    },
-    {
-     "title": "Rung signal watcher · Dec 3, 12:08 PM",
-     "busy": false,
-     "updatedAt": 1796317797380
     }
    ],
-   "taskTotal": 125
+   "taskTotal": 126
   }
  ],
  "signals": {
   "asOf": "2026-12-03",
-  "dataThrough": "2026-12-03 12:50 ET",
+  "dataThrough": "2026-12-03 12:55 ET",
   "signals": [
    {
     "date": "2026-12-03",
@@ -537,13 +542,13 @@
     "primary": false
    }
   ],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-03 12:50 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. 2 setup(s) for 2026-12-03."
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-03 12:55 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. 2 setup(s) for 2026-12-03."
  },
  "campaign": {
   "campaign": "rung reversal engine mining",
   "updated": "2026-12-03T10:40:00-04:00",
-  "batches_done": 117,
-  "next_batch": 118,
+  "batches_done": 119,
+  "next_batch": 120,
   "target_batches": 60,
   "status": "eval sizing: v8mon@200 ~91% pass 3.4wk vs @300 ~81-83%; PAYOUT-BD-200 confirmed robust",
   "stop_rule": "stop when a stretch of batches produces no adoptions or a true blocker",
