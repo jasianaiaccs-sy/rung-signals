@@ -1,15 +1,15 @@
 {
- "generatedAt": "2026-12-02 19:22 ET",
+ "generatedAt": "2026-12-02 19:44 ET",
  "source": "results/forward_paper_log.csv",
  "trackingStart": "2026-12-01",
  "definitions": {
   "prospective": "firstSeenAt inside the signal's own RTH session (same ET date, >= entry bar time, <=16:00 ET)",
   "backfilled": "signal computed on sessions already loaded in the CSV when tracking began"
  },
- "totalRows": 239,
- "closedRows": 239,
+ "totalRows": 273,
+ "closedRows": 273,
  "openRows": 0,
- "backfilledRows": 239,
+ "backfilledRows": 273,
  "prospectiveRows": 0,
  "latestSignalDate": "2026-11-25",
  "byCandidate": {
@@ -30,6 +30,24 @@
    "backfilled": 10,
    "netPtsSum": -210.0,
    "wins": 2
+  },
+  "MINE_SWP7_NOTATRHI_AM": {
+   "rows": 2,
+   "closed": 2,
+   "open": 0,
+   "prospective": 0,
+   "backfilled": 2,
+   "netPtsSum": -82.0,
+   "wins": 0
+  },
+  "MINE_SWP7_NOTATRHI_DAY": {
+   "rows": 6,
+   "closed": 6,
+   "open": 0,
+   "prospective": 0,
+   "backfilled": 6,
+   "netPtsSum": -142.36,
+   "wins": 1
   },
   "MINE_SWP_PD_FADE_W0_DAY": {
    "rows": 10,
@@ -129,6 +147,42 @@
    "backfilled": 2,
    "netPtsSum": -78.36,
    "wins": 0
+  },
+  "MINE_SWP7_WIDECALM2_DAY": {
+   "rows": 4,
+   "closed": 4,
+   "open": 0,
+   "prospective": 0,
+   "backfilled": 4,
+   "netPtsSum": -160.36,
+   "wins": 0
+  },
+  "MINE_SWP7_WIDECALM2_PM": {
+   "rows": 4,
+   "closed": 4,
+   "open": 0,
+   "prospective": 0,
+   "backfilled": 4,
+   "netPtsSum": -60.36,
+   "wins": 1
+  },
+  "MINE_SWP7_WIDECALM_DAY": {
+   "rows": 4,
+   "closed": 4,
+   "open": 0,
+   "prospective": 0,
+   "backfilled": 4,
+   "netPtsSum": -160.36,
+   "wins": 0
+  },
+  "MINE_SWP7_WIDECALM_PM": {
+   "rows": 4,
+   "closed": 4,
+   "open": 0,
+   "prospective": 0,
+   "backfilled": 4,
+   "netPtsSum": -60.36,
+   "wins": 1
   },
   "V21_DOW_EARLYWK": {
    "rows": 5,
@@ -427,6 +481,24 @@
    "netPtsSum": -82.0,
    "wins": 0
   },
+  "MINE_SWP7_WIDECALM2_AM": {
+   "rows": 1,
+   "closed": 1,
+   "open": 0,
+   "prospective": 0,
+   "backfilled": 1,
+   "netPtsSum": -41.0,
+   "wins": 0
+  },
+  "MINE_SWP7_WIDECALM_AM": {
+   "rows": 1,
+   "closed": 1,
+   "open": 0,
+   "prospective": 0,
+   "backfilled": 1,
+   "netPtsSum": -41.0,
+   "wins": 0
+  },
   "MINE_SWP4_RNGCON_PM_S20": {
    "rows": 2,
    "closed": 2,
@@ -607,6 +679,42 @@
    "netPtsSum": 18.0,
    "wins": 1
   },
+  "MINE_SWP7_DL_PM_S200_R175": {
+   "rows": 2,
+   "closed": 2,
+   "open": 0,
+   "prospective": 0,
+   "backfilled": 2,
+   "netPtsSum": 28.0,
+   "wins": 1
+  },
+  "MINE_SWP7_DL_PM_S200_R225": {
+   "rows": 2,
+   "closed": 2,
+   "open": 0,
+   "prospective": 0,
+   "backfilled": 2,
+   "netPtsSum": 48.0,
+   "wins": 1
+  },
+  "MINE_SWP7_DL_PM_S250_R175": {
+   "rows": 2,
+   "closed": 2,
+   "open": 0,
+   "prospective": 0,
+   "backfilled": 2,
+   "netPtsSum": 28.0,
+   "wins": 1
+  },
+  "MINE_SWP7_DL_PM_S250_R225": {
+   "rows": 2,
+   "closed": 2,
+   "open": 0,
+   "prospective": 0,
+   "backfilled": 2,
+   "netPtsSum": 48.0,
+   "wins": 1
+  },
   "MINE_SWP5_RNGCON_PM_W1": {
    "rows": 2,
    "closed": 2,
@@ -638,15 +746,15 @@
  "dailyNet": [
   {
    "date": "2026-09-23",
-   "net": -246.0
+   "net": -328.0
   },
   {
    "date": "2026-09-24",
-   "net": 354.0
+   "net": 413.0
   },
   {
    "date": "2026-09-28",
-   "net": -205.0
+   "net": -246.0
   },
   {
    "date": "2026-09-30",
@@ -654,11 +762,11 @@
   },
   {
    "date": "2026-10-01",
-   "net": -5.0
+   "net": -87.0
   },
   {
    "date": "2026-10-05",
-   "net": -256.07
+   "net": -442.87
   },
   {
    "date": "2026-10-12",
@@ -682,7 +790,7 @@
   },
   {
    "date": "2026-10-28",
-   "net": -328.0
+   "net": -533.0
   },
   {
    "date": "2026-10-29",
@@ -722,11 +830,11 @@
   },
   {
    "date": "2026-11-19",
-   "net": 206.0
+   "net": 476.0
   },
   {
    "date": "2026-11-25",
-   "net": -1704.0
+   "net": -2032.0
   }
  ],
  "note": "Forward paper tracking only \u2014 delayed Yahoo NQ=F feed, frozen rules, 1-point cost model. Not live trading, not a profitability claim."
