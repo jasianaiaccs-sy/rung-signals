@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Rung — Penthouse Floor</title>
+<style>
+:root{color-scheme:dark;--ink:#eaf6ff;--muted:#9fb4c4;--glass:rgba(7,15,22,.82);--line:rgba(125,205,255,.22);--cyan:#67c7ff;--gold:#f2c14e}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050b12;color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+canvas{display:block}
+.panel{position:fixed;z-index:5;background:var(--glass);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(10px);box-shadow:0 16px 50px #0008}
+#hud{top:16px;left:16px;padding:13px 15px;min-width:260px}
+#brand{font-size:11px;letter-spacing:.28em;font-weight:800;color:var(--cyan)}
+#clock{font-size:21px;font-variant-numeric:tabular-nums;font-weight:700;margin-top:2px}
+#place{color:#d9f3ff;font-size:13px;margin-top:2px}
+#snap{margin-top:7px;color:var(--muted);font-size:11px;max-width:330px}
+#objective{margin-top:8px;color:#bfe9ff;font-size:12px}
+#truth{top:16px;right:16px;max-width:350px;padding:10px 13px;font-size:11px;color:#d7e8f2}
+#help{bottom:14px;left:50%;transform:translateX(-50%);padding:9px 14px;white-space:nowrap;font-size:12px;color:#dcebf5}
+kbd{font:inherit;background:#122232;border:1px solid #34516a;border-radius:5px;padding:1px 6px;color:#fff}
+#near{bottom:64px;left:50%;transform:translateX(-50%);padding:9px 15px;font-weight:700;display:none;border:1px solid rgba(103,199,255,.55);color:#dff4ff;z-index:6}
+#cross{position:fixed;z-index:4;left:50%;top:50%;width:0;height:0;pointer-events:none}
+#cross i{position:absolute;background:#dff6ff;box-shadow:0 0 8px #9be4ff99;border-radius:2px}
+#cross i:nth-child(1){left:50%;top:-5px;width:2px;height:9px;transform:translateX(-50%)}
+#cross i:nth-child(2){left:50%;top:20px;width:2px;height:9px;transform:translateX(-50%)}
+#cross i:nth-child(3){top:50%;left:-5px;height:2px;width:9px;transform:translateY(-50%)}
+#cross i:nth-child(4){top:50%;left:20px;height:2px;width:9px;transform:translateY(-50%)}
+#cross i.dot{left:50%;top:50%;width:3px;height:3px;margin:-1.5px;background:#fff}
+#vig{position:fixed;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at center,transparent 52%,#02070bd9 100%)}
+#veil{position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:linear-gradient(90deg,#04101bd9,#071523cc);cursor:pointer;text-align:center}
+#welcome{max-width:560px;padding:34px}
+#welcome h1{font-size:clamp(34px,6vw,58px);margin:0 0 8px;letter-spacing:-.04em;background:linear-gradient(90deg,#dff6ff,#67c7ff 55%,#f2c14e);-webkit-background-clip:text;background-clip:text;color:transparent}
+#welcome p{color:#bfd5e2;margin:9px 0}
+#welcome .start{display:inline-block;margin-top:16px;padding:12px 20px;border-radius:10px;background:linear-gradient(90deg,#67c7ff,#35e0b0);color:#04121a;font-weight:900;letter-spacing:.04em}
+#card{right:18px;top:50%;transform:translateY(-50%);width:min(390px,calc(100vw - 28px));padding:20px;display:none;border-top:3px solid var(--accent,#67c7ff)}
+#card h2{margin:0;font-size:27px}#card .role{color:#9fc3d8;margin:3px 0 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+#doing{padding:12px;border-radius:10px;background:#0d1d29;color:#e2f2ff;font-size:13px}
+#stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+.stat{padding:9px;border:1px solid #24405a;border-radius:9px;background:#081521}
+.stat b{display:block;font-size:16px;color:#dff4ff}.stat span{font-size:10px;color:#8fa9bb;text-transform:uppercase;letter-spacing:.08em}
+#reply{margin-top:12px;min-height:44px;padding:10px;border-radius:9px;background:#0a1822;border:1px solid #24405a;color:#d8f0ff;font-size:12px;display:none}
+#cmds{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.cmd{background:#10283a;border:1px solid #37617f;color:#dff4ff;border-radius:8px;padding:7px 10px;font-size:12px;cursor:pointer}
+.cmd:hover{background:#15344a}.cmd.primary{background:linear-gradient(90deg,#14506b,#0f766e);border-color:#57e6c8}
+#ask{display:flex;gap:7px;margin-top:10px}
+#ask input{flex:1;min-width:0;background:#07131d;border:1px solid #2d4d68;color:#fff;border-radius:8px;padding:9px 10px;outline:none}
+#ask button{background:#67c7ff;color:#04121a;border:0;border-radius:8px;padding:0 13px;font-weight:800;cursor:pointer}
+#cardfoot{margin-top:11px;color:#7f9bb0;font-size:10px}
+#close{position:absolute;right:10px;top:8px;background:none;border:0;color:#b7d2e2;font-size:23px;cursor:pointer}
+#intercom{right:18px;bottom:76px;width:min(390px,calc(100vw - 28px));padding:16px;display:none}
+#intercom h3{margin:0 0 8px;font-size:16px;color:var(--gold)}#intercom p{margin:0 0 10px;color:#b9cfdd;font-size:11px}
+#intercom input{width:100%;background:#07131d;border:1px solid #3d4b35;color:#fff;border-radius:8px;padding:10px;outline:none}
+#broadcast{margin-top:9px;width:100%;background:linear-gradient(90deg,#f2c14e,#ff9f68);color:#1b1204;border:0;border-radius:9px;padding:10px;font-weight:900;cursor:pointer}
+#toasts{position:fixed;z-index:7;left:50%;bottom:92px;transform:translateX(-50%);display:flex;flex-direction:column;gap:7px;align-items:center;pointer-events:none}
+.toast{padding:9px 14px;border-radius:10px;background:#0b1d2bbd;border:1px solid #37617f;color:#dff4ff;font-size:12px;box-shadow:0 10px 30px #0008}
+.tag{font:700 13px system-ui,sans-serif;color:#fff;text-shadow:0 2px 5px #000;background:#0b1b29df;border:1px solid #67c7ff55;padding:4px 8px;border-radius:7px;white-space:nowrap}
+.bubble{font:12px system-ui,sans-serif;color:#102019;background:#eaf9ef;border-radius:10px;padding:7px 10px;max-width:210px;white-space:normal;box-shadow:0 4px 14px #0007}
+.bubble:after{content:"";position:absolute;bottom:-6px;left:18px;border-width:6px 6px 0;border-style:solid;border-color:#eaf9ef transparent transparent}
+#fallback{position:fixed;inset:0;display:none;place-items:center;background:#050b12;padding:24px}
+#fallback .box{max-width:560px;padding:26px}
+#fallback h2{margin-top:0}#fallback p{color:#c3d8e6;line-height:1.6}
+@media(max-width:700px){#truth{display:none}#hud{min-width:0;max-width:calc(100vw - 20px)}#help{display:none}#card{right:8px;left:8px;width:auto;top:auto;bottom:58px;transform:none}#intercom{right:8px;left:8px;width:auto;bottom:190px}}
+</style>
+</head>
+<body>
+<div id="hud" class="panel"><div id="brand">RUNG · PENTHOUSE FLOOR</div><div id="clock">--:--</div><div id="place">Atrium</div><div id="snap">Loading recorded snapshots…</div><div id="objective">Objective: visit all nine bot rooms. Walk to a bot, aim, and press E.</div></div>
+<div id="truth" class="panel">Recorded snapshot only — not live. Numbers come from RECORD.md, results/, and floor/status.js. Bot replies and intercom are local game text, not real messages.</div>
+<div id="help" class="panel"><kbd>WASD</kbd> move · <kbd>Shift</kbd> sprint · mouse look · <kbd>E</kbd> interact · <kbd>1–8</kbd> rooms · <kbd>9</kbd> elevator · <kbd>F</kbd> fullscreen · <kbd>Esc</kbd> release</div>
+<div id="cross"><i></i><i></i><i></i><i></i><i class="dot"></i></div><div id="near"></div><div id="vig"></div>
+<div id="veil"><div id="welcome"><h1>Rung penthouse</h1><p>A first-person office for the Rung research desk: per-bot rooms, a trading-floor atrium, MausBot’s penthouse, and an intercom.</p><p>Click to enter fullscreen and capture the mouse. The status text is a recorded snapshot; character movement, chat bubbles, and command replies are local game animation.</p><span class="start">Enter the office</span></div></div>
+<section id="card" class="panel" aria-live="polite"><button id="close" aria-label="Close">×</button><h2 id="cName"></h2><div class="role" id="cRole"></div><div id="doing"></div><div id="stats"></div><div id="reply"></div><div id="cmds"></div><div id="ask"><input id="askInput" placeholder="Type a request…" autocomplete="off"><button id="askSend">Send</button></div><div id="cardfoot"></div></section>
+<section id="intercom" class="panel"><h3>MausBot intercom</h3><p>Broadcasts a local game message to every bot bubble. It does not send real messages.</p><input id="intercomInput" placeholder="Announcement for the floor…" autocomplete="off"><button id="broadcast">Broadcast to all bots</button></section>
+<div id="toasts"></div>
+<div id="fallback"><div class="box panel"><h2>The office could not load Three.js</h2><p>This page uses Three.js from a public CDN. Connect to the internet and reload, or place a local three.min.js beside index.html and update the script tag.</p><p>All game data is local in data.js.</p></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
+<script src="data.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
