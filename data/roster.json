@@ -1,74 +1,2784 @@
 {
- "generatedAt": "2026-12-02",
- "note": "Plain-English roster info for the forward paper log. Numbers come from data/progress.json; this file only explains what each strategy does. Anything missing here still shows up, labeled 'no description yet'. All paper trades only — nothing is proven or live.",
+ "generatedAt": "2026-12-03",
+ "note": "Plain-English roster info for the forward paper log. Numbers come from data/progress.json; this file only explains what each strategy does. Anything missing here still shows up with an auto label. All paper trades only — nothing is proven or live.",
  "groups": [
-  {"id": "primary", "title": "Main strategy", "blurb": "The one we picked to test first."},
-  {"id": "conditioned", "title": "Main strategy — only on certain days", "blurb": "Same trades as the main strategy, but only when a special condition is met (like a calm day or a certain weekday)."},
-  {"id": "secondary", "title": "Older versions", "blurb": "Earlier versions kept around for comparison."},
-  {"id": "mined", "title": "New fade strategies (auto-mined)", "blurb": "New strategies the search pipeline found. They all bet that a fake-out move snaps back. Early days — the paper log decides if they work."}
+  {
+   "id": "primary",
+   "title": "Main strategy",
+   "blurb": "The one we picked to test first."
+  },
+  {
+   "id": "conditioned",
+   "title": "Main strategy — only on certain days",
+   "blurb": "Same trades as the main strategy, but only when a special condition is met (like a calm day or a certain weekday)."
+  },
+  {
+   "id": "secondary",
+   "title": "Older versions",
+   "blurb": "Earlier versions kept around for comparison."
+  },
+  {
+   "id": "mined",
+   "title": "New fade strategies (auto-mined)",
+   "blurb": "New strategies the search pipeline found. They all bet that a fake-out move snaps back. Early days — the paper log decides if they work."
+  }
  ],
  "families": {
   "swp": "Level-sweep fade",
   "nrb": "Quiet-day range fade",
   "news": "News spike fade",
-  "other": "Other"
+  "other": "Other",
+  "londrv": "London drive fade",
+  "arb": "Asia range break",
+  "arbsq": "Asia squeeze break"
  },
  "candidates": {
-  "V17_SCRATCH8_NOFRI": {"group": "primary", "family": "other", "label": "Main strategy", "coverage": "Trades the New York morning, Monday to Thursday. Buys or sells breaks of the opening range or a inside-day break, and cuts a trade fast if it is not working.", "window": {"start": "09:30", "end": "15:45", "days": [1, 2, 3, 4]}, "regime": null},
-  "V20_ON_EXP": {"group": "conditioned", "family": "other", "label": "Main strategy — big overnight moves only", "coverage": "Main strategy trades, but only on days when the overnight session moved more than usual.", "window": {"start": "09:30", "end": "15:45", "days": [1, 2, 3, 4, 5]}, "regime": "onExp"},
-  "V21_T_MID": {"group": "conditioned", "family": "other", "label": "Main strategy — midday only", "coverage": "Main strategy trades, but only between 12:00 and 2:00 pm New York time.", "window": {"start": "12:00", "end": "14:00", "days": [1, 2, 3, 4, 5]}, "regime": null},
-  "V21_DOW_EARLYWK": {"group": "conditioned", "family": "other", "label": "Main strategy — Mon & Tue only", "coverage": "Main strategy trades, but only on Mondays and Tuesdays.", "window": {"start": "09:30", "end": "15:45", "days": [1, 2]}, "regime": null},
-  "V21_DOW_LATEWK": {"group": "conditioned", "family": "other", "label": "Main strategy — Wed & Thu only", "coverage": "Main strategy trades, but only on Wednesdays and Thursdays.", "window": {"start": "09:30", "end": "15:45", "days": [3, 4]}, "regime": null},
-  "V21_ATRLO": {"group": "conditioned", "family": "other", "label": "Main strategy — calm days only", "coverage": "Main strategy trades, but only when the market has been calm lately (small daily moves).", "window": {"start": "09:30", "end": "15:45", "days": [1, 2, 3, 4, 5]}, "regime": "atrLo"},
-  "V21_RNG_CON": {"group": "conditioned", "family": "other", "label": "Main strategy — small-range days only", "coverage": "Main strategy trades, but only after a day whose total range was smaller than usual.", "window": {"start": "09:30", "end": "15:45", "days": [1, 2, 3, 4, 5]}, "regime": "rngCon"},
-  "V21_CONF_FVG": {"group": "conditioned", "family": "other", "label": "Main strategy — extra confirmation", "coverage": "Main strategy trades, but only when a second chart pattern (a 'fair value gap') agrees with the trade.", "window": {"start": "09:30", "end": "15:45", "days": [1, 2, 3, 4, 5]}, "regime": "fvg"},
-  "V22_SLOT_UNION": {"group": "conditioned", "family": "other", "label": "Main strategy — best two slots combined", "coverage": "Main strategy trades only in its two best-tested situations: the extra-confirmation setup, or midday on calm days.", "window": {"start": "09:30", "end": "15:00", "days": [1, 2, 3, 4, 5]}, "regime": "slotUnion"},
-  "E_LQ70_IDB": {"group": "secondary", "family": "other", "label": "Older main version (no fast exit)", "coverage": "Same entries as the main strategy, Monday to Friday, but without the 'cut it fast' rule. Up to 2 trades a day.", "window": {"start": "09:30", "end": "15:45", "days": [1, 2, 3, 4, 5]}, "regime": null},
-  "L20_Q70": {"group": "secondary", "family": "other", "label": "Opening-range breakout (old)", "coverage": "The original version: trades breaks of the early-morning range, any weekday.", "window": {"start": "09:30", "end": "15:45", "days": [1, 2, 3, 4, 5]}, "regime": null},
-  "E_ALL3": {"group": "secondary", "family": "other", "label": "Three small scalp trades (old)", "coverage": "Three older small-target versions combined; one trade each per day at most.", "window": {"start": "09:30", "end": "15:45", "days": [1, 2, 3, 4, 5]}, "regime": null},
-  "MINE_SWP_PD_FADE_W0_DAY": {"group": "mined", "family": "swp", "label": "Sweep fade — all day", "coverage": "Waits for price to poke past yesterday's high or low and close back inside, then bets it snaps back. Trades 9:45am–3pm ET, Mon–Thu.", "window": {"start": "09:45", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": null},
-  "MINE_SWP2_S20_R15_DAY_W0": {"group": "mined", "family": "swp", "label": "Sweep fade — wider stop", "coverage": "Same sweep fade idea with a wider safety stop. 9:45am–3pm ET, Mon–Thu.", "window": {"start": "09:45", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": null},
-  "MINE_SWP3_W0_S20_R150_PM": {"group": "mined", "family": "swp", "label": "Sweep fade — afternoons only", "coverage": "Sweep fade, but only between noon and 3pm New York time. Mon–Thu.", "window": {"start": "12:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": null},
-  "MINE_SWP3_W0_S25_R150": {"group": "mined", "family": "swp", "label": "Sweep fade — bigger stop", "coverage": "Sweep fade with a bigger safety stop, all day 9:45am–3pm ET, Mon–Thu.", "window": {"start": "09:45", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": null},
-  "MINE_SWP4_RNGCON_DAY_S20": {"group": "mined", "family": "swp", "label": "Sweep fade — quiet days, all day", "coverage": "Sweep fade, but only the day after a smaller-than-usual range. 9:45am–3pm ET, Mon–Thu.", "window": {"start": "09:45", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon"},
-  "MINE_SWP4_RNGCON_PM_S20": {"group": "mined", "family": "swp", "label": "Sweep fade — quiet afternoons", "coverage": "Sweep fade on quiet days, afternoons only (noon–3pm). Best version of this idea so far. Mon–Thu.", "window": {"start": "12:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon"},
-  "MINE_SWP4_RNGCON_PM_S25": {"group": "mined", "family": "swp", "label": "Sweep fade — quiet afternoons, bigger stop", "coverage": "Quiet-afternoon sweep fade with a bigger safety stop. Mon–Thu.", "window": {"start": "12:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon"},
-  "MINE_SWP4_ATRLO_DAY_S20": {"group": "mined", "family": "swp", "label": "Sweep fade — calm days, all day", "coverage": "Sweep fade, only when the market has been calm lately. 9:45am–3pm ET, Mon–Thu.", "window": {"start": "09:45", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "atrLo"},
-  "MINE_SWP4_DOWLATE_PM_S20": {"group": "mined", "family": "swp", "label": "Sweep fade — Wed/Thu afternoons", "coverage": "Sweep fade, only Wednesday and Thursday afternoons. Mon–Thu rule still applies.", "window": {"start": "12:00", "end": "15:00", "days": [3, 4]}, "regime": null},
-  "MINE_SWP4_ATRHI_PM_S20": {"group": "mined", "family": "swp", "label": "Sweep fade — wild afternoons", "coverage": "Sweep fade, only on days when the market has been moving a lot lately. Afternoons only, Mon–Thu.", "window": {"start": "12:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "atrHi"},
-  "MINE_NRBRK_C70_FADE_R15": {"group": "mined", "family": "nrb", "label": "Quiet-day fade — very strict", "coverage": "After an unusually quiet day, bets the first break of yesterday's high or low is a fake-out. 10am–3pm ET, Mon–Thu.", "window": {"start": "10:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon70"},
-  "MINE_NRBRK_C85_FADE_R15": {"group": "mined", "family": "nrb", "label": "Quiet-day fade", "coverage": "After a quieter-than-usual day, bets the first break of yesterday's range is a fake-out. 10am–3pm ET, Mon–Thu.", "window": {"start": "10:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon85"},
-  "MINE_NRBRK_C85_FADE_R20": {"group": "mined", "family": "nrb", "label": "Quiet-day fade — bigger target", "coverage": "Same quiet-day fade with a bigger profit target. 10am–3pm ET, Mon–Thu.", "window": {"start": "10:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon85"},
-  "MINE_NR4_C95_R10": {"group": "mined", "family": "nrb", "label": "Range fade — almost any day", "coverage": "Fades the first break of yesterday's range with only a light quiet-day check. 10am–3pm ET, Mon–Thu.", "window": {"start": "10:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon95"},
-  "MINE_NR4_C95_R15": {"group": "mined", "family": "nrb", "label": "Range fade — bigger target", "coverage": "Same light-check range fade with a bigger profit target. 10am–3pm ET, Mon–Thu.", "window": {"start": "10:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon95"},
-  "MINE_NR3_C60_R10": {"group": "mined", "family": "nrb", "label": "Quiet-day fade — ultra strict", "coverage": "Only after an extremely quiet day; bets the first range break fails. 10am–3pm ET, Mon–Thu.", "window": {"start": "10:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon60"},
-  "MINE_NR3_C60_R20": {"group": "mined", "family": "nrb", "label": "Quiet-day fade — ultra strict, bigger target", "coverage": "Ultra-strict quiet-day fade with a bigger profit target. 10am–3pm ET, Mon–Thu.", "window": {"start": "10:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon60"},
-  "MINE_NR3_C60_R25": {"group": "mined", "family": "nrb", "label": "Quiet-day fade — ultra strict, biggest target", "coverage": "Ultra-strict quiet-day fade with the biggest profit target. 10am–3pm ET, Mon–Thu.", "window": {"start": "10:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon60"},
-  "MINE_NR3_C70_DOWEARLY": {"group": "mined", "family": "nrb", "label": "Quiet-day fade — Mon/Tue", "coverage": "Quiet-day range fade, only Monday and Tuesday. 10am–3pm ET.", "window": {"start": "10:00", "end": "15:00", "days": [1, 2]}, "regime": "rngCon70"},
-  "MINE_NR3_C70_S10": {"group": "mined", "family": "nrb", "label": "Quiet-day fade — tight stop", "coverage": "Quiet-day range fade with a tighter stop-loss. 10am–3pm ET, Mon–Thu.", "window": {"start": "10:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon70"},
-  "MINE_NR3_C70_S20": {"group": "mined", "family": "nrb", "label": "Quiet-day fade — wide stop", "coverage": "Quiet-day range fade with a wider stop-loss. 10am–3pm ET, Mon–Thu.", "window": {"start": "10:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon70"},
-  "MINE_NR3_C70_WAM": {"group": "mined", "family": "nrb", "label": "Quiet-day fade — mornings", "coverage": "Quiet-day range fade, only 10am–noon New York time. Best quiet-day version in testing.", "window": {"start": "10:00", "end": "12:00", "days": [1, 2, 3, 4]}, "regime": "rngCon70"},
-  "MINE_NR3_C75_R10": {"group": "mined", "family": "nrb", "label": "Quiet-day fade — medium strict", "coverage": "Quiet-day range fade with a medium strictness check. 10am–3pm ET, Mon–Thu.", "window": {"start": "10:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon75"},
-  "MINE_NR3_C85_DOWEARLY": {"group": "mined", "family": "nrb", "label": "Quiet-day fade — Mon/Tue", "coverage": "Quiet-day range fade, only Monday and Tuesday. 10am–3pm ET.", "window": {"start": "10:00", "end": "15:00", "days": [1, 2]}, "regime": "rngCon85"},
-  "MINE_NR3_C85_S10": {"group": "mined", "family": "nrb", "label": "Quiet-day fade — tight stop", "coverage": "Quiet-day range fade with a tighter stop-loss. 10am–3pm ET, Mon–Thu.", "window": {"start": "10:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon85"},
-  "MINE_NR3_C85_S20": {"group": "mined", "family": "nrb", "label": "Quiet-day fade — wide stop", "coverage": "Quiet-day range fade with a wider stop-loss. 10am–3pm ET, Mon–Thu.", "window": {"start": "10:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon85"},
-  "MINE_NR3_C85_WAM": {"group": "mined", "family": "nrb", "label": "Quiet-day fade — mornings", "coverage": "Quiet-day range fade, only 10am–noon. Mon–Thu.", "window": {"start": "10:00", "end": "12:00", "days": [1, 2, 3, 4]}, "regime": "rngCon85"},
-  "MINE_NR3_C85_WPM": {"group": "mined", "family": "nrb", "label": "Quiet-day fade — afternoons", "coverage": "Quiet-day range fade, only 1pm–3pm. Mon–Thu.", "window": {"start": "13:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon85"},
-  "MINE_NR3_C90_R10": {"group": "mined", "family": "nrb", "label": "Range fade — loose check", "coverage": "Range fade with a loose quiet-day check. 10am–3pm ET, Mon–Thu.", "window": {"start": "10:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon90"},
-  "MINE_NEWSSP_AM_K7_RR": {"group": "mined", "family": "news", "label": "News spike fade", "coverage": "After a big 8:30am news release, bets an overextended spike snaps back. News days only — very few chances, treat as experimental.", "window": {"start": "08:30", "end": "15:00", "days": [1, 2, 3, 4, 5]}, "regime": "newsAM"},
-  "MINE_SWP5_RNGCON_PM_S15": {"group": "mined", "family": "swp", "label": "Sweep fade — quiet afternoons", "coverage": "Newer sweep fade: quiet-day check, afternoons only, Mon–Thu.", "window": {"start": "12:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon"},
-  "MINE_SWP5_RNGCON_PM_S175": {"group": "mined", "family": "swp", "label": "Sweep fade — quiet afternoons", "coverage": "Quiet-afternoon sweep fade, stop-size variant. Mon–Thu.", "window": {"start": "12:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon"},
-  "MINE_SWP5_RNGCON_PM_S225": {"group": "mined", "family": "swp", "label": "Sweep fade — quiet afternoons", "coverage": "Quiet-afternoon sweep fade, widest stop variant. Mon–Thu.", "window": {"start": "12:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon"},
-  "MINE_SWP5_RNGCON_PM_R125": {"group": "mined", "family": "swp", "label": "Sweep fade — quiet afternoons", "coverage": "Quiet-afternoon sweep fade, smaller profit-target variant. Mon–Thu.", "window": {"start": "12:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon"},
-  "MINE_SWP5_RNGCON_PM_R175": {"group": "mined", "family": "swp", "label": "Sweep fade — quiet afternoons", "coverage": "Quiet-afternoon sweep fade, bigger profit-target variant. Mon–Thu.", "window": {"start": "12:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon"},
-  "MINE_SWP5_RNGCON_PM_W1": {"group": "mined", "family": "swp", "label": "Sweep fade — quiet afternoons", "coverage": "Quiet-afternoon sweep fade, wick-check variant. Mon–Thu.", "window": {"start": "12:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon"},
-  "MINE_SWP5_RNGCON_PM_W2": {"group": "mined", "family": "swp", "label": "Sweep fade — quiet afternoons", "coverage": "Quiet-afternoon sweep fade, stricter wick-check variant. Mon–Thu.", "window": {"start": "12:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon"},
-  "MINE_SWP5_RNGCON_PM_DOWLATE": {"group": "mined", "family": "swp", "label": "Sweep fade — Wed/Thu afternoons", "coverage": "Quiet-day sweep fade, Wednesday and Thursday afternoons only. Strongest new version in testing.", "window": {"start": "12:00", "end": "15:00", "days": [3, 4]}, "regime": "rngCon"},
-  "MINE_SWP5_RNGCON_DAY_S15": {"group": "mined", "family": "swp", "label": "Sweep fade — quiet days, all day", "coverage": "Quiet-day sweep fade, all day 9:45am–3pm ET, Mon–Thu.", "window": {"start": "09:45", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon"},
-  "MINE_SWP5_RNGCON_DAY_S25": {"group": "mined", "family": "swp", "label": "Sweep fade — quiet days, all day", "coverage": "Quiet-day sweep fade, all day, bigger stop variant. Mon–Thu.", "window": {"start": "09:45", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon"},
-  "MINE_SWP5_RNGCON_AM_S20": {"group": "mined", "family": "swp", "label": "Sweep fade — quiet mornings", "coverage": "Quiet-day sweep fade, mornings only 9:45am–noon. Mon–Thu.", "window": {"start": "09:45", "end": "12:00", "days": [1, 2, 3, 4]}, "regime": "rngCon"},
-  "MINE_SWP5_ATRLO_DAY_S25": {"group": "mined", "family": "swp", "label": "Sweep fade — calm days, all day", "coverage": "Sweep fade on calm-market days, all day 9:45am–3pm ET, Mon–Thu.", "window": {"start": "09:45", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "atrLo"},
-  "MINE_NR5_C100_DAY_R15": {"group": "mined", "family": "nrb", "label": "Range fade — almost any day", "coverage": "Fades the first break of yesterday's range with a light quiet-day check. 10am–3pm ET, Mon–Thu.", "window": {"start": "10:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "rngCon"},
-  "MINE_HV_ATRHI_PM_R15_S25": {"group": "mined", "family": "swp", "label": "Sweep fade — wild afternoons", "coverage": "Sweep fade that only trades on high-volatility afternoons. 12pm–3pm ET, Mon–Thu.", "window": {"start": "12:00", "end": "15:00", "days": [1, 2, 3, 4]}, "regime": "atrHi"}
+  "V17_SCRATCH8_NOFRI": {
+   "group": "primary",
+   "family": "other",
+   "label": "Main strategy",
+   "coverage": "Trades the New York morning, Monday to Thursday. Buys or sells breaks of the opening range or a inside-day break, and cuts a trade fast if it is not working.",
+   "window": {
+    "start": "09:30",
+    "end": "15:45",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": null
+  },
+  "V20_ON_EXP": {
+   "group": "conditioned",
+   "family": "other",
+   "label": "Main strategy — big overnight moves only",
+   "coverage": "Main strategy trades, but only on days when the overnight session moved more than usual.",
+   "window": {
+    "start": "09:30",
+    "end": "15:45",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "regime": "onExp"
+  },
+  "V21_T_MID": {
+   "group": "conditioned",
+   "family": "other",
+   "label": "Main strategy — midday only",
+   "coverage": "Main strategy trades, but only between 12:00 and 2:00 pm New York time.",
+   "window": {
+    "start": "12:00",
+    "end": "14:00",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "regime": null
+  },
+  "V21_DOW_EARLYWK": {
+   "group": "conditioned",
+   "family": "other",
+   "label": "Main strategy — Mon & Tue only",
+   "coverage": "Main strategy trades, but only on Mondays and Tuesdays.",
+   "window": {
+    "start": "09:30",
+    "end": "15:45",
+    "days": [
+     1,
+     2
+    ]
+   },
+   "regime": null
+  },
+  "V21_DOW_LATEWK": {
+   "group": "conditioned",
+   "family": "other",
+   "label": "Main strategy — Wed & Thu only",
+   "coverage": "Main strategy trades, but only on Wednesdays and Thursdays.",
+   "window": {
+    "start": "09:30",
+    "end": "15:45",
+    "days": [
+     3,
+     4
+    ]
+   },
+   "regime": null
+  },
+  "V21_ATRLO": {
+   "group": "conditioned",
+   "family": "other",
+   "label": "Main strategy — calm days only",
+   "coverage": "Main strategy trades, but only when the market has been calm lately (small daily moves).",
+   "window": {
+    "start": "09:30",
+    "end": "15:45",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "regime": "atrLo"
+  },
+  "V21_RNG_CON": {
+   "group": "conditioned",
+   "family": "other",
+   "label": "Main strategy — small-range days only",
+   "coverage": "Main strategy trades, but only after a day whose total range was smaller than usual.",
+   "window": {
+    "start": "09:30",
+    "end": "15:45",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "V21_CONF_FVG": {
+   "group": "conditioned",
+   "family": "other",
+   "label": "Main strategy — extra confirmation",
+   "coverage": "Main strategy trades, but only when a second chart pattern (a 'fair value gap') agrees with the trade.",
+   "window": {
+    "start": "09:30",
+    "end": "15:45",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "regime": "fvg"
+  },
+  "V22_SLOT_UNION": {
+   "group": "conditioned",
+   "family": "other",
+   "label": "Main strategy — best two slots combined",
+   "coverage": "Main strategy trades only in its two best-tested situations: the extra-confirmation setup, or midday on calm days.",
+   "window": {
+    "start": "09:30",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "regime": "slotUnion"
+  },
+  "E_LQ70_IDB": {
+   "group": "secondary",
+   "family": "other",
+   "label": "Older main version (no fast exit)",
+   "coverage": "Same entries as the main strategy, Monday to Friday, but without the 'cut it fast' rule. Up to 2 trades a day.",
+   "window": {
+    "start": "09:30",
+    "end": "15:45",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "regime": null
+  },
+  "L20_Q70": {
+   "group": "secondary",
+   "family": "other",
+   "label": "Opening-range breakout (old)",
+   "coverage": "The original version: trades breaks of the early-morning range, any weekday.",
+   "window": {
+    "start": "09:30",
+    "end": "15:45",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "regime": null
+  },
+  "E_ALL3": {
+   "group": "secondary",
+   "family": "other",
+   "label": "Three small scalp trades (old)",
+   "coverage": "Three older small-target versions combined; one trade each per day at most.",
+   "window": {
+    "start": "09:30",
+    "end": "15:45",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "regime": null
+  },
+  "MINE_SWP_PD_FADE_W0_DAY": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — all day",
+   "coverage": "Waits for price to poke past yesterday's high or low and close back inside, then bets it snaps back. Trades 9:45am–3pm ET, Mon–Thu.",
+   "window": {
+    "start": "09:45",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": null
+  },
+  "MINE_SWP2_S20_R15_DAY_W0": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — wider stop",
+   "coverage": "Same sweep fade idea with a wider safety stop. 9:45am–3pm ET, Mon–Thu.",
+   "window": {
+    "start": "09:45",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": null
+  },
+  "MINE_SWP3_W0_S20_R150_PM": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons only",
+   "coverage": "Sweep fade, but only between noon and 3pm New York time. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": null
+  },
+  "MINE_SWP3_W0_S25_R150": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — bigger stop",
+   "coverage": "Sweep fade with a bigger safety stop, all day 9:45am–3pm ET, Mon–Thu.",
+   "window": {
+    "start": "09:45",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": null
+  },
+  "MINE_SWP4_RNGCON_DAY_S20": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — quiet days, all day",
+   "coverage": "Sweep fade, but only the day after a smaller-than-usual range. 9:45am–3pm ET, Mon–Thu.",
+   "window": {
+    "start": "09:45",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP4_RNGCON_PM_S20": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — quiet afternoons",
+   "coverage": "Sweep fade on quiet days, afternoons only (noon–3pm). Best version of this idea so far. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP4_RNGCON_PM_S25": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — quiet afternoons, bigger stop",
+   "coverage": "Quiet-afternoon sweep fade with a bigger safety stop. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP4_ATRLO_DAY_S20": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — calm days, all day",
+   "coverage": "Sweep fade, only when the market has been calm lately. 9:45am–3pm ET, Mon–Thu.",
+   "window": {
+    "start": "09:45",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "atrLo"
+  },
+  "MINE_SWP4_DOWLATE_PM_S20": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — Wed/Thu afternoons",
+   "coverage": "Sweep fade, only Wednesday and Thursday afternoons. Mon–Thu rule still applies.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     3,
+     4
+    ]
+   },
+   "regime": null
+  },
+  "MINE_SWP4_ATRHI_PM_S20": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — wild afternoons",
+   "coverage": "Sweep fade, only on days when the market has been moving a lot lately. Afternoons only, Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "atrHi"
+  },
+  "MINE_NRBRK_C70_FADE_R15": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day fade — very strict",
+   "coverage": "After an unusually quiet day, bets the first break of yesterday's high or low is a fake-out. 10am–3pm ET, Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon70"
+  },
+  "MINE_NRBRK_C85_FADE_R15": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day fade",
+   "coverage": "After a quieter-than-usual day, bets the first break of yesterday's range is a fake-out. 10am–3pm ET, Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon85"
+  },
+  "MINE_NRBRK_C85_FADE_R20": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day fade — bigger target",
+   "coverage": "Same quiet-day fade with a bigger profit target. 10am–3pm ET, Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon85"
+  },
+  "MINE_NR4_C95_R10": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Range fade — almost any day",
+   "coverage": "Fades the first break of yesterday's range with only a light quiet-day check. 10am–3pm ET, Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon95"
+  },
+  "MINE_NR4_C95_R15": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Range fade — bigger target",
+   "coverage": "Same light-check range fade with a bigger profit target. 10am–3pm ET, Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon95"
+  },
+  "MINE_NR3_C60_R10": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day fade — ultra strict",
+   "coverage": "Only after an extremely quiet day; bets the first range break fails. 10am–3pm ET, Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon60"
+  },
+  "MINE_NR3_C60_R20": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day fade — ultra strict, bigger target",
+   "coverage": "Ultra-strict quiet-day fade with a bigger profit target. 10am–3pm ET, Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon60"
+  },
+  "MINE_NR3_C60_R25": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day fade — ultra strict, biggest target",
+   "coverage": "Ultra-strict quiet-day fade with the biggest profit target. 10am–3pm ET, Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon60"
+  },
+  "MINE_NR3_C70_DOWEARLY": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day fade — Mon/Tue",
+   "coverage": "Quiet-day range fade, only Monday and Tuesday. 10am–3pm ET.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2
+    ]
+   },
+   "regime": "rngCon70"
+  },
+  "MINE_NR3_C70_S10": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day fade — tight stop",
+   "coverage": "Quiet-day range fade with a tighter stop-loss. 10am–3pm ET, Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon70"
+  },
+  "MINE_NR3_C70_S20": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day fade — wide stop",
+   "coverage": "Quiet-day range fade with a wider stop-loss. 10am–3pm ET, Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon70"
+  },
+  "MINE_NR3_C70_WAM": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day fade — mornings",
+   "coverage": "Quiet-day range fade, only 10am–noon New York time. Best quiet-day version in testing.",
+   "window": {
+    "start": "10:00",
+    "end": "12:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon70"
+  },
+  "MINE_NR3_C75_R10": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day fade — medium strict",
+   "coverage": "Quiet-day range fade with a medium strictness check. 10am–3pm ET, Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon75"
+  },
+  "MINE_NR3_C85_DOWEARLY": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day fade — Mon/Tue",
+   "coverage": "Quiet-day range fade, only Monday and Tuesday. 10am–3pm ET.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2
+    ]
+   },
+   "regime": "rngCon85"
+  },
+  "MINE_NR3_C85_S10": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day fade — tight stop",
+   "coverage": "Quiet-day range fade with a tighter stop-loss. 10am–3pm ET, Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon85"
+  },
+  "MINE_NR3_C85_S20": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day fade — wide stop",
+   "coverage": "Quiet-day range fade with a wider stop-loss. 10am–3pm ET, Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon85"
+  },
+  "MINE_NR3_C85_WAM": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day fade — mornings",
+   "coverage": "Quiet-day range fade, only 10am–noon. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "12:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon85"
+  },
+  "MINE_NR3_C85_WPM": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day fade — afternoons",
+   "coverage": "Quiet-day range fade, only 1pm–3pm. Mon–Thu.",
+   "window": {
+    "start": "13:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon85"
+  },
+  "MINE_NR3_C90_R10": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Range fade — loose check",
+   "coverage": "Range fade with a loose quiet-day check. 10am–3pm ET, Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon90"
+  },
+  "MINE_NEWSSP_AM_K7_RR": {
+   "group": "mined",
+   "family": "news",
+   "label": "News spike fade",
+   "coverage": "After a big 8:30am news release, bets an overextended spike snaps back. News days only — very few chances, treat as experimental.",
+   "window": {
+    "start": "08:30",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "regime": "newsAM"
+  },
+  "MINE_SWP5_RNGCON_PM_S15": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — quiet afternoons",
+   "coverage": "Newer sweep fade: quiet-day check, afternoons only, Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP5_RNGCON_PM_S175": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — quiet afternoons",
+   "coverage": "Quiet-afternoon sweep fade, stop-size variant. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP5_RNGCON_PM_S225": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — quiet afternoons",
+   "coverage": "Quiet-afternoon sweep fade, widest stop variant. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP5_RNGCON_PM_R125": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — quiet afternoons",
+   "coverage": "Quiet-afternoon sweep fade, smaller profit-target variant. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP5_RNGCON_PM_R175": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — quiet afternoons",
+   "coverage": "Quiet-afternoon sweep fade, bigger profit-target variant. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP5_RNGCON_PM_W1": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — quiet afternoons",
+   "coverage": "Quiet-afternoon sweep fade, wick-check variant. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP5_RNGCON_PM_W2": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — quiet afternoons",
+   "coverage": "Quiet-afternoon sweep fade, stricter wick-check variant. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP5_RNGCON_PM_DOWLATE": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — Wed/Thu afternoons",
+   "coverage": "Quiet-day sweep fade, Wednesday and Thursday afternoons only. Strongest new version in testing.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP5_RNGCON_DAY_S15": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — quiet days, all day",
+   "coverage": "Quiet-day sweep fade, all day 9:45am–3pm ET, Mon–Thu.",
+   "window": {
+    "start": "09:45",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP5_RNGCON_DAY_S25": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — quiet days, all day",
+   "coverage": "Quiet-day sweep fade, all day, bigger stop variant. Mon–Thu.",
+   "window": {
+    "start": "09:45",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP5_RNGCON_AM_S20": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — quiet mornings",
+   "coverage": "Quiet-day sweep fade, mornings only 9:45am–noon. Mon–Thu.",
+   "window": {
+    "start": "09:45",
+    "end": "12:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP5_ATRLO_DAY_S25": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — calm days, all day",
+   "coverage": "Sweep fade on calm-market days, all day 9:45am–3pm ET, Mon–Thu.",
+   "window": {
+    "start": "09:45",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "atrLo"
+  },
+  "MINE_NR5_C100_DAY_R15": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Range fade — almost any day",
+   "coverage": "Fades the first break of yesterday's range with a light quiet-day check. 10am–3pm ET, Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_HV_ATRHI_PM_R15_S25": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — wild afternoons",
+   "coverage": "Sweep fade that only trades on high-volatility afternoons. 12pm–3pm ET, Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "atrHi"
+  },
+  "MINE_ARB9_POSTNEWS_A2": {
+   "group": "mined",
+   "family": "arb",
+   "label": "Asia range break — London open, day after big news",
+   "coverage": "Marks the overnight Asia range, then trades a break of its edges during the London open. Flat by 8:30am ET. It trades the London open (3–7:30am ET) and is flat by 8:30am ET. It trades the day after big news. The Asia range is measured up to 2am ET. Mon–Thu.",
+   "window": {
+    "start": "03:00",
+    "end": "07:30",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_ARBSQ_A0_PRE_Q7": {
+   "group": "mined",
+   "family": "arbsq",
+   "label": "Asia squeeze break — pre-open London",
+   "coverage": "When the overnight Asia range is unusually tight, trades the break of its edges during the London open. Flat by 8:30am ET. It trades the pre-open window (6–9:20am ET) and is flat by 8:30am ET. The Asia range is measured up to 2am ET. Mon–Thu.",
+   "window": {
+    "start": "06:00",
+    "end": "09:20",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": null
+  },
+  "MINE_ARB_A0_LON_BRK_POSTNEWS": {
+   "group": "mined",
+   "family": "arb",
+   "label": "Asia range break — London open, day after big news",
+   "coverage": "Marks the overnight Asia range, then trades a break of its edges during the London open. Flat by 8:30am ET. It trades the London open (3–7:30am ET) and is flat by 8:30am ET. It trades the day after big news. The Asia range is measured up to midnight ET. Mon–Thu.",
+   "window": {
+    "start": "03:00",
+    "end": "07:30",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_LONDRV10_L2V_S4": {
+   "group": "mined",
+   "family": "londrv",
+   "label": "London drive fade — fading volatility",
+   "coverage": "Overnight, measures how far price has run from the London-open print; when the drive is stretched it bets on a snap back. Flat by 8:30am ET. The reference print is the 2am ET bar. It trades when volatility is fading. Mon–Thu.",
+   "window": {
+    "start": "03:00",
+    "end": "08:30",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_LONDRV10_L2V_S6": {
+   "group": "mined",
+   "family": "londrv",
+   "label": "London drive fade — fading volatility",
+   "coverage": "Overnight, measures how far price has run from the London-open print; when the drive is stretched it bets on a snap back. Flat by 8:30am ET. The reference print is the 2am ET bar. It trades when volatility is fading. Mon–Thu.",
+   "window": {
+    "start": "03:00",
+    "end": "08:30",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_LONDRV10_L2W_S4": {
+   "group": "mined",
+   "family": "londrv",
+   "label": "London drive fade — calm days",
+   "coverage": "Overnight, measures how far price has run from the London-open print; when the drive is stretched it bets on a snap back. Flat by 8:30am ET. The reference print is the 2am ET bar. It trades on calm days. Mon–Thu.",
+   "window": {
+    "start": "03:00",
+    "end": "08:30",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_LONDRV12_L2_S4": {
+   "group": "mined",
+   "family": "londrv",
+   "label": "London drive fade",
+   "coverage": "Overnight, measures how far price has run from the London-open print; when the drive is stretched it bets on a snap back. Flat by 8:30am ET. The reference print is the 2am ET bar. Mon–Thu.",
+   "window": {
+    "start": "03:00",
+    "end": "08:30",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": null
+  },
+  "MINE_LONDRV12_L2_S5": {
+   "group": "mined",
+   "family": "londrv",
+   "label": "London drive fade",
+   "coverage": "Overnight, measures how far price has run from the London-open print; when the drive is stretched it bets on a snap back. Flat by 8:30am ET. The reference print is the 2am ET bar. Mon–Thu.",
+   "window": {
+    "start": "03:00",
+    "end": "08:30",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": null
+  },
+  "MINE_LONDRV9_L2_D8_S4": {
+   "group": "mined",
+   "family": "londrv",
+   "label": "London drive fade",
+   "coverage": "Overnight, measures how far price has run from the London-open print; when the drive is stretched it bets on a snap back. Flat by 8:30am ET. The reference print is the 2am ET bar. Mon–Thu.",
+   "window": {
+    "start": "03:00",
+    "end": "08:30",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": null
+  },
+  "MINE_LONDRV9_L2_D8_S8": {
+   "group": "mined",
+   "family": "londrv",
+   "label": "London drive fade",
+   "coverage": "Overnight, measures how far price has run from the London-open print; when the drive is stretched it bets on a snap back. Flat by 8:30am ET. The reference print is the 2am ET bar. Mon–Thu.",
+   "window": {
+    "start": "03:00",
+    "end": "08:30",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": null
+  },
+  "MINE_LONDRV9_L2_D8_VOLDN": {
+   "group": "mined",
+   "family": "londrv",
+   "label": "London drive fade — fading volatility",
+   "coverage": "Overnight, measures how far price has run from the London-open print; when the drive is stretched it bets on a snap back. Flat by 8:30am ET. The reference print is the 2am ET bar. It trades when volatility is fading. Mon–Thu.",
+   "window": {
+    "start": "03:00",
+    "end": "08:30",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_LONDRV9_L2_D8_WIDECALM2": {
+   "group": "mined",
+   "family": "londrv",
+   "label": "London drive fade — calm days",
+   "coverage": "Overnight, measures how far price has run from the London-open print; when the drive is stretched it bets on a snap back. Flat by 8:30am ET. The reference print is the 2am ET bar. It trades on calm days. Mon–Thu.",
+   "window": {
+    "start": "03:00",
+    "end": "08:30",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_LONDRV9_L3_MID_D8": {
+   "group": "mined",
+   "family": "londrv",
+   "label": "London drive fade",
+   "coverage": "Overnight, measures how far price has run from the London-open print; when the drive is stretched it bets on a snap back. Flat by 8:30am ET. The reference print is the 3am ET bar. It anchors to the Asia-range midpoint, not the open print. Mon–Thu.",
+   "window": {
+    "start": "04:00",
+    "end": "08:30",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": null
+  },
+  "MINE_LONDRV_L2_D8": {
+   "group": "mined",
+   "family": "londrv",
+   "label": "London drive fade",
+   "coverage": "Overnight, measures how far price has run from the London-open print; when the drive is stretched it bets on a snap back. Flat by 8:30am ET. The reference print is the 2am ET bar. Mon–Thu.",
+   "window": {
+    "start": "03:00",
+    "end": "08:30",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": null
+  },
+  "MINE_LONDRV_L3_D8_VOLDN": {
+   "group": "mined",
+   "family": "londrv",
+   "label": "London drive fade — fading volatility",
+   "coverage": "Overnight, measures how far price has run from the London-open print; when the drive is stretched it bets on a snap back. Flat by 8:30am ET. The reference print is the 3am ET bar. It trades when volatility is fading. Mon–Thu.",
+   "window": {
+    "start": "04:00",
+    "end": "08:30",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_LONDRV_L3_D8_WIDECALM2": {
+   "group": "mined",
+   "family": "londrv",
+   "label": "London drive fade — calm days",
+   "coverage": "Overnight, measures how far price has run from the London-open print; when the drive is stretched it bets on a snap back. Flat by 8:30am ET. The reference print is the 3am ET bar. It trades on calm days. Mon–Thu.",
+   "window": {
+    "start": "04:00",
+    "end": "08:30",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NEWSSP5_AM_K7_R25": {
+   "group": "mined",
+   "family": "news",
+   "label": "News spike fade — after 8:30am news, biggest target",
+   "coverage": "After a big scheduled news release, fades price when the move stretches too far from its pre-news level and then snaps back. It watches the 8:30am news release window. It only fires when price stretches unusually far from its pre-news level. Mon–Thu.",
+   "window": {
+    "start": "09:45",
+    "end": "14:30",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "newsAM"
+  },
+  "MINE_NR10_VOLDN_P40_R150": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, fading volatility, 40-pt stop",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades when volatility is fading. It uses a fixed 40-point stop. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR10_VOLDN_P45": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, fading volatility, 45-pt stop, bigger target",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades when volatility is fading. It uses a fixed 45-point stop. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR11_BIGMOVE": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, huge-range days, 40-pt stop",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades after a huge-range day. It uses a fixed 40-point stop. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR11_CLVLO": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, weak closes, 40-pt stop",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades after days that closed near their low. It uses a fixed 40-point stop. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR11_PDBAL": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, choppy days, 40-pt stop",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades after choppy days. It uses a fixed 40-point stop. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR11_PDBAL_AM": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — mornings, almost any day, choppy days, 40-pt stop",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning (10am–noon ET). It trades after choppy days. It uses a fixed 40-point stop. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "12:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR12_BAL": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, calm choppy days, 40-pt stop",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades on calm days that were choppy. It uses a fixed 40-point stop. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR12_BIG": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, calm post-big-move days, 40-pt stop",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades on calm days after a huge-range day. It uses a fixed 40-point stop. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR12_P35": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, fading volatility, 35-pt stop",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades when volatility is fading. It uses a fixed 35-point stop. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR5_C65_FULL_R15": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — very strict",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades the New York session (9:45am–3pm ET). Mon–Thu.",
+   "window": {
+    "start": "09:45",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": null
+  },
+  "MINE_NR5_C75_FULL_R15": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — medium-strict",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades the New York session (9:45am–3pm ET). Mon–Thu.",
+   "window": {
+    "start": "09:45",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": null
+  },
+  "MINE_NR6_C100_DAY_R100": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, small target",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": null
+  },
+  "MINE_NR6_C100_DAY_R125": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, smallish target",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": null
+  },
+  "MINE_NR6_C100_DAY_R175": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, bigger target",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": null
+  },
+  "MINE_NR6_C100_DAY_S10": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": null
+  },
+  "MINE_NR6_C100_DAY_S20": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, wide stop",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": null
+  },
+  "MINE_NR6_C100_DAY_S25": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, extra-wide stop",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": null
+  },
+  "MINE_NR6_GAPDN_DAY": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, down-gaps",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades after down-gaps. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR6_GAPUP_DAY": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, up-gaps",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades after up-gaps. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR6_ONSMALL_DAY": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, quiet overnights",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades after quiet overnights. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR6_VOLDN_DAY": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, fading volatility",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades when volatility is fading. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR7_CLVLO_DAY": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, weak closes",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades after days that closed near their low. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR7_FHHI_PM": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — afternoons, almost any day, strong mornings",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades early afternoon (1–3pm ET). It trades when the morning leans strong. Mon–Thu.",
+   "window": {
+    "start": "13:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR7_NOTATRHI_DAY": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, non-wild days",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades on any day except wild ones. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR7_VOLDN_DAY_R100": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, fading volatility, small target",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades when volatility is fading. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR7_VOLDN_DAY_R125": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, fading volatility, smallish target",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades when volatility is fading. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR7_VOLDN_DAY_R175": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, fading volatility, bigger target",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades when volatility is fading. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR7_VOLDN_DAY_R200": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, fading volatility, big target",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades when volatility is fading. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR7_VOLDN_DAY_S20": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, fading volatility, wide stop",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades when volatility is fading. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR7_VOLDN_DAY_S25": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, fading volatility, extra-wide stop",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades when volatility is fading. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR7_VOLDN_DL": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, fading volatility, Wed/Thu only",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades when volatility is fading. It trades Wednesdays and Thursdays only.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR8_VOLDN_AM": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — mornings, almost any day, fading volatility",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning (10am–noon ET). It trades when volatility is fading. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "12:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR8_VOLDN_C85": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — fading volatility",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades when volatility is fading. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR8_VOLDN_DAY_P40": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, fading volatility, 40-pt stop",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades when volatility is fading. It uses a fixed 40-point stop. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR8_VOLDN_DAY_P60": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, fading volatility, 60-pt stop",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades when volatility is fading. It uses a fixed 60-point stop. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR9_VOLDN_P30": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, fading volatility, 30-pt stop",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades when volatility is fading. It uses a fixed 30-point stop. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR9_VOLDN_P40_R125": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, fading volatility, 40-pt stop, smallish target",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades when volatility is fading. It uses a fixed 40-point stop. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR9_VOLDN_P40_R175": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, fading volatility, 40-pt stop, bigger target",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades when volatility is fading. It uses a fixed 40-point stop. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR9_VOLDN_P40_R200": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, fading volatility, 40-pt stop, big target",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades when volatility is fading. It uses a fixed 40-point stop. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_NR9_VOLDN_P50": {
+   "group": "mined",
+   "family": "nrb",
+   "label": "Quiet-day range fade — almost any day, fading volatility, 50-pt stop",
+   "coverage": "After a quiet or normal-range stretch, bets the first break of yesterday's range is a fake-out that snaps back. It trades late morning through mid-afternoon ET. It trades when volatility is fading. It uses a fixed 50-point stop. Mon–Thu.",
+   "window": {
+    "start": "10:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP10_DAY_CLVLO": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — all day, weak closes, wide stop",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the New York session. It watches yesterday's high/low. It trades after days that closed near their low. Mon–Thu.",
+   "window": {
+    "start": "09:45",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP10_WIDECALM2_PM_P45": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, calm days, 45-pt stop",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on calm days. It uses a fixed 45-point stop. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP11_CLVLO_P30": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — all day, weak closes, 30-pt stop",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the New York session. It watches yesterday's high/low. It trades after days that closed near their low. It uses a fixed 30-point stop. Mon–Thu.",
+   "window": {
+    "start": "09:45",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP11_CLVLO_S15": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — all day, weak closes",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the New York session. It watches yesterday's high/low. It trades after days that closed near their low. Mon–Thu.",
+   "window": {
+    "start": "09:45",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP11_CLVLO_S25": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — all day, weak closes, extra-wide stop",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the New York session. It watches yesterday's high/low. It trades after days that closed near their low. Mon–Thu.",
+   "window": {
+    "start": "09:45",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP11_PM_PDBAL": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, choppy days, wide stop",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades after choppy days. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP11_PM_PDMID": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, mid-range closes, wide stop",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades after days that closed mid-range. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP12_RNG_BAL": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, calm choppy days, 40-pt stop, bigger target",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on calm days that were choppy. It uses a fixed 40-point stop. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP12_RNG_BIG": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, calm post-big-move days, 40-pt stop, bigger target",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on calm days after a huge-range day. It uses a fixed 40-point stop. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP12_RNG_P30": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, quiet-range days, 30-pt stop, bigger target",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on quiet-range days. It uses a fixed 30-point stop. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP12_RNG_P35": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, quiet-range days, 35-pt stop, bigger target",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on quiet-range days. It uses a fixed 35-point stop. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP12_WC2_BAL": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, calm choppy days, wide stop, bigger target",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on calm days that were choppy. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP12_WC2_NOTR": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, calm non-trend days, wide stop, bigger target",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on calm days that were not trending. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP12_WC2_PDBAL_R125": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, calm choppy days, wide stop, smallish target",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on calm days that were choppy. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP12_WC2_S125": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, calm days, tight stop, bigger target",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on calm days. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP12_WC2_S15": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, calm days, bigger target",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on calm days. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP6_DL_PM_S175_R125": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, quiet-range days, Wed/Thu only, wider stop, smallish target",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on quiet-range days. It trades Wednesdays and Thursdays only.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP6_DL_PM_S175_R175": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, quiet-range days, Wed/Thu only, wider stop, bigger target",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on quiet-range days. It trades Wednesdays and Thursdays only.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP6_DL_PM_S175_R200": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, quiet-range days, Wed/Thu only, wider stop, big target",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on quiet-range days. It trades Wednesdays and Thursdays only.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP6_DL_PM_S225_R125": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, quiet-range days, Wed/Thu only, wide stop, smallish target",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on quiet-range days. It trades Wednesdays and Thursdays only.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP6_DL_PM_S225_R175": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, quiet-range days, Wed/Thu only, wide stop, bigger target",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on quiet-range days. It trades Wednesdays and Thursdays only.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP6_DL_PM_S225_R200": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, quiet-range days, Wed/Thu only, wide stop, big target",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on quiet-range days. It trades Wednesdays and Thursdays only.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP6_GAPDN_PM": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, down-gaps, wide stop",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades after down-gaps. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP6_POSTNEWS_PM": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, day after big news, wide stop",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades the day after big news. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP6_Q2_PM": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, Q2 only, wide stop",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades in April–June. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP6_RNGCON_PM_R100": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, quiet-range days, wide stop, small target",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on quiet-range days. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP6_RNGCON_PM_R125": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, quiet-range days, wide stop, smallish target",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on quiet-range days. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP6_RNGCON_PM_R175": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, quiet-range days, wide stop, bigger target",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on quiet-range days. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP6_RNGCON_PM_S125": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, quiet-range days, tight stop",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on quiet-range days. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP6_RNGCON_PM_S250": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, quiet-range days, extra-wide stop",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on quiet-range days. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP6_RNGCON_PM_S300": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, quiet-range days, widest stop",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on quiet-range days. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP6_VOLDN_PM": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, fading volatility, wide stop",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades when volatility is fading. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP7_DL_PM_S200_R175": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, quiet-range days, Wed/Thu only, wide stop, bigger target",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on quiet-range days. It trades Wednesdays and Thursdays only.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP7_DL_PM_S200_R225": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, quiet-range days, Wed/Thu only, wide stop, bigger target",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on quiet-range days. It trades Wednesdays and Thursdays only.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP7_DL_PM_S250_R175": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, quiet-range days, Wed/Thu only, extra-wide stop, bigger target",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on quiet-range days. It trades Wednesdays and Thursdays only.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP7_DL_PM_S250_R225": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, quiet-range days, Wed/Thu only, extra-wide stop, bigger target",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on quiet-range days. It trades Wednesdays and Thursdays only.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP7_NOTATRHI_AM": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — mornings, non-wild days, wide stop",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the morning (before noon ET). It watches yesterday's high/low. It trades on any day except wild ones. Mon–Thu.",
+   "window": {
+    "start": "09:45",
+    "end": "12:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP7_NOTATRHI_DAY": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — all day, non-wild days, wide stop",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the New York session. It watches yesterday's high/low. It trades on any day except wild ones. Mon–Thu.",
+   "window": {
+    "start": "09:45",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP7_WIDECALM2_AM": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — mornings, calm days, wide stop",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the morning (before noon ET). It watches yesterday's high/low. It trades on calm days. Mon–Thu.",
+   "window": {
+    "start": "09:45",
+    "end": "12:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP7_WIDECALM2_DAY": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — all day, calm days, wide stop",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the New York session. It watches yesterday's high/low. It trades on calm days. Mon–Thu.",
+   "window": {
+    "start": "09:45",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP7_WIDECALM2_PM": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, calm days, wide stop",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on calm days. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP7_WIDECALM_AM": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — mornings, generally calm days, wide stop",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the morning (before noon ET). It watches yesterday's high/low. It trades on generally calm days. Mon–Thu.",
+   "window": {
+    "start": "09:45",
+    "end": "12:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP7_WIDECALM_DAY": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — all day, generally calm days, wide stop",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the New York session. It watches yesterday's high/low. It trades on generally calm days. Mon–Thu.",
+   "window": {
+    "start": "09:45",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP7_WIDECALM_PM": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, generally calm days, wide stop",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on generally calm days. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP8_RNGCON_PM_P40": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, quiet-range days, 40-pt stop",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on quiet-range days. It uses a fixed 40-point stop. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP8_WIDECALM2_PM_R125": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, calm days, wide stop, smallish target",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on calm days. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP8_WIDECALM2_PM_R175": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, calm days, wide stop, bigger target",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on calm days. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  },
+  "MINE_SWP9_RNGCON_P40_R125": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, quiet-range days, 40-pt stop, smallish target",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on quiet-range days. It uses a fixed 40-point stop. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP9_RNGCON_P40_R175": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, quiet-range days, 40-pt stop, bigger target",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on quiet-range days. It uses a fixed 40-point stop. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "rngCon"
+  },
+  "MINE_SWP9_WIDECALM2_PM_P40": {
+   "group": "mined",
+   "family": "swp",
+   "label": "Sweep fade — afternoons, calm days, 40-pt stop",
+   "coverage": "Fades a push just past a key level when price snaps back inside, betting the fake-out reverses. It trades the afternoon (from noon ET). It watches yesterday's high/low. It trades on calm days. It uses a fixed 40-point stop. Mon–Thu.",
+   "window": {
+    "start": "12:00",
+    "end": "15:00",
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "regime": "gate"
+  }
  }
 }
