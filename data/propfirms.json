@@ -1,133 +1,162 @@
 {
   "meta": {
-    "description": "Prop-firm evaluation rules for the Rung app's firm selector. suggestedMaxRiskPerTrade assumes a heavy day of up to 6 simultaneous stop-outs and keeps total daily loss near 60% of the DLL (or 40% of the trailing DD when no DLL exists), leaving headroom for slippage and gap overshoot. It is guidance, not a guarantee; firm rules change — recheck before purchase.",
+    "description": "Prop-firm evaluation/account rules for the Rung app's firm selector. suggestedMaxRiskPerTrade assumes a heavy day of up to 6 simultaneous stop-outs and keeps expected daily loss near 60% of the DLL (or 40% of the max/trailing drawdown when no DLL exists), leaving headroom for slippage and gap overshoot. Guidance, not a guarantee; firm rules change often — recheck before purchase. verified:false means the entry is partially confirmed and its numbers must be re-checked on the firm's page before use.",
     "generated": "2026-12-02",
     "generatedBy": "Scale (risk desk)",
-    "sources": "rung/FIRMS.md and rung/RISK_LUCID.md; firm rules verified against public help-center pages 2026-10-21 through 2026-12-02"
+    "sources": "rung/FIRMS.md, rung/RISK_LUCID.md, and firm help-center pages checked 2026-10-21 through 2026-12-02"
   },
   "firms": [
     {
       "id": "lucid",
-      "name": "Lucid Trading — LucidPro",
-      "evalType": "one-step evaluation, no time limit",
+      "name": "Lucid Trading",
+      "evalType": "LucidPro / LucidFlex / LucidDaily evaluations; LucidDirect is instant funded (no eval)",
       "checked": "2026-12-02",
       "sources": [
         "https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account",
         "https://support.lucidtrading.com/en/articles/12890136-lucidpro-drawdown",
         "https://support.lucidtrading.com/en/articles/12890122-lucidpro-daily-loss-limit",
-        "https://support.lucidtrading.com/en/articles/16226068-lucidpro-customization"
+        "https://support.lucidtrading.com/en/articles/16226068-lucidpro-customization",
+        "https://support.lucidtrading.com/en/articles/16226050-lucidflex-customization",
+        "https://lucidtrading.com/general-faq/"
       ],
-      "notes": "DLL ON/OFF is chosen at purchase and cannot be changed on an active account. DLL ON is cheaper and unlocks On Demand funded payouts; DLL OFF removes the daily loss limit but payouts follow the end-of-day schedule. suggestedMaxRiskPerTrade assumes DLL ON where a DLL exists; the 25K has no DLL at any setting. EOD trailing MLL locks at initial balance + $100 once the trail balance is reached.",
+      "notes": "Four product lines share the same sizes and max position limits but differ on consistency and drawdown type. DLL ON/OFF is a purchase-time option on Pro/Flex/Daily (cannot be changed later); ON is cheaper and enables On Demand payouts. LucidDirect skips the eval for a premium. Funded payout rules (verified 2026-12-02): 90/10 split, $500/cycle profit goal on 50K, best day <=40% of cycle profit, payout only above the initial-MLL+$100 buffer; first payout cap $2,000 on 50K.",
       "accounts": [
-        {
-          "size": 25000,
-          "dll": null,
-          "trailingDD": 1000,
-          "target": 1250,
-          "consistency": null,
-          "maxContracts": "2 mini / 20 micro",
-          "suggestedMaxRiskPerTrade": 70,
-          "notes": "No DLL on this size. Risk guidance sized off the $1,000 trailing DD only."
-        },
-        {
-          "size": 50000,
-          "dll": 1200,
-          "trailingDD": 2000,
-          "target": 3000,
-          "consistency": null,
-          "maxContracts": "4 mini / 40 micro",
-          "suggestedMaxRiskPerTrade": 120,
-          "notes": "DLL ON assumed (soft breach: locked out until next session, not a fail). If purchased DLL OFF, the binding constraint becomes the trailing DD and ~$130/trade is the equivalent guide — but with no daily cap, a single bad day can do more damage; the sim showed multi-trade losing days of -$2,000+ at $500-risk sizing."
-        },
-        {
-          "size": 100000,
-          "dll": 1800,
-          "trailingDD": 3000,
-          "target": 6000,
-          "consistency": null,
-          "maxContracts": "6 mini / 60 micro",
-          "suggestedMaxRiskPerTrade": 180,
-          "notes": "DLL ON assumed."
-        },
-        {
-          "size": 150000,
-          "dll": 2700,
-          "trailingDD": 4500,
-          "target": 9000,
-          "consistency": null,
-          "maxContracts": "10 mini / 100 micro",
-          "suggestedMaxRiskPerTrade": 270,
-          "notes": "DLL ON assumed."
-        }
+        {"plan": "LucidPro Evaluation", "size": 25000, "dll": null, "trailingDD": 1000, "target": 1250, "consistency": "none in eval; funded 40% per payout cycle", "maxContracts": "2 mini / 20 micro", "suggestedMaxRiskPerTrade": 70, "verified": true, "notes": "No DLL on this size."},
+        {"plan": "LucidPro Evaluation", "size": 50000, "dll": 1200, "trailingDD": 2000, "target": 3000, "consistency": "none in eval; funded 40% per payout cycle", "maxContracts": "4 mini / 40 micro", "suggestedMaxRiskPerTrade": 120, "verified": true, "notes": "DLL ON assumed (soft breach). DLL OFF guide ~$130 but removes the daily cap."},
+        {"plan": "LucidPro Evaluation", "size": 100000, "dll": 1800, "trailingDD": 3000, "target": 6000, "consistency": "none in eval; funded 40% per payout cycle", "maxContracts": "6 mini / 60 micro", "suggestedMaxRiskPerTrade": 180, "verified": true, "notes": "DLL ON assumed."},
+        {"plan": "LucidPro Evaluation", "size": 150000, "dll": 2700, "trailingDD": 4500, "target": 9000, "consistency": "none in eval; funded 40% per payout cycle", "maxContracts": "10 mini / 100 micro", "suggestedMaxRiskPerTrade": 270, "verified": true, "notes": "DLL ON assumed."},
+        {"plan": "LucidFlex Evaluation", "size": 25000, "dll": null, "trailingDD": 1000, "target": 1250, "consistency": "40% of eval profit (50% paid add-on); funded none", "maxContracts": "2 mini / 20 micro", "suggestedMaxRiskPerTrade": 70, "verified": false, "notes": "UNVERIFIED: per-size target/MLL assumed same structure as LucidPro; only 50K confirmed. Eval consistency means best day <=40% of total eval profit."},
+        {"plan": "LucidFlex Evaluation", "size": 50000, "dll": 1200, "trailingDD": 2000, "target": 3000, "consistency": "40% of eval profit (50% paid add-on); funded none", "maxContracts": "4 mini / 40 micro", "suggestedMaxRiskPerTrade": 120, "verified": true, "notes": "DLL optional at purchase. Funded payouts need 5 profitable days + positive cycle; no funded consistency rule."},
+        {"plan": "LucidFlex Evaluation", "size": 100000, "dll": 1800, "trailingDD": 3000, "target": 6000, "consistency": "40% of eval profit (50% paid add-on); funded none", "maxContracts": "6 mini / 60 micro", "suggestedMaxRiskPerTrade": 180, "verified": false, "notes": "UNVERIFIED per-size params; structure mirrors LucidPro."},
+        {"plan": "LucidFlex Evaluation", "size": 150000, "dll": 2700, "trailingDD": 4500, "target": 9000, "consistency": "40% of eval profit (50% paid add-on); funded none", "maxContracts": "10 mini / 100 micro", "suggestedMaxRiskPerTrade": 270, "verified": false, "notes": "UNVERIFIED per-size params; structure mirrors LucidPro."},
+        {"plan": "LucidDaily Evaluation", "size": 25000, "dll": null, "trailingDD": 1000, "target": 1250, "consistency": "eval consistency applies (sources conflict 40% vs 50% default); funded none", "maxContracts": "2 mini / 20 micro", "suggestedMaxRiskPerTrade": 70, "verified": false, "notes": "UNVERIFIED per-size params. Funded drawdown is INTRADAY trailing (vs EOD on Pro/Flex) — stricter."},
+        {"plan": "LucidDaily Evaluation", "size": 50000, "dll": 1200, "trailingDD": 2000, "target": 3000, "consistency": "eval consistency applies (sources conflict on default); funded none", "maxContracts": "4 mini / 40 micro", "suggestedMaxRiskPerTrade": 120, "verified": false, "notes": "50K target/MLL confirmed by third-party comparison; consistency default conflicting across sources — verify on plan page. Funded DD intraday trailing."},
+        {"plan": "LucidDaily Evaluation", "size": 100000, "dll": 1800, "trailingDD": 3000, "target": 6000, "consistency": "eval consistency applies; funded none", "maxContracts": "6 mini / 60 micro", "suggestedMaxRiskPerTrade": 180, "verified": false, "notes": "UNVERIFIED per-size params."},
+        {"plan": "LucidDaily Evaluation", "size": 150000, "dll": 2700, "trailingDD": 4500, "target": 9000, "consistency": "eval consistency applies; funded none", "maxContracts": "10 mini / 100 micro", "suggestedMaxRiskPerTrade": 270, "verified": false, "notes": "UNVERIFIED per-size params."},
+        {"plan": "LucidDirect (instant funded, no eval)", "size": 25000, "dll": null, "trailingDD": 1000, "target": null, "consistency": "funded 20% per payout cycle", "maxContracts": "2 mini / 20 micro", "suggestedMaxRiskPerTrade": 70, "verified": false, "notes": "UNVERIFIED per-size params; no eval target — payouts need a per-cycle profit goal + 20% consistency, no buffer."},
+        {"plan": "LucidDirect (instant funded, no eval)", "size": 50000, "dll": 1200, "trailingDD": 2000, "target": null, "consistency": "funded 20% per payout cycle", "maxContracts": "4 mini / 40 micro", "suggestedMaxRiskPerTrade": 120, "verified": true, "notes": "No evaluation; funded DLL fixed $1,200 then LucidScale; funded DD EOD trailing; 20% consistency per payout cycle; no buffer."},
+        {"plan": "LucidDirect (instant funded, no eval)", "size": 100000, "dll": 1800, "trailingDD": 3000, "target": null, "consistency": "funded 20% per payout cycle", "maxContracts": "6 mini / 60 micro", "suggestedMaxRiskPerTrade": 180, "verified": false, "notes": "UNVERIFIED per-size params."},
+        {"plan": "LucidDirect (instant funded, no eval)", "size": 150000, "dll": 2700, "trailingDD": 4500, "target": null, "consistency": "funded 20% per payout cycle", "maxContracts": "10 mini / 100 micro", "suggestedMaxRiskPerTrade": 270, "verified": false, "notes": "UNVERIFIED per-size params."}
       ]
     },
     {
       "id": "topstep",
       "name": "Topstep — Trading Combine",
-      "evalType": "simulated evaluation, min 2 trading days, no time limit",
-      "checked": "2026-12-01",
+      "evalType": "simulated evaluation -> Express Funded Account (XFA); min 2 trading days, no time limit",
+      "checked": "2026-12-02",
       "sources": [
         "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
-        "https://help.topstep.com/en/articles/8284208-consistency-at-topstep"
+        "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+        "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit"
       ],
-      "notes": "Only the 50K combine is verified in FIRMS.md — other sizes not included rather than guessed. DLL is optional ($1,000); guidance assumes DLL ON. Consistency rule applies IN the evaluation: best day must stay at or below 55% of the profit target or the target increases. Positions must be flat by 3:10 PM CT; Tier-1 news windows restrict new NQ/MNQ entries.",
+      "notes": "Combine sizes 50K/100K/150K verified. MLL trails EOD up to starting balance then locks; touching it even on unrealized P&L liquidates for the day. Consistency target is an EVAL rule: best day <=55% of profit target or the target increases. Optional DLL pauses trading until next session (not a violation). Positions flat by 3:10 PM CT. Other Topstep products (Express, Labs, Challenges) exist but are not yet verified — not included.",
       "accounts": [
-        {
-          "size": 50000,
-          "dll": 1000,
-          "trailingDD": 2000,
-          "target": 3000,
-          "consistency": "best day <= 55% of profit target (eval rule; exceeding it raises the target)",
-          "maxContracts": "5 mini / 50 micro (MNQ capped lower on Tier-1 news days)",
-          "suggestedMaxRiskPerTrade": 100,
-          "notes": "DLL ON assumed. DLL hit flattens positions and pauses until 5 PM CT — not an account violation."
-        }
+        {"plan": "Trading Combine", "size": 25000, "dll": null, "trailingDD": 1000, "target": null, "consistency": "unverified", "maxContracts": "unverified", "suggestedMaxRiskPerTrade": 70, "verified": false, "notes": "UNVERIFIED: a 25K combine exists with a $1,000 STATIC MLL (per Topstep MLL article) but full params (target, contracts, DLL) were not confirmed on the parameters page."},
+        {"plan": "Trading Combine", "size": 50000, "dll": 1000, "trailingDD": 2000, "target": 3000, "consistency": "best day <=55% of target ($1,650) or target increases", "maxContracts": "5 mini / 50 micro", "suggestedMaxRiskPerTrade": 100, "verified": true, "notes": "DLL optional; guidance assumes DLL ON ($1,000). DLL hit pauses until next session."},
+        {"plan": "Trading Combine", "size": 100000, "dll": 2000, "trailingDD": 3000, "target": 6000, "consistency": "best day <=55% of target ($3,300) or target increases", "maxContracts": "10 mini / 100 micro", "suggestedMaxRiskPerTrade": 200, "verified": true, "notes": "DLL optional; guidance assumes DLL ON ($2,000)."},
+        {"plan": "Trading Combine", "size": 150000, "dll": 3000, "trailingDD": 4500, "target": 9000, "consistency": "best day <=55% of target ($4,950) or target increases", "maxContracts": "15 mini / 150 micro", "suggestedMaxRiskPerTrade": 300, "verified": true, "notes": "DLL optional; guidance assumes DLL ON ($3,000)."}
       ]
     },
     {
       "id": "apex",
-      "name": "Apex Trader Funding — EOD Evaluation",
-      "evalType": "evaluation, 30 calendar-day access window, no minimum days",
-      "checked": "2026-12-01",
+      "name": "Apex Trader Funding",
+      "evalType": "EOD Evaluation or Intraday Trailing Evaluation; 30-day access; may pass in one day",
+      "checked": "2026-12-02",
       "sources": [
-        "https://apextraderfunding.com/help-center/eod-accounts/eod-evaluations/",
-        "https://apextraderfunding.com/help-center/additional-helpful-items/eod-drawdown-explained/"
+        "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/",
+        "https://apextraderfunding.com/help-center/additional-helpful-items/position-sizing-evaluation/",
+        "https://tradedeskhq.io/guides/apex-trader-funding-rules-by-account-size/"
       ],
-      "notes": "Only the 50K EOD evaluation is verified in FIRMS.md. $1,000 DLL pauses the session when reached. EOD drawdown is recalculated at close and enforced next session; intraday enforcement varies by platform — UNVERIFIED for live fills. News-chasing and algorithmic automation are listed as prohibited; flat before market close.",
+      "notes": "Two eval types in four sizes (accounts purchased after 2026-03-01). EOD: DLL fixed per session, drawdown set at close and enforced next session. Intraday Trailing: NO evaluation DLL; drawdown follows peak balance including open profit in real time — stricter. A touch of the threshold fails the eval on both. Contract limit is combined across all instruments. Positions flat before market close. Performance Account (funded) rules differ and are not in this file.",
       "accounts": [
-        {
-          "size": 50000,
-          "dll": 1000,
-          "trailingDD": 2000,
-          "target": 3000,
-          "consistency": null,
-          "maxContracts": "6 contracts",
-          "suggestedMaxRiskPerTrade": 100,
-          "notes": "No consistency rule in evaluation."
-        }
+        {"plan": "EOD Evaluation", "size": 25000, "dll": 500, "trailingDD": 1000, "target": 1500, "consistency": "none in eval", "maxContracts": "4 contracts (40 micro)", "suggestedMaxRiskPerTrade": 50, "verified": true, "notes": "DLL hit liquidates positions and pauses for the session; not a fail."},
+        {"plan": "EOD Evaluation", "size": 50000, "dll": 1000, "trailingDD": 2000, "target": 3000, "consistency": "none in eval", "maxContracts": "6 contracts (60 micro)", "suggestedMaxRiskPerTrade": 100, "verified": true, "notes": ""},
+        {"plan": "EOD Evaluation", "size": 100000, "dll": 1500, "trailingDD": 3000, "target": 6000, "consistency": "none in eval", "maxContracts": "8 contracts (80 micro)", "suggestedMaxRiskPerTrade": 150, "verified": true, "notes": ""},
+        {"plan": "EOD Evaluation", "size": 150000, "dll": 2000, "trailingDD": 4000, "target": 9000, "consistency": "none in eval", "maxContracts": "12 contracts (120 micro)", "suggestedMaxRiskPerTrade": 200, "verified": true, "notes": ""},
+        {"plan": "Intraday Trailing Evaluation", "size": 25000, "dll": null, "trailingDD": 1000, "target": 1500, "consistency": "none in eval", "maxContracts": "4 contracts (40 micro)", "suggestedMaxRiskPerTrade": 70, "verified": true, "notes": "No DLL — sized off trailing DD. Threshold trails real-time including open profit; stricter than EOD."},
+        {"plan": "Intraday Trailing Evaluation", "size": 50000, "dll": null, "trailingDD": 2000, "target": 3000, "consistency": "none in eval", "maxContracts": "6 contracts (60 micro)", "suggestedMaxRiskPerTrade": 130, "verified": true, "notes": "No DLL — sized off trailing DD."},
+        {"plan": "Intraday Trailing Evaluation", "size": 100000, "dll": null, "trailingDD": 3000, "target": 6000, "consistency": "none in eval", "maxContracts": "8 contracts (80 micro)", "suggestedMaxRiskPerTrade": 200, "verified": true, "notes": "No DLL — sized off trailing DD."},
+        {"plan": "Intraday Trailing Evaluation", "size": 150000, "dll": null, "trailingDD": 4000, "target": 9000, "consistency": "none in eval", "maxContracts": "12 contracts (120 micro)", "suggestedMaxRiskPerTrade": 270, "verified": true, "notes": "No DLL — sized off trailing DD."}
       ]
     },
     {
       "id": "fundednext",
-      "name": "FundedNext Futures — Rapid Pro Challenge",
-      "evalType": "one-time challenge, no time limit",
-      "checked": "2026-12-01",
+      "name": "FundedNext Futures",
+      "evalType": "1-step challenges (Rapid Pro, Rapid Daily, Legacy, Flex) and instant-funded Direct; sizes 25K-150K",
+      "checked": "2026-12-02",
       "sources": [
-        "https://fundednext.com/api_docs/general-rules/futures/trading-objectives",
-        "https://helpfutures.fundednext.com/en/articles/17229677-fundednext-futures-rapid-pro-challenge-all-rules"
+        "https://fundednext.com/apidocs/futures-challenge-terms",
+        "https://fundednext.com/futures/rapid",
+        "https://helpfutures.fundednext.com/en/articles/14255818-what-types-and-sizes-of-challenges-are-available-at-fundednext-futures",
+        "https://helpfutures.fundednext.com/en/articles/14298225-what-is-the-maximum-loss-limit-at-fundednext-futures-and-how-does-it-work",
+        "https://fundednext.com/apidocs/package-comparison"
       ],
-      "notes": "No DLL by default (optional $1,000 add-on); guidance assumes the default no-DLL config and is sized off the $2,000 trailing MLL. The 40% consistency rule applies at the FUNDED stage (payout condition), not the challenge. Flat by 3:10 PM CT; news trading allowed.",
+      "notes": "Rapid Pro: no DLL by default (optional add-on), no challenge consistency, EOD trailing MLL locking at start+$100. Rapid Daily: same but WITH a fixed DLL. Legacy: consistency rule during the challenge. Flex: 40% consistency during challenge only, looser MLL. Direct: no evaluation, 20% perpetual consistency. Flat by 3:10 PM CT; news trading allowed. 'Bolt' and 'Rapid' (non-Pro) plans exist but were only partially verified — not itemized.",
       "accounts": [
-        {
-          "size": 50000,
-          "dll": null,
-          "trailingDD": 2000,
-          "target": 3000,
-          "consistency": "none in challenge; funded Rapid Pro has 40% payout consistency",
-          "maxContracts": "4 e-mini / 40 micro",
-          "suggestedMaxRiskPerTrade": 130,
-          "notes": "No DLL — sized off trailing DD at 40% day-budget. If the optional $1,000 DLL add-on is purchased, ~$100/trade is the equivalent guide."
-        }
+        {"plan": "Rapid Pro Challenge", "size": 25000, "dll": null, "trailingDD": 1000, "target": 1500, "consistency": "none in challenge; 40% funded payout rule", "maxContracts": "2 mini / 20 micro", "suggestedMaxRiskPerTrade": 70, "verified": true, "notes": "Optional DLL add-on $500 — if purchased, guide drops to ~$50."},
+        {"plan": "Rapid Pro Challenge", "size": 50000, "dll": null, "trailingDD": 2000, "target": 3000, "consistency": "none in challenge; 40% funded payout rule", "maxContracts": "4 mini / 40 micro", "suggestedMaxRiskPerTrade": 130, "verified": true, "notes": "Optional DLL add-on $1,000 — if purchased, guide ~$100."},
+        {"plan": "Rapid Pro Challenge", "size": 100000, "dll": null, "trailingDD": 2500, "target": 5000, "consistency": "none in challenge; 40% funded payout rule", "maxContracts": "6 mini / 60 micro", "suggestedMaxRiskPerTrade": 170, "verified": true, "notes": "Optional DLL add-on $1,250 — if purchased, guide ~$120."},
+        {"plan": "Rapid Daily Challenge", "size": 25000, "dll": 500, "trailingDD": 1000, "target": 1500, "consistency": "none in challenge; 40% funded payout rule", "maxContracts": "2 mini / 20 micro", "suggestedMaxRiskPerTrade": 50, "verified": true, "notes": "DLL built in; daily rewards once funded."},
+        {"plan": "Rapid Daily Challenge", "size": 50000, "dll": 1000, "trailingDD": 2000, "target": 3000, "consistency": "none in challenge; 40% funded payout rule", "maxContracts": "4 mini / 40 micro", "suggestedMaxRiskPerTrade": 100, "verified": true, "notes": ""},
+        {"plan": "Rapid Daily Challenge", "size": 100000, "dll": 1250, "trailingDD": 2500, "target": 5000, "consistency": "none in challenge; 40% funded payout rule", "maxContracts": "6 mini / 60 micro", "suggestedMaxRiskPerTrade": 120, "verified": true, "notes": ""},
+        {"plan": "Legacy Challenge", "size": 25000, "dll": null, "trailingDD": 1000, "target": 1500, "consistency": "yes — exact % UNVERIFIED (structured consistency during challenge)", "maxContracts": "unverified", "suggestedMaxRiskPerTrade": 70, "verified": false, "notes": "Consistency rule applies IN the challenge; exact percentage not confirmed — verify before use."},
+        {"plan": "Legacy Challenge", "size": 50000, "dll": null, "trailingDD": 2000, "target": 3000, "consistency": "yes — exact % UNVERIFIED", "maxContracts": "unverified", "suggestedMaxRiskPerTrade": 130, "verified": false, "notes": ""},
+        {"plan": "Legacy Challenge", "size": 100000, "dll": null, "trailingDD": 3000, "target": 6000, "consistency": "yes — exact % UNVERIFIED", "maxContracts": "unverified", "suggestedMaxRiskPerTrade": 200, "verified": false, "notes": ""},
+        {"plan": "Flex Challenge", "size": 50000, "dll": null, "trailingDD": 1500, "target": 2500, "consistency": "40% during challenge only", "maxContracts": "3 mini / 30 micro", "suggestedMaxRiskPerTrade": 100, "verified": true, "notes": "Looser MLL but lower target; sizes 100K/150K also offered (MLL $2,500/$4,000, targets $5,000/$8,000) — not itemized here."},
+        {"plan": "Direct (instant funded, no eval)", "size": 50000, "dll": 1000, "trailingDD": 2000, "target": null, "consistency": "20% perpetual consistency", "maxContracts": "unverified", "suggestedMaxRiskPerTrade": 100, "verified": false, "notes": "No evaluation; DLL $1,000/$2,000/$3,000 by size; MLL $2,000/$3,500/$5,000; 20% perpetual consistency — verify contract caps."},
+        {"plan": "Direct (instant funded, no eval)", "size": 100000, "dll": 2000, "trailingDD": 3500, "target": null, "consistency": "20% perpetual consistency", "maxContracts": "unverified", "suggestedMaxRiskPerTrade": 230, "verified": false, "notes": ""},
+        {"plan": "Direct (instant funded, no eval)", "size": 150000, "dll": 3000, "trailingDD": 5000, "target": null, "consistency": "20% perpetual consistency", "maxContracts": "unverified", "suggestedMaxRiskPerTrade": 330, "verified": false, "notes": ""}
+      ]
+    },
+    {
+      "id": "tradeify",
+      "name": "Tradeify",
+      "evalType": "Growth and Select evaluations (25K-150K, Select also 300K); Lightning is instant funded",
+      "checked": "2026-12-02",
+      "sources": [
+        "https://help.tradeify.co/en/collections/11501721-accounts-rules",
+        "https://help.tradeify.co/en/articles/12853921-select-evaluation-accounts",
+        "https://help.tradeify.co/en/articles/14369021-tradeify-pricing-reference",
+        "https://rulesdesk.com/pages/tradeify-rules"
+      ],
+      "notes": "Growth: no eval consistency (pass in 1 day), has DLL, fixed funded payout policy. Select: no DLL in eval, consistency rule (40% min 3 days, or 30% min 4 days; 50% add-on option), choose payout path after passing. Both use EOD trailing drawdown ENFORCED IN REAL TIME on net liquidation — touching the floor intraday fails, stricter than a pure EOD check. All positions flat by 4:45 PM ET. Select 300K and Lightning funded details only partially verified — not itemized.",
+      "accounts": [
+        {"plan": "Growth Evaluation", "size": 25000, "dll": 600, "trailingDD": 1000, "target": 1500, "consistency": "none in eval; 35% funded payouts", "maxContracts": "1 mini / 10 micro", "suggestedMaxRiskPerTrade": 60, "verified": true, "notes": "EOD trailing DD enforced real-time."},
+        {"plan": "Growth Evaluation", "size": 50000, "dll": 1250, "trailingDD": 2000, "target": 3000, "consistency": "none in eval; 35% funded payouts", "maxContracts": "4 mini / 40 micro", "suggestedMaxRiskPerTrade": 120, "verified": true, "notes": ""},
+        {"plan": "Growth Evaluation", "size": 100000, "dll": 2500, "trailingDD": 3500, "target": 6000, "consistency": "none in eval; 35% funded payouts", "maxContracts": "8 mini / 80 micro", "suggestedMaxRiskPerTrade": 230, "verified": true, "notes": "DD $3,500 on Growth vs $3,000 on Select for this size."},
+        {"plan": "Growth Evaluation", "size": 150000, "dll": 3750, "trailingDD": 5000, "target": 9000, "consistency": "none in eval; 35% funded payouts", "maxContracts": "12 mini / 120 micro", "suggestedMaxRiskPerTrade": 330, "verified": true, "notes": ""},
+        {"plan": "Select Evaluation (40% consistency)", "size": 25000, "dll": null, "trailingDD": 1000, "target": 1500, "consistency": "40% in eval (min 3 days); choose payout path after passing", "maxContracts": "1 mini / 10 micro", "suggestedMaxRiskPerTrade": 70, "verified": true, "notes": "No DLL — sized off trailing DD. 30% consistency variant needs min 4 days."},
+        {"plan": "Select Evaluation (40% consistency)", "size": 50000, "dll": null, "trailingDD": 2000, "target": 3000, "consistency": "40% in eval (min 3 days)", "maxContracts": "4 mini / 40 micro", "suggestedMaxRiskPerTrade": 130, "verified": true, "notes": ""},
+        {"plan": "Select Evaluation (40% consistency)", "size": 100000, "dll": null, "trailingDD": 3000, "target": 6000, "consistency": "40% in eval (min 3 days)", "maxContracts": "8 mini / 80 micro", "suggestedMaxRiskPerTrade": 200, "verified": true, "notes": ""},
+        {"plan": "Select Evaluation (40% consistency)", "size": 150000, "dll": null, "trailingDD": 4500, "target": 9000, "consistency": "40% in eval (min 3 days)", "maxContracts": "12 mini / 120 micro", "suggestedMaxRiskPerTrade": 300, "verified": true, "notes": ""}
+      ]
+    },
+    {
+      "id": "myfundedfutures",
+      "name": "MyFundedFutures",
+      "evalType": "Builder, Rapid, Rapid EOD and Pro evaluations; streamlined eval rules per plan",
+      "checked": "2026-12-02",
+      "sources": [
+        "https://help.myfundedfutures.com/en/articles/11802636-traders-evaluation-simplified",
+        "https://help.myfundedfutures.com/en/articles/17036130-builder-plan-25k-a-comprehensive-look",
+        "https://proppreflight.com/firms/myfundedfutures/",
+        "https://proppass.trade/prop-firms/myfundedfutures"
+      ],
+      "notes": "Builder: EOD trailing MLL, soft-pause DLL, no consistency, min 1 day. Rapid: no DLL, 50% eval consistency, min 2 days; funded stage uses intraday trailing that locks at start+$100. Rapid EOD: stricter — 30% consistency, min 4 days, smaller contract caps. Pro: 50% consistency, min 2 days (50K/100K/150K). Soft DLL pauses the session without failing the account.",
+      "accounts": [
+        {"plan": "Builder Evaluation", "size": 25000, "dll": 600, "trailingDD": 1000, "target": 1500, "consistency": "none; min 1 day", "maxContracts": "2 mini / 20 micro", "suggestedMaxRiskPerTrade": 60, "verified": true, "notes": "DLL is soft-pause, not a fail."},
+        {"plan": "Builder Evaluation", "size": 50000, "dll": 1000, "trailingDD": 2000, "target": 3000, "consistency": "none; min 1 day", "maxContracts": "4 mini / 40 micro", "suggestedMaxRiskPerTrade": 100, "verified": true, "notes": "50k Add-On variant has MLL $1,500 — tighter; verify if offered."},
+        {"plan": "Builder Evaluation", "size": 100000, "dll": 1750, "trailingDD": 3000, "target": 6000, "consistency": "none; min 1 day", "maxContracts": "6 mini / 60 micro", "suggestedMaxRiskPerTrade": 175, "verified": true, "notes": ""},
+        {"plan": "Builder Evaluation", "size": 150000, "dll": 2500, "trailingDD": 4500, "target": 9000, "consistency": "none; min 1 day", "maxContracts": "9 mini / 90 micro", "suggestedMaxRiskPerTrade": 250, "verified": true, "notes": ""},
+        {"plan": "Rapid Evaluation", "size": 25000, "dll": null, "trailingDD": 1000, "target": 1500, "consistency": "50% eval-only; min 2 days", "maxContracts": "3 mini / 30 micro", "suggestedMaxRiskPerTrade": 70, "verified": true, "notes": "No DLL. Funded stage trails intraday until start+$100 buffer then locks."},
+        {"plan": "Rapid Evaluation", "size": 50000, "dll": null, "trailingDD": 2000, "target": 3000, "consistency": "50% eval-only; min 2 days", "maxContracts": "5 mini / 50 micro", "suggestedMaxRiskPerTrade": 130, "verified": true, "notes": ""},
+        {"plan": "Rapid Evaluation", "size": 100000, "dll": null, "trailingDD": 3000, "target": 6000, "consistency": "50% eval-only; min 2 days", "maxContracts": "8 mini / 80 micro", "suggestedMaxRiskPerTrade": 200, "verified": true, "notes": ""},
+        {"plan": "Rapid Evaluation", "size": 150000, "dll": null, "trailingDD": 4500, "target": 9000, "consistency": "50% eval-only; min 2 days", "maxContracts": "10 mini / 100 micro", "suggestedMaxRiskPerTrade": 300, "verified": true, "notes": "MLL $4,500 per comparison tables; confirm on plan page."},
+        {"plan": "Rapid EOD Evaluation", "size": 25000, "dll": null, "trailingDD": 1000, "target": 1500, "consistency": "30% eval-only; min 4 days", "maxContracts": "2 mini / 20 micro", "suggestedMaxRiskPerTrade": 70, "verified": true, "notes": "Stricter consistency + more min days, smaller caps than Rapid."},
+        {"plan": "Rapid EOD Evaluation", "size": 50000, "dll": null, "trailingDD": 2000, "target": 3000, "consistency": "30% eval-only; min 4 days", "maxContracts": "3 mini / 30 micro", "suggestedMaxRiskPerTrade": 130, "verified": true, "notes": ""},
+        {"plan": "Pro Evaluation", "size": 50000, "dll": null, "trailingDD": 2000, "target": 3000, "consistency": "50% eval-only; min 2 days", "maxContracts": "3 mini / 30 micro", "suggestedMaxRiskPerTrade": 130, "verified": false, "notes": "UNVERIFIED: 50K params from third-party table; DLL/contract details not confirmed on official page."},
+        {"plan": "Pro Evaluation", "size": 100000, "dll": null, "trailingDD": 3000, "target": 6000, "consistency": "50% eval-only; min 2 days", "maxContracts": "6 mini / 60 micro", "suggestedMaxRiskPerTrade": 200, "verified": false, "notes": "UNVERIFIED per-size params."},
+        {"plan": "Pro Evaluation", "size": 150000, "dll": null, "trailingDD": 4500, "target": 9000, "consistency": "50% eval-only; min 2 days", "maxContracts": "unverified", "suggestedMaxRiskPerTrade": 300, "verified": false, "notes": "UNVERIFIED per-size params."}
       ]
     }
   ],
@@ -144,6 +173,7 @@
         "consistency": null,
         "maxContracts": "exchange/broker limits only",
         "suggestedMaxRiskPerTrade": null,
+        "verified": true,
         "notes": "No firm rules apply. suggestedMaxRiskPerTrade is user-set: the app should let the trader pick a risk % of account per trade (project default 1%). The only constraints are the trader's own drawdown tolerance and margin."
       }
     ]
