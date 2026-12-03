@@ -162,6 +162,16 @@
    "tpw": 2.1,
    "trades": 241,
    "note": "115-week sim: MNQ +$166.9k, NQ +$123.5k, max DD $4.5k \u2014 in-sample only."
+  },
+  {
+   "round": "book v20",
+   "name": "v20 own book",
+   "date": "2026-12-03",
+   "exp": 30.24,
+   "pf": 3.47,
+   "tpw": 2.0,
+   "trades": 229,
+   "note": "Adopted own-capital book: v16 plus the ds-drop stretch filter; causal re-score about +30.4 pts/trade. In-sample only."
   }
  ]
 }
