@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-03T22:41:16.921418+00:00",
+ "updated": "2026-12-03T23:01:19.923878+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
    "name": "Flux",
    "title": "Market Data & Microstructure",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -47,8 +47,8 @@
     },
     {
      "title": "@MausBot · work",
-     "busy": true,
-     "updatedAt": 1796337670831
+     "busy": false,
+     "updatedAt": 1796337750320
     },
     {
      "title": "Rung v13/v14 batteries",
@@ -185,7 +185,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796337670852
+     "updatedAt": 1796338875693
     },
     {
      "title": "New thread",
@@ -199,14 +199,14 @@
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
    "name": "Pixel",
    "title": "Game (Rung): first-person office the user walks in and talks to the bots",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Penthouse layout rework",
-     "busy": true,
-     "updatedAt": 1796337670866
+     "busy": false,
+     "updatedAt": 1796338235533
     },
     {
      "title": "Office game: penthouse upgrade",
@@ -334,7 +334,7 @@
     {
      "title": "Dashboard v2: tabs + bot dispatch",
      "busy": true,
-     "updatedAt": 1796337670878
+     "updatedAt": 1796338879443
     },
     {
      "title": "Welcome back — your OpenCode limit is behind you. Owner love",
@@ -383,8 +383,8 @@
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -394,8 +394,8 @@
     },
     {
      "title": "Campaign 31-60: full refinement",
-     "busy": true,
-     "updatedAt": 1796337670821
+     "busy": false,
+     "updatedAt": 1796338183095
     },
     {
      "title": "Mining: sustained variant search across all weak regimes",
@@ -454,14 +454,14 @@
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": true,
    "tasks": [
     {
      "title": "Rung NQ daily research · Dec 3, 5:30 PM",
-     "busy": true,
-     "updatedAt": 1796337675592
+     "busy": false,
+     "updatedAt": 1796337691014
     },
     {
      "title": "Rung signal watcher · Dec 3, 3:58 PM",
