@@ -33,10 +33,11 @@ function signalView(d){const s=pickToday(d&&d.next&&d.next.signals)||pickToday(d
 if(s){const dir=String(s.side||'').toLowerCase();const isBuy=dir.indexOf('buy')>=0||dir.indexOf('long')>=0,isSell=dir.indexOf('sell')>=0||dir.indexOf('short')>=0;const cls=isBuy?'buy':isSell?'sell':'';
 const lv=(k,v,sub)=>v!=null&&v!==''?'<div class="lvl"><label>'+esc(k)+'</label><b>'+esc(v)+'</b>'+(sub?'<span class="lsub">'+esc(sub)+'</span>':'')+'</div>':'';
 const key=sigKey(s),taken=!!takenMap()[key];
-const meta=[['Session',s.session],['Entry time',s.entryBarTime?(s.entryBarTime+' ET'):null],['Strategy',candLabel(d,s)],['Stop distance',s.riskPts!=null?s.riskPts+' pts':null],['Candidate id',s.candidate]].filter(([,v])=>v!=null&&v!=='');
+const meta=[['Session',s.session],['Entry time',s.entryBarTime?(s.entryBarTime+' ET'):null],['Strategy',candLabel(d,s)],['Stop distance',s.riskPts!=null?s.riskPts+' pts':null],['Candidate id',s.candidate],['Prices','NQ front month']].filter(([,v])=>v!=null&&v!=='');
 const extra=[['Contracts to trade',s.sizing],['Exit rule',s.exitRule],['Raw id',s.id]].filter(([,v])=>v!=null&&v!=='');
 return '<div class="sigcard '+cls+'"><div class="sigdir">'+esc(isBuy?'BUY / LONG':isSell?'SELL / SHORT':(s.side||'Signal'))+'</div>'
 +'<div class="siglevels">'+lv('Buy/sell at',s.entry)+lv('Get out if it drops to',s.stop,'stop price')+lv('Profit goal',s.target)+'</div>'
++'<p class="sub" style="margin:10px 0 0"><strong>NQ</strong> prices, front-month feed (Yahoo NQ=F). <strong>MNQ trades at the same price</strong> — these entry, stop and target numbers work on your MNQ chart too. One catch: check your chart is the <strong>same contract month</strong> — a different expiry can sit a few points away.</p>'
 +(meta.length?'<div class="sigmeta">'+meta.map(([k,v])=>'<span class="rchip">'+esc(k)+' · '+esc(v)+'</span>').join('')+'</div>':'')
 +sizeHint(s,d)
 +'<button type="button" class="takebtn'+(taken?' taken':'')+'" data-sig="'+esc(key)+'">'+(taken?'✓ Marked as taken':'I took this signal')+'</button><p class="sub" style="margin-top:6px">Tap to check off a signal you actually took — saved on this device only, not advice.</p>'
