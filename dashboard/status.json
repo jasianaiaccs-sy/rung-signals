@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T18:29:27.032888+00:00",
+ "updated": "2026-12-03T18:34:23.747264+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -189,14 +189,14 @@
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
    "name": "Pixel",
    "title": "Game (Rung): first-person office the user walks in and talks to the bots",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Office game: penthouse upgrade",
-     "busy": true,
-     "updatedAt": 1796322514821
+     "busy": false,
+     "updatedAt": 1796322825923
     },
     {
      "title": "#Fix Game Snapshot Display",
@@ -441,12 +441,17 @@
    "title": "",
    "activity": "working",
    "busy": true,
-   "waitingForTeammates": true,
+   "waitingForTeammates": false,
    "tasks": [
     {
-     "title": "Rung signal watcher · Dec 3, 1:28 PM",
+     "title": "Rung signal watcher · Dec 3, 1:33 PM",
      "busy": true,
-     "updatedAt": 1796322565768
+     "updatedAt": 1796322862462
+    },
+    {
+     "title": "Rung signal watcher · Dec 3, 1:28 PM",
+     "busy": false,
+     "updatedAt": 1796322576280
     },
     {
      "title": "Rung signal watcher · Dec 3, 1:23 PM",
@@ -497,19 +502,14 @@
      "title": "Rung signal watcher · Dec 3, 12:39 PM",
      "busy": false,
      "updatedAt": 1796319597212
-    },
-    {
-     "title": "Rung signal watcher · Dec 3, 12:33 PM",
-     "busy": false,
-     "updatedAt": 1796319305472
     }
    ],
-   "taskTotal": 130
+   "taskTotal": 131
   }
  ],
  "signals": {
   "asOf": "2026-12-03",
-  "dataThrough": "2026-12-03 13:15 ET",
+  "dataThrough": "2026-12-03 13:20 ET",
   "signals": [
    {
     "date": "2026-12-03",
@@ -542,7 +542,7 @@
     "primary": false
    }
   ],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-03 13:15 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. 2 setup(s) for 2026-12-03."
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-03 13:20 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. 2 setup(s) for 2026-12-03."
  },
  "campaign": {
   "campaign": "rung reversal engine mining",
