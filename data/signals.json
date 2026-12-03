@@ -1,6 +1,37 @@
 {
  "asOf": "2026-12-03",
- "dataThrough": "2026-12-03 10:50 ET",
- "signals": [],
- "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-03 10:50 ET. B5 signals are intraday events \u2014 this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-03 as of 2026-12-03 10:50 ET."
+ "dataThrough": "2026-12-03 10:55 ET",
+ "signals": [
+  {
+   "date": "2026-12-03",
+   "side": "long",
+   "entry": 27583.75,
+   "stop": 27543.75,
+   "target": 27643.75,
+   "session": "RTH",
+   "candidate": "V17_SCRATCH8_NOFRI",
+   "member": "INSIDE_DAY_BREAK",
+   "entryBarTime": "10:55",
+   "riskPts": 40.0,
+   "sizing": "1 contract(s) at 1% risk on $100k: risk $800 ($40.0 pts), target ~$1200 (60.0 pts). Scale contracts to your account size.",
+   "exitRule": "8-bar scratch (v17)",
+   "primary": true
+  },
+  {
+   "date": "2026-12-03",
+   "side": "long",
+   "entry": 27583.75,
+   "stop": 27543.75,
+   "target": 27643.75,
+   "session": "RTH",
+   "candidate": "E_LQ70_IDB",
+   "member": "INSIDE_DAY_BREAK",
+   "entryBarTime": "10:55",
+   "riskPts": 40.0,
+   "sizing": "1 contract(s) at 1% risk on $100k: risk $800 ($40.0 pts), target ~$1200 (60.0 pts). Scale contracts to your account size.",
+   "exitRule": null,
+   "primary": false
+  }
+ ],
+ "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-03 10:55 ET. B5 signals are intraday events \u2014 this file reflects the latest bars only; rerun after each refresh. 2 setup(s) for 2026-12-03."
 }
