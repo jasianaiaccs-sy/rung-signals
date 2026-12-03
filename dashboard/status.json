@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T20:49:44.550070+00:00",
+ "updated": "2026-12-03T20:50:10.546288+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -385,7 +385,7 @@
     {
      "title": "Campaign 31-60: full refinement",
      "busy": true,
-     "updatedAt": 1796330983089
+     "updatedAt": 1796331009139
     },
     {
      "title": "Mining: sustained variant search across all weak regimes",
