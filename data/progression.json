@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-03 00:20 ET",
- "source": "rung/results battery summaries + results/campaign_progress.json bookEvolution + YEAR_SIM_V11_20261203.md (in-sample backtests)",
- "note": "How the strategy evolved across the whole campaign \u2014 30 batches, ~945 variants. Trades/wk = average frequency; pts/trade = avg points after 1-point cost. All in-sample \u2014 nothing proven.",
+ "generatedAt": "2026-12-03 02:00 ET",
+ "source": "rung/RECORD.md campaign ledger + results/YEAR_SIM_V15/V16_20261203.md (in-sample backtests and sims)",
+ "note": "How the own-capital book improved across the whole campaign \u2014 60 batches, ~1,000 variants. Trades/wk = average frequency; pts/trade = avg points after 1-point cost. All in-sample \u2014 nothing proven.",
  "points": [
   {
    "round": "v5 rules",
@@ -44,6 +44,16 @@
    "note": "8-bar scratch exit + no Fridays \u2014 best per-trade result of the signal era."
   },
   {
+   "round": "book v6",
+   "name": "v6",
+   "date": "2026-12-02",
+   "exp": 9.44,
+   "pf": 1.48,
+   "tpw": 7.9,
+   "trades": null,
+   "note": "First combined book \u2014 most trades, thinnest edge."
+  },
+  {
    "round": "book v7",
    "name": "v7 mgLeaders60",
    "date": "2026-12-02",
@@ -51,7 +61,7 @@
    "pf": 1.76,
    "tpw": 4.0,
    "trades": null,
-   "note": "First fade book: volume gate on 6 fade sleeves."
+   "note": "Volume gate on 6 fade sleeves \u2014 edge doubled, frequency halved."
   },
   {
    "round": "book v8",
@@ -61,7 +71,7 @@
    "pf": 1.65,
    "tpw": 5.6,
    "trades": 537,
-   "note": "Top-2 gated sleeves + 4 ungated \u2014 most trades so far."
+   "note": "Top-2 gated sleeves + 4 ungated \u2014 most trades of the book era; still the eval/payout base."
   },
   {
    "round": "book v9",
@@ -91,27 +101,67 @@
    "pf": 1.77,
    "tpw": 4.1,
    "trades": 486,
-   "note": "v10 minus London late-session trades \u2014 campaign champion, positive every period."
+   "note": "v10 minus London late-session trades."
   },
   {
-   "round": "fallback",
-   "name": "v12drop",
+   "round": "book v12",
+   "name": "v12",
    "date": "2026-12-03",
-   "exp": 15.28,
-   "pf": 1.84,
+   "exp": 14.66,
+   "pf": 1.81,
+   "tpw": 4.1,
+   "trades": 476,
+   "note": "v11 minus the 14:30-15:00 ET dead bin."
+  },
+  {
+   "round": "book v13",
+   "name": "v13",
+   "date": "2026-12-03",
+   "exp": 15.96,
+   "pf": 1.88,
+   "tpw": 3.1,
+   "trades": 357,
+   "note": "v12 minus Monday entries \u2014 Mondays were the weakest day."
+  },
+  {
+   "round": "book v14",
+   "name": "v14",
+   "date": "2026-12-03",
+   "exp": 18.7,
+   "pf": 2.11,
    "tpw": 3.4,
-   "trades": null,
-   "note": "Best quality but rejected \u2014 under the ~3-4 trades/week bar."
+   "trades": 388,
+   "note": "Member x weekday surgery \u2014 cut only the losing member/day cells."
+  },
+  {
+   "round": "book v15",
+   "name": "v15",
+   "date": "2026-12-03",
+   "exp": 22.16,
+   "pf": 2.46,
+   "tpw": 2.9,
+   "trades": 328,
+   "note": "v14 minus 9 losing weekday-member cells \u2014 more total profit, kept as frequency alternative."
+  },
+  {
+   "round": "book v16",
+   "name": "v16",
+   "date": "2026-12-03",
+   "exp": 27.29,
+   "pf": 2.98,
+   "tpw": 2.1,
+   "trades": 241,
+   "note": "v15 minus VWAP-stretch > +40pt trades \u2014 campaign champion, best quality."
   },
   {
    "round": "year sim",
-   "name": "v11 @1% $100k",
+   "name": "v16 @1% $100k",
    "date": "2026-12-03",
-   "exp": 14.11,
-   "pf": 1.81,
-   "tpw": 4.2,
-   "trades": 486,
-   "note": "116-week sim: MNQ +$176.7k, NQ +$130.7k, max DD $8.9k \u2014 in-sample only."
+   "exp": 27.29,
+   "pf": 3.05,
+   "tpw": 2.1,
+   "trades": 241,
+   "note": "115-week sim: MNQ +$166.9k, NQ +$123.5k, max DD $4.5k \u2014 in-sample only."
   }
  ]
 }
