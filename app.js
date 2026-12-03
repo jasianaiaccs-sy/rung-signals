@@ -90,8 +90,10 @@ const oc=$('#ownCap');if(oc&&!oc._pbound){oc._pbound=true;oc.addEventListener('c
 
 async function render(){let d=await load();LAST=d&&d.error?null:d;if(d.error){signal(null);record(null);champion(null);progressView(null);renderPlan(null);bindPlan();tick();return}signal(d);record(d.record);champion(d);progressView(d);dayGlance(d);bindGlance();proofScore(d);funStats(d);topPick(d);dataStatus(d);renderPlan(d);bindPlan();const _ws=$('#whatIf');if(_ws)_ws.dispatchEvent(new Event('input'));document.body.dataset.mood=d&&d.market?(d.market.atrHi?'wild':d.market.atrLo?'calm':'neutral'):'neutral';countUps();tick()}
 
-if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+if('serviceWorker' in navigator){const hadController=!!navigator.serviceWorker.controller;let refreshing=false;const softReload=()=>{if(!refreshing){refreshing=true;location.reload()}};navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController)softReload()});navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)softReload()})});setInterval(()=>{try{reg.update()}catch(e){}},60000)}).catch(()=>{})}
 
+async function checkVersion(){try{const r=await fetch('./data/version.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.v)return;const last=localStorage.getItem('nq_deploy_v');if(last&&last!==j.v)location.reload();localStorage.setItem('nq_deploy_v',j.v)}catch(e){}}
+setInterval(checkVersion,30000);checkVersion();
 setInterval(()=>{if(document.visibilityState==='visible'&&sessionStorage.getItem('nq_unlocked')==='1')render()},60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&sessionStorage.getItem('nq_unlocked')==='1')render()});
 (function(){const b=$('#refreshBtn');if(b)b.addEventListener('click',()=>{b.classList.add('spin');render().finally(()=>b.classList.remove('spin'))})})();
