@@ -615,6 +615,32 @@
   ], { bg: "#06121d", color: "#e8fbff" });
   box(returnPad, 1.5, 0.9, 0.1, dark, 0, 1.25, 0.9);
   plane(returnPad, 1.38, 0.78, new THREE.MeshBasicMaterial({ map: retTex }), 0, 1.25, 0.95, { rotY: Math.PI });
+  // Luxury living corner: rug, sofa, chairs, coffee table, lamp, art.
+  plane(scene, 4.6, 3.4, mat("#3d1f2b", 0.95, 0.02), 6.4, 6.03, -31, { rotX: -Math.PI / 2 });
+  box(scene, 2.3, 0.55, 1.7, mat("#4a2637", 0.85, 0.05), 8.0, 6.42, -31);
+  box(scene, 0.28, 1.0, 1.7, mat("#4a2637", 0.85, 0.05), 9.05, 6.85, -31);
+  box(scene, 0.18, 0.35, 0.5, mat("#2c1620", 0.9, 0.02), 7.25, 6.85, -31.45);
+  box(scene, 0.18, 0.35, 0.5, mat("#2c1620", 0.9, 0.02), 7.25, 6.85, -30.55);
+  addCollider("penthouse", 6.7, 9.3, -32.1, -29.9);
+  [-33.6, -28.4].forEach(z => {
+    box(scene, 0.9, 0.45, 0.9, mat("#243447", 0.8, 0.08), 4.6, 6.38, z);
+    box(scene, 0.9, 0.8, 0.18, mat("#243447", 0.8, 0.08), 4.6, 6.75, z + 0.36);
+    addCollider("penthouse", 4.0, 5.2, z - 0.55, z + 0.55);
+  });
+  cyl(scene, 0.65, 0.65, 0.09, brass, 6.0, 6.28, -31, 24);
+  cyl(scene, 0.07, 0.09, 0.42, steel, 6.0, 6.1, -31, 12);
+  addCollider("penthouse", 5.35, 6.65, -31.65, -30.35);
+  cyl(scene, 0.04, 0.05, 1.7, steel, 9.55, 6.85, -35.4, 10, { shadow: false });
+  const shade = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.55, 18, 1, true), mat("#f2c14e", 0.5, 0.3, "#f2c14e", 0.55)); shade.position.set(9.55, 7.8, -35.4); scene.add(shade);
+  const lampLight = new THREE.PointLight("#ffd98a", 0.7, 9, 2); lampLight.position.set(9.55, 7.6, -35.4); scene.add(lampLight);
+  const artTex = canvasTexture(512, 320, (g, w, h) => {
+    g.fillStyle = "#0a1420"; g.fillRect(0, 0, w, h);
+    g.strokeStyle = "#f2c14e"; g.lineWidth = 6; g.strokeRect(18, 18, w - 36, h - 36);
+    g.fillStyle = "#67c7ff"; g.beginPath(); g.arc(w * 0.5, h * 0.48, 72, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#0a1420"; g.beginPath(); g.arc(w * 0.58, h * 0.42, 58, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#eaf6ff"; g.font = "700 34px system-ui"; g.textAlign = "center"; g.fillText("MIAMI", w / 2, h - 42);
+  });
+  plane(scene, 4.4, 2.7, new THREE.MeshStandardMaterial({ map: artTex, roughness: 0.75 }), -4.5, 8.1, -26.06, { rotY: Math.PI });
   // Penthouse lights.
   const phLight = new THREE.PointLight("#ffd98a", 1.0, 18, 2); phLight.position.set(0, 9.3, -31); scene.add(phLight);
   const phBlue = new THREE.PointLight("#67c7ff", 0.55, 14, 2); phBlue.position.set(-6, 8.5, -34); scene.add(phBlue);
@@ -1221,6 +1247,12 @@
     if (labelRenderer) labelRenderer.render(scene, camera);
   }
   window.__rungGame = { player, camera, actors, areas, scene, pickMeshes, currentInteractable, getNearThing: () => nearThing, collides };
+  window.__rungGame.debug = {
+    keys,
+    get state() { return { locked, touchActive, cardOpen, intercomOpen }; },
+    setLocked(v) { locked = !!v; },
+    setTouchActive(v) { touchActive = !!v; if (touchActive) document.getElementById("touch").style.display = "block"; }
+  };
   requestAnimationFrame(animate);
 
   addEventListener("resize", () => {
