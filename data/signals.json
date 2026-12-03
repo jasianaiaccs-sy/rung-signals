@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-03",
- "dataThrough": "2026-12-03 10:00 ET",
+ "dataThrough": "2026-12-03 10:10 ET",
  "signals": [],
- "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-03 10:00 ET. B5 signals are intraday events \u2014 this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-03 as of 2026-12-03 10:00 ET."
+ "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-03 10:10 ET. B5 signals are intraday events \u2014 this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-03 as of 2026-12-03 10:10 ET."
 }
