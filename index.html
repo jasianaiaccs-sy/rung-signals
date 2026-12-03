@@ -41,6 +41,11 @@ main{position:relative;z-index:1}
 .sigdir{font-size:2.1rem;letter-spacing:-.04em}
 .sigcard.buy .sigdir{color:var(--good);text-shadow:0 0 24px color-mix(in srgb, var(--good) 40.0%, transparent)}
 .sigcard.sell .sigdir{color:var(--bad);text-shadow:0 0 24px color-mix(in srgb, var(--bad) 40.0%, transparent)}
+.sigcard.res{animation:sigIn .45s cubic-bezier(.2,.8,.2,1) both}
+.sigcard.res .sigdir{font-size:1.8rem}
+.sigcard.res.bye{opacity:0;transform:translateY(-18px) scale(.96);transition:opacity .55s ease,transform .55s ease;pointer-events:none}
+@keyframes sigIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.sigcard.res{animation:none}.sigcard.res.bye{transition:none}}
 .sess{background:linear-gradient(180deg,#111927,#0b1017);border:1px solid #1d2733;border-radius:16px;
  padding:14px 6px;transition:all .2s cubic-bezier(.2,.8,.2,1)}
 .sess .sc{font-size:1.45rem;font-weight:800}
