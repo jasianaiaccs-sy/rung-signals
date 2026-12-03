@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-03T22:34:30.410142+00:00",
+ "updated": "2026-12-03T22:41:16.921418+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
    "name": "Flux",
    "title": "Market Data & Microstructure",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -47,8 +47,8 @@
     },
     {
      "title": "@MausBot · work",
-     "busy": false,
-     "updatedAt": 1796270974670
+     "busy": true,
+     "updatedAt": 1796337670831
     },
     {
      "title": "Rung v13/v14 batteries",
@@ -138,8 +138,8 @@
    "id": "d32970ee-7dbc-44f7-9d5f-660fba108ebd",
    "name": "Pocket",
    "title": "Mobile (Rung): private phone app for the user's NQ signals",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -184,8 +184,8 @@
     },
     {
      "title": "@MausBot · work",
-     "busy": false,
-     "updatedAt": 1796330609226
+     "busy": true,
+     "updatedAt": 1796337670852
     },
     {
      "title": "New thread",
@@ -199,14 +199,14 @@
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
    "name": "Pixel",
    "title": "Game (Rung): first-person office the user walks in and talks to the bots",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Penthouse layout rework",
-     "busy": false,
-     "updatedAt": 1796331148229
+     "busy": true,
+     "updatedAt": 1796337670866
     },
     {
      "title": "Office game: penthouse upgrade",
@@ -327,14 +327,14 @@
    "id": "adeca43e-299d-4d8a-9cbb-e7f1fe71e2b2",
    "name": "Halo",
    "title": "Product",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Dashboard v2: tabs + bot dispatch",
-     "busy": false,
-     "updatedAt": 1796330684284
+     "busy": true,
+     "updatedAt": 1796337670878
     },
     {
      "title": "Welcome back — your OpenCode limit is behind you. Owner love",
@@ -383,14 +383,19 @@
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
-     "title": "Campaign 31-60: full refinement",
+     "title": "@MausBot · Rung daily research run — batch 152 assigned to…",
      "busy": false,
-     "updatedAt": 1796332929066
+     "updatedAt": 1796337654782
+    },
+    {
+     "title": "Campaign 31-60: full refinement",
+     "busy": true,
+     "updatedAt": 1796337670821
     },
     {
      "title": "Mining: sustained variant search across all weak regimes",
@@ -441,14 +446,9 @@
      "title": "Rung v4 data + frozen test",
      "busy": false,
      "updatedAt": 1796143390073
-    },
-    {
-     "title": "#V3 Runtime and Results",
-     "busy": false,
-     "updatedAt": 1796141773641
     }
    ],
-   "taskTotal": 15
+   "taskTotal": 16
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
@@ -456,12 +456,12 @@
    "title": "",
    "activity": "working",
    "busy": true,
-   "waitingForTeammates": false,
+   "waitingForTeammates": true,
    "tasks": [
     {
      "title": "Rung NQ daily research · Dec 3, 5:30 PM",
      "busy": true,
-     "updatedAt": 1796337269110
+     "updatedAt": 1796337675592
     },
     {
      "title": "Rung signal watcher · Dec 3, 3:58 PM",
@@ -571,11 +571,11 @@
  },
  "campaign": {
   "campaign": "rung reversal engine mining",
-  "updated": "2026-12-03T10:40:00-04:00",
-  "batches_done": 151,
-  "next_batch": 152,
+  "updated": "2026-12-03T17:41:00-04:00",
+  "batches_done": 152,
+  "next_batch": 153,
   "target_batches": 200,
-  "status": "ADOPTED v20+eval_ds_ru175+payout_ds_ru200 live (book_rules.py, books.json); campaign extended to 200",
+  "status": "ADOPTED v20+eval_ds_ru175+payout_ds_ru200 live; batch152 causal-ds sweep: all three keep adoption bars (eval 97.8% pass, payout p40=100, own +28.88/3.29/n225)",
   "stop_rule": "stop when a stretch of batches produces no adoptions or a true blocker",
   "own_book": {
    "id": "v16",
