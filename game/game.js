@@ -491,15 +491,16 @@
   addCircleCollider("ground", 0, 0, 2.05);
   const marketLight = new THREE.PointLight("#67c7ff", 0.9, 16, 2); marketLight.position.set(0, 3.2, 0); scene.add(marketLight);
 
-  // Floor pods for the eight ground bots.
-  roomDefs.forEach(r => {
+  // Floor pods for the eight ground bots, clustered so coworkers can talk.
+  roomDefs.forEach((r, i) => {
     const north = r.side === "north";
+    const podX = ((i % 4) - 1.5) * 6;
     const podZ = north ? -5.55 : 5.55;
     const deskZ = north ? -4.55 : 4.55;
-    const pod = deskUnit(scene, r.cx, deskZ, north ? 0 : Math.PI, r.accent, { screenIntensity: 0.45, monX: -0.2 });
-    chairAt(scene, r.cx, north ? -6.45 : 6.45, north ? 0 : Math.PI, "#101b28");
-    neon(scene, r.cx, 0.035, north ? -7.0 : 7.0, 3.4, 0.06, r.accent, true).castShadow = false;
-    r.pod = { x: r.cx, z: podZ, rot: north ? 0 : Math.PI, deskZ };
+    const pod = deskUnit(scene, podX, deskZ, north ? 0 : Math.PI, r.accent, { screenIntensity: 0.45, monX: -0.2 });
+    chairAt(scene, podX, north ? -6.45 : 6.45, north ? 0 : Math.PI, "#101b28");
+    neon(scene, podX, 0.035, north ? -7.0 : 7.0, 3.4, 0.06, r.accent, true).castShadow = false;
+    r.pod = { x: podX, z: podZ, rot: north ? 0 : Math.PI, deskZ };
     r.deskScreen = pod.screenMat;
   });
 
@@ -514,11 +515,26 @@
   const bMat = new THREE.MeshStandardMaterial({ map: buildingTex, emissiveMap: buildingTex, emissive: new THREE.Color("#ffffff"), emissiveIntensity: 0.55, roughness: 0.9, metalness: 0.1 });
   for (let i = 0; i < 42; i++) {
     const side = i % 2 ? 1 : -1;
+    if (side > 0) continue; // east side becomes beach/ocean below
     const x = side * (30 + Math.random() * 26);
     const z = -14 + Math.random() * 28;
     const h = 8 + Math.random() * 26;
     const b = box(scene, 5 + Math.random() * 7, h, 5 + Math.random() * 6, bMat, x, h / 2 - 0.5, z, { shadow: false });
     b.castShadow = false;
+  }
+  // Miami beach + ocean on the east side of the atrium.
+  const sandMat = mat("#d9c39a", 0.95, 0.02);
+  const oceanMat = new THREE.MeshStandardMaterial({ color: "#0b5f8a", roughness: 0.25, metalness: 0.55, emissive: new THREE.Color("#0e3d5c"), emissiveIntensity: 0.35 });
+  plane(scene, 34, 46, sandMat, 45, -0.22, 0, { rotX: -Math.PI / 2 });
+  plane(scene, 70, 90, oceanMat, 92, -0.28, 0, { rotX: -Math.PI / 2 });
+  for (let i = 0; i < 10; i++) {
+    const px = 30 + Math.random() * 22, pz = -18 + Math.random() * 36;
+    cyl(scene, 0.12, 0.18, 3.4 + Math.random() * 2.2, mat("#4a3b28", 0.9, 0.02), px, 1.4, pz, 8, { shadow: false });
+    for (let j = 0; j < 6; j++) {
+      const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.28, 2.2, 4), mat(j % 2 ? "#1f6b45" : "#2b7d52", 0.8, 0.02));
+      leaf.position.set(px + Math.sin(j * 1.05) * 0.7, 3.3 + (j % 2) * 0.4, pz + Math.cos(j * 1.05) * 0.7);
+      leaf.rotation.z = Math.sin(j) * 0.5; leaf.rotation.x = Math.cos(j) * 0.5; scene.add(leaf);
+    }
   }
   // Stars.
   (function stars() {
@@ -553,10 +569,22 @@
   neon(scene, 0, 10.35, -34, 12, 0.06, "#f2c14e", true).castShadow = false;
   neon(scene, -8.5, 8.6, -30, 0.06, 7.5, "#67c7ff", false).castShadow = false;
   neon(scene, 8.5, 8.6, -30, 0.06, 7.5, "#67c7ff", false).castShadow = false;
-  // City beyond penthouse windows.
-  for (let i = 0; i < 34; i++) {
-    const x = -28 + Math.random() * 56, z = -48 - Math.random() * 22, h = 10 + Math.random() * 34;
+  // Miami view beyond the penthouse glass: beach, ocean, palms, skyline.
+  plane(scene, 120, 40, sandMat, 0, 5.72, -52, { rotX: -Math.PI / 2 });
+  plane(scene, 220, 160, oceanMat, 0, 5.55, -120, { rotX: -Math.PI / 2 });
+  for (let i = 0; i < 26; i++) {
+    const x = -42 + Math.random() * 84, z = -48 - Math.random() * 14;
+    const h = 10 + Math.random() * 38;
     const b = box(scene, 4 + Math.random() * 7, h, 4 + Math.random() * 6, bMat, x, 6 + h / 2 - 0.5, z, { shadow: false }); b.castShadow = false;
+  }
+  for (let i = 0; i < 12; i++) {
+    const px = -36 + Math.random() * 72, pz = -49 - Math.random() * 8;
+    cyl(scene, 0.1, 0.16, 3 + Math.random() * 2, mat("#4a3b28", 0.9, 0.02), px, 7.4, pz, 8, { shadow: false });
+    for (let j = 0; j < 6; j++) {
+      const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.24, 2, 4), mat(j % 2 ? "#1f6b45" : "#2b7d52", 0.8, 0.02));
+      leaf.position.set(px + Math.sin(j * 1.05) * 0.6, 8.7 + (j % 2) * 0.35, pz + Math.cos(j * 1.05) * 0.6);
+      leaf.rotation.z = Math.sin(j) * 0.5; leaf.rotation.x = Math.cos(j) * 0.5; scene.add(leaf);
+    }
   }
   // Executive desk, facing the north window.
   const exec = new THREE.Group(); exec.position.set(0, 6, -35.6); scene.add(exec);
@@ -597,6 +625,31 @@
   const actors = [];
   const pickMeshes = [];
   const stateColors = { working: "#6ee7a8", available: "#67c7ff", waiting: "#ffb15c", offline: "#6b7889" };
+  const skinTones = ["#f2c9a0", "#d9a066", "#b97a4e", "#8d5a3b"];
+  const hairColors = ["#241a12", "#4a2f1d", "#6e4a2a", "#8a8f98", "#c9a15a"];
+  const CHAT_LINES = {
+    flux: ["Data feed is quiet — snapshot only.", "Copy — keeping the record straight.", "Batch notes are filed, nothing live."],
+    vega: ["V16 book stays frozen; research continues.", "Hold-out seal is still closed.", "Copy — numbers are recorded, not live."],
+    halo: ["Dashboard still needs the v22 pass.", "Product notes are in the snapshot.", "Copy — no live build from here."],
+    scale: ["No size is ready on my desk.", "Monte Carlo said the same thing.", "Risk notes are filed — research only."],
+    pocket: ["App shell updated this afternoon.", "Phone layout is in the snapshot.", "Copy — not a live build."],
+    pixel: ["Movement bug is fixed — W is true forward now.", "Game lab is smoother after the pass.", "Copy — local build only."],
+    yard: ["Floor status is a snapshot, not live.", "status.js was edited by hand.", "Copy — nine desks, eight bots."],
+    till: ["RECORD.md has the latest batch note.", "Archive is complete through the campaign.", "Copy — hold-out sealed."]
+  };
+  function chatLine(a) {
+    const pool = CHAT_LINES[a.data.id] || ["Copy — snapshot only.", "Keeping the record straight.", "Nothing live from this desk."];
+    return pool[(Math.random() * pool.length) | 0];
+  }
+  function nearestFloorPartner(a) {
+    let best = null, bd = 7.6;
+    for (const b of actors) {
+      if (b === a || b.mode !== "floor" || b.area !== a.area) continue;
+      const d = Math.hypot(b.root.position.x - a.root.position.x, b.root.position.z - a.root.position.z);
+      if (d < bd) { bd = d; best = b; }
+    }
+    return best;
+  }
 
   function labelTextureFor(bot) {
     return canvasTexture(512, 150, (g, w, h) => {
@@ -630,34 +683,44 @@
     root.rotation.y = home.rot;
     scene.add(root);
     const rig = new THREE.Group(); root.add(rig);
-    const bodyMat = new THREE.MeshStandardMaterial({ color: bot.colour, roughness: 0.48, metalness: 0.18, emissive: new THREE.Color(bot.colour), emissiveIntensity: 0.14 });
-    const darkMat = mat("#0c141f", 0.7, 0.3);
-    const body = new THREE.Mesh(roundedBody(0.43, 0.92, 0.43, 0.54), bodyMat);
-    body.position.y = 1.16; body.castShadow = true; rig.add(body);
-    const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.13), new THREE.MeshStandardMaterial({ color: "#081019", emissive: new THREE.Color(bot.colour), emissiveIntensity: 1.4, roughness: 0.2, metalness: 0.6 }));
-    core.position.set(0, 1.28, 0.4); rig.add(core);
-    // Legs and feet.
+    const bi = Math.max(0, DATA.bots.indexOf(bot));
+    const skinMat = mat(skinTones[bi % skinTones.length], 0.62, 0.05);
+    const hairMat = mat(hairColors[(bi * 2 + (isChief ? 1 : 0)) % hairColors.length], 0.78, 0.02);
+    const shirtMat = new THREE.MeshStandardMaterial({ color: bot.colour, roughness: 0.78, metalness: 0.08, emissive: new THREE.Color(bot.colour), emissiveIntensity: 0.07 });
+    const pantsMat = mat(["#1d2733", "#2a1f2e", "#14232b", "#241d18"][(bi + (isChief ? 2 : 0)) % 4], 0.85, 0.08);
+    const shoeMat = mat("#0b1118", 0.6, 0.2);
+    const body = new THREE.Mesh(roundedBody(0.42, 0.9, 0.46, 0.52), shirtMat);
+    body.position.y = 1.14; body.castShadow = true; rig.add(body);
+    const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.1), new THREE.MeshStandardMaterial({ color: "#081019", emissive: new THREE.Color(bot.colour), emissiveIntensity: 1.2, roughness: 0.25, metalness: 0.5 }));
+    core.position.set(0, 1.24, 0.39); core.rotation.x = Math.PI / 4; rig.add(core);
+    // Legs, shoes, and shoes.
     [-0.18, 0.18].forEach(x => {
-      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.62, 12), darkMat);
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.12, 0.62, 12), pantsMat);
       leg.position.set(x, 0.48, 0); leg.castShadow = true; rig.add(leg);
-      const foot = box(rig, 0.2, 0.09, 0.34, bodyMat, x, 0.12, 0.05, { shadow: true });
-      foot.castShadow = true;
+      box(rig, 0.19, 0.09, 0.34, shoeMat, x, 0.12, 0.05, { shadow: true });
     });
     const head = new THREE.Group(); head.position.y = 1.94; rig.add(head);
-    const skull = new THREE.Mesh(new THREE.SphereGeometry(0.34, 28, 22), bodyMat); skull.castShadow = true; head.add(skull);
-    const face = new THREE.Mesh(new THREE.SphereGeometry(0.295, 28, 22), new THREE.MeshStandardMaterial({ color: "#050b12", roughness: 0.14, metalness: 0.55, emissive: new THREE.Color(bot.colour), emissiveIntensity: 0.16 }));
-    face.scale.set(1, 0.78, 0.58); face.position.set(0, 0.03, 0.17); head.add(face);
-    const eyeMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(stateColors[bot.state] || "#67c7ff") });
+    const skull = new THREE.Mesh(new THREE.SphereGeometry(0.33, 28, 22), skinMat); skull.scale.set(1, 1.06, 0.94); skull.castShadow = true; head.add(skull);
+    const hair = new THREE.Mesh(new THREE.SphereGeometry(0.345, 26, 18, 0, Math.PI * 2, 0, Math.PI * 0.58), hairMat);
+    hair.position.set(0, 0.045, -0.025); hair.scale.set(1.02, 0.92, 1.0); head.add(hair);
+    const eyeMat = new THREE.MeshStandardMaterial({ color: "#0a0f14", roughness: 0.25 });
     [-0.105, 0.105].forEach(x => {
-      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.048, 12, 10), eyeMat);
-      eye.position.set(x, 0.07, 0.31); eye.scale.set(1, 1.25, 0.6); head.add(eye);
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.042, 12, 10), eyeMat);
+      eye.position.set(x, 0.07, 0.295); eye.scale.set(1, 1.2, 0.55); head.add(eye);
+      box(head, 0.09, 0.018, 0.02, hairMat, x, 0.145, 0.3, { shadow: false });
     });
-    const ant = cyl(head, 0.015, 0.015, 0.26, darkMat, 0, 0.42, 0, 8, { shadow: false });
-    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color(bot.colour) })); bulb.position.y = 0.58; head.add(bulb);
+    box(head, 0.045, 0.05, 0.03, skinMat, 0, -0.01, 0.315, { shadow: false });
+    box(head, 0.13, 0.022, 0.02, mat("#7a4a3a", 0.7, 0), -0.02, -0.105, 0.305, { shadow: false });
     [-1, 1].forEach(side => {
-      const g = new THREE.Group(); g.position.set(side * 0.44, 1.43, 0.04); rig.add(g);
-      const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.075, 0.56, 12), bodyMat); upper.position.y = -0.28; upper.castShadow = true; g.add(upper);
-      const hand = new THREE.Mesh(new THREE.SphereGeometry(0.105, 14, 12), bodyMat); hand.position.y = -0.6; hand.castShadow = true; g.add(hand);
+      const ear = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), skinMat);
+      ear.position.set(side * 0.315, 0, 0.02); ear.scale.set(0.45, 0.8, 0.7); head.add(ear);
+    });
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(bot.colour) })); bulb.position.set(0.315, -0.08, 0.02); head.add(bulb);
+    [-1, 1].forEach(side => {
+      const g = new THREE.Group(); g.position.set(side * 0.42, 1.42, 0.02); rig.add(g);
+      const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.07, 0.42, 12), shirtMat); sleeve.position.y = -0.21; sleeve.castShadow = true; g.add(sleeve);
+      const fore = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.055, 0.28, 10), skinMat); fore.position.y = -0.54; g.add(fore);
+      const hand = new THREE.Mesh(new THREE.SphereGeometry(0.095, 14, 12), skinMat); hand.position.y = -0.72; hand.castShadow = true; g.add(hand);
       if (side === 1) g.userData.isArmR = true; else g.userData.isArmL = true;
       if (side === -1) rig.userData.armL = g; else rig.userData.armR = g;
     });
@@ -680,6 +743,7 @@
       waypoints: [], task: false, taskUntil: 0, bubbleUntil: 0,
       nextShift: performance.now() + 18000 + Math.random() * 42000,
       floorUntil: 0, phase: Math.random() * Math.PI * 2, rotY: home.rot,
+      chatWith: null, chatUntil: 0, chatNext: performance.now() + 5000 + Math.random() * 12000,
       consolePoint: isChief ? { x: -6.2, z: -31.4 } : { x: room.cx, z: room.build.actorZ },
       pick
     };
@@ -692,6 +756,9 @@
   /* ---------------- player ---------------- */
   const player = { x: 0, z: 7.2, yaw: 0, pitch: 0, area: "ground", vx: 0, vz: 0, bob: 0, eye: 1.65 };
   const keys = new Set();
+  const isTouch = matchMedia("(pointer: coarse)").matches || "ontouchstart" in window;
+  let touchActive = false, touchSprint = false;
+  const touchMove = { x: 0, y: 0 };
   let locked = false, cardOpen = false, intercomOpen = false, nearActor = null, nearThing = null;
   const raycaster = new THREE.Raycaster(); const center = new THREE.Vector2(0, 0);
   const veil = document.getElementById("veil"), nearEl = document.getElementById("near"), card = document.getElementById("card");
@@ -913,6 +980,21 @@
     say(a, "Heading to the trading floor", 2600);
   }
 
+  // Floor chat: coworkers facing each other swap work chatter.
+  function floorChat(a, now) {
+    if (a.mode !== "floor") { a.chatWith = null; return; }
+    const p = nearestFloorPartner(a);
+    if (!p) { a.chatWith = null; return; }
+    a.chatWith = p;
+    const dx = p.root.position.x - a.root.position.x, dz = p.root.position.z - a.root.position.z;
+    a.rotY = Math.atan2(dx, dz); a.root.rotation.y = a.rotY;
+    if (now > a.chatNext) {
+      a.chatNext = now + 3600 + Math.random() * 2600;
+      say(a, chatLine(a), 3200);
+      if (Math.random() < 0.45) say(p, chatLine(p), 3200);
+    }
+  }
+
   function updateActor(a, dt, now) {
     const t = now / 1000 + a.phase;
     const speedWalk = a.mode === "task" ? 1.55 : 1.25;
@@ -942,6 +1024,9 @@
       }
       return;
     }
+
+    // Floor chat before idle scheduling.
+    floorChat(a, now);
 
     // Idle scheduling for ground bots.
     if (!a.task && a.mode === "room" && a.data.id !== "mausbot" && now > a.nextShift) {
@@ -977,6 +1062,12 @@
   /* ---------------- input ---------------- */
   function enterOffice() {
     veil.style.display = "none";
+    if (isTouch) {
+      touchActive = true;
+      document.getElementById("touch").style.display = "block";
+      try { if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); } catch (e) {}
+      return;
+    }
     try { renderer.domElement.requestPointerLock(); } catch (e) {}
     try {
       if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
@@ -984,12 +1075,15 @@
   }
   veil.addEventListener("click", enterOffice);
   renderer.domElement.addEventListener("click", () => {
+    if (isTouch || touchActive) return;
     if (!locked && !cardOpen && !intercomOpen) { try { renderer.domElement.requestPointerLock(); } catch (e) {} }
   });
   document.addEventListener("pointerlockchange", () => {
     locked = document.pointerLockElement === renderer.domElement;
-    if (!locked && !cardOpen && !intercomOpen) veil.style.display = "grid";
+    if (!locked) keys.clear();
+    if (!locked && !touchActive && !cardOpen && !intercomOpen) veil.style.display = "grid";
   });
+  addEventListener("blur", () => keys.clear());
   document.addEventListener("mousemove", e => {
     if (!locked || cardOpen || intercomOpen) return;
     player.yaw -= e.movementX * 0.0021;
@@ -1013,6 +1107,45 @@
     }
   });
   document.addEventListener("keyup", e => keys.delete(e.key.toLowerCase()));
+
+  /* touch controls: left stick move, right side drag look, E/RUN/X buttons */
+  if (isTouch) {
+    const stick = document.getElementById("stick"), knob = document.getElementById("knob"), look = document.getElementById("look");
+    let stickId = null, lookId = null, lookX = 0, lookY = 0;
+    const setKnob = (dx, dy) => { knob.style.transform = `translate(${dx}px,${dy}px)`; };
+    stick.addEventListener("touchstart", e => { e.preventDefault(); stickId = e.changedTouches[0].identifier; }, { passive: false });
+    stick.addEventListener("touchmove", e => {
+      e.preventDefault();
+      for (const t of e.changedTouches) if (t.identifier === stickId) {
+        const r = stick.getBoundingClientRect();
+        let dx = t.clientX - (r.left + r.width / 2), dy = t.clientY - (r.top + r.height / 2);
+        const len = Math.hypot(dx, dy), max = r.width * 0.34;
+        if (len > max) { dx = dx / len * max; dy = dy / len * max; }
+        setKnob(dx, dy); touchMove.x = dx / max; touchMove.y = -dy / max;
+      }
+    }, { passive: false });
+    const endStick = e => { for (const t of e.changedTouches) if (t.identifier === stickId) { stickId = null; setKnob(0, 0); touchMove.x = touchMove.y = 0; } };
+    stick.addEventListener("touchend", endStick); stick.addEventListener("touchcancel", endStick);
+    look.addEventListener("touchstart", e => { e.preventDefault(); const t = e.changedTouches[0]; lookId = t.identifier; lookX = t.clientX; lookY = t.clientY; }, { passive: false });
+    look.addEventListener("touchmove", e => {
+      e.preventDefault();
+      for (const t of e.changedTouches) if (t.identifier === lookId && !cardOpen && !intercomOpen) {
+        player.yaw -= (t.clientX - lookX) * 0.0052;
+        player.pitch = Math.max(-1.25, Math.min(1.25, player.pitch - (t.clientY - lookY) * 0.0052));
+        lookX = t.clientX; lookY = t.clientY;
+      }
+    }, { passive: false });
+    const endLook = e => { for (const t of e.changedTouches) if (t.identifier === lookId) lookId = null; };
+    look.addEventListener("touchend", endLook); look.addEventListener("touchcancel", endLook);
+    const bind = (id, fn, off) => {
+      const el = document.getElementById(id);
+      el.addEventListener("touchstart", e => { e.preventDefault(); fn(); }, { passive: false });
+      if (off) { el.addEventListener("touchend", e => { e.preventDefault(); off(); }, { passive: false }); el.addEventListener("touchcancel", off); }
+    };
+    bind("btnE", () => { if (nearThing) interact(); });
+    bind("btnUp", () => { touchSprint = true; }, () => { touchSprint = false; });
+    bind("btnDown", () => { if (cardOpen) closeCard(); else if (intercomOpen) closeIntercom(); });
+  }
   function toggleFullscreen() {
     try {
       if (document.fullscreenElement) document.exitFullscreen();
@@ -1041,19 +1174,19 @@
     requestAnimationFrame(animate);
     const dt = Math.min(0.055, (now - last) / 1000); last = now;
 
-    if (locked && !cardOpen && !intercomOpen) {
-      let f = 0, s = 0;
+    if ((locked || touchActive) && !cardOpen && !intercomOpen) {
+      let f = touchMove.y, s = touchMove.x;
       if (keys.has("w") || keys.has("arrowup")) f++;
       if (keys.has("s") || keys.has("arrowdown")) f--;
       if (keys.has("d") || keys.has("arrowright")) s++;
       if (keys.has("a") || keys.has("arrowleft")) s--;
-      const sprint = keys.has("shift");
+      const sprint = keys.has("shift") || touchSprint;
       const speed = sprint ? 5.6 : 3.55;
       let tx = 0, tz = 0;
       if (f || s) {
         const len = Math.hypot(f, s); f /= len; s /= len;
-        tx = (Math.sin(player.yaw) * f + Math.cos(player.yaw) * s) * speed;
-        tz = (-Math.cos(player.yaw) * f + Math.sin(player.yaw) * s) * speed;
+        tx = (-Math.sin(player.yaw) * f + Math.cos(player.yaw) * s) * speed;
+        tz = (-Math.cos(player.yaw) * f - Math.sin(player.yaw) * s) * speed;
       }
       const accel = Math.min(1, dt * 11);
       player.vx += (tx - player.vx) * accel;
@@ -1072,7 +1205,7 @@
     marketGroup.rotation.y = Math.sin(now / 14000) * 0.18;
 
     nearActor = null; nearThing = null;
-    if (locked && !cardOpen && !intercomOpen) {
+    if ((locked || touchActive) && !cardOpen && !intercomOpen) {
       const it = currentInteractable();
       if (it) {
         nearThing = it;
