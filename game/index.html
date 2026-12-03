@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Rung — Penthouse Floor</title>
+<title>Rung — Miami Penthouse</title>
 <style>
 :root{color-scheme:dark;--ink:#eaf6ff;--muted:#9fb4c4;--glass:rgba(7,15,22,.82);--line:rgba(125,205,255,.22);--cyan:#67c7ff;--gold:#f2c14e}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050b12;color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -76,16 +76,16 @@ kbd{font:inherit;background:#122232;border:1px solid #34516a;border-radius:5px;p
 </style>
 </head>
 <body>
-<div id="hud" class="panel"><div id="brand">RUNG · PENTHOUSE FLOOR</div><div id="clock">--:--</div><div id="place">Atrium</div><div id="snap">Loading recorded snapshots…</div><div id="objective">Objective: visit all nine bot rooms. Walk to a bot, aim, and press E.</div></div>
+<div id="hud" class="panel"><div id="brand">RUNG · MIAMI PENTHOUSE</div><div id="clock">--:--</div><div id="place">Great room</div><div id="snap">Loading recorded snapshots…</div><div id="objective">Objective: visit all eight suites. Walk to a roommate, aim, and press E.</div></div>
 <div id="truth" class="panel">Recorded snapshot only — not live. Numbers come from RECORD.md, results/, and floor/status.js. Bot replies and intercom are local game text, not real messages.</div>
-<div id="help" class="panel"><kbd>WASD</kbd>/<kbd>↑←↓→</kbd> move (W = where you look) · <kbd>Shift</kbd> run · mouse/drag look · <kbd>E</kbd> interact · <kbd>1–8</kbd> rooms · <kbd>9</kbd> elevator · <kbd>F</kbd> fullscreen · <kbd>Esc</kbd> release</div>
+<div id="help" class="panel"><kbd>WASD</kbd>/<kbd>↑←↓→</kbd> move (W = where you look) · <kbd>Shift</kbd> run · mouse/drag look · <kbd>E</kbd> interact · <kbd>1–8</kbd> suites · <kbd>9</kbd> elevator · <kbd>F</kbd> fullscreen · <kbd>Esc</kbd> release</div>
 <div id="cross"><i></i><i></i><i></i><i></i><i class="dot"></i></div><div id="near"></div><div id="vig"></div>
-<div id="veil"><div id="welcome"><h1>Rung penthouse</h1><p>A first-person office for the Rung research desk: per-bot rooms, a trading-floor atrium, MausBot’s penthouse, and an intercom.</p><p>Click to enter fullscreen and capture the mouse. The status text is a recorded snapshot; character movement, chat bubbles, and command replies are local game animation.</p><span class="start">Enter the office</span></div></div>
+<div id="veil"><div id="welcome"><h1>Rung penthouse</h1><p>A first-person Miami penthouse where the Rung bots are your roommates: eight suites, a great room with ocean views, and MausBot’s owner suite.</p><p>Click to enter fullscreen and capture the mouse. The status text is a recorded snapshot; movement, chat bubbles, task progress, and replies are local game animation.</p><span class="start">Enter the penthouse</span></div></div>
 <section id="card" class="panel" aria-live="polite"><button id="close" aria-label="Close">×</button><h2 id="cName"></h2><div class="role" id="cRole"></div><div id="doing"></div><div id="stats"></div><div id="reply"></div><div id="cmds"></div><div id="ask"><input id="askInput" placeholder="Type a request…" autocomplete="off"><button id="askSend">Send</button></div><div id="cardfoot"></div></section>
-<section id="intercom" class="panel"><h3>MausBot intercom</h3><p>Broadcasts a local game message to every bot bubble. It does not send real messages.</p><input id="intercomInput" placeholder="Announcement for the floor…" autocomplete="off"><button id="broadcast">Broadcast to all bots</button></section>
+<section id="intercom" class="panel"><h3>Penthouse intercom</h3><p>Broadcasts a local game message to every roommate bubble. It does not send real messages.</p><input id="intercomInput" placeholder="Announcement for the penthouse…" autocomplete="off"><button id="broadcast">Broadcast to all roommates</button></section>
 <div id="touch"><div id="stick"><div id="knob"></div></div><div id="look"></div><div class="tbtn" id="btnE">E</div><div class="tbtn" id="btnUp">RUN</div><div class="tbtn" id="btnDown">X</div></div>
 <div id="toasts"></div>
-<div id="fallback"><div class="box panel"><h2>The office could not load Three.js</h2><p>This page uses Three.js from a public CDN. Connect to the internet and reload, or place a local three.min.js beside index.html and update the script tag.</p><p>All game data is local in data.js.</p></div></div>
+<div id="fallback"><div class="box panel"><h2>The penthouse could not load Three.js</h2><p>This page uses Three.js from a public CDN. Connect to the internet and reload, or place a local three.min.js beside index.html and update the script tag.</p><p>All game data is local in data.js.</p></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
 <script src="data.js"></script>
