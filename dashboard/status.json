@@ -1,0 +1,4246 @@
+{
+ "updated": "2026-12-03T12:16:01.372459-05:00",
+ "source": "Rung snapshot - generated from live bot API + signal watcher outputs",
+ "bots": [
+  {
+   "name": "Flux",
+   "busy": false,
+   "activity": "idle",
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "threadId": "fa4863f4-db57-42b9-9c99-96171332db40",
+     "title": "Research: SMT divergence ES/NQ",
+     "createdAt": 1796308989937,
+     "updatedAt": 1796313878464,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796308989937,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\rung",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false,
+     "handoff": {
+      "id": "031325cf-8585-4d61-a18e-d99c2d11cffd",
+      "state": "done",
+      "at": 1796313878492
+     }
+    },
+    {
+     "threadId": "18f142f0-96be-4891-996a-2f2089122c92",
+     "title": "Research: new strategy families + data sources",
+     "createdAt": 1796275411027,
+     "updatedAt": 1796275586817,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796275411027,
+      "forOwner": true,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "96c04c1f-ab6c-4e5a-9a32-89df684caae2",
+     "title": "Data: verify CFD-NQ free data + DataBento pricing",
+     "createdAt": 1796250185778,
+     "updatedAt": 1796250487038,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796250185777,
+      "forOwner": true,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "572a7fe9-3767-4d38-a09e-52bf3ccfe5bd",
+     "title": "Data: session coverage + reliability audit",
+     "createdAt": 1796249825166,
+     "updatedAt": 1796250108358,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796249825166,
+      "forOwner": true,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "c45e69b6-9cef-4e03-877c-fdd199ec0541",
+     "title": "Data: news calendar + premarket coverage",
+     "createdAt": 1796246187531,
+     "updatedAt": 1796247374195,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796246187531,
+      "forOwner": true,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "db16573b-862e-447a-b199-4d117c11ed15",
+     "title": "v15 mix-and-match NQ strategy battery",
+     "createdAt": 1796173538786,
+     "updatedAt": 1796175622831,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796173538786,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "29dfee6b-740b-4613-b8f3-40a0e74f72fd",
+     "title": "@MausBot \u00b7 work",
+     "createdAt": 1796171813386,
+     "updatedAt": 1796270974670,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796171813385,
+      "kind": "work"
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "1c69201e-f317-49f6-b319-480220576157",
+     "title": "Rung v13/v14 batteries",
+     "createdAt": 1796162975914,
+     "updatedAt": 1796164336425,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796162975914,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "39356c28-5317-433f-8ef2-00ef2395609e",
+     "title": "Rung v13/v14 batteries",
+     "createdAt": 1796162944866,
+     "updatedAt": 1796162952456,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796162944866,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "f0daf9a6-4e90-4d03-85c4-2015069b02a2",
+     "title": "Rung v13/v14 batteries",
+     "createdAt": 1796162919086,
+     "updatedAt": 1796162923267,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796162919086,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "6d202e4d-9c82-454b-94db-679174ea61a8",
+     "title": "Rung engine: snapshot loader + multi-variant runner",
+     "createdAt": 1796143736676,
+     "updatedAt": 1796162894718,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796143736676,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "9ba70600-b84b-4999-8c1a-99df5176f8ec",
+     "title": "Rung v4 data + frozen test",
+     "createdAt": 1796143563026,
+     "updatedAt": 1796144700167,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796143563026,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "fc2e116c-bcf3-4da8-8ae8-23eacc656aee",
+     "title": "Next Frozen NQ Test",
+     "createdAt": 1796142175408,
+     "updatedAt": 1796142352849,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796142175408,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "3d597099-5628-4857-8e10-0c1f53b51601",
+     "title": "#NQ Data Sources",
+     "createdAt": 1796136531861,
+     "updatedAt": 1796138592481,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796136531861,
+      "forOwner": true,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "ec784b7d-c52d-408a-8413-2b25f97b3b87",
+     "title": "New thread",
+     "createdAt": 1796136527102,
+     "updatedAt": 1796136531870,
+     "unread": false,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    }
+   ]
+  },
+  {
+   "name": "Scale",
+   "busy": false,
+   "activity": "idle",
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "threadId": "78ee0aac-a837-441d-89bd-961e6629d1b1",
+     "title": "@Vega \u00b7 Quick consult for an eval-speed study I'm runni\u2026",
+     "createdAt": 1796308016083,
+     "updatedAt": 1796308025966,
+     "openedBy": {
+      "botId": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
+      "name": "Vega",
+      "threadId": "f2f34978-2b16-42e8-bc10-7c678bec0b0a",
+      "at": 1796308016083,
+      "kind": "work"
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\596cb041-7cef-46f6-be2e-9b4b7978217d\\78ee0aac-a837-441d-89bd-961e6629d1b1",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false,
+     "handoff": {
+      "id": "dca5dfdb-967a-4915-a0bf-39f176d31389",
+      "state": "done",
+      "at": 1796308025987
+     }
+    },
+    {
+     "threadId": "0ba8f224-8d8e-4de3-aec7-67dbc75e69d1",
+     "title": "Consistency rules: all firms",
+     "createdAt": 1796307371041,
+     "updatedAt": 1796308866572,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796307371040,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\596cb041-7cef-46f6-be2e-9b4b7978217d\\0ba8f224-8d8e-4de3-aec7-67dbc75e69d1",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false,
+     "handoff": {
+      "id": "56dc6be3-d254-41ba-8be7-2941f0b6e583",
+      "state": "done",
+      "at": 1796308866610
+     }
+    },
+    {
+     "threadId": "d8212a7a-cdab-48a4-9bf1-cba2bd27c76b",
+     "title": "Lucid automation rules check",
+     "createdAt": 1796280935902,
+     "updatedAt": 1796281039792,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796280935902,
+      "forOwner": true,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\596cb041-7cef-46f6-be2e-9b4b7978217d\\d8212a7a-cdab-48a4-9bf1-cba2bd27c76b",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "7d1140d1-c571-4249-a67d-00fd063fce11",
+     "title": "Risk: Lucid eval Monte Carlo + coin-flip baseline",
+     "createdAt": 1796250185659,
+     "updatedAt": 1796251335080,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796250185659,
+      "forOwner": true,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\596cb041-7cef-46f6-be2e-9b4b7978217d\\7d1140d1-c571-4249-a67d-00fd063fce11",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "4c21755d-5b73-4460-9bb2-e605f68cb03d",
+     "title": "Rung: Lucid pass-speed on v5 leader",
+     "createdAt": 1796146440059,
+     "updatedAt": 1796146624130,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796146440059,
+      "forOwner": true,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\596cb041-7cef-46f6-be2e-9b4b7978217d\\4c21755d-5b73-4460-9bb2-e605f68cb03d",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "17d7f8d9-ad90-4e64-a4f2-d839bff0942f",
+     "title": "#Correct FIRMS v3 Status",
+     "createdAt": 1796142536587,
+     "updatedAt": 1796142577188,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796142536586,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\596cb041-7cef-46f6-be2e-9b4b7978217d\\17d7f8d9-ad90-4e64-a4f2-d839bff0942f",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "c8885ba0-aaaa-4ee5-99d0-e1da8ba673ab",
+     "title": "#Lucid Risk Audit",
+     "createdAt": 1796136515816,
+     "updatedAt": 1796138578680,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796136515816,
+      "forOwner": true,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\596cb041-7cef-46f6-be2e-9b4b7978217d\\c8885ba0-aaaa-4ee5-99d0-e1da8ba673ab",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "c0d9b046-3b41-44d4-9936-dd814bc4576a",
+     "title": "@MausBot \u00b7 work",
+     "createdAt": 1796135548069,
+     "updatedAt": 1796271013827,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796135548068,
+      "kind": "work"
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\596cb041-7cef-46f6-be2e-9b4b7978217d\\c0d9b046-3b41-44d4-9936-dd814bc4576a",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "f492456c-b6a4-417b-be05-3e84cc67f6e9",
+     "title": "New thread",
+     "createdAt": 1796135518166,
+     "updatedAt": 1796308016100,
+     "unread": false,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    }
+   ]
+  },
+  {
+   "name": "Pocket",
+   "busy": false,
+   "activity": "idle",
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "threadId": "d988591c-eecd-442b-bf90-94a98b64ab22",
+     "title": "Owner feedback on the app (currently .34): when a signal res",
+     "createdAt": 1796315766205,
+     "updatedAt": 1796316271106,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796315766205,
+      "forOwner": true,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\d32970ee-7dbc-44f7-9d5f-660fba108ebd\\d988591c-eecd-442b-bf90-94a98b64ab22",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false,
+     "handoff": {
+      "id": "ac81e082-79d8-4785-9912-3fb8eba6880d",
+      "state": "done",
+      "at": 1796316271133
+     }
+    },
+    {
+     "threadId": "6c049c1c-dca6-4daf-b690-9826f21704ae",
+     "title": "App: multi-strategy roster + conditions display",
+     "createdAt": 1796254967657,
+     "updatedAt": 1796262511993,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796254967656,
+      "forOwner": true,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\d32970ee-7dbc-44f7-9d5f-660fba108ebd\\6c049c1c-dca6-4daf-b690-9826f21704ae",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "68c0dce7-0caa-4b86-ae75-422e3b9fa323",
+     "title": "App: L20_Q70 paper candidate",
+     "createdAt": 1796164038525,
+     "updatedAt": 1796164330076,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796164038525,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\d32970ee-7dbc-44f7-9d5f-660fba108ebd\\68c0dce7-0caa-4b86-ae75-422e3b9fa323",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "471233fd-49e9-4a0f-9d14-7b427096dcb4",
+     "title": "#Signal App Next Step",
+     "createdAt": 1796142338935,
+     "updatedAt": 1796142571379,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796142338935,
+      "forOwner": true,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\d32970ee-7dbc-44f7-9d5f-660fba108ebd\\471233fd-49e9-4a0f-9d14-7b427096dcb4",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "b8ff657c-8f71-4eb0-9d72-2dc1b2525795",
+     "title": "Lucid App Risk and Record Fix",
+     "createdAt": 1796142175183,
+     "updatedAt": 1796142286433,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796142175182,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\d32970ee-7dbc-44f7-9d5f-660fba108ebd\\b8ff657c-8f71-4eb0-9d72-2dc1b2525795",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "cb4aa1a1-b0f9-458f-9623-d575533a9518",
+     "title": "#Private NQ App",
+     "createdAt": 1796136515763,
+     "updatedAt": 1796138562107,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796136515763,
+      "forOwner": true,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\d32970ee-7dbc-44f7-9d5f-660fba108ebd\\cb4aa1a1-b0f9-458f-9623-d575533a9518",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "8db3a126-b856-4cd9-be62-c4afe6cc5f5b",
+     "title": "@MausBot \u00b7 work",
+     "createdAt": 1796135548050,
+     "updatedAt": 1796314644819,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796135548050,
+      "kind": "work"
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\d32970ee-7dbc-44f7-9d5f-660fba108ebd\\8db3a126-b856-4cd9-be62-c4afe6cc5f5b",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false,
+     "handoff": {
+      "id": "ad7c7909-90c1-49ca-b8a0-f9d1ab87991d",
+      "state": "done",
+      "at": 1796314644838
+     }
+    },
+    {
+     "threadId": "51d12e86-0f71-4b5a-867a-433bf3418716",
+     "title": "New thread",
+     "createdAt": 1796135518020,
+     "updatedAt": 1796135548057,
+     "unread": false,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    }
+   ]
+  },
+  {
+   "name": "Pixel",
+   "busy": true,
+   "activity": "working",
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "threadId": "22675dbe-c80a-40ca-b53c-0c68b1f36720",
+     "title": "Office game: penthouse upgrade",
+     "createdAt": 1796313783120,
+     "updatedAt": 1796318156068,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796313783119,
+      "forOwner": true,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "working",
+     "busy": true,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\aa22038d-a00d-4038-9252-a435a20c2790\\22675dbe-c80a-40ca-b53c-0c68b1f36720",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "turnStartedAt": 1796315697997,
+     "followsBotModel": false,
+     "waitingForTeammates": false,
+     "handoff": {
+      "id": "0aeea3ae-fcc0-42f8-9f58-965ae3a36d35",
+      "state": "working",
+      "at": 1796315698011
+     }
+    },
+    {
+     "threadId": "3f57a74c-6af9-47d0-a007-1f9de36566f4",
+     "title": "#Fix Game Snapshot Display",
+     "createdAt": 1796142536712,
+     "updatedAt": 1796142706886,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796142536712,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\aa22038d-a00d-4038-9252-a435a20c2790\\3f57a74c-6af9-47d0-a007-1f9de36566f4",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "codex",
+      "model": "gpt-6-luna"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "312cb2ac-4525-437d-9601-3c2516c9be65",
+     "title": "Game V3 Status Correction",
+     "createdAt": 1796142207787,
+     "updatedAt": 1796142290235,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796142207787,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\aa22038d-a00d-4038-9252-a435a20c2790\\312cb2ac-4525-437d-9601-3c2516c9be65",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "codex",
+      "model": "gpt-6-luna"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "4def5c1d-0b8a-4377-954d-29a0871c71a1",
+     "title": "Game Roster Reconciliation",
+     "createdAt": 1796141817538,
+     "updatedAt": 1796142000552,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796141817538,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\aa22038d-a00d-4038-9252-a435a20c2790\\4def5c1d-0b8a-4377-954d-29a0871c71a1",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "codex",
+      "model": "gpt-6-luna"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "8dba92e6-5257-46b8-b9d0-4f71409a8fe0",
+     "title": "#Office Game Upgrade",
+     "createdAt": 1796136515793,
+     "updatedAt": 1796139440185,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796136515793,
+      "forOwner": true,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\aa22038d-a00d-4038-9252-a435a20c2790\\8dba92e6-5257-46b8-b9d0-4f71409a8fe0",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "codex",
+      "model": "gpt-6-luna"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "954ce23b-0e1f-4d47-8aa8-199b6f409cf6",
+     "title": "@MausBot \u00b7 work",
+     "createdAt": 1796135548019,
+     "updatedAt": 1796135734397,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796135548019,
+      "forOwner": true,
+      "kind": "work"
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\aa22038d-a00d-4038-9252-a435a20c2790\\954ce23b-0e1f-4d47-8aa8-199b6f409cf6",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "codex",
+      "model": "gpt-6-luna"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "e845d6ae-f974-41c0-977b-2dbb403b476a",
+     "title": "New thread",
+     "createdAt": 1796135517881,
+     "updatedAt": 1796135548032,
+     "unread": false,
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": false,
+     "waitingForTeammates": false
+    }
+   ]
+  },
+  {
+   "name": "Till",
+   "busy": false,
+   "activity": "idle",
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "threadId": "e47584d6-18f4-49dd-96c0-50b76c7d7d94",
+     "title": "Record: campaign complete",
+     "createdAt": 1796274773494,
+     "updatedAt": 1796275007675,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796274773494,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "opencodeGo",
+      "model": "opencode/beam-free"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "9fe67bf1-8455-4e9e-a96b-70d48c2b909c",
+     "title": "@MausBot \u00b7 work",
+     "createdAt": 1796271141579,
+     "updatedAt": 1796280894910,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796271141579,
+      "forOwner": true,
+      "kind": "work"
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "opencodeGo",
+      "model": "opencode/beam-free"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "118e00d7-2bf6-4d86-95be-97667dad39fb",
+     "title": "V3 Record Reconciliation",
+     "createdAt": 1796141817506,
+     "updatedAt": 1796142128090,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796141817506,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "opencodeGo",
+      "model": "opencode/beam-free"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "24f46ba9-960d-4c0b-88cb-9c8ec3b47cf5",
+     "title": "#Proof record v0",
+     "createdAt": 1796052997702,
+     "updatedAt": 1796138848762,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796052997702,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "opencodeGo",
+      "model": "opencode/beam-free"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "aa459c2f-a0be-4f12-9cc3-e23a7ab827fb",
+     "title": "#Proof record v0",
+     "createdAt": 1796052903308,
+     "updatedAt": 1796052911410,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796052903308,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "opencodeGo",
+      "model": "opencode/beam-free"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "ddf8f592-0092-4ad4-82f4-4a32ad1dabca",
+     "title": "New thread",
+     "createdAt": 1796052272822,
+     "updatedAt": 1796052903323,
+     "unread": false,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "opencodeGo",
+      "model": "opencode/beam-free"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    }
+   ]
+  },
+  {
+   "name": "Yard",
+   "busy": false,
+   "activity": "idle",
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "threadId": "808a572a-ba25-4fe8-a514-935273d58066",
+     "title": "#Rung floor status update",
+     "createdAt": 1796251896765,
+     "updatedAt": 1796251956418,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "c6720911-8fbe-4afb-839e-415b8b9dbb3a",
+      "at": 1796251896765,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "opencodeGo",
+      "model": "opencode/deepseek-v4.1-flash-free"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "3a6d08c2-ce22-4e8c-81e0-686fbd64b1d9",
+     "title": "Floor Snapshot Reconciliation",
+     "createdAt": 1796142175336,
+     "updatedAt": 1796142484643,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796142175336,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "opencodeGo",
+      "model": "opencode/deepseek-v4.1-flash-free"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "b7653476-6f3c-454c-b7ae-9ac6590ec92b",
+     "title": "#3D Rung floor",
+     "createdAt": 1796052993703,
+     "updatedAt": 1796139232203,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796052993703,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "opencodeGo",
+      "model": "opencode/deepseek-v4.1-flash-free"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "1f5a1f94-4348-40f6-8b60-7f6a12581e02",
+     "title": "#3D Rung floor",
+     "createdAt": 1796052896781,
+     "updatedAt": 1796052910492,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796052896780,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "opencodeGo",
+      "model": "opencode/deepseek-v4.1-flash-free"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "0af747e4-2ca5-4aa1-8819-9b64ffeda81b",
+     "title": "New thread",
+     "createdAt": 1796052272822,
+     "updatedAt": 1796052896789,
+     "unread": false,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "opencodeGo",
+      "model": "opencode/deepseek-v4.1-flash-free"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    }
+   ]
+  },
+  {
+   "name": "Halo",
+   "busy": true,
+   "activity": "working",
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "threadId": "beb82b3e-8298-49d1-9474-436df27297f3",
+     "title": "Real-time desk dashboard",
+     "createdAt": 1796313783146,
+     "updatedAt": 1796318160398,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796313783146,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "working",
+     "busy": true,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "turnStartedAt": 1796317765939,
+     "modelSelection": {
+      "instanceId": "opencodeGo",
+      "model": "opencode/flint-40b-free"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false,
+     "handoff": {
+      "id": "913ba01a-300c-4968-b711-77379db306b6",
+      "state": "working",
+      "at": 1796317765950
+     }
+    },
+    {
+     "threadId": "5dab8112-e81a-4648-b711-b8b886b311f0",
+     "title": "#Rung dashboard v22 update",
+     "createdAt": 1796251896745,
+     "updatedAt": 1796254794540,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "c6720911-8fbe-4afb-839e-415b8b9dbb3a",
+      "at": 1796251896745,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "opencodeGo",
+      "model": "opencode/flint-40b-free"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "39605705-3adc-4be9-a6be-306a8400d7de",
+     "title": "#Show Completed v3 on Dashboard",
+     "createdAt": 1796142536658,
+     "updatedAt": 1796142580284,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796142536657,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "busy": false,
+     "activity": "idle",
+     "followsBotModel": false,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "2e0816c6-f821-47b0-835a-fbd73c8765cb",
+     "title": "Dashboard V3 Reconciliation",
+     "createdAt": 1796142197613,
+     "updatedAt": 1796142201682,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796142197613,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "opencodeGo",
+      "model": "opencode/flint-40b-free"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "ea098544-03a1-49e9-9278-3189d94cc745",
+     "title": "#Rung dashboard",
+     "createdAt": 1796052990077,
+     "updatedAt": 1796054098580,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796052990077,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "opencodeGo",
+      "model": "opencode/flint-40b-free"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "67077192-23ca-4221-b8b6-3286a3536251",
+     "title": "#Rung dashboard",
+     "createdAt": 1796052918391,
+     "updatedAt": 1796140049821,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796052918390,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "opencodeGo",
+      "model": "opencode/flint-40b-free"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "a30e257f-ca64-48c3-a64d-b2339f12ab61",
+     "title": "New thread",
+     "createdAt": 1796052272822,
+     "updatedAt": 1796052918399,
+     "unread": false,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": false,
+     "waitingForTeammates": false
+    }
+   ]
+  },
+  {
+   "name": "Vega",
+   "busy": false,
+   "activity": "idle",
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "threadId": "f2f34978-2b16-42e8-bc10-7c678bec0b0a",
+     "title": "Campaign 31-60: full refinement",
+     "createdAt": 1796275410999,
+     "updatedAt": 1796316141004,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796275410999,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false,
+     "handoff": {
+      "id": "49b48e84-6c75-4ce0-9f6c-c07844ad6fcd",
+      "state": "done",
+      "at": 1796316141040
+     }
+    },
+    {
+     "threadId": "96cb6372-3402-43d1-9178-953429ccc6ff",
+     "title": "Mining: sustained variant search across all weak regimes",
+     "createdAt": 1796252536694,
+     "updatedAt": 1796267287447,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796252536694,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "5a6b9265-5bbf-4580-9f78-cd7e997e11b8",
+     "title": "Backtests: 5 new independent strategies for weak regimes",
+     "createdAt": 1796251591589,
+     "updatedAt": 1796252184512,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796251591588,
+      "forOwner": true,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "f6331530-3183-4f53-9d64-4beee0ee19c5",
+     "title": "#Rung v22 slot-union test",
+     "createdAt": 1796251558813,
+     "updatedAt": 1796255378926,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "c6720911-8fbe-4afb-839e-415b8b9dbb3a",
+      "at": 1796251558813,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "9e44a9e9-cb53-4508-8559-cf28ce9469e3",
+     "title": "Backtests: session/regime autopsy + conditional variants",
+     "createdAt": 1796249825142,
+     "updatedAt": 1796250731470,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796249825142,
+      "forOwner": true,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "325df9da-57c2-48b1-8bdc-838299db53a3",
+     "title": "Backtests: news days + premarket conditioning",
+     "createdAt": 1796246187496,
+     "updatedAt": 1796247091078,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796246187496,
+      "forOwner": true,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "28633296-cdc5-4730-ac69-89162ff30721",
+     "title": "Regime research + v18 test",
+     "createdAt": 1796224562252,
+     "updatedAt": 1796225674421,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796224562252,
+      "forOwner": true,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "17bde94b-d7da-449e-a227-259e620d4cc6",
+     "title": "@MausBot \u00b7 work",
+     "createdAt": 1796219645938,
+     "updatedAt": 1796274735050,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796219645937,
+      "kind": "work"
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "35daeaf1-4c72-422c-9997-f721ed0fc28c",
+     "title": "v15 mix-and-match NQ strategy battery",
+     "createdAt": 1796173521803,
+     "updatedAt": 1796173522619,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796173521803,
+      "forOwner": true,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "79df01f4-dcd5-47b5-bb03-29bc2c98bc1d",
+     "title": "Rung engine: snapshot loader + multi-strategy runner",
+     "createdAt": 1796143711457,
+     "updatedAt": 1796143715465,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796143711457,
+      "forOwner": true,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "b1cfc444-e7c7-4654-8ca5-b27c4051c16c",
+     "title": "Rung v4 data + frozen test",
+     "createdAt": 1796143371937,
+     "updatedAt": 1796143390073,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796143371937,
+      "forOwner": true,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "f9dd3a7c-2933-4bfa-a5e6-868b6d1bdcb3",
+     "title": "#V3 Runtime and Results",
+     "createdAt": 1796136515734,
+     "updatedAt": 1796141773641,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796136515734,
+      "forOwner": true,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "modelSelection": {
+      "instanceId": "opencodeGo",
+      "model": "opencode/big-pickle"
+     },
+     "busy": false,
+     "activity": "idle",
+     "followsBotModel": false,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "2085a1b6-aa35-4a58-834d-fc3b6f175780",
+     "title": "#NQ engine v1",
+     "createdAt": 1796052985048,
+     "updatedAt": 1796052986471,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796052985048,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "0289cc1d-fe44-41d9-bfae-e8a5b73b2d5e",
+     "title": "#NQ engine v1",
+     "createdAt": 1796052913536,
+     "updatedAt": 1796052922225,
+     "openedBy": {
+      "botId": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
+      "name": "MausBot",
+      "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+      "at": 1796052913536,
+      "oneShot": true
+     },
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "8f415c03-4cfe-483e-93a2-fde3ef9e47fd",
+     "title": "do what you were left to do",
+     "createdAt": 1796052272822,
+     "updatedAt": 1796143740990,
+     "unread": false,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "modelSelection": {
+      "instanceId": "opencodeGo",
+      "model": "opencode/beam-free"
+     },
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449\\rung",
+     "busy": false,
+     "activity": "idle",
+     "followsBotModel": false,
+     "waitingForTeammates": false
+    }
+   ]
+  },
+  {
+   "name": "MausBot",
+   "busy": false,
+   "activity": "idle",
+   "waitingForTeammates": true,
+   "tasks": [
+    {
+     "threadId": "da1a070d-9fa6-4454-af10-6f0d0f414e5d",
+     "title": "Rung signal watcher \u00b7 Dec 3, 12:13 PM",
+     "createdAt": 1796318038578,
+     "updatedAt": 1796318060261,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\da1a070d-9fa6-4454-af10-6f0d0f414e5d",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "66fd85d1-8af5-4306-8c54-6cb1c7902461",
+     "title": "Rung signal watcher \u00b7 Dec 3, 12:08 PM",
+     "createdAt": 1796317738576,
+     "updatedAt": 1796317797380,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\66fd85d1-8af5-4306-8c54-6cb1c7902461",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "0bebff6e-5d04-4b57-a362-3d2f5e1a8e60",
+     "title": "Rung signal watcher \u00b7 Dec 3, 12:03 PM",
+     "createdAt": 1796317438574,
+     "updatedAt": 1796317471590,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\0bebff6e-5d04-4b57-a362-3d2f5e1a8e60",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "8b9873d5-1c4b-4c93-8053-afdcb67ce58b",
+     "title": "Rung signal watcher \u00b7 Dec 3, 11:58 AM",
+     "createdAt": 1796317138571,
+     "updatedAt": 1796317219008,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\8b9873d5-1c4b-4c93-8053-afdcb67ce58b",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "dab14ad9-f598-433d-bc09-828b24019399",
+     "title": "Rung signal watcher \u00b7 Dec 3, 11:53 AM",
+     "createdAt": 1796316838569,
+     "updatedAt": 1796316874942,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\dab14ad9-f598-433d-bc09-828b24019399",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "9bcdacb6-110e-4a0b-8e2c-dc729c193be8",
+     "title": "Rung signal watcher \u00b7 Dec 3, 11:48 AM",
+     "createdAt": 1796316538573,
+     "updatedAt": 1796316593048,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\9bcdacb6-110e-4a0b-8e2c-dc729c193be8",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "72c6aaf3-3777-493c-b7e6-6d3db262f8e6",
+     "title": "Rung signal watcher \u00b7 Dec 3, 11:44 AM",
+     "createdAt": 1796316248575,
+     "updatedAt": 1796316335276,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\72c6aaf3-3777-493c-b7e6-6d3db262f8e6",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "e5efdc17-499e-4193-b7fd-8d8292b03a68",
+     "title": "Rung signal watcher \u00b7 Dec 3, 11:38 AM",
+     "createdAt": 1796315938579,
+     "updatedAt": 1796315988011,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\e5efdc17-499e-4193-b7fd-8d8292b03a68",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "16a35f64-a794-4fbc-a987-ca01df8db3ab",
+     "title": "Rung signal watcher \u00b7 Dec 3, 11:33 AM",
+     "createdAt": 1796315638589,
+     "updatedAt": 1796315714074,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\16a35f64-a794-4fbc-a987-ca01df8db3ab",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "61baaec7-a099-4c2b-ad10-5f2b32dccd8f",
+     "title": "Rung signal watcher \u00b7 Dec 3, 11:29 AM",
+     "createdAt": 1796315348578,
+     "updatedAt": 1796315377816,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\61baaec7-a099-4c2b-ad10-5f2b32dccd8f",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "bae431c5-4f28-4139-a9d1-682360a23756",
+     "title": "Rung signal watcher \u00b7 Dec 3, 11:23 AM",
+     "createdAt": 1796315038575,
+     "updatedAt": 1796315069374,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\bae431c5-4f28-4139-a9d1-682360a23756",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "af87d0d9-36e2-4b86-ab2c-b4ce2f7b092c",
+     "title": "Rung signal watcher \u00b7 Dec 3, 11:18 AM",
+     "createdAt": 1796314738581,
+     "updatedAt": 1796314758336,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\af87d0d9-36e2-4b86-ab2c-b4ce2f7b092c",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "715bec8e-3ed3-4820-91fc-0fb812d2612c",
+     "title": "Rung signal watcher \u00b7 Dec 3, 11:13 AM",
+     "createdAt": 1796314438578,
+     "updatedAt": 1796314486985,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\715bec8e-3ed3-4820-91fc-0fb812d2612c",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "122bbe05-4184-470c-ad79-a5af8dd9076d",
+     "title": "Rung signal watcher \u00b7 Dec 3, 11:08 AM",
+     "createdAt": 1796314138577,
+     "updatedAt": 1796314179636,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\122bbe05-4184-470c-ad79-a5af8dd9076d",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "78e26ca7-fdd4-451d-8a62-3d4e2ac7aec5",
+     "title": "Rung signal watcher \u00b7 Dec 3, 11:03 AM",
+     "createdAt": 1796313838575,
+     "updatedAt": 1796313908587,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\78e26ca7-fdd4-451d-8a62-3d4e2ac7aec5",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "cf746a5a-24a2-4b98-9a0f-c74611a730ad",
+     "title": "Rung signal watcher \u00b7 Dec 3, 10:58 AM",
+     "createdAt": 1796313538568,
+     "updatedAt": 1796313580576,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\cf746a5a-24a2-4b98-9a0f-c74611a730ad",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "786d8a5a-f20f-4d51-b61e-b1452c241a2c",
+     "title": "Rung signal watcher \u00b7 Dec 3, 10:53 AM",
+     "createdAt": 1796313238569,
+     "updatedAt": 1796313291616,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\786d8a5a-f20f-4d51-b61e-b1452c241a2c",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "c92cc091-e161-4de1-bf0b-d6ecb7e71a53",
+     "title": "Rung signal watcher \u00b7 Dec 3, 10:48 AM",
+     "createdAt": 1796312938559,
+     "updatedAt": 1796313000723,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\c92cc091-e161-4de1-bf0b-d6ecb7e71a53",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "5e2337c7-c5cb-4eae-8df8-2ce07f54b7f6",
+     "title": "Rung signal watcher \u00b7 Dec 3, 10:43 AM",
+     "createdAt": 1796312638563,
+     "updatedAt": 1796312666407,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\5e2337c7-c5cb-4eae-8df8-2ce07f54b7f6",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "c86ea214-f4c1-44b2-95ea-8f92cef9b40f",
+     "title": "Rung signal watcher \u00b7 Dec 3, 10:33 AM",
+     "createdAt": 1796312038563,
+     "updatedAt": 1796312373854,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\c86ea214-f4c1-44b2-95ea-8f92cef9b40f",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "7aa217eb-c8ca-4510-b027-f5bbd8832108",
+     "title": "Rung signal watcher \u00b7 Dec 3, 10:28 AM",
+     "createdAt": 1796311738565,
+     "updatedAt": 1796311781884,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\7aa217eb-c8ca-4510-b027-f5bbd8832108",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "308d2494-26a8-46fe-b669-97f4d31acd85",
+     "title": "Rung signal watcher \u00b7 Dec 3, 10:23 AM",
+     "createdAt": 1796311438565,
+     "updatedAt": 1796311550149,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\308d2494-26a8-46fe-b669-97f4d31acd85",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "bb23897a-5930-4ad7-869d-f6ee71583c3a",
+     "title": "Rung signal watcher \u00b7 Dec 3, 10:18 AM",
+     "createdAt": 1796311138569,
+     "updatedAt": 1796311253285,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\bb23897a-5930-4ad7-869d-f6ee71583c3a",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "88b00a44-7c6e-41b7-92f2-ea765e5b4bc8",
+     "title": "Rung signal watcher \u00b7 Dec 3, 10:13 AM",
+     "createdAt": 1796310838568,
+     "updatedAt": 1796310912063,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\88b00a44-7c6e-41b7-92f2-ea765e5b4bc8",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "c102d13e-ccdc-4f87-b86b-7719eb4bda4f",
+     "title": "Rung signal watcher \u00b7 Dec 3, 10:09 AM",
+     "createdAt": 1796310548568,
+     "updatedAt": 1796310605551,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\c102d13e-ccdc-4f87-b86b-7719eb4bda4f",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "b207fd01-b331-4764-8169-694875b1188e",
+     "title": "Rung signal watcher \u00b7 Dec 3, 10:03 AM",
+     "createdAt": 1796310238567,
+     "updatedAt": 1796310320897,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\b207fd01-b331-4764-8169-694875b1188e",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "c9be082d-3ed5-43bc-a542-d103dc3b7a35",
+     "title": "Rung signal watcher \u00b7 Dec 3, 9:58 AM",
+     "createdAt": 1796309938574,
+     "updatedAt": 1796309985017,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\c9be082d-3ed5-43bc-a542-d103dc3b7a35",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "f902684d-aaab-472e-9b82-1b836068616f",
+     "title": "Rung signal watcher \u00b7 Dec 3, 9:53 AM",
+     "createdAt": 1796309638563,
+     "updatedAt": 1796309798604,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\f902684d-aaab-472e-9b82-1b836068616f",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "69c5368e-2063-4905-ad81-3822920cadda",
+     "title": "Rung signal watcher \u00b7 Dec 3, 9:44 AM",
+     "createdAt": 1796309048613,
+     "updatedAt": 1796309498363,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\69c5368e-2063-4905-ad81-3822920cadda",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "95728544-bd51-4d36-81a7-794064927012",
+     "title": "Rung signal watcher \u00b7 Dec 3, 9:38 AM",
+     "createdAt": 1796308738567,
+     "updatedAt": 1796308862535,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\95728544-bd51-4d36-81a7-794064927012",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "be5bb1b5-df58-48e7-ab82-8d014966865e",
+     "title": "Rung signal watcher \u00b7 Dec 3, 9:33 AM",
+     "createdAt": 1796308438575,
+     "updatedAt": 1796309042302,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "activity": "idle",
+     "busy": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\be5bb1b5-df58-48e7-ab82-8d014966865e",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "c6720911-8fbe-4afb-839e-415b8b9dbb3a",
+     "title": "Rung NQ daily research \u00b7 Dec 2, 5:30 PM",
+     "createdAt": 1796250600010,
+     "updatedAt": 1796255474170,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\c6720911-8fbe-4afb-839e-415b8b9dbb3a",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "b41812f9-7ec8-47b6-b188-a40435261af9",
+     "title": "Rung signal watcher \u00b7 Dec 2, 3:58 PM",
+     "createdAt": 1796245138558,
+     "updatedAt": 1796245169152,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\b41812f9-7ec8-47b6-b188-a40435261af9",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "6aac104c-0676-487d-bed6-f93c9c8385d4",
+     "title": "Rung signal watcher \u00b7 Dec 2, 3:53 PM",
+     "createdAt": 1796244838558,
+     "updatedAt": 1796244865931,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\6aac104c-0676-487d-bed6-f93c9c8385d4",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "d156971e-03e4-492d-864c-20c933373309",
+     "title": "Rung signal watcher \u00b7 Dec 2, 3:48 PM",
+     "createdAt": 1796244538558,
+     "updatedAt": 1796244566662,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\d156971e-03e4-492d-864c-20c933373309",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "4612b1c2-d316-4374-a7b0-053be0299c14",
+     "title": "Rung signal watcher \u00b7 Dec 2, 3:43 PM",
+     "createdAt": 1796244238560,
+     "updatedAt": 1796244278171,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\4612b1c2-d316-4374-a7b0-053be0299c14",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "21bf40f7-6e8c-4011-86f2-ed6a38e2639f",
+     "title": "Rung signal watcher \u00b7 Dec 2, 3:38 PM",
+     "createdAt": 1796243938559,
+     "updatedAt": 1796243975549,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\21bf40f7-6e8c-4011-86f2-ed6a38e2639f",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "a00f8fcf-1fa9-417f-8c90-3d857a2006f3",
+     "title": "Rung signal watcher \u00b7 Dec 2, 3:33 PM",
+     "createdAt": 1796243638561,
+     "updatedAt": 1796243663986,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\a00f8fcf-1fa9-417f-8c90-3d857a2006f3",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "80c338b0-4fad-4bf8-8db8-5cf411947090",
+     "title": "Rung signal watcher \u00b7 Dec 2, 3:28 PM",
+     "createdAt": 1796243338558,
+     "updatedAt": 1796243366470,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\80c338b0-4fad-4bf8-8db8-5cf411947090",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "4ba6c719-e249-451b-9692-b1e8f1c238cf",
+     "title": "Rung signal watcher \u00b7 Dec 2, 3:23 PM",
+     "createdAt": 1796243038557,
+     "updatedAt": 1796243049789,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\4ba6c719-e249-451b-9692-b1e8f1c238cf",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "99c91745-2c43-4999-ad41-3a44215eca62",
+     "title": "Rung signal watcher \u00b7 Dec 2, 3:18 PM",
+     "createdAt": 1796242738558,
+     "updatedAt": 1796242768374,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\99c91745-2c43-4999-ad41-3a44215eca62",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "9d0cbc88-9d72-4d8b-97c2-8fd6ac990c91",
+     "title": "Rung signal watcher \u00b7 Dec 2, 3:14 PM",
+     "createdAt": 1796242448558,
+     "updatedAt": 1796242464668,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\9d0cbc88-9d72-4d8b-97c2-8fd6ac990c91",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "4aef44d4-9cd5-46fe-b6f3-347794960bae",
+     "title": "Rung signal watcher \u00b7 Dec 2, 3:08 PM",
+     "createdAt": 1796242138557,
+     "updatedAt": 1796242161008,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\4aef44d4-9cd5-46fe-b6f3-347794960bae",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "404e2330-9ac7-4a4e-aa6c-03e552f8419f",
+     "title": "Rung signal watcher \u00b7 Dec 2, 3:03 PM",
+     "createdAt": 1796241838557,
+     "updatedAt": 1796241879959,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\404e2330-9ac7-4a4e-aa6c-03e552f8419f",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "3f66d0e8-5a87-4715-9575-6d27a42432e7",
+     "title": "Rung signal watcher \u00b7 Dec 2, 2:59 PM",
+     "createdAt": 1796241548558,
+     "updatedAt": 1796241574629,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\3f66d0e8-5a87-4715-9575-6d27a42432e7",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "6f54fc5f-8541-41c6-8289-5990f3e7a269",
+     "title": "Rung signal watcher \u00b7 Dec 2, 2:53 PM",
+     "createdAt": 1796241238557,
+     "updatedAt": 1796241280135,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\6f54fc5f-8541-41c6-8289-5990f3e7a269",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "4dd1ad89-a7e0-4589-b738-d15faf9f8033",
+     "title": "Rung signal watcher \u00b7 Dec 2, 2:48 PM",
+     "createdAt": 1796240938560,
+     "updatedAt": 1796240991393,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\4dd1ad89-a7e0-4589-b738-d15faf9f8033",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "bbb0eddd-0ed0-4c86-a75e-3c2c19a8f06d",
+     "title": "Rung signal watcher \u00b7 Dec 2, 2:43 PM",
+     "createdAt": 1796240638562,
+     "updatedAt": 1796240657410,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\bbb0eddd-0ed0-4c86-a75e-3c2c19a8f06d",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "e88a0ec6-66c6-4798-8f59-fa8ba6ff4807",
+     "title": "Rung signal watcher \u00b7 Dec 2, 2:38 PM",
+     "createdAt": 1796240338558,
+     "updatedAt": 1796240447504,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\e88a0ec6-66c6-4798-8f59-fa8ba6ff4807",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "38c418dd-667d-4a7a-bcb2-959a11a7bb72",
+     "title": "Rung signal watcher \u00b7 Dec 2, 2:33 PM",
+     "createdAt": 1796240038558,
+     "updatedAt": 1796240054112,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\38c418dd-667d-4a7a-bcb2-959a11a7bb72",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "51f0586f-1f96-4326-a4e3-f23c73e47f55",
+     "title": "Rung signal watcher \u00b7 Dec 2, 2:28 PM",
+     "createdAt": 1796239738556,
+     "updatedAt": 1796239768720,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\51f0586f-1f96-4326-a4e3-f23c73e47f55",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "f2ef0345-3d1d-4ca3-9454-0f59b2743ee3",
+     "title": "Rung signal watcher \u00b7 Dec 2, 2:24 PM",
+     "createdAt": 1796239448558,
+     "updatedAt": 1796239467224,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\f2ef0345-3d1d-4ca3-9454-0f59b2743ee3",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "0eb1e747-fc0a-4102-a765-1751d82c5dc2",
+     "title": "Rung signal watcher \u00b7 Dec 2, 2:18 PM",
+     "createdAt": 1796239138556,
+     "updatedAt": 1796239152845,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\0eb1e747-fc0a-4102-a765-1751d82c5dc2",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "cc2e3097-d98c-49f2-9bd1-39b318fd7964",
+     "title": "Rung signal watcher \u00b7 Dec 2, 2:13 PM",
+     "createdAt": 1796238838557,
+     "updatedAt": 1796238867865,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\cc2e3097-d98c-49f2-9bd1-39b318fd7964",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "af0e27e0-a813-4b2e-b0d4-7e1b1359e282",
+     "title": "Rung signal watcher \u00b7 Dec 2, 2:09 PM",
+     "createdAt": 1796238548558,
+     "updatedAt": 1796238570423,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\af0e27e0-a813-4b2e-b0d4-7e1b1359e282",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "be4de19d-2f15-4a28-8ec8-16773c3443eb",
+     "title": "Rung signal watcher \u00b7 Dec 2, 2:03 PM",
+     "createdAt": 1796238238556,
+     "updatedAt": 1796238294691,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\be4de19d-2f15-4a28-8ec8-16773c3443eb",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "c55258cd-28e9-4027-a38f-96295195daf6",
+     "title": "Rung signal watcher \u00b7 Dec 2, 1:58 PM",
+     "createdAt": 1796237938557,
+     "updatedAt": 1796237967105,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\c55258cd-28e9-4027-a38f-96295195daf6",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "5c698b86-1df7-4e26-b9b5-a3a2ebc8a5a0",
+     "title": "Rung signal watcher \u00b7 Dec 2, 1:53 PM",
+     "createdAt": 1796237638556,
+     "updatedAt": 1796237672282,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\5c698b86-1df7-4e26-b9b5-a3a2ebc8a5a0",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "19eff9f0-44c3-4ffe-98da-7fbbc42444f0",
+     "title": "Rung signal watcher \u00b7 Dec 2, 1:48 PM",
+     "createdAt": 1796237338559,
+     "updatedAt": 1796237373427,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\19eff9f0-44c3-4ffe-98da-7fbbc42444f0",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "9a57af58-ab91-43b7-b8a3-0d29da2b86df",
+     "title": "Rung signal watcher \u00b7 Dec 2, 1:43 PM",
+     "createdAt": 1796237038557,
+     "updatedAt": 1796237103659,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\9a57af58-ab91-43b7-b8a3-0d29da2b86df",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "14977602-9852-45ab-9f62-edc304de6a88",
+     "title": "Rung signal watcher \u00b7 Dec 2, 1:38 PM",
+     "createdAt": 1796236738556,
+     "updatedAt": 1796236755320,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\14977602-9852-45ab-9f62-edc304de6a88",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "5a4b9195-4b54-4b63-9038-e18b7fae4351",
+     "title": "Rung signal watcher \u00b7 Dec 2, 1:33 PM",
+     "createdAt": 1796236438558,
+     "updatedAt": 1796236459587,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\5a4b9195-4b54-4b63-9038-e18b7fae4351",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "9e671e78-b0c4-4288-9810-c39483ba2379",
+     "title": "Rung signal watcher \u00b7 Dec 2, 1:28 PM",
+     "createdAt": 1796236138560,
+     "updatedAt": 1796236193352,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\9e671e78-b0c4-4288-9810-c39483ba2379",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "d5e04560-a222-47b9-9978-d9c07644b4a7",
+     "title": "Rung signal watcher \u00b7 Dec 2, 1:23 PM",
+     "createdAt": 1796235838559,
+     "updatedAt": 1796235872914,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\d5e04560-a222-47b9-9978-d9c07644b4a7",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "a2fcfc23-48fe-4022-ac7b-f00f95757588",
+     "title": "Rung signal watcher \u00b7 Dec 2, 1:18 PM",
+     "createdAt": 1796235538557,
+     "updatedAt": 1796235570801,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\a2fcfc23-48fe-4022-ac7b-f00f95757588",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "dbe6074f-36bf-4136-95bc-0a049a17165e",
+     "title": "Rung signal watcher \u00b7 Dec 2, 1:14 PM",
+     "createdAt": 1796235248555,
+     "updatedAt": 1796235261058,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\dbe6074f-36bf-4136-95bc-0a049a17165e",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "9dd0e1a6-fe1b-4518-a255-921d5f2806e0",
+     "title": "Rung signal watcher \u00b7 Dec 2, 1:08 PM",
+     "createdAt": 1796234938557,
+     "updatedAt": 1796235219905,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\9dd0e1a6-fe1b-4518-a255-921d5f2806e0",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "2e5427a6-6ed3-4d67-a566-50c7c8b1a588",
+     "title": "Rung signal watcher \u00b7 Dec 2, 1:03 PM",
+     "createdAt": 1796234638557,
+     "updatedAt": 1796234689558,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\2e5427a6-6ed3-4d67-a566-50c7c8b1a588",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "137f6a93-8d7f-4467-b785-1cc3a7ee8601",
+     "title": "Rung signal watcher \u00b7 Dec 2, 12:53 PM",
+     "createdAt": 1796234038556,
+     "updatedAt": 1796234502433,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\137f6a93-8d7f-4467-b785-1cc3a7ee8601",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "5e218bba-71b2-4946-b448-a01366c9191b",
+     "title": "Rung signal watcher \u00b7 Dec 2, 12:48 PM",
+     "createdAt": 1796233738556,
+     "updatedAt": 1796233806422,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\5e218bba-71b2-4946-b448-a01366c9191b",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "3b2e036f-25c5-4a47-9e57-9cdea6028d89",
+     "title": "Rung signal watcher \u00b7 Dec 2, 12:43 PM",
+     "createdAt": 1796233438556,
+     "updatedAt": 1796233563581,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\3b2e036f-25c5-4a47-9e57-9cdea6028d89",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "08c6e514-d93e-4447-b372-4ba2e75e2043",
+     "title": "Rung signal watcher \u00b7 Dec 2, 12:39 PM",
+     "createdAt": 1796233148558,
+     "updatedAt": 1796233206746,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\08c6e514-d93e-4447-b372-4ba2e75e2043",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "bac63e59-9397-4c9a-9e64-b04539021c1e",
+     "title": "Rung signal watcher \u00b7 Dec 2, 12:34 PM",
+     "createdAt": 1796232848556,
+     "updatedAt": 1796233054128,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\bac63e59-9397-4c9a-9e64-b04539021c1e",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "fe53c52d-22dc-412b-ad49-cfefa016e0b5",
+     "title": "Rung signal watcher \u00b7 Dec 2, 12:28 PM",
+     "createdAt": 1796232538554,
+     "updatedAt": 1796232557166,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe53c52d-22dc-412b-ad49-cfefa016e0b5",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "5a0dedf4-3ffb-41bc-818f-1a99f7208afb",
+     "title": "Rung signal watcher \u00b7 Dec 2, 12:23 PM",
+     "createdAt": 1796232238554,
+     "updatedAt": 1796232304814,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\5a0dedf4-3ffb-41bc-818f-1a99f7208afb",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "bb8e506d-a6f7-460e-9fcb-3e7b8ad045e8",
+     "title": "Rung signal watcher \u00b7 Dec 2, 12:19 PM",
+     "createdAt": 1796231948555,
+     "updatedAt": 1796232086491,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\bb8e506d-a6f7-460e-9fcb-3e7b8ad045e8",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "40182866-43ee-407f-aee8-dc1e3b78a554",
+     "title": "Rung signal watcher \u00b7 Dec 2, 12:13 PM",
+     "createdAt": 1796231638554,
+     "updatedAt": 1796231671132,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\40182866-43ee-407f-aee8-dc1e3b78a554",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "2841cc5c-cedb-4a9f-b4c2-e338149a42a5",
+     "title": "Rung signal watcher \u00b7 Dec 2, 12:09 PM",
+     "createdAt": 1796231348553,
+     "updatedAt": 1796231487749,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\2841cc5c-cedb-4a9f-b4c2-e338149a42a5",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "b68089cd-8312-4ebd-9570-d4a88a23352c",
+     "title": "Rung signal watcher \u00b7 Dec 2, 12:03 PM",
+     "createdAt": 1796231038555,
+     "updatedAt": 1796231106290,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\b68089cd-8312-4ebd-9570-d4a88a23352c",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "e046c20c-da53-4f75-aab4-f48da3e64bfb",
+     "title": "Rung signal watcher \u00b7 Dec 2, 11:58 AM",
+     "createdAt": 1796230738555,
+     "updatedAt": 1796230756770,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\e046c20c-da53-4f75-aab4-f48da3e64bfb",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "6c2276c3-ba9c-4072-bbd9-e0d83b14e1bd",
+     "title": "Rung signal watcher \u00b7 Dec 2, 11:53 AM",
+     "createdAt": 1796230438557,
+     "updatedAt": 1796230465121,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\6c2276c3-ba9c-4072-bbd9-e0d83b14e1bd",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "26958a21-7377-45fa-bbd9-d04dcad6f7b2",
+     "title": "Rung signal watcher \u00b7 Dec 2, 11:48 AM",
+     "createdAt": 1796230138555,
+     "updatedAt": 1796230352261,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\26958a21-7377-45fa-bbd9-d04dcad6f7b2",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "ac5eda42-6c3b-45ff-bf8b-6e468ba5942e",
+     "title": "Rung signal watcher \u00b7 Dec 2, 11:43 AM",
+     "createdAt": 1796229838554,
+     "updatedAt": 1796230007607,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\ac5eda42-6c3b-45ff-bf8b-6e468ba5942e",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "fc6b1c8f-2d68-4af0-b2c2-16adaef3e055",
+     "title": "Rung signal watcher \u00b7 Dec 2, 11:38 AM",
+     "createdAt": 1796229538554,
+     "updatedAt": 1796229583249,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fc6b1c8f-2d68-4af0-b2c2-16adaef3e055",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "14519307-3f02-4285-809e-f42cb5eba636",
+     "title": "Rung signal watcher \u00b7 Dec 2, 11:33 AM",
+     "createdAt": 1796229238554,
+     "updatedAt": 1796229486135,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\14519307-3f02-4285-809e-f42cb5eba636",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "c95a6888-235b-4e84-8f8a-41f6a9e79e85",
+     "title": "Rung signal watcher \u00b7 Dec 2, 11:28 AM",
+     "createdAt": 1796228938554,
+     "updatedAt": 1796229132307,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\c95a6888-235b-4e84-8f8a-41f6a9e79e85",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "4bac6531-f65a-4118-abd9-1e6a82373dfb",
+     "title": "Rung signal watcher \u00b7 Dec 2, 11:23 AM",
+     "createdAt": 1796228638555,
+     "updatedAt": 1796228721185,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\4bac6531-f65a-4118-abd9-1e6a82373dfb",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "0ed932a9-ed90-4f88-a589-e632b38d8aab",
+     "title": "Rung signal watcher \u00b7 Dec 2, 11:18 AM",
+     "createdAt": 1796228338556,
+     "updatedAt": 1796228551770,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\0ed932a9-ed90-4f88-a589-e632b38d8aab",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "2623308b-6c45-4bd2-9d3c-3a48335f4f35",
+     "title": "Rung signal watcher \u00b7 Dec 2, 11:13 AM",
+     "createdAt": 1796228038556,
+     "updatedAt": 1796228065990,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\2623308b-6c45-4bd2-9d3c-3a48335f4f35",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "cf3e8bc2-0858-40ba-b184-e7fdbc3c5806",
+     "title": "Rung signal watcher \u00b7 Dec 2, 11:08 AM",
+     "createdAt": 1796227738555,
+     "updatedAt": 1796227765383,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\cf3e8bc2-0858-40ba-b184-e7fdbc3c5806",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "012868dc-0cef-473d-8270-02ea4adc212c",
+     "title": "Rung signal watcher \u00b7 Dec 2, 11:03 AM",
+     "createdAt": 1796227438556,
+     "updatedAt": 1796227529921,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\012868dc-0cef-473d-8270-02ea4adc212c",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "4c980000-0c96-4474-a07a-2e96555f3e4e",
+     "title": "Rung signal watcher \u00b7 Dec 2, 10:58 AM",
+     "createdAt": 1796227138553,
+     "updatedAt": 1796227214182,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\4c980000-0c96-4474-a07a-2e96555f3e4e",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "e52914a1-f234-4332-9f39-ae62f310ba2f",
+     "title": "Retry Tradovate live data \u00b7 Dec 2, 10:57 AM",
+     "createdAt": 1796227020006,
+     "updatedAt": 1796227078752,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\e52914a1-f234-4332-9f39-ae62f310ba2f",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "82b7bdef-b338-42e3-8be9-ce3f298fb38f",
+     "title": "Rung signal watcher \u00b7 Dec 2, 10:53 AM",
+     "createdAt": 1796226838556,
+     "updatedAt": 1796227085487,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\82b7bdef-b338-42e3-8be9-ce3f298fb38f",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "97cd8774-af65-4cca-a03b-e2c8b04f56a3",
+     "title": "Rung signal watcher \u00b7 Dec 2, 10:48 AM",
+     "createdAt": 1796226538554,
+     "updatedAt": 1796226584067,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\97cd8774-af65-4cca-a03b-e2c8b04f56a3",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "afd105db-7f3d-4c92-ae17-c0f4c9b7fac3",
+     "title": "Rung signal watcher \u00b7 Dec 2, 10:43 AM",
+     "createdAt": 1796226238556,
+     "updatedAt": 1796226263273,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\afd105db-7f3d-4c92-ae17-c0f4c9b7fac3",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "c8fe558e-1b9d-4018-b415-abe1483b1a53",
+     "title": "Rung signal watcher \u00b7 Dec 2, 10:38 AM",
+     "createdAt": 1796225938556,
+     "updatedAt": 1796226014050,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\c8fe558e-1b9d-4018-b415-abe1483b1a53",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "c19b81cc-f420-41bd-9c15-5abc080bea20",
+     "title": "Rung signal watcher \u00b7 Dec 2, 10:33 AM",
+     "createdAt": 1796225638559,
+     "updatedAt": 1796225729960,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\c19b81cc-f420-41bd-9c15-5abc080bea20",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "8df88317-5374-49bb-b6eb-7b08fd06078b",
+     "title": "Rung signal watcher \u00b7 Dec 2, 10:28 AM",
+     "createdAt": 1796225338556,
+     "updatedAt": 1796225402365,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\8df88317-5374-49bb-b6eb-7b08fd06078b",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "65796508-27e6-4789-b2aa-6589f02c206d",
+     "title": "Rung signal watcher \u00b7 Dec 2, 10:23 AM",
+     "createdAt": 1796225038553,
+     "updatedAt": 1796225132737,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\65796508-27e6-4789-b2aa-6589f02c206d",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "b1a4bb49-4b81-472f-874a-dbb5ba2900ba",
+     "title": "Rung signal watcher \u00b7 Dec 2, 10:18 AM",
+     "createdAt": 1796224738554,
+     "updatedAt": 1796224860185,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\b1a4bb49-4b81-472f-874a-dbb5ba2900ba",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "e46be59c-83b8-4323-8d6a-04780f3cb6e8",
+     "title": "Rung signal watcher \u00b7 Dec 2, 10:13 AM",
+     "createdAt": 1796224438554,
+     "updatedAt": 1796224728024,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\e46be59c-83b8-4323-8d6a-04780f3cb6e8",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "7bcefe16-5891-4eb1-8d3c-e3860939f156",
+     "title": "Rung signal watcher \u00b7 Dec 2, 10:08 AM",
+     "createdAt": 1796224138553,
+     "updatedAt": 1796224224078,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\7bcefe16-5891-4eb1-8d3c-e3860939f156",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "9ad92944-b5ec-46ce-8922-cda3ad00d331",
+     "title": "Rung signal watcher \u00b7 Dec 2, 10:03 AM",
+     "createdAt": 1796223838554,
+     "updatedAt": 1796224124099,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\9ad92944-b5ec-46ce-8922-cda3ad00d331",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "bc5958df-c8dc-4d81-9c2a-f48eaf437275",
+     "title": "Rung signal watcher \u00b7 Dec 2, 9:58 AM",
+     "createdAt": 1796223538556,
+     "updatedAt": 1796223634716,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\bc5958df-c8dc-4d81-9c2a-f48eaf437275",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "6eb3ab41-4fa7-48f2-9bff-e5614f54cefd",
+     "title": "Rung signal watcher \u00b7 Dec 2, 9:53 AM",
+     "createdAt": 1796223238553,
+     "updatedAt": 1796223273704,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\6eb3ab41-4fa7-48f2-9bff-e5614f54cefd",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "b2ad73f1-1c65-409e-87b7-54a4e466e791",
+     "title": "Rung signal watcher \u00b7 Dec 2, 9:48 AM",
+     "createdAt": 1796222938554,
+     "updatedAt": 1796222994639,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\b2ad73f1-1c65-409e-87b7-54a4e466e791",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "63345289-ef4c-4e46-be8e-2ca42cdab64d",
+     "title": "Rung signal watcher \u00b7 Dec 2, 9:43 AM",
+     "createdAt": 1796222638554,
+     "updatedAt": 1796222729210,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\63345289-ef4c-4e46-be8e-2ca42cdab64d",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "9675b7f3-807d-4450-ab34-b763825e2ff1",
+     "title": "Rung signal watcher \u00b7 Dec 2, 9:38 AM",
+     "createdAt": 1796222338552,
+     "updatedAt": 1796222375735,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\9675b7f3-807d-4450-ab34-b763825e2ff1",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "ea47f7ae-49c1-4e60-b53d-8c202f123dd5",
+     "title": "Rung signal watcher \u00b7 Dec 2, 9:33 AM",
+     "createdAt": 1796222038554,
+     "updatedAt": 1796222196049,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\ea47f7ae-49c1-4e60-b53d-8c202f123dd5",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "b78d3106-b178-4671-9835-0e12b3e30cf5",
+     "title": "Rung NQ daily research \u00b7 Dec 1, 5:30 PM",
+     "createdAt": 1796164200010,
+     "updatedAt": 1796164225434,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "3e8509a6-975b-46d2-8c36-387fa2e33375",
+     "title": "Resume prior work",
+     "createdAt": 1796134944877,
+     "updatedAt": 1796135024693,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "f5882ba7-4763-4f5b-b28e-10c42bb23369",
+     "title": "User Memory Check",
+     "createdAt": 1796102531889,
+     "updatedAt": 1796134913305,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "c1750fb9-0408-43dd-8054-1c2d1da73f6e",
+     "title": "Rung NQ daily research \u00b7 Nov 30, 5:30 PM",
+     "createdAt": 1796077800009,
+     "updatedAt": 1796077808272,
+     "approvalMode": "full",
+     "autoApprove": false,
+     "alwaysAllow": [],
+     "unread": false,
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\c1750fb9-0408-43dd-8054-1c2d1da73f6e",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": false
+    },
+    {
+     "threadId": "fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+     "title": "Okay I want a bunch of bots created but beware \u2026",
+     "createdAt": 1796047383976,
+     "updatedAt": 1796317797384,
+     "unread": false,
+     "approvalMode": "full",
+     "alwaysAllow": [],
+     "cwd": "C:\\Users\\jasia\\.openmausbot\\task-workspaces\\4f9b8dda-f0af-4ddd-8d99-0660eb3ae747\\fe1b8efc-3d34-4fc0-b43a-df5de0103449",
+     "busy": false,
+     "activity": "idle",
+     "modelSelection": {
+      "instanceId": "devin",
+      "model": "agent-default"
+     },
+     "followsBotModel": true,
+     "waitingForTeammates": true
+    }
+   ]
+  }
+ ],
+ "signals": {
+  "asOf": "2026-12-03",
+  "dataThrough": "2026-12-03 12:00 ET",
+  "signals": [
+   {
+    "date": "2026-12-03",
+    "side": "long",
+    "entry": 27583.75,
+    "stop": 27543.75,
+    "target": 27643.75,
+    "session": "RTH",
+    "candidate": "V17_SCRATCH8_NOFRI",
+    "member": "INSIDE_DAY_BREAK",
+    "entryBarTime": "10:55",
+    "riskPts": 40.0,
+    "sizing": "1 contract(s) at 1% risk on $100k: risk $800 ($40.0 pts), target ~$1200 (60.0 pts). Scale contracts to your account size.",
+    "exitRule": "8-bar scratch (v17)",
+    "primary": true
+   },
+   {
+    "date": "2026-12-03",
+    "side": "long",
+    "entry": 27583.75,
+    "stop": 27543.75,
+    "target": 27643.75,
+    "session": "RTH",
+    "candidate": "E_LQ70_IDB",
+    "member": "INSIDE_DAY_BREAK",
+    "entryBarTime": "10:55",
+    "riskPts": 40.0,
+    "sizing": "1 contract(s) at 1% risk on $100k: risk $800 ($40.0 pts), target ~$1200 (60.0 pts). Scale contracts to your account size.",
+    "exitRule": null,
+    "primary": false
+   }
+  ],
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-03 12:00 ET. B5 signals are intraday events \u2014 this file reflects the latest bars only; rerun after each refresh. 2 setup(s) for 2026-12-03."
+ },
+ "campaign": {
+  "campaign": "rung reversal engine mining",
+  "updated": "2026-12-03T10:40:00-04:00",
+  "batches_done": 100,
+  "next_batch": null,
+  "target_batches": 60,
+  "status": "COMPLETE: batches 76-100 done; CAMPAIGN_FINAL_20261203.md written; candidates await owner",
+  "stop_rule": "stop when a stretch of batches produces no adoptions or a true blocker",
+  "own_book": {
+   "id": "v16",
+   "desc": "v15 minus RTH trades with VWAP-stretch > +40pts at entry (batch 50); v15 = v12 minus 9 weekday-member cells (batches 38-39); v12 = v11 minus 14:30-15:00 ET entries; v11 = v10 minus LON_late; v10 = v8 minus LONDRV_L3_D8_WIDECALM2; v8 = 8-member book with hi50 gate",
+   "members": [
+    "V17_SCRATCH8_NOFRI",
+    "V22_SLOT_UNION",
+    "LONDRV_L2_D8",
+    "ARB_A0_LON_BRK_POSTNEWS",
+    "NR8_VOLDN_DAY_P40",
+    "SWP12_WC2_BAL",
+    "SWP9_RNGCON_P40_R175",
+    "NEWSSP5_AM_K7_R25"
+   ],
+   "oos_pts": {
+    "n": 190,
+    "perWk": 2.1,
+    "exp": 27.29,
+    "pf": 2.98,
+    "wr": 63.2,
+    "maxDD": 186,
+    "h1": 30.86,
+    "h2": 27.82
+   },
+   "year_sim": {
+    "n": 241,
+    "perWk": 2.1,
+    "mnq": 166877,
+    "nq": 123491,
+    "pf": 3.05,
+    "maxDD": 4458,
+    "report": "results/YEAR_SIM_V16_20261203.md"
+   }
+  },
+  "eval_book": "v8mon family frozen on v8 members",
+  "payout_book": "v8pay_dc550c5@300 FROZEN",
+  "holdout": "SEALED",
+  "engine": {
+   "exit_path_artifact": "results/v15_path_trades.csv lineage (entryIdx/exitIdx/entryT/exitT emitted by all generators)",
+   "exit_batteries": "batch31 (time-based, 7 variants) + batch35 (price-path, 6) + batch36 (1m time, 6) \u00e2\u20ac\u201d ALL fail adoption bar; exit vein closed at both granularities",
+   "sizing_batch34": "fixedC/invMemVol/halfWide/halfNarrow all rejected; equal-risk retained",
+   "calendar": "b32 TOD map -> v12 (14:30-15:00 drop, b33); b37 blanket Monday -> v13; b38 surgical weekday -> v14; b39 weak cells -> v15; b40 member x hour cells null \u00e2\u20ac\u201d vein closed"
+  },
+  "open_veins": [],
+  "closed_veins": [
+   "ORB sleeve (3x DD fail)",
+   "FVG family",
+   "all exit-shape variants book-wide (19 tested)",
+   "sizing schemes",
+   "calendar DOW/month/hour cells",
+   "v12drop frequency (3.4/wk < 4.0 bar)",
+   "turn-of-month-only book (not adopted: ~0.8/wk, weak h2)",
+   "afternoon momentum 13-15h (b51)",
+   "lunch-chop fade (b52)",
+   "member stretch exemptions (b54)",
+   "weekday-cell re-adds (b55)",
+   "book-sequence cooldown/daycap (b56)",
+   "proxy-GEX (no historical options data, b57)",
+   "Tradovate probe (no creds, b57)",
+   "hiN gate loosening freq expansion (study62)",
+   "20%-consistency payout configs (study64: 0% everywhere)",
+   "SMT ES/NQ divergence (b66-68: PF<=1.22, h2 negative all params)",
+   "union book with v19-v23 families (b69: edge dilution)",
+   "member ablation (b67)",
+   "cell pruning weekday/hour/side/news (b70-73: zero dead cells)",
+   "union books (b69)",
+   "cool1 growth (b65)"
+  ],
+  "notes": "v16 final: 241 trades (2.1/wk), OOS pts +27.29/2.98/DD186 h1+30.86 h2+27.82; year-sim MNQ \\,877 NQ \\,491 PF3.05 DD\\,458. vs v15: higher exp/PF/lower DD but fewer trades (freq recovery failed). cool1 cooldown looked strong (+33.69/3.88/DD131) but n=152<200 floor - rejected per frozen bar, logged for future study. | STUDY63 eval-speed: v8mon =61% pass/39% blow/med 0.6wk/E-cost \\ vs \\=83%/17%/2.6wk/\\. STUDY64: pass20=0% all configs; pass35 max 33%; anchor v8pay_dc550c5@300 stays (73% pass40). | STOP: 25/25 generator families already mined b01-12; remaining veins need new data or credentials (b57). | STUDY75: v16 own book eval MC 98.0% pass @\\ / 90.2% @\\ / 82.0% @\\ \u2014 beats v8mon eval book; flagged for owner decision."
+ }
+}
