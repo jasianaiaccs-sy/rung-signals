@@ -11,7 +11,10 @@ Static, token-gated research PWA.
 - `icon.png`, `icon-512.png` — install icons.
 - `data/signals.json` — current L20_Q70 signal data (empty until the daily run writes one).
 - `data/signals_next.json` — optional next-signal feed; read first when present.
-- `data/record.json` — strategy record, candidates (L20_Q70 primary, E_ALL3 secondary), and sizing notes.
+- `data/record.json` — strategy record, candidates (V17_SCRATCH8_NOFRI primary), and sizing notes.
+- `data/version.json` — deploy marker; bump `"v"` on every app update so open apps reload themselves.
+
+The app re-fetches `data/*.json` with `cache: 'no-store'` every minute, so new signals appear without a reload. App-shell updates are picked up two ways: the service worker update check (bump the `nq-desk-vNN` cache name in `sw.js`) and the `version.json` poll (every 30s); either one reloads the open app automatically.
 
 ## Token handling
 
