@@ -26,7 +26,23 @@ if(cons&&cons.minDay!=null&&p.phase==='funded'&&tgt>0){const need=Math.ceil(cons
 if(cons&&cons.minDays!=null)extra+=' Firm minimum: at least <b>'+cons.minDays+' trading day'+(cons.minDays>1?'s':'')+'</b>.';
 const lbl=p.label&&p.label!=='own capital'?' ('+esc(p.label)+')':'';return '<p class="sub" style="margin-top:10px"><strong>Suggested size'+lbl+':</strong> risk about <b>$'+Math.round(risk).toLocaleString()+'</b> per trade — this stop is ~'+(Math.round(pts*10)/10)+' pts, so about <b>'+micros+' micros</b> or <b>'+minis+' minis</b>.'+extra+' Sim rules only — guidance, not advice.</p>'}
 function jSize(e){if(!LAST)return'';const p=planResolve(LAST);const risk=p&&p.risk,pts=e.riskPts;if(!(risk>0&&pts>0))return'';const micro=Math.floor(risk/(pts*2));return micro>0?'~'+micro+' micro':''}
-function signalView(d){const s=pickToday(d&&d.next&&d.next.signals)||pickToday(d&&d.signals&&d.signals.signals);if(s){const dir=String(s.side||'').toUpperCase();const cls=dir.indexOf('BUY')>=0?'buy':dir.indexOf('SELL')>=0?'sell':'';const main=[['Direction',s.side],['Buy/sell at',s.entry],['Profit goal',s.target],['Contracts to trade',s.sizing],['When it trades',s.session]];const extra=[['Get out if it drops to',s.stop],['Strategy',s.strategy]];return '<div class="sigcard '+cls+'"><div class="sigdir">'+esc(s.side||'Signal')+'</div><div class="grid">'+main.filter(([,v])=>v!=null&&v!=='').map(([k,v])=>'<div class="metric"><label>'+esc(k)+'</label><strong>'+esc(v)+'</strong></div>').join('')+'</div>'+sizeHint(s,d)+(extra.some(([,v])=>v!=null&&v!=='')?'<details style="margin-top:10px"><summary>More details</summary><div class="detailbody"><div class="grid">'+extra.filter(([,v])=>v!=null&&v!=='').map(([k,v])=>'<div class="metric"><label>'+esc(k)+'</label><strong>'+esc(v)+'</strong></div>').join('')+'</div></div></details>':'')+'<p class="sub" style="margin-top:10px">'+esc(s.note||'A practice signal from the frozen rules on delayed data — research only, not a recommendation.')+'</p></div>'}return'<div class="nosignal">No signal today</div><p class="sub">The rules checked and nothing qualified — it would rather say nothing than guess.</p>'}
+function sigKey(s){return[(s.candidate||''),(s.member||''),(s.date||''),(s.entryBarTime||s.time||''),(s.side||'')].join('|')}
+function takenMap(){try{return JSON.parse(localStorage.getItem('nq_taken')||'{}')}catch(e){return{}}}
+function candLabel(d,s){const r=d&&d.roster&&d.roster.candidates;const c=s&&s.candidate&&r?r[s.candidate]:null;return c?(c.label||c.name||s.candidate):(s&&s.candidate)||''}
+function signalView(d){const s=pickToday(d&&d.next&&d.next.signals)||pickToday(d&&d.signals&&d.signals.signals);
+if(s){const dir=String(s.side||'').toLowerCase();const isBuy=dir.indexOf('buy')>=0||dir.indexOf('long')>=0,isSell=dir.indexOf('sell')>=0||dir.indexOf('short')>=0;const cls=isBuy?'buy':isSell?'sell':'';
+const lv=(k,v,sub)=>v!=null&&v!==''?'<div class="lvl"><label>'+esc(k)+'</label><b>'+esc(v)+'</b>'+(sub?'<span class="lsub">'+esc(sub)+'</span>':'')+'</div>':'';
+const key=sigKey(s),taken=!!takenMap()[key];
+const meta=[['Session',s.session],['Entry time',s.entryBarTime?(s.entryBarTime+' ET'):null],['Strategy',candLabel(d,s)],['Stop distance',s.riskPts!=null?s.riskPts+' pts':null],['Candidate id',s.candidate]].filter(([,v])=>v!=null&&v!=='');
+const extra=[['Contracts to trade',s.sizing],['Exit rule',s.exitRule],['Raw id',s.id]].filter(([,v])=>v!=null&&v!=='');
+return '<div class="sigcard '+cls+'"><div class="sigdir">'+esc(isBuy?'BUY / LONG':isSell?'SELL / SHORT':(s.side||'Signal'))+'</div>'
++'<div class="siglevels">'+lv('Buy/sell at',s.entry)+lv('Get out if it drops to',s.stop,'stop price')+lv('Profit goal',s.target)+'</div>'
++(meta.length?'<div class="sigmeta">'+meta.map(([k,v])=>'<span class="rchip">'+esc(k)+' · '+esc(v)+'</span>').join('')+'</div>':'')
++sizeHint(s,d)
++'<button type="button" class="takebtn'+(taken?' taken':'')+'" data-sig="'+esc(key)+'">'+(taken?'✓ Marked as taken':'I took this signal')+'</button><p class="sub" style="margin-top:6px">Tap to check off a signal you actually took — saved on this device only, not advice.</p>'
++(extra.length?'<details style="margin-top:10px"><summary>More details</summary><div class="detailbody"><div class="grid">'+extra.map(([k,v])=>'<div class="metric"><label>'+esc(k)+'</label><strong>'+esc(v)+'</strong></div>').join('')+'</div></div></details>':'')
++'<p class="sub" style="margin-top:10px">'+esc(s.note||'A practice signal from the frozen rules on delayed data — research only, not a recommendation.')+'</p></div>'}
+return'<div class="nosignal">No signal today</div><p class="sub">The rules checked and nothing qualified — it would rather say nothing than guess.</p>'}
 const STAT_LABELS={trades:'Practice trades',tradesPerWeek:'Trades per week',winRate:'Win rate',expectancy:'Avg points per trade',profitFactor:'Wins vs losses size',total:'Total points',maxDrawdown:'Worst drop'};
 function jake(s){return esc(String(s??'—').replace(/\bowner(?:'s|s)?\s+decision\b/gi,'Jake\u2019s decision').replace(/\bowner'?s?\b/gi,'Jake'))}
 function candidateHtml(c,roster){if(!c)return'<div class="empty">No candidate recorded.</div>';const meta=roster&&roster.candidates&&c.id?roster.candidates[c.id]:null;const coverage=meta&&meta.coverage?meta.coverage:c.rule;const stats=Object.entries(c.stats||{}).map(([k,v])=>'<div class="metric"><label>'+esc(STAT_LABELS[k]||k)+'</label><strong>'+esc(v)+'</strong></div>').join('');return '<span class="badge">'+esc(c.label||'NOT PROVEN')+'</span><p class="sub">'+jake(c.role||'')+'</p><h3>'+esc(meta?meta.label:(c.name||c.id||''))+'</h3>'+(c.id?'<p class="sub" style="margin-top:-4px"><code>'+esc(c.id)+'</code></p>':'')+'<p>'+esc(coverage||'')+'</p><div class="grid">'+stats+'</div><p class="sub"><strong>'+jake(c.caveat||'')+'</strong></p>'}
@@ -121,7 +137,7 @@ const pc=$('#ownPct');if(pc&&!pc._pbound){pc._pbound=true;pc.addEventListener('i
 const oc=$('#ownCap');if(oc&&!oc._pbound){oc._pbound=true;oc.addEventListener('change',()=>{savePlan(cur());renderPlan(LAST);if(LAST)signal(LAST)})}
 const pb=$('#planPhase');if(pb&&!pb._pbound){pb._pbound=true;pb.addEventListener('click',e=>{const b=e.target.closest('.pillbtn');if(!b)return;savePlan({...cur(),phase:b.dataset.ph});renderPlan(LAST);if(LAST)signal(LAST)})}}
 
-async function render(){let d=await load();LAST=d&&d.error?null:d;if(d.error){signal(null);record(null);champion(null);progressView(null);renderPlan(null);bindPlan();booksBoard(null);progressionView(null);journalView(null);statusPill(null);tick();return}signal(d);record(d.record);champion(d);progressView(d);dayGlance(d);bindGlance();proofScore(d);funStats(d);topPick(d);dataStatus(d);renderPlan(d);bindPlan();booksBoard(d.record);progressionView(d.progression);journalView(d.journal);bindJournal();statusPill(d);const _ws=$('#whatIf');if(_ws)_ws.dispatchEvent(new Event('input'));document.body.dataset.mood=d&&d.market?(d.market.atrHi?'wild':d.market.atrLo?'calm':'neutral'):'neutral';countUps();tick()}
+async function render(){let d=await load();LAST=d&&d.error?null:d;if(d.error){signal(null);record(null);champion(null);progressView(null);renderPlan(null);bindPlan();booksBoard(null);progressionView(null);journalView(null);pulseView(null);equityView(null);statusPill(null);tick();return}signal(d);record(d.record);champion(d);progressView(d);dayGlance(d);bindGlance();proofScore(d);funStats(d);topPick(d);dataStatus(d);renderPlan(d);bindPlan();booksBoard(d.record);progressionView(d.progression);journalView(d.journal);bindJournal();pulseView(d);equityView(d.journal);statusPill(d);const _ws=$('#whatIf');if(_ws)_ws.dispatchEvent(new Event('input'));document.body.dataset.mood=d&&d.market?(d.market.atrHi?'wild':d.market.atrLo?'calm':'neutral'):'neutral';countUps();tick()}
 
 if('serviceWorker' in navigator){const hadController=!!navigator.serviceWorker.controller;let refreshing=false;const softReload=()=>{if(!refreshing){refreshing=true;location.reload()}};navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController)softReload()});navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){window.__nqUpdating=true;const sp=$('#statusPill');if(sp){sp.className='spill updating';sp.textContent='UPDATING';sp.title='A newer app version was found — updating now.'}softReload()}})});setInterval(()=>{try{reg.update()}catch(e){}},60000)}).catch(()=>{})}
 
@@ -199,5 +215,45 @@ function bindJournal(){const list=$('#journalList'),sel=$('#jCandidate'),ex=$('#
 list.addEventListener('input',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('jnote'))saveJNote(t.dataset.id,t.value)});
 if(sel&&!sel._jbound){sel._jbound=true;sel.addEventListener('change',()=>{if(LAST_JOURNAL)list.innerHTML=journalListHtml(LAST_JOURNAL)})}
 if(ex&&!ex._jbound){ex._jbound=true;ex.addEventListener('click',()=>{if(!LAST_JOURNAL||!LAST_JOURNAL.entries)return;const notes=jNotes();const payload={exportedAt:new Date().toISOString(),source:LAST_JOURNAL.source||'',note:LAST_JOURNAL.note||'',entries:LAST_JOURNAL.entries,notes:notes};const blob=new Blob([JSON.stringify(payload,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nq-journal-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)})}}
+
+
+/* ===== desk pulse: market clock, momentum, this week ===== */
+function weekStartET(){const n=etNow();const p=n.date.split('-').map(Number);const dt=new Date(Date.UTC(p[0],p[1]-1,p[2]));dt.setUTCDate(dt.getUTCDate()-((n.dow+6)%7));return dt.toISOString().slice(0,10)}
+function cdText(){const n=etNow();const edges=[0,120,510,960,1080,1200];const names={0:'Asia session',120:'London session',510:'New York session',960:'After hours',1080:'Overnight session',1200:'Asia session'};let nxt=null;for(const e of edges){if(e>n.time){nxt=e;break}}let mins;if(nxt==null)mins=1440-n.time+120;else mins=nxt-n.time;const h=Math.floor(mins/60),mm=mins%60;const label=nxt==null?'Asia session':names[nxt];return(h?h+'h ':'')+(mm?mm+'m':'')+' until '+label.toLowerCase()}
+function frozenClosed(j){return(((j&&j.entries)||[]).filter(e=>e.frozen&&e.status==='closed'&&e.netPts!=null)).sort((a,b)=>((a.date+a.time)<(b.date+b.time)?-1:1))}
+function pulseView(d){const el=$('#pulse');if(!el)return;const j=d&&d.journal;const now=etNow();const closed=frozenClosed(j);
+let streak=0,stype='';if(closed.length){const last=closed[closed.length-1].netPts>0?'win':'loss';stype=last;for(let i=closed.length-1;i>=0;i--){const w=closed[i].netPts>0;if((w?'win':'loss')!==last)break;streak++}}
+const last10=closed.slice(-10),w10=last10.filter(e=>e.netPts>0).length;
+const avg=closed.length?closed.reduce((a,e)=>a+e.netPts,0)/closed.length:0;
+const tot=closed.reduce((a,e)=>a+e.netPts,0);
+const ws=weekStartET(),wk=closed.filter(e=>e.date>=ws&&e.date<=now.date);
+const byDay={};wk.forEach(e=>{byDay[e.date]=(byDay[e.date]||0)+e.netPts});const dys=Object.values(byDay);
+const best=dys.length?Math.max.apply(null,dys):0,worst=dys.length?Math.min.apply(null,dys):0;
+const mktOpen=now.dow<=5&&now.time>=510&&now.time<960;
+const chips=[[streak?(stype==='win'?'Win streak':'Loss streak'):'Streak',streak?streak+' '+stype:'—'],['Last 10 win rate',last10.length?Math.round(100*w10/last10.length)+'%':'—'],['Avg pts/trade',closed.length?avg.toFixed(1):'—'],['Practice total',closed.length?(tot>0?'+':'')+tot.toFixed(0)+' pts':'—'],['Trades this week',String(wk.length)]];
+let wkLine='This week (frozen rules): <b>'+wk.length+'</b> trade'+(wk.length===1?'':'s')+' · net <b>'+(wk.reduce((a,e)=>a+e.netPts,0)>0?'+':'')+wk.reduce((a,e)=>a+e.netPts,0).toFixed(1)+' pts</b>'+(dys.length?' · best day <b>'+(best>0?'+':'')+best.toFixed(1)+' pts</b> · worst day <b>'+(worst>0?'+':'')+worst.toFixed(1)+' pts</b>':'');
+const c=PLAN&&PLAN.cons;if(c&&c.pct!=null&&PLAN.phase==='funded')wkLine+='<br><span class="sub">Funded consistency ~'+c.pct+'% of cycle profit — keep your best day small and steady.</span>';
+else if(c&&c.cap&&best>0){const bestUsd=best*2;wkLine+='<br><span class="sub">Best day ≈$'+Math.round(bestUsd).toLocaleString()+' at 1 micro'+(bestUsd<=c.cap?' — under the ~'+money0(c.cap)+' consistency cap':' — over the ~'+money0(c.cap)+' consistency cap, trade smaller')+'.</span>'}
+el.innerHTML='<div class="pulse"><div class="phead"><div><div class="pt">Market clock</div><div class="pbig">'+esc(sessionBucket(now))+' session</div><div class="psub" id="mktCd">'+esc(cdText())+'</div></div><div class="pbadge'+(mktOpen?' open':'')+'">'+(mktOpen?'New York open':'Between sessions')+'</div></div><div class="statchips" style="margin-top:12px">'+chips.map(([k,v])=>'<div class="statchip">'+esc(k)+'<b>'+esc(v)+'</b></div>').join('')+'</div><p class="sub" style="margin:10px 0 0">'+wkLine+'</p><p class="sub" style="margin:4px 0 0">Frozen-rule paper signals only — practice log, delayed data, not real money.</p></div>'}
+setInterval(()=>{const e=$('#mktCd');if(e)e.textContent=cdText()},1000);
+
+/* ===== paper P&L curve (frozen rules) ===== */
+function equityView(j){const el=$('#equityWrap');if(!el)return;const es=frozenClosed(j);
+if(es.length<2){el.innerHTML='';return}
+let cum=0;const pts=es.map(e=>{cum+=e.netPts;return cum});
+const W=680,H=210,pl=10,pr=10,pt=16,pb=26,pw=W-pl-pr,ph=H-pt-pb;
+const lo=Math.min(0,Math.min.apply(null,pts)),hi=Math.max(0,Math.max.apply(null,pts)),rng=(hi-lo)||1;
+const X=i=>pl+pw*(i/(pts.length-1)),Y=v=>pt+ph-(v-lo)/rng*ph;
+const line=pts.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
+const area=line+' L'+X(pts.length-1).toFixed(1)+' '+Y(0).toFixed(1)+' L'+X(0).toFixed(1)+' '+Y(0).toFixed(1)+' Z';
+let peak=-1e18,dd=0;pts.forEach(v=>{peak=Math.max(peak,v);dd=Math.max(dd,peak-v)});
+const last=pts[pts.length-1],wins=es.filter(e=>e.netPts>0).length;
+const col=last>=0?'var(--good)':'var(--bad)';
+const zeroY=Y(0);
+const svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img" aria-label="Cumulative paper points for frozen-rule signals"><defs><linearGradient id="eqG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+accent()+'" stop-opacity=".25"/><stop offset="1" stop-color="'+accent()+'" stop-opacity="0"/></linearGradient></defs><line x1="'+pl+'" y1="'+zeroY.toFixed(1)+'" x2="'+(W-pr)+'" y2="'+zeroY.toFixed(1)+'" stroke="#1e2833"/><path d="'+area+'" fill="url(#eqG)"/><path d="'+line+'" fill="none" stroke="'+col+'" stroke-width="2"/></svg>';
+el.innerHTML='<details class="rgrp" open><summary class="gsum">Paper P&L curve — frozen rules</summary><div class="detailbody">'+svg+'<p class="sub" style="margin-top:8px">Running total of paper points across all frozen-rule signals: <strong style="color:'+col+'">'+(last>0?'+':'')+last.toFixed(1)+' pts</strong> over '+es.length+' trades ('+es[0].date+' → '+es[es.length-1].date+'). Worst dip: <strong>'+dd.toFixed(1)+' pts</strong>. Practice only — not real money.</p><div class="statchips"><div class="statchip">Trades<b>'+es.length+'</b></div><div class="statchip">Win rate<b>'+Math.round(100*wins/es.length)+'%</b></div><div class="statchip">Total<b>'+last.toFixed(0)+' pts</b></div><div class="statchip">Max dip<b>'+dd.toFixed(0)+' pts</b></div></div></div></details>'}
+
+/* ===== signal check-off ===== */
+document.addEventListener('click',e=>{const b=e.target.closest('.takebtn');if(!b)return;const k=b.dataset.sig;if(!k)return;const t=takenMap();if(t[k])delete t[k];else t[k]=new Date().toISOString();try{localStorage.setItem('nq_taken',JSON.stringify(t))}catch(err){}const on=!!t[k];b.classList.toggle('taken',on);b.textContent=on?'✓ Marked as taken':'I took this signal'});
 
 statusPill(null);renderChecklist();initAccents();initSurfaces();initMotion();bindWhatIf();bindPace();bindNtfy();bindPlan();
