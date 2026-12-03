@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-02 23:34 ET",
- "source": "rung/results v5-v23 battery summaries + RECORD.md batch 20-22 (design-window backtests)",
- "note": "How the main strategy evolved across research rounds. Expectancy = avg points per trade after 1-point cost; PF = profit factor; trades/wk = average frequency. All in-sample backtests - nothing proven.",
+ "generatedAt": "2026-12-03 00:20 ET",
+ "source": "rung/results battery summaries + results/campaign_progress.json bookEvolution + YEAR_SIM_V11_20261203.md (in-sample backtests)",
+ "note": "How the strategy evolved across the whole campaign \u2014 30 batches, ~945 variants. Trades/wk = average frequency; pts/trade = avg points after 1-point cost. All in-sample \u2014 nothing proven.",
  "points": [
   {
    "round": "v5 rules",
@@ -21,7 +21,7 @@
    "pf": 1.95,
    "tpw": 2.2,
    "trades": 57,
-   "note": "Three-setup union - trades ~2x more often, wins 82% of the time, thinner edge per trade."
+   "note": "Three-setup union \u2014 trades ~2x more often, wins 82% of the time, thinner edge per trade."
   },
   {
    "round": "v15 ensemble",
@@ -41,37 +41,77 @@
    "pf": 2.96,
    "tpw": 1.1,
    "trades": 29,
-   "note": "Added an 8-bar scratch exit and skipped Fridays - best per-trade result of the signal era."
+   "note": "8-bar scratch exit + no Fridays \u2014 best per-trade result of the signal era."
   },
   {
-   "round": "v8 own-capital book",
+   "round": "book v7",
+   "name": "v7 mgLeaders60",
+   "date": "2026-12-02",
+   "exp": 14.27,
+   "pf": 1.76,
+   "tpw": 4.0,
+   "trades": null,
+   "note": "First fade book: volume gate on 6 fade sleeves."
+  },
+  {
+   "round": "book v8",
    "name": "v8",
    "date": "2026-12-02",
    "exp": 12.25,
    "pf": 1.65,
    "tpw": 5.6,
    "trades": 537,
-   "note": "Owner decision (batch 20): merged the best setups across sessions into one book - ~5.6 trades/week."
+   "note": "Top-2 gated sleeves + 4 ungated \u2014 most trades so far."
   },
   {
-   "round": "eval book",
-   "name": "v8mon",
+   "round": "book v9",
+   "name": "v9",
    "date": "2026-12-02",
-   "exp": 13.8,
-   "pf": 1.75,
+   "exp": 12.87,
+   "pf": 1.69,
+   "tpw": 4.9,
+   "trades": null,
+   "note": "v8 minus the V17 sleeve."
+  },
+  {
+   "round": "book v10",
+   "name": "v10",
+   "date": "2026-12-02",
+   "exp": 13.34,
+   "pf": 1.72,
+   "tpw": 4.5,
+   "trades": null,
+   "note": "v8 minus the wide-calm London sleeve."
+  },
+  {
+   "round": "book v11",
+   "name": "v11",
+   "date": "2026-12-03",
+   "exp": 14.11,
+   "pf": 1.77,
+   "tpw": 4.1,
+   "trades": 486,
+   "note": "v10 minus London late-session trades \u2014 campaign champion, positive every period."
+  },
+  {
+   "round": "fallback",
+   "name": "v12drop",
+   "date": "2026-12-03",
+   "exp": 15.28,
+   "pf": 1.84,
+   "tpw": 3.4,
+   "trades": null,
+   "note": "Best quality but rejected \u2014 under the ~3-4 trades/week bar."
+  },
+  {
+   "round": "year sim",
+   "name": "v11 @1% $100k",
+   "date": "2026-12-03",
+   "exp": 14.11,
+   "pf": 1.81,
    "tpw": 4.2,
-   "trades": 494,
-   "note": "v8 minus Mondays, sized for a LucidPro 50K eval - simulated eval pass."
-  },
-  {
-   "round": "payout book",
-   "name": "v8pay",
-   "date": "2026-12-02",
-   "exp": 9.79,
-   "pf": 1.49,
-   "tpw": 3.7,
-   "trades": 442,
-   "note": "Funded-account variant tuned for the 40% consistency rule - 73% simulated pass."
+   "trades": 486,
+   "note": "116-week sim: MNQ +$176.7k, NQ +$130.7k, max DD $8.9k \u2014 in-sample only."
   }
  ]
 }
