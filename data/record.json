@@ -1,141 +1,87 @@
 {
-  "source": "rung/RECORD.md and results/BATTERY_REPORT.md (2026-12-01); results/V5_REPORT_20261201_121717.md and PASS_SPEED_V5_2026-12-01.md; results/V13_REPORT_20261201_171635.md (E_ALL3); results/V15_REPORT_20261201_200931.md (E_LQ70_IDB); results/V17_REPORT_20261201_203822.md (V17_SCRATCH8_NOFRI)",
-  "status": "NOT PAPER-READY — V17_SCRATCH8_NOFRI is the owner's chosen primary paper-trading candidate on design-window evidence only. No hold-out or live validation yet; no signal is available.",
-  "sample": "Primary design window: MultiAlphas NQ 1-minute sample resampled to 5-minute bars, 132 RTH sessions 2026-05-26 to 2026-11-25, 1 point round-trip cost. v3 battery used Yahoo NQ=F 49 RTH sessions 2026-09-22 to 2026-11-30. Research backtest only; no money traded.",
-  "gate": "Design: expectancy after costs > 0, profit factor > 1, and at least 15 trades. Untouched hold-out: at least 8 trades and positive expectancy. A signed risk-desk PASS is also required.",
-  "nextStep": "A daily frozen-rule run will write V17_SCRATCH8_NOFRI signals into data/signals.json. The untouched post-2026-11-30 hold-out is scored once at least 8 qualifying sessions exist (planned around Dec 9-10). No profitability claim before that.",
+  "source": "rung/RECORD.md (company status + batch 22, 2026-12-02 23:15 ET); results/BATCH21_20261202.md; results/BATCH22_20261202.md; results/FIRM_PAYOUT_MATRIX_20261202.md",
+  "status": "NOT PAPER-READY — three simulated books exist (own, eval, payout), all on in-sample backtests. The untouched hold-out has never been scored, there are no forward or paper fills, and the risk desk has signed no PASS. No profitability claim.",
+  "sample": "About two years of NQ 5-minute bars (2024 through 2026; 814,993 one-minute rows from 2024-06-21 to 2026-10-08 plus newer Yahoo bars), 1-point round-trip cost, Fridays excluded, MNQ dollars, LucidPro 50K model. About 900 setups across 22 research rounds. Backtest only; no money traded.",
+  "gate": "Design: expectancy after costs > 0, profit factor > 1, at least 15 trades. Untouched hold-out: at least 8 trades and positive expectancy. A signed risk-desk PASS is also required. None of the three books has passed the hold-out or the risk desk.",
+  "nextStep": "Keep the hold-out sealed until a book is frozen. Next checks: real fills and slippage, forward paper trading, Topstep's 55% eval rule, and FundedNext Rapid Pro's exact eval rules. Batch 22 already closed the overnight session and the 20/35/40/50% payout sweep.",
   "candidates": {
     "primary": {
-      "id": "V17_SCRATCH8_NOFRI",
-      "name": "E_LQ70_IDB ensemble + 8-bar scratch exit + no Fridays",
-      "role": "Primary paper-trading candidate (owner decision 2026-12-01; v17 best frozen candidate for holdout scoring)",
-      "rule": "Same entries as the E_LQ70_IDB ensemble — the wide-opening-range break (L20_Q70) plus the inside-day break — with two frozen overlays from RULES_v17: scratch the trade if it isn't working after 8 bars (if best favorable excursion is under +0.25R after 8 completed bars, move the stop to near breakeven), and no Friday trades. One-point round-trip cost in the test.",
+      "id": "v8",
+      "name": "Own-capital book v8",
+      "role": "Own-capital book (owner decision, batch 20). Not a prop-firm book — it fails eval daily-loss rules.",
+      "rule": "Two best day-trade setups on high-volatility days (V17 plus the London reversal, top-2, gated to the upper half of volatility) and four fade setups with no gate. London (2:00-8:30 ET) and New York (9:30-16:00 ET) only. One-point round-trip cost; Fridays excluded.",
       "stats": {
-        "trades": "29",
-        "tradesPerWeek": "~1.1",
-        "winRate": "55.2%",
-        "expectancy": "+30.18 pts/trade",
-        "profitFactor": "2.96",
-        "total": "+875.3 pts",
-        "maxDrawdown": "~90 pts"
+        "trades": "537 backtest trades",
+        "tradesPerWeek": "5.6",
+        "winRate": "52.7%",
+        "expectancy": "+12.25 pts/trade",
+        "profitFactor": "1.65",
+        "maxDrawdown": "343 pts"
       },
-      "label": "DESIGN-ONLY — NOT PROVEN",
-      "caveat": "Design-window result only: highest expectancy and profit factor across the v15-v17 batteries, but this was the final design-mining battery — selection across many comparisons creates overfitting risk. The untouched hold-out score around Dec 9-10 is the real test. Not a profitability or payout claim."
+      "label": "BACKTEST ONLY — NOT PROVEN",
+      "caveat": "Positive in each period tested separately (2024H2 +8.88 pts/PF 1.49, 2025 +13.21/1.73, 2026 +13.94/1.59), but this is in-sample and v8 was picked after many comparisons. The sealed hold-out has never been scored and the risk desk has not signed a pass. It breaches prop-firm max loss at $300 risk."
     },
     "secondary": [
       {
-        "id": "E_LQ70_IDB",
-        "name": "L20_Q70 + inside-day-break ensemble",
-        "role": "Secondary — v15 ensemble champion; base of V17_SCRATCH8_NOFRI",
-        "rule": "Union of two frozen setups scored in the v15 battery: L20_Q70 (break of an unusually wide opening range) and INSIDE_DAY_BREAK (inside-day break). At most one trade per setup per session; overlapping same-day positions count independently. Entries, stops, targets and exits follow the frozen component rules (v5 and v9 trade sets); one-point round-trip cost in the test.",
+        "id": "v8mon",
+        "name": "Eval book (prop challenge)",
+        "role": "Prop-firm evaluation book: v8 with Mondays skipped; best at $300 (v8mon_lb400) or $500 (v8mon_lb600).",
+        "rule": "Same entries as v8, no Monday trades, risk $300-$500 per trade. Scored against a LucidPro 50K model: $1,200 daily loss, $2,000 max loss, $3,000 target.",
         "stats": {
-          "trades": "34",
-          "tradesPerWeek": "~1.3",
-          "winRate": "52.9%",
-          "expectancy": "+26.32 pts/trade",
-          "profitFactor": "2.62",
-          "total": "+894.9 pts",
-          "maxDrawdown": "~92.5 pts"
+          "trades": "480-507 backtest trades",
+          "tradesPerWeek": "4.0-4.3",
+          "winRate": "53.3%",
+          "expectancy": "+13.74 to +13.86 pts/trade",
+          "profitFactor": "1.74-1.75",
+          "maxDrawdown": "336-371 pts"
         },
-        "label": "DESIGN-ONLY — NOT PROVEN",
-        "caveat": "Design-window result only. The untouched hold-out has not been scored; planned around Dec 9-10. Not a profitability or payout claim."
+        "label": "SIMULATED EVAL PASS — NOT PROVEN",
+        "caveat": "Simulated pass on LucidPro rules: 0 daily-loss days, no max-loss breach, target reached in about 14 weeks. Positive in 2024H2, 2025 and 2026 separately. Still in-sample; firm-specific eval rules (Topstep 55%, FundedNext) were not simulated."
       },
       {
-        "id": "L20_Q70",
-        "name": "B5 break-continuation + opening-range filter",
-        "role": "Secondary — former primary candidate; still a frozen component of E_LQ70_IDB",
-        "rule": "After the opening session sets its initial balance (09:30-10:25 ET), L20_Q70 looks for a break of that opening range, but only on days when the opening range is unusually wide: wider than the 70th percentile of the last 20 sessions' opening ranges, and at least 15 points. Entry on the next bar open, stop beyond the range, flat by 15:45 ET. One-point round-trip cost in the test.",
+        "id": "v8pay_dc550c5",
+        "name": "Payout book (funded)",
+        "role": "Funded-account book tuned for the 40% best-day consistency rule.",
+        "rule": "Eval book plus a $550 daily profit cap and a five-trade day cap, $300 risk per trade. Payout cycles close at $2,000 profit; a cycle passes if the best day is at most 40% of the cycle.",
         "stats": {
-          "trades": "25",
-          "winRate": "48%",
-          "expectancy": "+29.04 pts/trade",
-          "profitFactor": "2.89",
-          "total": "+725.9 pts",
-          "maxDrawdown": "~110 pts"
+          "trades": "442 backtest trades",
+          "tradesPerWeek": "3.7",
+          "winRate": "50.0%",
+          "expectancy": "+9.79 pts/trade",
+          "profitFactor": "1.49",
+          "maxDrawdown": "376 pts"
         },
-        "label": "DESIGN-ONLY — NOT PROVEN",
-        "caveat": "Design-window result only. The untouched hold-out has not been scored; planned around Dec 9-10. Not a profitability or payout claim."
-      },
-      {
-        "id": "E_ALL3",
-        "name": "Ensemble of three B5 variants (high win rate)",
-        "role": "Secondary variant — trades more often, wins more often, thinner edge",
-        "rule": "Union of three frozen B5 setups: L20_Q50_TP030, B5_L20Q70_TP050, and B5_TP050_ATRHI_ONLY. Overlapping same-day positions count independently; at most one trade per setup per session.",
-        "stats": {
-          "trades": "57",
-          "tradesPerWeek": "~2.2",
-          "winRate": "82.5%",
-          "expectancy": "+4.74 pts/trade",
-          "profitFactor": "1.95",
-          "total": "+270.4 pts",
-          "maxDrawdown": "~124 pts"
-        },
-        "label": "DESIGN-ONLY — NOT PROVEN",
-        "caveat": "Exploratory design-window result; below the ~3 signals/week target and with thin expectancy per trade. Correlated overlapping setups. Not profitability evidence."
+        "label": "73% SIMULATED PASS AT 40% — NOT PROVEN",
+        "caveat": "8 of 11 simulated payout cycles pass the 40% best-day rule; 0 daily-loss days and no max-loss breach in the same run. Tighter rules fail: 20% passes 0% of cycles, 35% passes 27%, 50% passes 82%. Backtest only — no funded account has run this."
       }
     ]
   },
   "sizing": {
-    "account": "$100,000 account",
-    "method": "Same method as rung/RISK_LUCID.md: risk 1% per trade ($1,000) and size by stop distance. Contracts = floor($1,000 / (stop points x $20 per NQ point)). Your firm's position limit still applies; this is a research assumption, not advice.",
-    "example": "A 20-point stop gives 2 minis ($800 risk); a 50-point stop gives 1 mini ($1,000 risk). Costs, slippage, gaps, and daily-loss headroom are not included."
+    "account": "$50,000 LucidPro model",
+    "method": "The books assume $300 risk per trade (0.6% of 50K). The risk desk says about $120 is saner on 50K; $300 fits 100K/150K better. Contracts are sized from the stop distance at $20 per NQ point ($2 per MNQ point). Fees, slippage, gaps and daily-loss headroom are not modeled.",
+    "example": "A 15-point stop risks $300 on one NQ contract, or $30 on one MNQ. A 30-point stop risks $600 on one NQ — over the per-trade assumption."
   },
   "rows": [
     {
-      "strategy": "B0 balance-ladder",
-      "trades": "8 total; design 6; hold-out 2",
-      "expectancy": "-21.02 pts overall; -16.31 design; -35.12 hold-out",
-      "profitFactor": "0.30 overall; 0.43 design; 0 hold-out",
-      "verdict": "FAIL — insufficient trades; negative expectancy; PF below 1"
+      "strategy": "Own-capital book v8",
+      "trades": "537 backtest",
+      "expectancy": "+12.25 pts/trade",
+      "profitFactor": "1.65",
+      "verdict": "Backtest only — not proven; no risk-desk pass"
     },
     {
-      "strategy": "B1 excess-reclaim",
-      "trades": "8 total; design 6; hold-out 2",
-      "expectancy": "-22.45 pts overall; -18.23 design; -35.12 hold-out",
-      "profitFactor": "0.29 overall; 0.40 design; 0 hold-out",
-      "verdict": "FAIL — insufficient trades; negative expectancy; PF below 1"
+      "strategy": "Eval book v8mon (LucidPro 50K model)",
+      "trades": "480-507 backtest",
+      "expectancy": "+13.74 to +13.86 pts/trade",
+      "profitFactor": "1.74-1.75",
+      "verdict": "Simulated eval pass only — not proven"
     },
     {
-      "strategy": "B2 value-accept-timed",
-      "trades": "0 total",
-      "expectancy": "0 pts",
-      "profitFactor": "0",
-      "verdict": "FAIL — no trades"
-    },
-    {
-      "strategy": "B3 POC-cross fade",
-      "trades": "0 total",
-      "expectancy": "0 pts",
-      "profitFactor": "0",
-      "verdict": "FAIL — no trades"
-    },
-    {
-      "strategy": "B4 PM fade",
-      "trades": "6 total; design 6; hold-out 0",
-      "expectancy": "-3.62 pts overall and design",
-      "profitFactor": "0.77 overall and design",
-      "verdict": "FAIL — insufficient trades; negative expectancy; PF below 1"
-    },
-    {
-      "strategy": "B5 break continuation (best by design)",
-      "trades": "26 total; design 21; hold-out 5",
-      "expectancy": "+13.66 pts overall; +17.10 design; -0.75 hold-out",
-      "profitFactor": "1.79 overall; 2.04 design; 0.97 hold-out",
-      "verdict": "FAIL — hold-out has fewer than 8 trades and negative expectancy"
-    },
-    {
-      "strategy": "B6 open gap-fill",
-      "trades": "35 total; design 22; hold-out 13",
-      "expectancy": "-19.48 pts overall; -23.01 design; -13.50 hold-out",
-      "profitFactor": "0.66 overall; 0.54 design; 0.81 hold-out",
-      "verdict": "FAIL — negative expectancy and PF below 1"
-    },
-    {
-      "strategy": "B7 overnight fade",
-      "trades": "0 total",
-      "expectancy": "0 pts",
-      "profitFactor": "0",
-      "verdict": "FAIL — no trades"
+      "strategy": "Payout book v8pay_dc550c5 (40% rule)",
+      "trades": "442 backtest",
+      "expectancy": "+9.79 pts/trade",
+      "profitFactor": "1.49",
+      "verdict": "73% simulated pass at 40% — not proven"
     }
   ]
 }
