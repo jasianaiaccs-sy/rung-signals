@@ -131,16 +131,47 @@ select,input[type=text],textarea{transition:border-color .18s ease,box-shadow .1
 ::-webkit-scrollbar-track{background:transparent}
 @media(min-width:761px){
 html,body{height:100%;overflow:hidden}
-main{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:10px}
-.head,.tabs,footer{flex:none}
+main{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:8px}
+.head{flex:none;margin:2px 0 8px}
+.head h1{font-size:1.32rem}
+.date{font-size:.78rem}
+.tabs{flex:none;position:static;margin:6px 0 8px;padding:4px}
+.tab{padding:7px 12px;font-size:.88rem}
 .panes{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 .pane{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:2px;scrollbar-width:thin;scrollbar-color:#22303f transparent}
 .pane[hidden]{display:none}
 .pane::-webkit-scrollbar{width:8px}
 .pane::-webkit-scrollbar-thumb{background:#22303f;border-radius:999px}
-.tabs{position:static;margin-top:8px}
-.card{margin:10px 0;padding:16px}
-.sigcard,.book,.bot-card,.jrow{margin:10px 0}
+.card{margin:8px 0;padding:12px 14px}
+.sigcard,.book,.bot-card,.jrow{margin:8px 0}
+[data-pane="today"]{display:flex;flex-direction:column;gap:8px}
+[data-pane="today"] .card,[data-pane="today"] .sigcard{margin:0}
+#marketPulse .card{padding:10px 12px}
+#marketPulse .eyebrow{margin-bottom:4px}
+#marketPulse .sigdir{font-size:1.02rem!important}
+#marketPulse .chips{margin:6px 0;gap:6px}
+#marketPulse .chip{padding:3px 8px;font-size:.7rem}
+#marketPulse .note{display:none}
+#signalCard .sigcard,#signalCard .card{padding:12px 14px}
+#signalCard .sigdir{font-size:1.42rem}
+#signalCard .siglevels{gap:6px;margin:8px 0}
+#signalCard .lvl{padding:7px 6px}
+#signalCard .lvl b{font-size:1rem}
+#signalCard .sigmeta{gap:5px;margin:6px 0}
+#signalCard .mtag{padding:2px 8px;font-size:.68rem}
+#signalCard .fineprint{display:none}
+#signalCard .note{margin-top:6px;font-size:.78rem}
+#todayStats .chips{margin:6px 0;gap:6px}
+#todayStats .chip{padding:3px 8px;font-size:.7rem}
+#topPick .eyebrow{display:none}
+#topPick .metric{padding:7px 9px}
+#topPick .metric strong{font-size:.95rem}
+#topPick .note{display:none}
+#topPick .empty{margin:4px 0}
+details.rgrp>summary{padding:9px 13px;font-size:.92rem}
+.book .big{font-size:1.22rem}
+.jrow{padding:9px 11px}
+footer{margin-top:6px;font-size:.7rem}
 }
 @media(max-width:560px){.grid,.planrow{grid-template-columns:1fr}.siglevels{grid-template-columns:1fr}.tabs{top:6px}.book .big{font-size:1.2rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -250,7 +281,7 @@ function candLabel(s){var r=APP&&APP.roster&&APP.roster.candidates;var c=s&&s.ca
 function renderSignal(){var d=signalPayload();var s=pickSignal(d);var el=$('#signalCard');if(!s){el.innerHTML='<div class="card"><p class="eyebrow">Today’s signal</p><div class="nosignal" style="font-size:1.5rem;font-weight:800">No signal today</div><p class="note">'+esc(d.note||'No setup for today yet.')+'</p></div>';return}
 var dir=String(s.side||'').toLowerCase();var buy=dir.indexOf('buy')>=0||dir.indexOf('long')>=0,sell=dir.indexOf('sell')>=0||dir.indexOf('short')>=0;var cls=buy?'buy':sell?'sell':'';var headline=buy?'BUY / LONG':sell?'SELL / SHORT':'SIGNAL';
 var lv=function(k,v,sub){return v!=null&&v!==''?'<div class="lvl"><label>'+esc(k)+'</label><b>'+esc(v)+'</b>'+(sub?'<span class="lsub">'+esc(sub)+'</span>':'')+'</div>':''};
-el.innerHTML='<div class="sigcard '+cls+'"><div class="sigdir">'+headline+'</div><div class="siglevels">'+lv('Buy/sell at',s.entry!=null?(+s.entry).toFixed(2):null,'entry')+lv('Get out if it drops to',s.stop!=null?(+s.stop).toFixed(2):null,'stop')+lv('Profit goal',s.target!=null?(+s.target).toFixed(2):null,'target')+'</div><div class="sigmeta"><span class="mtag">'+esc(s.session||'RTH')+'</span><span class="mtag">'+esc(s.entryBarTime?(s.entryBarTime+' ET'):'')+'</span><span class="mtag">'+esc(candLabel(s))+'</span><span class="mtag">'+(s.riskPts!=null?num(s.riskPts,1)+' pts risk':'')+'</span></div>'+sizeHint(s)+'<p class="note">Practice signal — paper only, not advice. Data through '+esc(d.dataThrough||'—')+'.</p></div>'}
+el.innerHTML='<div class="sigcard '+cls+'"><div class="sigdir">'+headline+'</div><div class="siglevels">'+lv('Buy/sell at',s.entry!=null?(+s.entry).toFixed(2):null,'entry')+lv('Get out if it drops to',s.stop!=null?(+s.stop).toFixed(2):null,'stop')+lv('Profit goal',s.target!=null?(+s.target).toFixed(2):null,'target')+'</div><div class="sigmeta"><span class="mtag">'+esc(s.session||'RTH')+'</span><span class="mtag">'+esc(s.entryBarTime?(s.entryBarTime+' ET'):'')+'</span><span class="mtag">'+esc(candLabel(s))+'</span><span class="mtag">'+(s.riskPts!=null?num(s.riskPts,1)+' pts risk':'')+'</span></div>'+sizeHint(s)+'<p class="fineprint">Practice signal — paper only, not advice. Data through '+esc(d.dataThrough||'—')+'.</p></div>'}
 
 function expVal(c){var s=String((c&&c.stats&&c.stats.expectancy)||'');var m=s.replace(/[^\d.]/g,' ').trim().split(/\s+/).map(Number).filter(isFinite);return m.length?m[0]:-999}
 function humanKey(k){return String(k).replace(/([A-Z])/g,' $1').replace(/^./,function(c){return c.toUpperCase()})}
