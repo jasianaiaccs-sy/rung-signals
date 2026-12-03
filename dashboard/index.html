@@ -103,6 +103,59 @@
   .sig-cell { background: rgba(124,165,220,.05); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
   .sig-cell .l { font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--faint); }
   .sig-cell .v { font-size: 15px; font-weight: 650; color: var(--ink); margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .tabs { position: sticky; top: 10px; z-index: 5; display: flex; gap: 6px; overflow-x: auto; padding: 6px; background: rgba(5,7,12,.82); border: 1px solid var(--edge); border-radius: 999px; backdrop-filter: blur(14px); }
+  .tab { flex: 0 0 auto; font: inherit; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); background: transparent; border: 1px solid transparent; border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+  .tab:hover { color: var(--ink); background: rgba(124,165,220,.08); }
+  .tab.active { color: #04121c; background: linear-gradient(135deg, var(--accent), #9adcff); border-color: transparent; font-weight: 700; box-shadow: 0 4px 18px rgba(103,199,255,.25); }
+  .pane[hidden] { display: none; }
+  .fresh { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--edge); background: var(--panel); border-radius: 999px; padding: 5px 11px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+  .fresh b { color: var(--ink); font-weight: 600; }
+  .mode-pill { border: 1px solid var(--edge); border-radius: 999px; padding: 3px 9px; font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+  .mode-pill.live { color: var(--good); border-color: rgba(110,231,168,.45); background: rgba(110,231,168,.08); }
+  .mode-pill.snapshot { color: #ffd98a; border-color: rgba(255,217,138,.4); background: rgba(255,217,138,.08); }
+  .mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+  .mini { background: rgba(124,165,220,.05); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .mini .l { font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
+  .mini .v { font-size: 14px; font-weight: 650; color: var(--ink); margin-top: 3px; }
+  .book-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 14px; }
+  .book-card { background: linear-gradient(160deg, rgba(124,165,220,.09), rgba(13,19,30,.5)); border: 1px solid var(--edge); border-radius: 14px; padding: 14px 16px; animation: rise .45s ease both; }
+  .book-card h3 { margin: 0 0 4px; font-size: 15px; }
+  .book-card .role { color: var(--dim); font-size: 12px; min-height: 34px; }
+  .book-card .big { font-size: 24px; font-weight: 750; letter-spacing: -.02em; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .book-card .stats { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 12px; color: var(--dim); }
+  .book-card .stats b { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .journal-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+  .journal-tools select, .cmd-input, .cmd-select { font: inherit; color: var(--ink); background: #070b11; border: 1px solid var(--edge); border-radius: 10px; padding: 9px 11px; }
+  .cmd-input { flex: 1 1 260px; min-width: 220px; }
+  .cmd-select { max-width: 190px; }
+  .journal-row { border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; margin-top: 9px; background: linear-gradient(180deg, rgba(124,165,220,.06), rgba(13,19,30,.35)); animation: rise .35s ease both; }
+  .journal-row .jtop { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .journal-row .jdate { font-weight: 750; font-variant-numeric: tabular-nums; }
+  .journal-row .jmain { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 7px; font-size: 12px; color: var(--dim); }
+  .journal-row .jmain b { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .jstatus { border-radius: 999px; padding: 2px 9px; font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; border: 1px solid var(--line); color: var(--dim); }
+  .jstatus.closed { color: var(--good); border-color: rgba(110,231,168,.4); }
+  .jstatus.open { color: #ffd98a; border-color: rgba(255,217,138,.4); }
+  .firm { border: 1px solid var(--edge); border-radius: 14px; padding: 14px 16px; margin-top: 12px; background: var(--panel); }
+  .firm h3 { margin: 0; font-size: 15px; }
+  .firm .fmeta { color: var(--dim); font-size: 12px; margin-top: 4px; }
+  .firm table { margin-top: 10px; }
+  .dispatch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .9fr); gap: 14px; margin-top: 14px; }
+  .cmd-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .cmd-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; max-height: 360px; overflow: auto; }
+  .cmd-item { border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; background: rgba(7,11,17,.55); font-size: 12px; }
+  .cmd-item .ct { color: var(--ink); font-weight: 600; }
+  .cmd-item .cm { color: var(--dim); margin-top: 3px; }
+  .cmd-item .ca { color: var(--faint); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; margin-top: 4px; }
+  .road-line { display: grid; grid-template-columns: 86px 1fr; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--edge); }
+  .road-line:last-child { border-bottom: 0; }
+  .road-line .rn { color: var(--accent); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; padding-top: 2px; }
+  .road-line b { font-size: 13.5px; }
+  .road-line p { margin: 4px 0 0; color: var(--dim); font-size: 12.5px; }
+  svg.chart { width: 100%; height: auto; display: block; margin-top: 10px; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 820px) { .dispatch { grid-template-columns: 1fr; } .tabs { top: 6px; } }
+  @media (prefers-reduced-motion: reduce) { .book-card, .journal-row { animation: none; } .live-dot { animation: none; } }
 </style>
 </head>
 <body>
@@ -113,7 +166,8 @@
       <h1 class="wordmark">RU<em>G</em></h1>
       <div class="tagline">Auction Market Theory on NQ futures · 5-minute bars · prior-RTH profile</div>
       <div class="live-tools">
-        <span class="live-badge"><span class="live-dot"></span>Snapshot</span>
+        <span class="live-badge" id="liveBadge"><span class="live-dot"></span><span id="liveBadgeText">Snapshot</span></span>
+        <span class="fresh" id="fresh"><span class="sb-key">Updated</span><b id="freshTime">–</b><span id="freshMode" class="mode-pill snapshot">snapshot</span></span>
         <button class="btn" id="refreshBtn" type="button">Refresh</button>
         <button class="btn" id="fsBtn" type="button">Fullscreen</button>
       </div>
@@ -137,7 +191,16 @@
     <span class="sb-item"><span class="sb-key">v3 battery</span> complete 2026-12-01 11:01 ET: 8 strategies, none passes the paper gate (best, B5 break continuation, fails hold-out). See <code>results/BATTERY_REPORT.md</code>. Not live performance.</span>
   </div>
 
-  <section class="card" id="botsCard">
+  <nav class="tabs" id="tabs" aria-label="Dashboard sections">
+    <button class="tab active" data-tab="desk" type="button">Desk</button>
+    <button class="tab" data-tab="signals" type="button">Signals</button>
+    <button class="tab" data-tab="journal" type="button">Journal</button>
+    <button class="tab" data-tab="roadmap" type="button">Roadmap</button>
+    <button class="tab" data-tab="firms" type="button">Firms</button>
+    <button class="tab" data-tab="bots" type="button">Bots</button>
+  </nav>
+
+  <section class="card pane" id="botsCard" data-pane="bots" hidden>
     <div class="card-head">
       <div>
         <h2>Bot floor</h2>
@@ -149,7 +212,36 @@
     <p class="equity-note" id="botsNote">Connecting to the live feed…</p>
   </section>
 
-  <section class="card" id="signalsCard">
+  <section class="card pane" id="dispatchCard" data-pane="bots" hidden>
+    <div class="card-head">
+      <div>
+        <h2>Dispatch</h2>
+        <p class="sub" id="dispatchSub">Send a command to a bot · writes to the local inbox the bots can pick up</p>
+      </div>
+      <div class="verdict" id="dispatchMode">LOCAL ONLY</div>
+    </div>
+    <div class="dispatch">
+      <div>
+        <div class="journal-tools">
+          <select class="cmd-select" id="cmdBot" aria-label="Bot"></select>
+          <input class="cmd-input" id="cmdText" type="text" maxlength="2000" placeholder="Type a command or task…" autocomplete="off">
+          <button class="btn" id="cmdSend" type="button">Send</button>
+        </div>
+        <div class="cmd-actions">
+          <button class="btn" id="cmdStatus" type="button">Status</button>
+          <button class="btn" id="cmdResult" type="button">Latest result</button>
+          <button class="btn" id="cmdTask" type="button">Assign task</button>
+        </div>
+        <p class="equity-note" id="cmdNote">On this PC the command is written to <code>dashboard/inbox/</code>. Online, this page shows the last saved inbox and cannot write files.</p>
+      </div>
+      <div>
+        <h3 style="margin:0;font-size:14px">Inbox / outbox</h3>
+        <div class="cmd-list" id="cmdList"><p class="equity-note">No saved commands yet.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card pane" id="signalsCard" data-pane="signals" hidden>
     <div class="card-head">
       <div>
         <h2>Forward signals</h2>
@@ -187,7 +279,19 @@
     </div>
   </section>
 
-  <section class="card" id="campaignCard">
+  <section class="card pane" id="marketCard" data-pane="signals" hidden>
+    <div class="card-head">
+      <div>
+        <h2>Market flags</h2>
+        <p class="sub" id="marketSub">Session context from the signal watcher</p>
+      </div>
+      <div class="verdict" id="marketState">–</div>
+    </div>
+    <div class="mini-grid" id="marketGrid"></div>
+    <p class="equity-note" id="marketNote">–</p>
+  </section>
+
+  <section class="card pane" id="campaignCard" data-pane="roadmap" hidden>
     <div class="card-head">
       <div>
         <h2>Campaign</h2>
@@ -199,7 +303,7 @@
     <p class="ladder-note" id="campNote">–</p>
   </section>
 
-  <section class="card" id="latestResearch" aria-label="Latest verified research">
+  <section class="card pane" id="latestResearch" data-pane="desk" aria-label="Latest verified research">
     <div class="card-head">
       <div>
         <h2>Latest research</h2>
@@ -211,7 +315,7 @@
     <p class="equity-note" id="lrNote">–</p>
   </section>
 
-  <section class="kpis" aria-label="Primary run headline numbers">
+  <section class="kpis pane" id="deskKpis" data-pane="desk" aria-label="Primary run headline numbers">
     <div class="kpi">
       <div class="lbl">Net · <span id="kpiNetName">primary</span></div>
       <div class="val bad" id="kpiNet">–</div>
@@ -234,9 +338,9 @@
     </div>
   </section>
 
-  <section class="record" id="record" aria-label="Primary run supporting numbers"></section>
+  <section class="record pane" id="record" data-pane="desk" aria-label="Primary run supporting numbers"></section>
 
-  <section class="card" id="equityCard">
+  <section class="card pane" id="equityCard" data-pane="desk">
     <div class="card-head">
       <div>
         <h2>Equity curve</h2>
@@ -253,7 +357,7 @@
     <p class="equity-note" id="equityNote">–</p>
   </section>
 
-  <section class="card" id="tradesCard">
+  <section class="card pane" id="tradesCard" data-pane="desk">
     <div class="card-head">
       <div>
         <h2>Trades</h2>
@@ -285,7 +389,7 @@
     </div>
   </section>
 
-  <section class="card" id="ladder">
+  <section class="card pane" id="ladder" data-pane="desk">
     <div class="card-head">
       <div>
         <h2>The ladder</h2>
@@ -330,6 +434,52 @@
       </li>
     </ol>
     <p class="ladder-note">v1: fade excess only (overnight, IB, IB extensions), pierce 6, close 2 pts through, max risk 40, one trade/day, min 2R. Short at/above VAH, long at/below VAL.</p>
+  </section>
+
+  <section class="card pane" id="journalCard" data-pane="journal" hidden>
+    <div class="card-head">
+      <div>
+        <h2>Journal &amp; book</h2>
+        <p class="sub" id="journalSub">Forward paper journal and book leaderboard</p>
+      </div>
+      <div class="verdict" id="journalState">–</div>
+    </div>
+    <div class="book-grid" id="bookGrid"></div>
+    <div class="journal-tools">
+      <select id="journalFilter" aria-label="Filter journal by candidate"></select>
+      <span class="equity-note" id="journalCount" style="margin:0"></span>
+    </div>
+    <div id="journalList"></div>
+    <p class="equity-note" id="journalNote">–</p>
+  </section>
+
+  <section class="card pane" id="roadmapCard" data-pane="roadmap" hidden>
+    <div class="card-head">
+      <div>
+        <h2>Roadmap</h2>
+        <p class="sub" id="roadSub">Where the research stands and what is next</p>
+      </div>
+      <div class="verdict" id="roadState">–</div>
+    </div>
+    <div class="lr-grid" id="roadGrid"></div>
+    <div class="chartwrap" style="margin-top:14px">
+      <svg class="chart" id="progressionChart" viewBox="0 0 800 260" role="img" aria-label="Strategy progression expectancy over rounds"></svg>
+      <div class="chartlegend" id="progressionLegend"></div>
+    </div>
+    <div id="roadLines"></div>
+    <p class="equity-note" id="roadNote">–</p>
+  </section>
+
+  <section class="card pane" id="firmsCard" data-pane="firms" hidden>
+    <div class="card-head">
+      <div>
+        <h2>Prop firms</h2>
+        <p class="sub" id="firmsSub">Evaluation and payout rules used by the risk desk</p>
+      </div>
+      <div class="verdict" id="firmsState">–</div>
+    </div>
+    <div id="firmsList"></div>
+    <p class="equity-note" id="firmsNote">–</p>
   </section>
 
   <footer>
@@ -630,11 +780,16 @@
   var botGridEl = document.getElementById("botGrid");
   var botsNoteEl = document.getElementById("botsNote");
 
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var lastBots = [];
   function botPill(b) { if (b.waitingForTeammates) return "waiting"; return b.busy ? "working" : "idle"; }
   function renderBots(bots) {
-    if (!bots || !bots.length) { if (botGridEl) botGridEl.innerHTML = "<p class='equity-note'>No bot data right now.</p>"; return; }
+    lastBots = Array.isArray(bots) ? bots : [];
+    populateCmdBots();
+    if (!botGridEl) return;
+    if (!lastBots.length) { botGridEl.innerHTML = "<p class='equity-note'>No bot data right now.</p>"; return; }
     botGridEl.innerHTML = "";
-    bots.forEach(function (b) {
+    lastBots.forEach(function (b) {
       var pill = botPill(b);
       var tasks = Array.isArray(b.tasks) ? b.tasks.filter(Boolean) : [];
       var openTask = null;
@@ -643,10 +798,13 @@
       var taskTitle = openTask ? (openTask.title || "task") : "No open task";
       var card = document.createElement("div");
       card.className = "bot-card";
-      card.innerHTML = "<div class='bhead'><span class='bname'>" + b.name + "</span><span class='pill " + pill + "'>" + (pill === "working" ? "Working" : pill === "idle" ? "Idle" : "Waiting") + "</span></div>" +
-        "<div class='bactivity'>" + (b.activity || "idle") + (b.busy ? " · busy" : "") + "</div>" +
-        "<div class='btask'>Current task: " + taskTitle + "</div>" +
-        "<div class='bmeta'>" + tasks.length + " task(s) tracked</div>";
+      card.innerHTML = "<div class='bhead'><span class='bname'>" + esc(b.name || "bot") + "</span><span class='pill " + pill + "'>" + (pill === "working" ? "Working" : pill === "idle" ? "Idle" : "Waiting") + "</span></div>" +
+        "<div class='bactivity'>" + esc(b.activity || "idle") + (b.busy ? " · busy" : "") + "</div>" +
+        "<div class='btask'>Current task: " + esc(taskTitle) + "</div>" +
+        "<div class='bmeta'>" + tasks.length + " task(s) tracked</div>" +
+        "<div class='cmd-actions'><button class='btn bot-cmd' type='button' data-bot='" + esc(b.name || "") + "'>Command</button></div>";
+      var cmdBtn = card.querySelector(".bot-cmd");
+      if (cmdBtn) cmdBtn.onclick = function () { selectBotForCommand(b.name || ""); showTab("bots"); };
       botGridEl.appendChild(card);
     });
   }
@@ -711,27 +869,318 @@
     document.getElementById("campNote").textContent = d.notes || d.status || "–";
   }
 
-  async function refreshLive() {
-    var botsD = await fetchJSON("status.json");
-    var bots = botsD && Array.isArray(botsD.bots) ? botsD.bots : (window.RUNG_LIVE_BOTS || []);
-    if (bots && bots.length) {
-      renderBots(botsD.bots);
-      document.getElementById("botsUpdated").textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-    } else if (window.RUNG_LIVE_BOTS && window.RUNG_LIVE_BOTS.length) {
-      renderBots(window.RUNG_LIVE_BOTS);
-      if (botsNoteEl) botsNoteEl.textContent = "Live bot feed unavailable right now — showing last saved state.";
-    } else {
-      if (botsNoteEl) botsNoteEl.textContent = "Live bot feed unavailable right now — retrying automatically.";
-    }
-    if (botsD && botsD.signals) renderSignals(botsD.signals); else document.getElementById("sigNote").textContent = "Signals snapshot unavailable right now.";
-    if (botsD && botsD.campaign) renderCampaign(botsD.campaign);
+  /* ---------- tabs, app data, dispatch, live/snapshot refresh ---------- */
+  var IS_LOCAL = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  var APP = null, SNAP = null, liveOk = false, appFetchedAt = 0, JOURNAL_ENTRIES = [];
+  var cmdBotEl = document.getElementById("cmdBot");
+  var cmdTextEl = document.getElementById("cmdText");
+  var cmdNoteEl = document.getElementById("cmdNote");
+  var cmdListEl = document.getElementById("cmdList");
+  var freshTimeEl = document.getElementById("freshTime");
+  var freshModeEl = document.getElementById("freshMode");
+  var liveBadgeTextEl = document.getElementById("liveBadgeText");
+
+  function showTab(tab) {
+    document.querySelectorAll(".tab").forEach(function (b) { b.classList.toggle("active", b.dataset.tab === tab); });
+    document.querySelectorAll(".pane").forEach(function (p) { p.hidden = p.dataset.pane !== tab; });
+    if (tab === "bots") populateCmdBots();
+  }
+  document.querySelectorAll(".tab").forEach(function (b) { b.onclick = function () { showTab(b.dataset.tab); }; });
+  showTab("desk");
+
+  function populateCmdBots() {
+    if (!cmdBotEl) return;
+    var keep = cmdBotEl.value || "all";
+    cmdBotEl.innerHTML = "<option value='all'>All bots</option>";
+    lastBots.forEach(function (b) {
+      var name = b.name || b.id || "bot";
+      var opt = document.createElement("option");
+      opt.value = name;
+      opt.textContent = name + (b.title ? " · " + b.title : "");
+      cmdBotEl.appendChild(opt);
+    });
+    if (keep && Array.prototype.some.call(cmdBotEl.options, function (o) { return o.value === keep; })) cmdBotEl.value = keep;
+  }
+  function selectBotForCommand(name) {
+    populateCmdBots();
+    if (cmdBotEl && name) cmdBotEl.value = name;
+    if (cmdTextEl) cmdTextEl.focus();
   }
 
-  document.getElementById("refreshBtn").onclick = function () { refreshLive(); };
+  function setFresh(iso, mode) {
+    var d = iso ? new Date(iso) : new Date();
+    if (freshTimeEl) freshTimeEl.textContent = isNaN(d) ? "–" : d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) + " " + d.toLocaleDateString([], { month: "short", day: "numeric" });
+    if (freshModeEl) { freshModeEl.textContent = mode; freshModeEl.className = "mode-pill " + (mode === "live" ? "live" : "snapshot"); }
+    if (liveBadgeTextEl) liveBadgeTextEl.textContent = mode === "live" ? "Live" : "Snapshot";
+  }
+
+  function renderMarket(m) {
+    var grid = document.getElementById("marketGrid");
+    if (!grid) return;
+    if (!m) { grid.innerHTML = "<p class='equity-note'>Market flags unavailable.</p>"; return; }
+    var flags = [
+      ["Session", m.sessionDate || "–", "data through " + (m.dataThrough || "–")],
+      ["Day", m.isFriday ? "Friday" : "Weekday", "dow " + (m.dow != null ? m.dow : "–")],
+      ["Overnight", m.overnightRangeVsMedian != null ? m.overnightRangeVsMedian + "× median" : "–", m.onExp ? "expanded" : "normal"],
+      ["ATR", m.atrVsMedian != null ? m.atrVsMedian + "× median" : "–", m.atrHi ? "high" : m.atrLo ? "low" : "mid"],
+      ["Prior range", m.priorRangeVsMedian != null ? m.priorRangeVsMedian + "× median" : "–", m.rngCon ? "compressed" : "normal"],
+      ["News", (m.newsAM ? "AM " : "") + (m.newsPM ? "PM" : "none"), "watcher flags"]
+    ];
+    grid.innerHTML = "";
+    flags.forEach(function (f) {
+      var d = document.createElement("div"); d.className = "mini";
+      d.innerHTML = "<div class='l'>" + esc(f[0]) + "</div><div class='v'>" + esc(f[1]) + "</div><div class='sub'>" + esc(f[2]) + "</div>";
+      grid.appendChild(d);
+    });
+    document.getElementById("marketState").textContent = m.sessionDate || "–";
+    document.getElementById("marketSub").textContent = "Session context · " + (m.dataThrough || "–");
+    document.getElementById("marketNote").textContent = "Flags are context for the frozen signal rules, not trade advice.";
+  }
+
+  function bookCards(app) {
+    var grid = document.getElementById("bookGrid"); if (!grid) return;
+    var rec = app && app.record ? app.record : {};
+    var camp = app && app.campaign ? app.campaign : {};
+    var cards = [];
+    var primary = rec.candidates && rec.candidates.primary ? rec.candidates.primary : null;
+    if (primary) cards.push({ name: primary.name || primary.id || "Primary book", role: primary.role || "", stats: primary.stats || {}, label: primary.label || "", caveat: primary.caveat || "" });
+    if (camp.own_book) cards.push({ name: "Campaign own book " + (camp.own_book.id || ""), role: (camp.own_book.desc || "").slice(0, 140), stats: { OOS: camp.own_book.oos_pts ? "+" + camp.own_book.oos_pts.exp + " pts" : "–", PF: camp.own_book.oos_pts ? camp.own_book.oos_pts.pf : "–", sim: camp.own_book.year_sim ? "$" + camp.own_book.year_sim.mnq : "–" }, label: "SIMULATED", caveat: "" });
+    if (camp.eval_book) cards.push({ name: "Eval book", role: String(camp.eval_book), stats: {}, label: "FROZEN", caveat: "" });
+    if (camp.payout_book) cards.push({ name: "Payout book", role: String(camp.payout_book), stats: {}, label: "FROZEN", caveat: "" });
+    if (!cards.length) { grid.innerHTML = "<p class='equity-note'>Book data unavailable.</p>"; return; }
+    grid.innerHTML = "";
+    cards.slice(0, 4).forEach(function (c, i) {
+      var st = c.stats || {};
+      var statHtml = Object.keys(st).slice(0, 5).map(function (k) { return "<span>" + esc(k) + " <b>" + esc(st[k]) + "</b></span>"; }).join("");
+      var d = document.createElement("div"); d.className = "book-card"; d.style.animationDelay = (i * 70) + "ms";
+      d.innerHTML = "<h3>" + esc(c.name) + "</h3><div class='role'>" + esc(c.role || "") + "</div>" +
+        (c.label ? "<div class='jstatus closed' style='display:inline-block'>" + esc(c.label) + "</div>" : "") +
+        "<div class='big'>" + esc(st.expectancy || st.OOS || "–") + "</div><div class='stats'>" + statHtml + "</div>" +
+        (c.caveat ? "<div class='sub' style='margin-top:8px'>" + esc(c.caveat.slice(0, 180)) + "</div>" : "");
+      grid.appendChild(d);
+    });
+  }
+
+  function renderJournalList() {
+    var list = document.getElementById("journalList"); if (!list) return;
+    var filter = document.getElementById("journalFilter") ? document.getElementById("journalFilter").value : "all";
+    var rows = JOURNAL_ENTRIES.filter(function (e) { return filter === "all" || e.candidate === filter || e.member === filter; }).slice(0, 80);
+    document.getElementById("journalCount").textContent = rows.length + " shown";
+    if (!rows.length) { list.innerHTML = "<p class='equity-note'>No journal entries for this filter.</p>"; return; }
+    list.innerHTML = "";
+    rows.forEach(function (e) {
+      var net = e.netPts;
+      var netTxt = net == null ? "open" : (net > 0 ? "+" : "") + Number(net).toFixed(1) + " pts";
+      var d = document.createElement("div"); d.className = "journal-row";
+      d.innerHTML = "<div class='jtop'><span class='jdate'>" + esc(e.date || "–") + " " + esc(e.time || "") + "</span>" +
+        "<span class='jstatus " + (e.status === "closed" ? "closed" : "open") + "'>" + esc(e.status || "open") + "</span>" +
+        (e.prospective ? "<span class='jstatus'>prospective</span>" : "") +
+        "<span class='jnet " + (net != null && net > 0 ? "win" : net != null && net < 0 ? "loss" : "") + "' style='margin-left:auto'>" + esc(netTxt) + "</span></div>" +
+        "<div class='jmain'><span><b>" + esc(String(e.side || "").toUpperCase()) + "</b> " + esc(e.candidate || "") + (e.member ? " · " + esc(e.member) : "") + "</span>" +
+        "<span>entry <b>" + (e.entry != null ? Number(e.entry).toFixed(2) : "–") + "</b></span>" +
+        "<span>stop <b>" + (e.stop != null ? Number(e.stop).toFixed(2) : "–") + "</b></span>" +
+        "<span>target <b>" + (e.target != null ? Number(e.target).toFixed(2) : "–") + "</b></span>" +
+        (e.exit != null ? "<span>exit <b>" + Number(e.exit).toFixed(2) + "</b> " + esc(e.exitReason || "") + "</span>" : "") +
+        "<span>risk <b>" + (e.riskPts != null ? Number(e.riskPts).toFixed(1) : "–") + "</b></span></div>";
+      list.appendChild(d);
+    });
+  }
+
+  function renderJournal(app) {
+    var j = app && app.journal ? app.journal : {};
+    var p = app && app.progress ? app.progress : {};
+    JOURNAL_ENTRIES = Array.isArray(j.entries) ? j.entries.slice() : [];
+    JOURNAL_ENTRIES.sort(function (a, b) { return String(b.date || "") + String(b.time || "") > String(a.date || "") + String(a.time || "") ? 1 : -1; });
+    var sel = document.getElementById("journalFilter");
+    if (sel) {
+      var keep = sel.value || "all";
+      var names = {};
+      JOURNAL_ENTRIES.forEach(function (e) { if (e.candidate) names[e.candidate] = 1; if (e.member) names[e.member] = 1; });
+      sel.innerHTML = "<option value='all'>All candidates</option>" + Object.keys(names).sort().map(function (n) { return "<option value='" + esc(n) + "'>" + esc(n) + "</option>"; }).join("");
+      if (keep !== "all" && names[keep]) sel.value = keep;
+      sel.onchange = renderJournalList;
+    }
+    document.getElementById("journalState").textContent = j.closedRows != null ? (j.closedRows + " closed") : "–";
+    document.getElementById("journalSub").textContent = (j.totalRows || 0) + " rows · " + (j.openRows || 0) + " open · " + (j.prospectiveRows != null ? j.prospectiveRows : "") + " prospective · latest signal " + (p.latestSignalDate || "–");
+    bookCards(app);
+    renderJournalList();
+    document.getElementById("journalNote").textContent = (j.note || p.note || "Forward paper journal. Practice only, not live trading.");
+  }
+
+  function renderProgression(points) {
+    var svg = document.getElementById("progressionChart"); if (!svg) return;
+    var legend = document.getElementById("progressionLegend");
+    if (!points || !points.length) { svg.innerHTML = "<text x='20' y='40' fill='#5d6f88'>No progression data.</text>"; if (legend) legend.innerHTML = ""; return; }
+    var vals = points.map(function (p) { return Number(p.exp) || 0; });
+    var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+    if (min === max) { min -= 1; max += 1; }
+    var W = 800, H = 260, P = 34, iw = W - P * 2, ih = H - P * 2;
+    function X(i) { return P + (points.length > 1 ? (i / (points.length - 1)) * iw : iw / 2); }
+    function Y(v) { return P + (1 - (v - min) / (max - min)) * ih; }
+    var line = points.map(function (p, i) { return (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(Number(p.exp) || 0).toFixed(1); }).join(" ");
+    var dots = points.map(function (p, i) { return "<circle cx='" + X(i).toFixed(1) + "' cy='" + Y(Number(p.exp) || 0).toFixed(1) + "' r='4' fill='#67c7ff'><title>" + esc(p.name || p.round || "") + " · " + esc(p.date || "") + " · " + esc(p.note || "") + "</title></circle>"; }).join("");
+    var labels = points.slice(-4).map(function (p, i) { var idx = points.length - 4 + i; return "<text x='" + X(idx).toFixed(1) + "' y='" + (Y(Number(p.exp) || 0) - 9).toFixed(1) + "' text-anchor='middle' fill='#8fa3bd' font-size='11'>" + esc(p.name || p.round || "") + "</text>"; }).join("");
+    svg.innerHTML = "<line x1='" + P + "' y1='" + Y(0) + "' x2='" + (W - P) + "' y2='" + Y(0) + "' stroke='rgba(124,165,220,.18)'/>" +
+      "<path d='" + line + "' fill='none' stroke='#67c7ff' stroke-width='2.5' stroke-linejoin='round'/>" + dots + labels +
+      "<text x='" + P + "' y='" + (H - 8) + "' fill='#5d6f88' font-size='11'>" + esc(points[0].date || "") + "</text>" +
+      "<text x='" + (W - P) + "' y='" + (H - 8) + "' text-anchor='end' fill='#5d6f88' font-size='11'>" + esc(points[points.length - 1].date || "") + "</text>";
+    if (legend) legend.innerHTML = "<span><i style='background:#67c7ff'></i>expectancy pts per trade</span><span>" + points.length + " rounds</span><span>best " + esc(points[points.length - 1].name || "") + " " + (Number(points[points.length - 1].exp) || 0) + " pts</span>";
+  }
+
+  function renderRoadmap(app) {
+    var rec = app && app.record ? app.record : {};
+    var prog = app && app.progression ? app.progression : {};
+    var camp = app && app.campaign ? app.campaign : {};
+    document.getElementById("roadState").textContent = rec.status ? String(rec.status).slice(0, 42) : (camp.status || "–");
+    document.getElementById("roadSub").textContent = rec.source ? String(rec.source).slice(0, 120) : "Research roadmap";
+    var grid = document.getElementById("roadGrid"); grid.innerHTML = "";
+    var facts = [
+      ["Status", rec.status || camp.status || "–", "record/campaign"],
+      ["Sample", rec.sample || "–", "what has been tested"],
+      ["Gate", rec.gate || "–", "paper-ready bar"],
+      ["Next step", rec.nextStep || camp.notes || "–", "owner decision / forward paper"]
+    ];
+    facts.forEach(function (f) { var d = document.createElement("div"); d.className = "lr-fact"; d.innerHTML = "<div class='lbl'>" + esc(f[0]) + "</div><div class='val' style='font-size:15px;line-height:1.35'>" + esc(String(f[1]).slice(0, 220)) + "</div><div class='sub'>" + esc(f[2]) + "</div>"; grid.appendChild(d); });
+    renderProgression(prog.points || []);
+    var lines = document.getElementById("roadLines"); lines.innerHTML = "";
+    ["Campaign", "Gate", "Next step", "Source"].forEach(function () {});
+    var rows = [
+      ["Campaign", camp.campaign || "rung reversal engine mining", "batches " + (camp.batches_done != null ? camp.batches_done : "–") + " · next " + (camp.next_batch != null ? camp.next_batch : "done") + " · holdout " + (camp.holdout || "–")],
+      ["Gate", rec.gate || "–", ""],
+      ["Next", rec.nextStep || "–", ""],
+      ["Source", rec.source || "–", ""]
+    ];
+    rows.forEach(function (r) { var d = document.createElement("div"); d.className = "road-line"; d.innerHTML = "<div class='rn'>" + esc(r[0]) + "</div><div><b>" + esc(String(r[1]).slice(0, 260)) + "</b>" + (r[2] ? "<p>" + esc(r[2]) + "</p>" : "") + "</div>"; lines.appendChild(d); });
+    document.getElementById("roadNote").textContent = "Backtest and simulation only until the sealed hold-out and risk desk sign off. No live trading.";
+  }
+
+  function moneyOrDash(v) { return v == null ? "–" : "$" + Number(v).toLocaleString(); }
+  function renderFirms(app) {
+    var pf = app && app.propfirms ? app.propfirms : {};
+    var list = document.getElementById("firmsList"); if (!list) return;
+    document.getElementById("firmsState").textContent = pf.meta && pf.meta.generated ? "checked " + pf.meta.generated : "–";
+    var firms = Array.isArray(pf.firms) ? pf.firms : [];
+    if (pf.ownCapital) firms = firms.concat([pf.ownCapital]);
+    if (!firms.length) { list.innerHTML = "<p class='equity-note'>Prop firm data unavailable.</p>"; return; }
+    list.innerHTML = "";
+    firms.forEach(function (f) {
+      var accounts = Array.isArray(f.accounts) ? f.accounts : [];
+      var d = document.createElement("div"); d.className = "firm";
+      var rows = accounts.slice(0, 24).map(function (a) {
+        var pay = a.payout || {};
+        return "<tr><td>" + esc(a.plan || a.size || "") + "</td><td class='num'>" + (a.size ? moneyOrDash(a.size) : "–") + "</td><td class='num'>" + (a.target != null ? moneyOrDash(a.target) : "–") + "</td><td class='num'>" + (a.trailingDD != null ? moneyOrDash(a.trailingDD) : a.dll != null ? moneyOrDash(a.dll) + " DLL" : "–") + "</td><td class='num'>" + (a.suggestedMaxRiskPerTrade != null ? moneyOrDash(a.suggestedMaxRiskPerTrade) : "–") + "</td><td>" + esc(a.maxContracts || "–") + "</td><td>" + esc(pay.consistency_type ? pay.consistency_type + (pay.consistency_value ? " " + pay.consistency_value + "%" : "") : (a.consistency || "–")) + "</td></tr>";
+      }).join("");
+      d.innerHTML = "<h3>" + esc(f.name || f.id || "Firm") + "</h3><div class='fmeta'>" + esc(f.evalType || "") + (f.checked ? " · checked " + esc(f.checked) : "") + (accounts.length > 24 ? " · showing 24 of " + accounts.length : "") + "</div>" +
+        "<div class='table-wrap'><table class='trades'><thead><tr><th>Plan</th><th class='num'>Size</th><th class='num'>Target</th><th class='num'>DD / DLL</th><th class='num'>Risk/trade</th><th>Contracts</th><th>Payout</th></tr></thead><tbody>" + rows + "</tbody></table></div>" +
+        (f.notes ? "<p class='equity-note'>" + esc(String(f.notes).slice(0, 360)) + "</p>" : "");
+      list.appendChild(d);
+    });
+    document.getElementById("firmsNote").textContent = pf.meta && pf.meta.description ? String(pf.meta.description).slice(0, 420) + "…" : "Guidance, not a guarantee; recheck firm rules before purchase.";
+  }
+
+  function commandRows(data) {
+    var inbox = data && data.inbox ? data.inbox : data;
+    var rows = [];
+    if (inbox && Array.isArray(inbox.commands)) rows = rows.concat(inbox.commands);
+    if (inbox && Array.isArray(inbox.outbox)) rows = rows.concat(inbox.outbox.map(function (c) { c = Object.assign({}, c); c.kind = (c.kind || "outbox"); c.status = c.status || "outbox"; return c; }));
+    if (data && Array.isArray(data.rows)) rows = rows.concat(data.rows.map(function (r) { return { bot: r.from && r.from.name, text: r.text, at: r.at, kind: r.kind, status: r.tab }; }));
+    return rows.sort(function (a, b) { return String(b.at || "") > String(a.at || "") ? 1 : -1; }).slice(0, 40);
+  }
+  function renderCommands(data) {
+    var rows = commandRows(data || {});
+    if (!cmdListEl) return;
+    if (!rows.length) { cmdListEl.innerHTML = "<p class='equity-note'>No saved commands yet.</p>"; return; }
+    cmdListEl.innerHTML = "";
+    rows.forEach(function (c) {
+      var d = document.createElement("div"); d.className = "cmd-item";
+      var when = c.at ? new Date(typeof c.at === "number" ? c.at : c.at).toLocaleString() : "–";
+      d.innerHTML = "<div class='ct'>" + esc(c.bot || "all") + " · " + esc(c.kind || "command") + " · " + esc(c.status || "queued") + "</div><div class='cm'>" + esc(c.text || c.preview || "") + "</div><div class='ca'>" + esc(when) + (c.file ? " · " + esc(c.file) : "") + "</div>";
+      cmdListEl.appendChild(d);
+    });
+  }
+
+  async function sendCommand(kind, presetText) {
+    var bot = cmdBotEl ? cmdBotEl.value : "all";
+    var text = (presetText || (cmdTextEl ? cmdTextEl.value : "")).trim();
+    if (kind === "task" && !presetText) { if (cmdTextEl) { cmdTextEl.value = "Task: "; cmdTextEl.focus(); cmdNoteEl.textContent = "Type the task, then press Send."; } return; }
+    if (!text) { if (cmdNoteEl) cmdNoteEl.textContent = "Type a command first."; return; }
+    if (!IS_LOCAL) { if (cmdNoteEl) cmdNoteEl.textContent = "Online mode is read-only: commands can be sent from the local dashboard at 127.0.0.1:8791."; return; }
+    try {
+      var r = await fetch("/api/inbox", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bot: bot, text: text, kind: kind || "command" }) });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      if (cmdTextEl) cmdTextEl.value = "";
+      if (cmdNoteEl) cmdNoteEl.textContent = "Queued for " + bot + ".";
+      renderCommands(await fetchJSON("/api/inbox"));
+    } catch (e) { if (cmdNoteEl) cmdNoteEl.textContent = "Could not write the local inbox: " + e.message; }
+  }
+  var cmdSendEl = document.getElementById("cmdSend");
+  if (cmdSendEl) cmdSendEl.onclick = function () { sendCommand("command"); };
+  var cmdStatusEl = document.getElementById("cmdStatus"), cmdResultEl = document.getElementById("cmdResult"), cmdTaskEl = document.getElementById("cmdTask");
+  if (cmdStatusEl) cmdStatusEl.onclick = function () { sendCommand("status", "status"); };
+  if (cmdResultEl) cmdResultEl.onclick = function () { sendCommand("result", "latest result"); };
+  if (cmdTaskEl) cmdTaskEl.onclick = function () { sendCommand("task"); };
+  if (cmdTextEl) cmdTextEl.addEventListener("keydown", function (e) { if (e.key === "Enter") sendCommand("command"); });
+
+  async function refreshAppData(force) {
+    var now = Date.now();
+    if (!force && appFetchedAt && now - appFetchedAt < 45000) return;
+    appFetchedAt = now;
+    if (IS_LOCAL) {
+      var names = ["journal", "progress", "progression", "propfirms", "record", "roster", "market"];
+      var vals = await Promise.all(names.map(function (n) { return fetchJSON("/app-data/" + n + ".json"); }));
+      APP = {}; names.forEach(function (n, i) { if (vals[i]) APP[n] = vals[i]; });
+    } else {
+      APP = await fetchJSON("app.json");
+    }
+    if (APP) { renderJournal(APP); renderRoadmap(APP); renderFirms(APP); renderMarket(APP.market || null); }
+  }
+
+  async function refreshSnapshot() {
+    var d = await fetchJSON("status.json");
+    SNAP = d || SNAP;
+    if (d) {
+      setFresh(d.updated, IS_LOCAL && liveOk ? "live" : "snapshot");
+      if (!IS_LOCAL) {
+        if (d.bots) renderBots(d.bots);
+        if (d.signals) renderSignals(d.signals);
+        if (d.campaign) renderCampaign(d.campaign);
+        renderCommands(d);
+      }
+    }
+    await refreshAppData(false);
+  }
+
+  async function refreshLive() {
+    if (!IS_LOCAL) return;
+    var botsD = await fetchJSON("/api/bots");
+    liveOk = !!(botsD && Array.isArray(botsD.bots));
+    if (liveOk) {
+      renderBots(botsD.bots);
+      document.getElementById("botsLive").textContent = "LIVE";
+      document.getElementById("botsUpdated").textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      if (botsNoteEl) botsNoteEl.textContent = "Live bot API connected · " + botsD.bots.length + " bots";
+    } else {
+      document.getElementById("botsLive").textContent = "SNAPSHOT";
+      if (botsNoteEl) botsNoteEl.textContent = "Live bot feed unavailable right now — retrying automatically.";
+    }
+    var sigD = await fetchJSON("/bot/app/data/signals.json");
+    if (sigD) renderSignals(sigD);
+    var campD = await fetchJSON("/bot/campaign_progress.json");
+    if (campD) renderCampaign(campD);
+    var inboxD = await fetchJSON("/api/inbox");
+    if (inboxD) renderCommands(inboxD);
+    var marketD = await fetchJSON("/app-data/market.json");
+    if (marketD) renderMarket(marketD);
+    setFresh(new Date().toISOString(), liveOk ? "live" : "snapshot");
+  }
+
+  document.getElementById("refreshBtn").onclick = function () { refreshSnapshot(true); refreshLive(); };
   document.getElementById("fsBtn").onclick = function () { var el = document.documentElement; if (document.fullscreenElement) { if (document.exitFullscreen) document.exitFullscreen(); } else if (el.requestFullscreen) { el.requestFullscreen(); } };
 
-  setInterval(refreshLive, 8000);
+  refreshSnapshot();
   refreshLive();
+  setInterval(refreshSnapshot, IS_LOCAL ? 60000 : 30000);
+  setInterval(refreshLive, IS_LOCAL ? 8000 : 30000);
 })();
 </script>
 </body>
