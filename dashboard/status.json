@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T19:49:26.308043+00:00",
+ "updated": "2026-12-03T19:54:08.829908+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -378,14 +378,14 @@
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Campaign 31-60: full refinement",
-     "busy": true,
-     "updatedAt": 1796327357855
+     "busy": false,
+     "updatedAt": 1796327554653
     },
     {
      "title": "Mining: sustained variant search across all weak regimes",
@@ -451,12 +451,17 @@
    "title": "",
    "activity": "working",
    "busy": true,
-   "waitingForTeammates": true,
+   "waitingForTeammates": false,
    "tasks": [
     {
-     "title": "Rung signal watcher · Dec 3, 2:49 PM",
+     "title": "Rung signal watcher · Dec 3, 2:53 PM",
      "busy": true,
-     "updatedAt": 1796327365031
+     "updatedAt": 1796327647630
+    },
+    {
+     "title": "Rung signal watcher · Dec 3, 2:49 PM",
+     "busy": false,
+     "updatedAt": 1796327378985
     },
     {
      "title": "Rung signal watcher · Dec 3, 2:43 PM",
@@ -507,19 +512,14 @@
      "title": "Rung signal watcher · Dec 3, 1:58 PM",
      "busy": false,
      "updatedAt": 1796324358238
-    },
-    {
-     "title": "Rung signal watcher · Dec 3, 1:53 PM",
-     "busy": false,
-     "updatedAt": 1796324065638
     }
    ],
-   "taskTotal": 146
+   "taskTotal": 147
   }
  ],
  "signals": {
   "asOf": "2026-12-03",
-  "dataThrough": "2026-12-03 14:35 ET",
+  "dataThrough": "2026-12-03 14:40 ET",
   "signals": [
    {
     "date": "2026-12-03",
@@ -552,15 +552,15 @@
     "primary": false
    }
   ],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-03 14:35 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. 2 setup(s) for 2026-12-03."
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-03 14:40 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. 2 setup(s) for 2026-12-03."
  },
  "campaign": {
   "campaign": "rung reversal engine mining",
   "updated": "2026-12-03T10:40:00-04:00",
-  "batches_done": 148,
-  "next_batch": 149,
+  "batches_done": 150,
+  "next_batch": 151,
   "target_batches": 60,
-  "status": "b120 cost stress PASS: PAYOUT-DS p40=100 @+2pt; EVAL-DS ~97.5% @+2pt",
+  "status": "CAMPAIGN COMPLETE at 150 - final report written; holdout sealed (2/8 sessions)",
   "stop_rule": "stop when a stretch of batches produces no adoptions or a true blocker",
   "own_book": {
    "id": "v16",
@@ -597,7 +597,7 @@
   },
   "eval_book": "v8mon family frozen on v8 members",
   "payout_book": "v8pay_dc550c5@300 FROZEN",
-  "holdout": "SEALED",
+  "holdout": "SEALED - 2/8 complete post-2026-11-30 sessions; rerun ~2026-12-11",
   "engine": {
    "exit_path_artifact": "results/v15_path_trades.csv lineage (entryIdx/exitIdx/entryT/exitT emitted by all generators)",
    "exit_batteries": "batch31 (time-based, 7 variants) + batch35 (price-path, 6) + batch36 (1m time, 6) â€” ALL fail adoption bar; exit vein closed at both granularities",
