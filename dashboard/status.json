@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T18:26:35.839255+00:00",
+ "updated": "2026-12-03T18:29:27.032888+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -196,7 +196,7 @@
     {
      "title": "Office game: penthouse upgrade",
      "busy": true,
-     "updatedAt": 1796322391407
+     "updatedAt": 1796322514821
     },
     {
      "title": "#Fix Game Snapshot Display",
@@ -444,9 +444,14 @@
    "waitingForTeammates": true,
    "tasks": [
     {
-     "title": "Rung signal watcher · Dec 3, 1:23 PM",
+     "title": "Rung signal watcher · Dec 3, 1:28 PM",
      "busy": true,
-     "updatedAt": 1796322393284
+     "updatedAt": 1796322565768
+    },
+    {
+     "title": "Rung signal watcher · Dec 3, 1:23 PM",
+     "busy": false,
+     "updatedAt": 1796322402982
     },
     {
      "title": "Rung signal watcher · Dec 3, 1:18 PM",
@@ -497,14 +502,9 @@
      "title": "Rung signal watcher · Dec 3, 12:33 PM",
      "busy": false,
      "updatedAt": 1796319305472
-    },
-    {
-     "title": "Rung signal watcher · Dec 3, 12:28 PM",
-     "busy": false,
-     "updatedAt": 1796318963666
     }
    ],
-   "taskTotal": 129
+   "taskTotal": 130
   }
  ],
  "signals": {
