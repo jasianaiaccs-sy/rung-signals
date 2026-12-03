@@ -616,13 +616,15 @@
   plantPod(scene, -20.6, -5.5); plantPod(scene, 20.8, -4.5); plantPod(scene, -20.8, 9.5);
   const chand = new THREE.Group(); chand.position.set(0, 0, 2); scene.add(chand);
   cyl(chand, 0.9, 0.9, 0.08, brass, 0, 12.5, 0, 24, { shadow: false });
-  cyl(chand, 0.05, 0.05, 2.6, steel, 0, 13.6, 0, 8, { shadow: false });
+  cyl(chand, 0.05, 0.05, 1.9, steel, 0, 13.45, 0, 8, { shadow: false });
   for (let i = 0; i < 8; i++) {
     const a = i / 8 * Math.PI * 2;
     cyl(chand, 0.04, 0.05, 0.5, basic("#ffd9a0", 0.95), Math.sin(a) * 0.9, 12.2, Math.cos(a) * 0.9, 8, { shadow: false });
     const flame = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), new THREE.MeshBasicMaterial({ color: "#ffca7a" }));
     flame.position.set(Math.sin(a) * 0.9, 12.52, Math.cos(a) * 0.9); chand.add(flame);
   }
+  cyl(scene, 1.15, 1.15, 0.09, brass, 0, CEIL_Y - 0.07, 2, 28, { shadow: false });
+  cyl(scene, 0.8, 0.8, 0.05, brass, 0, CEIL_Y - 0.13, 2, 24, { shadow: false });
   const grLight = new THREE.PointLight("#ffca7a", 1.1, 24, 2); grLight.position.set(0, 11.8, 2); scene.add(grLight);
   const warm2 = new THREE.PointLight("#ffd98a", 0.6, 14, 2); warm2.position.set(-5, 10.5, 14); scene.add(warm2);
   ceilingFixture(-5, 14, "#f2c14e", CEIL_Y);
@@ -781,7 +783,19 @@
     ], { bg: "#081320", color: "#e8fbff" });
     const py = UPPER_Y + 2.9, pz = r.doorZ + (r.row === "n" ? 0.22 : -0.22);
     plane(U8, 1.7, 0.45, new THREE.MeshBasicMaterial({ map: plate }), r.doorX, py - UPPER_Y, pz, { rotY: r.row === "n" ? 0 : Math.PI });
+    const mz = r.row === "n" ? r.z2 + 0.55 : r.z1 - 0.55;
+    plane(U8, 1.9, 0.9, rugMat, r.doorX, 0.02, mz, { rotX: -Math.PI / 2 });
   });
+  const miamiTex = canvasTexture(512, 256, (g, w, h) => {
+    g.fillStyle = "#140a1e"; g.fillRect(0, 0, w, h);
+    g.fillStyle = "#ff9f68"; g.beginPath(); g.arc(w * 0.5, h * 0.62, 70, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#140a1e"; g.fillRect(0, h * 0.62, w, h * 0.38);
+    g.fillStyle = "#0a1420";
+    for (let i = 0; i < 14; i++) { const bw = 12 + ((i * 37) % 30), bh = 30 + ((i * 53) % 90); g.fillRect(20 + i * 34, h * 0.62 - bh, bw, bh); }
+    g.fillStyle = "#ffd9a0"; g.font = "700 44px system-ui"; g.textAlign = "center"; g.fillText("MIAMI", w / 2, 52);
+  });
+  plane(U8, 2.2, 1.1, new THREE.MeshStandardMaterial({ map: miamiTex, roughness: 0.8 }), -2, 1.9, -19.82);
+  box(U8, 2.3, 1.2, 0.06, brass, -2, 1.9, -19.86, { shadow: false });
   const corrLight = new THREE.PointLight("#cfe8ff", 0.7, 18, 2); corrLight.position.set(5, 13, -18.5); scene.add(corrLight);
   const landLight = new THREE.PointLight("#ffd9a0", 0.7, 12, 2); landLight.position.set(-16, 12.8, -33); scene.add(landLight);
 
@@ -922,6 +936,29 @@
     const pool = CHAT_LINES[a.data.id] || ["Copy — snapshot only.", "Keeping the record straight.", "Nothing live from this desk."];
     return pool[(Math.random() * pool.length) | 0];
   }
+  // Roommate conversations: lines alternate between the two speakers.
+  const CONVOS = [
+    ["Did everyone see the v16 numbers on the wall?", "Copy — 241 trades, PF 2.98. Still stands.", "Good. Research keeps cooking anyway."],
+    ["I'm making coffee — anyone want in?", "I'll take one. Oat milk if they've got it.", "Coming — save me the good beans."],
+    ["The new ensuite pods are actually nice.", "Agreed — suite standard just went up.", "First world problems: which suite has the best view?"],
+    ["Movie night on the terrace?", "Only if someone brings the good snacks.", "I'm in — I'll handle the playlist."],
+    ["Dashboard still shows the old battery.", "Halo's on the v22 pass — give it time.", "Copy — snapshot only, not live."],
+    ["Who left the terrace umbrella out?", "Not me — probably an afternoon walk.", "Remind me to grab it before dinner."],
+    ["Batch 77 says no adoption — v16 stands.", "Heard. The record stays honest.", "That's the job — keep the numbers straight."],
+    ["The laundry room is finally finished.", "Wash, dry, fold — penthouse logistics.", "Finally — my gym kit thanks you."],
+    ["Anyone try the powder room yet?", "It's ready for guests. Very Miami.", "Scope's clean — impress the neighbors."],
+    ["This grand stair view never gets old.", "Worth the climb every time.", "The suites got bigger too — anyone notice?"]
+  ];
+  const MUTTER_LINES = [
+    "Still on it — snapshot numbers only.", "Screens are up; the record stays straight.",
+    "Coffee break soon — promise.", "Saving the window seat for later.",
+    "Numbers first, stories second.", "Almost through this pass.",
+    "The wall dashboard never lies.", "Quiet morning on the desk.", "Good light in here today."
+  ];
+  const GREET_LINES = [
+    "Hey — welcome to the penthouse.", "Make yourself at home.", "Need anything? I'm on snapshot duty.",
+    "Coffee's downstairs in the great room.", "Enjoy the view — it's all recorded.", "Hi! Suites are through the corridor."
+  ];
   function nearestFloorPartner(a) {
     let best = null, bd = 7.6;
     for (const b of actors) {
@@ -1026,6 +1063,7 @@
       nextShift: performance.now() + 18000 + Math.random() * 42000,
       floorUntil: 0, phase: Math.random() * Math.PI * 2, rotY: home.rot,
       chatWith: null, chatUntil: 0, chatNext: performance.now() + 5000 + Math.random() * 12000,
+      conv: null, pendingSay: null, greetNext: 0, mutterNext: 0,
       consolePoint: isChief ? { x: -17.5, z: 17.2 } : { x: room.console.x, z: room.console.z },
       pick
     };
@@ -1245,7 +1283,7 @@
     if (q.includes("game") || q.includes("pixel") || q.includes("floor_game")) return "Pixel snapshot: this local game was upgraded 2026-12-03; replies here are not live bot traffic.";
     if (q.includes("floor") || q.includes("yard") || q.includes("status.js")) return "Yard snapshot: floor/status.js was updated 17:56 on Dec 2 and is a hand-edited snapshot, not live.";
     if (q.includes("hello") || q.includes("hi") || q.includes("hey")) return `${a.data.name}: home in the penthouse snapshot. Ask for status or latest result.`;
-    return `${a.data.name} only has the recorded snapshot in this game. I can't start live work or send real messages from here.`;
+    return `${a.data.name}: I only have the recorded snapshot in this game — no live work or real messages from here.`;
   }
   function closeCard() { cardOpen = false; card.style.display = "none"; cardActor = null; }
   document.getElementById("close").onclick = closeCard;
@@ -1264,8 +1302,12 @@
     const input = document.getElementById("intercomInput");
     const msg = input.value.trim() || "Intercom check — recorded snapshot only.";
     actors.forEach(a => say(a, `Intercom: ${msg}`, 5200));
-    toast("Penthouse broadcast to all roommate bubbles");
+    toast("Broadcast sent — the penthouse is reacting");
     input.value = "";
+    const acks = ["Copy.", "Heard — copying that down.", "Copy that.", "Seen. On it.", "Heard you."];
+    actors.filter(a => a.data.id !== "mausbot").sort(() => Math.random() - 0.5).slice(0, 3).forEach((a, i) => {
+      a.pendingSay = { text: acks[(Math.random() * acks.length) | 0], at: performance.now() + 5400 + i * (1100 + Math.random() * 800), ms: 3000 };
+    });
   };
   document.getElementById("intercomInput").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("broadcast").click(); e.stopPropagation(); });
 
@@ -1316,18 +1358,33 @@
     say(a, "Heading down to the great room", 2600);
   }
 
-  // Great-room chat: roommates facing each other swap chatter.
+  function clearConv(a) {
+    if (a.conv && a.conv.peer && a.conv.peer.conv === a.conv) a.conv.peer.conv = null;
+    a.conv = null;
+  }
+  // Great-room chat: roommates facing each other swap multi-line conversations.
   function floorChat(a, now) {
-    if (a.mode !== "floor") { a.chatWith = null; return; }
+    if (a.mode !== "floor") { a.chatWith = null; clearConv(a); return; }
     const p = nearestFloorPartner(a);
-    if (!p) { a.chatWith = null; return; }
-    a.chatWith = p;
+    if (!p) { a.chatWith = null; clearConv(a); return; }
+    if (a.chatWith !== p) { a.chatWith = p; clearConv(a); }
     const dx = p.root.position.x - a.root.position.x, dz = p.root.position.z - a.root.position.z;
     a.rotY = Math.atan2(dx, dz); a.root.rotation.y = a.rotY;
-    if (now > a.chatNext) {
-      a.chatNext = now + 3600 + Math.random() * 2600;
-      say(a, chatLine(a), 3200);
-      if (Math.random() < 0.45) say(p, chatLine(p), 3200);
+    if (a.conv) {
+      if (now >= a.conv.next) {
+        if (a.conv.i >= a.conv.lines.length) { clearConv(a); return; }
+        const speaker = a.conv.i % 2 === 0 ? a.conv.first : a.conv.other;
+        say(speaker, a.conv.lines[a.conv.i], 3400);
+        a.conv.i++; a.conv.next = now + 2800 + Math.random() * 900;
+        if (a.conv.i >= a.conv.lines.length) clearConv(a);
+      }
+      return;
+    }
+    if (now > a.chatNext && !p.conv) {
+      a.chatNext = now + 16000 + Math.random() * 14000;
+      const firstIsA = Math.random() < 0.5;
+      a.conv = { lines: CONVOS[(Math.random() * CONVOS.length) | 0], i: 0, next: now + 600, first: firstIsA ? a : p, other: firstIsA ? p : a, peer: p };
+      p.conv = a.conv; p.chatWith = a;
     }
   }
 
@@ -1346,6 +1403,7 @@
     a.ringMat.opacity = 0.45 + Math.sin(t * 2.4) * 0.25;
     a.core.material.emissiveIntensity = a.task ? 2.2 : (working ? 1.5 : 0.8);
     if (a.bubbleEl && a.bubbleUntil && now > a.bubbleUntil) { a.bubbleEl.style.display = "none"; a.bubbleUntil = 0; }
+    if (a.pendingSay && now >= a.pendingSay.at) { say(a, a.pendingSay.text, a.pendingSay.ms || 3200); a.pendingSay = null; }
 
     if (a.waypoints.length) {
       const wp = a.waypoints[0];
@@ -1364,6 +1422,22 @@
 
     // Floor chat before idle scheduling.
     floorChat(a, now);
+
+    // Greet the player when they wander up.
+    if (!a.task && !a.conv && (a.mode === "room" || a.mode === "floor" || a.mode === "penthouse") && now > a.greetNext && player.area === "penthouse" && Math.abs(playerY() - a.root.position.y) < 3) {
+      const gd = Math.hypot(player.x - a.root.position.x, player.z - a.root.position.z);
+      if (gd < 3.1) {
+        a.greetNext = now + 30000 + Math.random() * 20000;
+        a.root.rotation.y = Math.atan2(player.x - a.root.position.x, player.z - a.root.position.z);
+        say(a, GREET_LINES[(Math.random() * GREET_LINES.length) | 0], 3000);
+      }
+    }
+
+    // Quiet muttering while working in a suite.
+    if (!a.task && a.mode === "room" && now > a.mutterNext) {
+      a.mutterNext = now + 24000 + Math.random() * 30000;
+      if (Math.random() < 0.55) say(a, MUTTER_LINES[(Math.random() * MUTTER_LINES.length) | 0], 3000);
+    }
 
     // Idle scheduling for ground bots.
     if (!a.task && a.mode === "room" && a.data.id !== "mausbot" && now > a.nextShift) {
