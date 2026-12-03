@@ -20,10 +20,10 @@
   document.body.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color("#9fd0f0");
-  scene.fog = new THREE.Fog("#cfe6f5", 55, 170);
+  scene.background = new THREE.Color("#1a0f2e");
+  scene.fog = new THREE.Fog("#2a1a3a", 90, 300);
 
-  const camera = new THREE.PerspectiveCamera(74, window.innerWidth / window.innerHeight, 0.08, 220);
+  const camera = new THREE.PerspectiveCamera(74, window.innerWidth / window.innerHeight, 0.08, 300);
   camera.rotation.order = "YXZ";
 
   let labelRenderer = null;
@@ -34,9 +34,9 @@
     document.body.appendChild(labelRenderer.domElement);
   }
 
-  scene.add(new THREE.HemisphereLight(0xcfeaff, 0x9a7b52, 1.12));
-  const keyLight = new THREE.DirectionalLight(0xfff1d6, 1.18);
-  keyLight.position.set(18, 34, 22);
+  scene.add(new THREE.HemisphereLight(0x8a6ab0, 0x241a14, 0.62));
+  const keyLight = new THREE.DirectionalLight(0xff9a5c, 0.6);
+  keyLight.position.set(-42, 16, 14);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.set(2048, 2048);
   keyLight.shadow.camera.left = -38; keyLight.shadow.camera.right = 38;
@@ -179,18 +179,17 @@
 
   /* ---------------- collision ---------------- */
   const areas = {
-    ground: { minX: -26.45, maxX: 26.45, minZ: -21.45, maxZ: 21.45, colliders: [] },
-    penthouse: { minX: -10.45, maxX: 10.45, minZ: -38.45, maxZ: -25.55, floorY: 6, colliders: [] }
+    penthouse: { minX: -23, maxX: 34.5, minZ: -34.5, maxZ: 20.5, colliders: [] }
   };
-  function addCollider(area, minX, maxX, minZ, maxZ) {
-    areas[area].colliders.push({ minX, maxX, minZ, maxZ });
+  function addCollider(area, minX, maxX, minZ, maxZ, y0 = -Infinity, y1 = Infinity) {
+    areas[area].colliders.push({ minX, maxX, minZ, maxZ, y0, y1 });
   }
   function addCircleCollider(area, x, z, r) {
     areas[area].colliders.push({ circle: true, x, z, r });
   }
   function addWall(area, cx, cz, w, d, h, material, y = 0, opts = {}) {
     const m = box(scene, w, h, d, material, cx, y + h / 2, cz, opts);
-    addCollider(area, cx - w / 2, cx + w / 2, cz - d / 2, cz + d / 2);
+    addCollider(area, cx - w / 2, cx + w / 2, cz - d / 2, cz + d / 2, y, y + h);
     return m;
   }
 
@@ -222,67 +221,75 @@
   }
 
   // Atrium and room floors.
-  const atriumFloor = new THREE.Mesh(new THREE.PlaneGeometry(52, 16), woodMat);
-  atriumFloor.rotation.x = -Math.PI / 2; atriumFloor.position.set(0, 0.01, 0); atriumFloor.receiveShadow = true; scene.add(atriumFloor);
-  [
-    [-26, -21, -13, -8, "#4fd6e0"], [-13, -21, 0, -8, "#67c7ff"], [0, -21, 13, -8, "#b48cff"], [13, -21, 26, -8, "#ff7d8a"],
-    [-26, 8, -13, 21, "#b6e26b"], [-13, 8, 0, 21, "#ff9de2"], [0, 8, 13, 21, "#7ef0c0"], [13, 8, 26, 21, "#ff9f68"]
-  ].forEach((r, i) => floorSlab("ground", r[0], r[1], r[2], r[3], i < 4 ? "#0e1c2b" : "#101c2a", 0.005, r[4]));
+  // ---- MIAMI PENTHOUSE ----
+  // Level 0 (y=0): great room, owner's den, stair hall, terrace with pool.
+  // Level 1 (y=8): eight suites reached by a grand staircase (no elevator).
+  const UPPER_Y = 8, CEIL_Y = 12.7;
+  const inRect = (x, z, x1, z1, x2, z2) => x >= x1 && x <= x2 && z >= z1 && z <= z2;
+  function heightAt(x, z) {
+    if (inRect(x, z, -13, -34, 22, -8)) return UPPER_Y;   // suite level + hall
+    if (inRect(x, z, -22, -34, -13, -32)) return UPPER_Y; // stair landing
+    if (inRect(x, z, -21, -32, -16, -9)) {                // grand stair flight
+      const t = (-9 - z) / 23;
+      return Math.max(0, Math.min(1, t)) * UPPER_Y;
+    }
+    return 0;
+  }
+  const U8 = new THREE.Group(); U8.position.y = UPPER_Y; scene.add(U8);
 
-  // Exterior shell. East/west atrium faces are glass for the city view.
-  addWall("ground", 0, -21, 52.4, 0.5, 4.8, panel);
-  addWall("ground", 0, 21, 52.4, 0.5, 4.8, panel);
-  addWall("ground", -26, -14.5, 0.5, 13.2, 4.8, panel);
-  addWall("ground", -26, 14.5, 0.5, 13.2, 4.8, panel);
-  addWall("ground", 26, -14.5, 0.5, 13.2, 4.8, panel);
-  addWall("ground", 26, 14.5, 0.5, 13.2, 4.8, panel);
-  addWall("ground", -26, 0, 0.35, 16.2, 4.8, glassMat("#67c7ff", 0.16), 0, { shadow: false });
-  addWall("ground", 26, 0, 0.35, 16.2, 4.8, glassMat("#67c7ff", 0.16), 0, { shadow: false });
+  /* ---------------- sky, city, ocean (dusk) ---------------- */
+  const skyTex = canvasTexture(16, 512, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h);
+    gr.addColorStop(0, "#120a2e"); gr.addColorStop(0.42, "#3a1f55");
+    gr.addColorStop(0.62, "#8a3a5e"); gr.addColorStop(0.72, "#ff8a4c");
+    gr.addColorStop(0.8, "#2a1638"); gr.addColorStop(1, "#0b0716");
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  });
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(210, 24, 16), new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false, depthWrite: false }));
+  scene.add(sky);
+  scene.background = new THREE.Color("#1a0f2e");
+  scene.fog = new THREE.Fog("#2a1a3a", 90, 300);
 
-  // Atrium/room partitions with four doors on each side.
-  function partitionZ(z, gaps) {
-    const pts = [-26.2].concat(gaps.flatMap(g => [g - 1.45, g + 1.45])).concat([26.2]);
-    for (let i = 0; i < pts.length; i += 2) {
-      const a = pts[i], b = pts[i + 1];
-      if (b - a > 0.1) addWall("ground", (a + b) / 2, z, b - a, 0.34, 4.8, panel);
+  const buildingTex = canvasTexture(128, 256, (g, w, h) => {
+    g.fillStyle = "#0d0a1e"; g.fillRect(0, 0, w, h);
+    for (let y = 10; y < h - 8; y += 16) for (let x = 8; x < w - 8; x += 14) {
+      if (Math.random() < 0.42) { g.fillStyle = ["#ffd9a0", "#9fd8ff", "#ff9de2", "#b48cff"][(Math.random() * 4) | 0]; g.globalAlpha = 0.4 + Math.random() * 0.55; g.fillRect(x, y, 8, 9); }
+    }
+    g.globalAlpha = 1;
+  });
+  const bMat = new THREE.MeshStandardMaterial({ map: buildingTex, emissiveMap: buildingTex, emissive: new THREE.Color("#ffffff"), emissiveIntensity: 0.85, roughness: 0.9, metalness: 0.1 });
+  function skyline(x1, z1, x2, z2, hMin, hMax, n) {
+    for (let i = 0; i < n; i++) {
+      const w = 4 + Math.random() * 7, d = 4 + Math.random() * 6;
+      const x = x1 + Math.random() * (x2 - x1), z = z1 + Math.random() * (z2 - z1);
+      const h = hMin + Math.random() * (hMax - hMin);
+      const b = box(scene, w, h, d, bMat, x, h / 2 - 0.4, z, { shadow: false }); b.castShadow = false;
     }
   }
-  const doorXs = [-19.5, -6.5, 6.5, 19.5];
-  partitionZ(-8, doorXs);
-  partitionZ(8, doorXs);
-
-  // Atrium windows (city view) with frames and mullions. Decorative only;
-  // the building walls keep their colliders.
-  addWindow(-12, -20.42, 12, 3.4, "#67c7ff", 0, 0);
-  addWindow(12, -20.42, 12, 3.4, "#67c7ff", 0, 0);
-  addWindow(-12, 20.42, 12, 3.4, "#67c7ff", Math.PI, 0);
-  addWindow(12, 20.42, 12, 3.4, "#67c7ff", Math.PI, 0);
-
-  // Room dividers.
-  [-13, 0, 13].forEach(x => {
-    addWall("ground", x, -14.5, 0.35, 13.1, 4.8, panel);
-    addWall("ground", x, 14.5, 0.35, 13.1, 4.8, panel);
-  });
-
-  // Shared ceiling and light slots.
-  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(53, 43), mat("#0a1420", 0.9, 0.25));
-  ceil.rotation.x = Math.PI / 2; ceil.position.set(0, 4.82, 0); scene.add(ceil);
-  for (let x = -22; x <= 22; x += 11) {
-    box(scene, 5.2, 0.05, 0.5, basic("#9fe8ff", 0.85), x, 4.72, -4, { shadow: false }).castShadow = false;
-    box(scene, 5.2, 0.05, 0.5, basic("#9fe8ff", 0.65), x, 4.72, 4, { shadow: false }).castShadow = false;
-  }
-  for (let x = -19.5; x <= 19.5; x += 13) {
-    box(scene, 0.45, 0.05, 8.5, basic("#67c7ff", 0.55), x, 4.72, -14.5, { shadow: false }).castShadow = false;
-    box(scene, 0.45, 0.05, 8.5, basic("#67c7ff", 0.55), x, 4.72, 14.5, { shadow: false }).castShadow = false;
+  // City all around at dusk; the Atlantic is to the east (+x).
+  skyline(-60, -95, 80, -42, 10, 55, 46);   // north skyline
+  skyline(-70, -30, -34, 40, 8, 34, 22);    // west skyline
+  skyline(-40, 34, 70, 80, 6, 30, 20);      // south skyline
+  const sandMat = mat("#d9c49a", 0.95, 0.02);
+  plane(scene, 26, 80, sandMat, 47, -0.25, -7, { rotX: -Math.PI / 2 });       // beach
+  plane(scene, 160, 140, waterMat, 130, -0.35, -7, { rotX: -Math.PI / 2 });  // ocean
+  for (let i = 0; i < 14; i++) {
+    const px = 36 + Math.random() * 6, pz = -30 + Math.random() * 55;
+    const palm = new THREE.Group(); palm.position.set(px, -0.2, pz); scene.add(palm);
+    cyl(palm, 0.14, 0.22, 4.5 + Math.random() * 2, mat("#4a3b28", 0.9, 0.02), 0, 2.2, 0, 8, { shadow: false });
+    for (let j = 0; j < 6; j++) {
+      const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.3, 2.6, 4), mat(j % 2 ? "#1f6b45" : "#2b7d52", 0.8, 0.02));
+      leaf.position.set(Math.sin(j * 1.05) * 0.8, 4.6 + (j % 2) * 0.4, Math.cos(j * 1.05) * 0.8);
+      leaf.rotation.z = Math.sin(j) * 0.55; leaf.rotation.x = Math.cos(j) * 0.55; palm.add(leaf);
+    }
   }
 
+  /* ---------------- shared prop helpers ---------------- */
   function neon(parent, x, y, z, w, d, color, horizontal = true) {
     const m = horizontal ? box(parent, w, 0.045, d, basic(color, 0.9), x, y, z, { shadow: false })
       : box(parent, d, 0.045, w, basic(color, 0.9), x, y, z, { shadow: false });
     m.castShadow = false; return m;
   }
-
-  /* ---------------- props ---------------- */
   function chairAt(parent, x, z, rotY = 0, color = "#1b2a38") {
     const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rotY; parent.add(g);
     const cm = mat(color, 0.62, 0.35);
@@ -296,7 +303,7 @@
     return g;
   }
   function deskUnit(parent, x, z, rotY, accent, opts = {}) {
-    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rotY; scene.add(g);
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rotY; parent.add(g);
     const top = box(g, 2.15, 0.09, 1.05, opts.topMat || panel, 0, 1.0, 0);
     neon(g, 0, 0.94, 0, 2.0, 0.035, accent);
     box(g, 0.08, 0.94, 0.08, steel, -1.0, 0.5, 0.38);
@@ -317,7 +324,7 @@
     neon(mon, 0, 1.83, -0.02, 0.9, 0.02, accent, false);
     box(g, 0.66, 0.025, 0.24, dark, -0.35, 1.06, 0.55, { rotY: 0.12 });
     cyl(g, 0.075, 0.065, 0.17, mat(accent, 0.5, 0.2, accent, 0.25), 0.78, 1.12, 0.52, 14);
-    addCollider("ground", x - 1.25, x + 1.25, z - 0.75, z + 0.75);
+    addCollider("penthouse", x - 1.25, x + 1.25, z - 0.75, z + 0.75);
     return { group: g, screenMat };
   }
   function serverRack(parent, x, z, rotY, color) {
@@ -325,7 +332,7 @@
     box(g, 0.85, 2.25, 0.7, dark, 0, 1.12, 0);
     for (let i = 0; i < 7; i++) box(g, 0.7, 0.08, 0.03, basic(i % 3 ? color : "#9fe8ff", 0.8), 0, 0.45 + i * 0.24, 0.36, { shadow: false }).castShadow = false;
     neon(g, 0, 2.28, 0, 0.7, 0.03, color, false);
-    addCollider("ground", x - 0.65, x + 0.65, z - 0.65, z + 0.65);
+    addCollider("penthouse", x - 0.65, x + 0.65, z - 0.65, z + 0.65);
     return g;
   }
   function shelfUnit(parent, x, z, rotY, color) {
@@ -338,7 +345,7 @@
         box(g, bw, 0.28, 0.34, mat(["#28455c", "#5a3f63", "#274b45", "#5d4430"][(i + j) % 4], 0.8, 0.1), -0.82 + j * 0.33, 0.53 + i * 0.46, 0.03, { shadow: false }).castShadow = false;
       }
     }
-    addCollider("ground", x - 1.25, x + 1.25, z - 0.55, z + 0.55);
+    addCollider("penthouse", x - 1.25, x + 1.25, z - 0.55, z + 0.55);
     return g;
   }
   function wallBoard(parent, x, y, z, w, h, tex, rotY = 0) {
@@ -350,17 +357,23 @@
     cyl(parent, 0.38, 0.45, 0.5, mat("#182b28", 0.75, 0.2), x, 0.25, z, 14);
     for (let i = 0; i < 6; i++) {
       const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.16, 1.0 + (i % 3) * 0.22, 5), mat(i % 2 ? "#2f7a58" : "#3d9468", 0.75, 0.05));
-      leaf.position.set(x + Math.sin(i * 2.1) * 0.22, 0.95 + (i % 3) * 0.12, z + Math.cos(i * 2.1) * 0.22);
-      leaf.rotation.z = Math.sin(i * 1.7) * 0.32; leaf.castShadow = true; scene.add(leaf);
+      leaf.position.set(Math.sin(i * 2.1) * 0.22, 0.95 + (i % 3) * 0.12, Math.cos(i * 2.1) * 0.22);
+      leaf.rotation.z = Math.sin(i * 1.7) * 0.32; leaf.castShadow = true; parent.add(leaf);
     }
-    addCircleCollider("ground", x, z, 0.55);
+    addCircleCollider("penthouse", x, z, 0.55);
   }
-  function ceilingFixture(x, z, color, y = 4.82) {
+  function ceilingFixture(x, z, color, y = CEIL_Y, withLight = true) {
     const g = new THREE.Group(); g.position.set(x, y - 0.6, z); scene.add(g);
     cyl(g, 0.05, 0.055, 0.6, steel, 0, 0.3, 0, 8, { shadow: false });
     const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.05, 20), new THREE.MeshStandardMaterial({ color: "#0a1420", emissive: new THREE.Color(color), emissiveIntensity: 1.4, roughness: 0.35, metalness: 0.3 }));
     disc.position.y = 0.3; g.add(disc);
-    const pl = new THREE.PointLight(color, 6, 30, 2); pl.position.set(0, 0.35, 0); g.add(pl);
+    if (withLight) { const pl = new THREE.PointLight(color, 6, 30, 2); pl.position.set(0, 0.35, 0); g.add(pl); }
+  }
+  function suiteGlow(x, z, color) {
+    const g = new THREE.Group(); g.position.set(x, CEIL_Y - UPPER_Y - 0.5, z); U8.add(g);
+    cyl(g, 0.05, 0.055, 0.5, steel, 0, 0.25, 0, 8, { shadow: false });
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.05, 20), new THREE.MeshStandardMaterial({ color: "#0a1420", emissive: new THREE.Color(color), emissiveIntensity: 1.3, roughness: 0.35, metalness: 0.3 }));
+    disc.position.y = 0.25; g.add(disc);
   }
   function addWindow(x, z, w, h, color, glassRotY = 0, y = 0) {
     const g = new THREE.Group(); g.position.set(x, y, z); scene.add(g);
@@ -377,392 +390,401 @@
     horiz2.position.set(0, h / 2 + h * 0.25, 0); g.add(horiz2);
     return g;
   }
-
-  /* ---------------- rooms ---------------- */
-  const roomDefs = [
-    { id: "flux", name: "Flux Suite", cx: -19.5, cz: -14.5, side: "north", accent: "#4fd6e0", theme: "flux" },
-    { id: "vega", name: "Vega Suite", cx: -6.5, cz: -14.5, side: "north", accent: "#67c7ff", theme: "vega" },
-    { id: "halo", name: "Halo Suite", cx: 6.5, cz: -14.5, side: "north", accent: "#b48cff", theme: "halo" },
-    { id: "scale", name: "Scale Suite", cx: 19.5, cz: -14.5, side: "north", accent: "#ff7d8a", theme: "scale" },
-    { id: "pocket", name: "Pocket Suite", cx: -19.5, cz: 14.5, side: "south", accent: "#b6e26b", theme: "pocket" },
-    { id: "pixel", name: "Pixel Suite", cx: -6.5, cz: 14.5, side: "south", accent: "#ff9de2", theme: "pixel" },
-    { id: "yard", name: "Yard Suite", cx: 6.5, cz: 14.5, side: "south", accent: "#7ef0c0", theme: "yard" },
-    { id: "till", name: "Till Suite", cx: 19.5, cz: 14.5, side: "south", accent: "#ff9f68", theme: "till" }
-  ];
-
-  function suiteProps(r) {
-    const north = r.side === "north";
-    const midZ = north ? -13.9 : 13.9;
-    const bedX = r.cx - 5.05;
-    plane(scene, 4.8, 3.4, rugMat, r.cx, 0.035, north ? -11.4 : 11.4, { rotX: -Math.PI / 2 });
-    box(scene, 1.6, 0.35, 2.3, mat("#4a3220", 0.7, 0.18), bedX, 0.32, midZ);
-    box(scene, 1.45, 0.22, 2.1, linenMat, bedX, 0.58, midZ);
-    box(scene, 1.5, 0.12, 1.2, velvetMat, bedX, 0.72, midZ + 0.42);
-    box(scene, 1.4, 0.16, 0.45, linenMat, bedX, 0.76, midZ - 0.78);
-    box(scene, 1.6, 1.0, 0.14, mat("#3a2718", 0.72, 0.16), bedX, 0.95, midZ - 1.18);
-    addCollider("ground", bedX - 0.9, bedX + 0.9, midZ - 1.32, midZ + 1.32);
-    const lampX = r.cx + 5.0, lampZ = midZ + 1.7;
-    cyl(scene, 0.17, 0.22, 0.5, brass, lampX, 0.28, lampZ, 14);
-    cyl(scene, 0.025, 0.025, 1.55, steel, lampX, 1.15, lampZ, 8, { shadow: false });
-    cyl(scene, 0.3, 0.46, 0.38, linenMat, lampX, 2.0, lampZ, 18, { shadow: false });
-    addCircleCollider("ground", lampX, lampZ, 0.38);
+  function trophy(parent, x, y, z) {
+    cyl(parent, 0.16, 0.2, 0.5, brass, x, y + 0.25, z, 14);
+    const cup = new THREE.Mesh(new THREE.SphereGeometry(0.22, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.6), brass);
+    cup.position.set(x, y + 0.62, z); cup.castShadow = true; parent.add(cup);
   }
 
-  function roomShell(r) {
-    const x1 = r.cx - 6.5, x2 = r.cx + 6.5;
-    ceilingFixture(r.cx, r.side === "north" ? -14.6 : 14.6, r.accent);
-    const z1 = r.side === "north" ? -21 : 8, z2 = r.side === "north" ? -8 : 21;
-    neon(scene, r.cx, 3.15, r.side === "north" ? z2 - 0.22 : z1 + 0.22, 8.5, 0.05, r.accent, true).castShadow = false;
-    neon(scene, r.side === "north" ? x1 + 0.22 : x2 - 0.22, 3.15, r.cz, 0.05, 8.5, r.accent, false).castShadow = false;
-    // Door frame.
-    const dz = r.side === "north" ? -8 : 8;
-    box(scene, 3.1, 0.18, 0.55, steel, r.cx, 3.0, dz, { shadow: false });
-    box(scene, 0.18, 3.0, 0.55, steel, r.cx - 1.55, 1.5, dz, { shadow: false });
-    box(scene, 0.18, 3.0, 0.55, steel, r.cx + 1.55, 1.5, dz, { shadow: false });
-    neon(scene, r.cx - 1.45, 2.92, dz, 0.08, 2.9, r.accent, false).castShadow = false;
-    neon(scene, r.cx + 1.45, 2.92, dz, 0.08, 2.9, r.accent, false).castShadow = false;
-    // Back-wall identification panel.
-    const backZ = r.side === "north" ? -20.65 : 20.65;
-    const tex = textTexture(640, 180, [
-      { text: r.name, size: 44, y: 45 },
-      { text: "SUITE • RECORDED SNAPSHOT", size: 22, color: "#8fd8ff", y: 112 }
-    ], { bg: "#081320", color: "#e8fbff", align: "center" });
-    wallBoard(scene, r.cx, 2.75, backZ, 5.4, 1.5, tex, r.side === "north" ? 0 : Math.PI);
-    plantPod(scene, x1 + 1.15, r.side === "north" ? z2 - 1.0 : z1 + 1.0);
-    suiteProps(r);
-  }
+  /* ---------------- floors & ceiling ---------------- */
+  floorSlab("penthouse", -22, -8, 22, 20, "#e8ddc8", 0.01, "#f2c14e");       // great room marble
+  floorSlab("penthouse", -22, -34, -13, -8, "#d9d0bd", 0.01);             // stair hall stone
+  floorSlab("penthouse", -13, -34, 22, -8, "#efe8da", UPPER_Y);           // suite level
+  floorSlab("penthouse", -22, -34, -13, -32, "#efe8da", UPPER_Y);        // landing
+  floorSlab("penthouse", 22, -34, 34, 20, "#cfc6b4", 0.005);              // terrace deck
+  const ceilPlane = new THREE.Mesh(new THREE.PlaneGeometry(44, 54), mat("#241a12", 0.95, 0.05));
+  ceilPlane.rotation.x = Math.PI / 2; ceilPlane.position.set(0, CEIL_Y, -7); scene.add(ceilPlane);
+  // Coffered ceiling beams.
+  for (let z = -30; z <= 16; z += 8) box(scene, 44, 0.18, 0.3, mat("#3a2a1c", 0.8, 0.1), 0, CEIL_Y - 0.12, z, { shadow: false });
+  for (let x = -18; x <= 18; x += 9) box(scene, 0.3, 0.18, 54, mat("#3a2a1c", 0.8, 0.1), x, CEIL_Y - 0.12, -7, { shadow: false });
 
-  function themeRoom(r) {
-    const north = r.side === "north";
-    const deskZ = north ? -16.0 : 16.0;
-    const actorZ = north ? -17.55 : 17.55;
-    const st = deskUnit(scene, r.cx, deskZ, north ? 0 : Math.PI, r.accent, { screenIntensity: 0.75 });
-    chairAt(scene, r.cx, north ? -18.45 : 18.45, north ? 0 : Math.PI, "#16222e");
-    const outerZ = north ? -20.2 : 20.2;
-    if (r.theme === "flux") {
-      for (let i = 0; i < 3; i++) serverRack(scene, r.cx - 4.2 + i * 1.1, outerZ, 0, r.accent);
-      const stream = textTexture(512, 256, [
-        { text: "NQ=F DATA STREAM", size: 28, y: 25 },
-        { text: "snapshot only • no live feed", size: 20, color: "#8fe8ff", y: 75 },
-        { text: "audit + feasibility notes", size: 20, color: "#bffcff", y: 115 }
-      ], { bg: "#04141d", color: "#dffcff" });
-      wallBoard(scene, r.cx + 3.4, 2.35, outerZ, 3.2, 1.6, stream, north ? 0 : Math.PI);
-    } else if (r.theme === "vega") {
-      const board = textTexture(640, 360, [
-        { text: "V16 FROZEN BOOK", size: 38, y: 28 },
-        { text: "241 trades • 2.1/wk • 63.1% WR", size: 27, y: 92 },
-        { text: "+27.29 pts • PF 2.98 • DD 186", size: 27, y: 142 },
-        { text: "MNQ +$166,877 • NQ +$123,491", size: 27, y: 192 },
-        { text: "research only • not paper-ready", size: 22, color: "#8fd8ff", y: 268 }
-      ], { bg: "#07182b", color: "#e6f7ff" });
-      wallBoard(scene, r.cx - 3.2, 2.2, outerZ, 4.8, 2.7, board, north ? 0 : Math.PI);
-      shelfUnit(scene, r.cx + 4.5, outerZ, 0, "#67c7ff");
-      for (let i = 0; i < 3; i++) cyl(scene, 0.12, 0.12, 0.8, glassMat("#67c7ff", 0.5), r.cx + 1.4 + i * 0.5, 1.0, outerZ + 0.8, 10, { shadow: false });
-    } else if (r.theme === "halo") {
-      const palette = ["#b48cff", "#67c7ff", "#4fd6e0", "#f2c14e", "#ff9de2"];
-      palette.forEach((c, i) => neon(scene, r.cx - 4 + i * 1.4, 2.45, outerZ - 0.12, 0.9, 0.05, c, true).castShadow = false);
-      for (let i = 0; i < 4; i++) {
-        const px = r.cx - 4.6 + i * 2.8;
-        box(scene, 0.75, 1.25, 0.08, glassMat("#b48cff", 0.35), px, 1.55, outerZ - 0.15, { shadow: false });
-        box(scene, 0.55, 0.9, 0.03, basic(palette[i], 0.8), px, 1.45, outerZ - 0.19, { shadow: false }).castShadow = false;
-      }
-      shelfUnit(scene, r.cx + 4.7, outerZ, 0, "#b48cff");
-    } else if (r.theme === "scale") {
-      const vault = cyl(scene, 1.15, 1.25, 0.25, brass, r.cx - 4.2, 0.13, outerZ - 0.4, 28);
-      const door = cyl(scene, 1.05, 1.05, 0.18, steel, r.cx - 4.2, 1.35, outerZ - 0.42, 28, { rotX: Math.PI / 2 });
-      neon(scene, r.cx - 4.2, 2.15, outerZ - 0.5, 1.6, 0.05, "#ff7d8a", false).castShadow = false;
-      const rules = textTexture(512, 300, [
-        { text: "RISK DESK", size: 36, y: 25 },
-        { text: "no size ready • Monte Carlo 17:41", size: 24, color: "#ffb0b8", y: 90 },
-        { text: "OOS not better than coin-flip", size: 24, color: "#ffd4d8", y: 140 },
-        { text: "paper gate: FAIL standing", size: 24, color: "#ffc2c8", y: 205 }
-      ], { bg: "#1c0d12", color: "#ffe9ec" });
-      wallBoard(scene, r.cx + 2.8, 2.25, outerZ, 4.1, 2.35, rules, north ? 0 : Math.PI);
-      shelfUnit(scene, r.cx + 5.1, outerZ, 0, "#ff7d8a");
-      addCollider("ground", r.cx - 5.4, r.cx - 2.9, outerZ - 1.2, outerZ + 0.4);
-    } else if (r.theme === "pocket") {
-      for (let i = 0; i < 5; i++) {
-        const px = r.cx - 4.8 + i * 1.7;
-        box(scene, 0.55, 1.05, 0.08, dark, px, 1.45, outerZ - 0.12);
-        plane(scene, 0.42, 0.78, new THREE.MeshStandardMaterial({ color: "#08131d", emissive: new THREE.Color(["#b6e26b", "#67c7ff", "#ff9de2", "#f2c14e", "#4fd6e0"][i]), emissiveIntensity: 0.75 }), px, 1.47, outerZ - 0.17, { rotY: north ? 0 : Math.PI });
-      }
-      const app = textTexture(512, 256, [
-        { text: "POCKET APP SHELL", size: 32, y: 28 },
-        { text: "app/ updated 14:40 Dec 2", size: 24, color: "#d9ffb0", y: 92 },
-        { text: "snapshot • not a live build", size: 22, color: "#efffd9", y: 150 }
-      ], { bg: "#0d1a10", color: "#f4ffe4" });
-      wallBoard(scene, r.cx + 3.6, 2.2, outerZ, 3.4, 1.7, app, north ? 0 : Math.PI);
-    } else if (r.theme === "pixel") {
-      const px = canvasTexture(512, 512, (g, w, h) => {
-        g.fillStyle = "#12061d"; g.fillRect(0, 0, w, h);
-        const cols = ["#ff9de2", "#67c7ff", "#b6e26b", "#f2c14e", "#4fd6e0"];
-        for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
-          if ((x * 7 + y * 11) % 5 === 0) { g.fillStyle = cols[(x + y) % cols.length]; g.fillRect(20 + x * 29, 20 + y * 29, 24, 24); }
-        }
-        g.fillStyle = "#ffd9f2"; g.font = "700 44px system-ui"; g.fillText("GAME LAB", 110, 455);
-      });
-      wallBoard(scene, r.cx - 3.4, 2.45, outerZ, 4.8, 4.8, px, north ? 0 : Math.PI);
-      // Arcade cabinet.
-      const cab = new THREE.Group(); cab.position.set(r.cx + 4.4, 0, outerZ - 0.9); scene.add(cab);
-      box(cab, 1.0, 1.9, 0.8, mat("#241426", 0.55, 0.4), 0, 0.95, 0);
-      plane(cab, 0.75, 0.55, new THREE.MeshStandardMaterial({ color: "#12061d", emissive: new THREE.Color("#ff9de2"), emissiveIntensity: 0.9 }), 0, 1.35, 0.42, { rotY: 0 });
-      box(cab, 0.8, 0.08, 0.5, dark, 0, 0.85, 0.55, { rotX: -0.35 });
-      neon(cab, 0, 1.92, 0.42, 0.8, 0.04, "#ff9de2", false).castShadow = false;
-      addCollider("ground", r.cx + 3.8, r.cx + 5.0, outerZ - 1.5, outerZ - 0.3);
-    } else if (r.theme === "yard") {
-      const map = textTexture(640, 420, [
-        { text: "FLOOR CONTROL", size: 38, y: 28 },
-        { text: "snapshot 2026-12-02 17:56 ET", size: 26, color: "#b8ffe4", y: 96 },
-        { text: "9 rooms • 8 Rung + Yard", size: 26, color: "#d9fff2", y: 150 },
-        { text: "status.js is edited by hand", size: 24, color: "#9fe8d0", y: 225 },
-        { text: "not live activity", size: 24, color: "#ffb0b8", y: 300 }
-      ], { bg: "#071a16", color: "#eafff7" });
-      wallBoard(scene, r.cx - 3.2, 2.2, outerZ, 4.8, 3.1, map, north ? 0 : Math.PI);
-      for (let i = 0; i < 3; i++) {
-        const mx = r.cx + 1.2 + i * 1.5;
-        box(scene, 1.15, 0.75, 0.08, dark, mx, 1.65, outerZ - 0.12);
-        plane(scene, 1.0, 0.62, new THREE.MeshStandardMaterial({ color: "#03130f", emissive: new THREE.Color(["#7ef0c0", "#67c7ff", "#f2c14e"][i]), emissiveIntensity: 0.8 }), mx, 1.65, outerZ - 0.17, { rotY: north ? 0 : Math.PI });
-      }
-      cyl(scene, 1.3, 1.4, 0.12, steel, r.cx + 4.2, 0.06, outerZ - 1.2, 24);
-      neon(scene, r.cx + 4.2, 0.14, outerZ - 1.2, 2.2, 0.04, "#7ef0c0", true).castShadow = false;
-      addCollider("ground", r.cx + 2.9, r.cx + 5.5, outerZ - 2.1, outerZ - 0.3);
-    } else if (r.theme === "till") {
-      shelfUnit(scene, r.cx - 4.4, outerZ, 0, "#ff9f68");
-      shelfUnit(scene, r.cx - 1.6, outerZ, 0, "#ff9f68");
-      for (let i = 0; i < 5; i++) box(scene, 0.55, 0.38, 0.45, mat(["#3b2a20", "#274b45", "#2c3f5c"][(i + r.cx) % 3 | 0], 0.85, 0.1), r.cx + 0.8 + (i % 3) * 0.75, 0.22 + Math.floor(i / 3) * 0.42, outerZ - 1.0 + (i % 2) * 0.5, { shadow: false }).castShadow = false;
-      const rec = textTexture(512, 300, [
-        { text: "TILL ARCHIVE", size: 36, y: 25 },
-        { text: "RECORD.md • campaign complete", size: 25, color: "#ffd9bd", y: 95 },
-        { text: "v16 final own book", size: 25, color: "#ffe9d4", y: 150 },
-        { text: "hold-out sealed", size: 24, color: "#ffc9a8", y: 220 }
-      ], { bg: "#1d130c", color: "#fff0df" });
-      wallBoard(scene, r.cx + 3.7, 2.25, outerZ, 3.7, 2.15, rec, north ? 0 : Math.PI);
-    }
-    return { desk: st, actorZ, deskZ };
-  }
+  /* ---------------- exterior envelope ---------------- */
+  addWall("penthouse", -22.6, -7, 0.5, 55, CEIL_Y, panel);              // west
+  addWall("penthouse", 6, -34.6, 57, 0.5, CEIL_Y, panel);               // north back
+  addWall("penthouse", 6, 20.6, 57, 0.5, CEIL_Y, panel);                // south back
+  addWall("penthouse", 34.6, -7, 0.5, 55, 0.5, mat("#8f8672", 0.9, 0.05)); // low curb behind terrace rail
 
-  roomDefs.forEach(r => { roomShell(r); r.build = themeRoom(r); });
+  /* ---------------- great room shell (y=0) ---------------- */
+  // North wall at z=-8: dashboard wall x -13..22 full height; stair door x -19..-15.5.
+  addWall("penthouse", 4.5, -8, 35, 0.5, CEIL_Y, panel);
+  addWall("penthouse", -20.5, -8, 3, 0.5, CEIL_Y, panel);
+  addWall("penthouse", -14.25, -8, 2.5, 0.5, CEIL_Y, panel);
+  addWall("penthouse", -17.25, -8, 3.5, 0.5, CEIL_Y - 3, panel, 3);      // lintel over stair door
+  // Stair hall east wall x=-13 (solid below, glass balustrade at suite level).
+  addWall("penthouse", -13, -20, 0.4, 24, UPPER_Y, panel);               // z -32..-8, y0..8
+  addWall("penthouse", -13, -33, 0.4, 2, UPPER_Y, panel);                // z -34..-32, y0..8
+  addWall("penthouse", -13, -20, 0.3, 24, CEIL_Y - UPPER_Y, glassMat("#bfe8ff", 0.18), UPPER_Y); // balustrade
+  // Stair hall north glass.
+  addWall("penthouse", -17.5, -34, 9.5, 0.4, CEIL_Y, glassMat("#bfe8ff", 0.14));
+  // Suite level north glass + core wall below.
+  addWall("penthouse", 4.5, -34, 35, 0.4, UPPER_Y, panel);
+  addWall("penthouse", 4.5, -34, 35, 0.4, CEIL_Y - UPPER_Y, glassMat("#bfe8ff", 0.16), UPPER_Y);
+  // Suite level east glass over the terrace + core wall below.
+  addWall("penthouse", 22, -21, 0.4, 26, UPPER_Y, panel);
+  addWall("penthouse", 22, -21, 0.4, 26, CEIL_Y - UPPER_Y, glassMat("#bfe8ff", 0.16), UPPER_Y);
+  // Great room east glass x=22 z -8..20 with terrace door gap z 2.5..6.5.
+  addWall("penthouse", 22, -2.75, 0.4, 10.5, UPPER_Y, glassMat("#bfe8ff", 0.16));
+  addWall("penthouse", 22, 13.25, 0.4, 13.5, UPPER_Y, glassMat("#bfe8ff", 0.16));
+  addWall("penthouse", 22, 6, 0.4, 28, CEIL_Y - UPPER_Y, panel, UPPER_Y);
+  // Great room south glass z=20 + wall above.
+  addWall("penthouse", 0, 20, 44, 0.4, UPPER_Y, glassMat("#bfe8ff", 0.14));
+  addWall("penthouse", 0, 20, 44, 0.4, CEIL_Y - UPPER_Y, panel, UPPER_Y);
+  // Mullions on great-room glass.
+  for (let z = -6; z <= 18; z += 3) box(scene, 0.08, UPPER_Y, 0.1, steel, 21.9, UPPER_Y / 2, z, { shadow: false });
+  box(scene, 0.08, 0.08, 28, steel, 21.9, UPPER_Y * 0.55, 6, { shadow: false });
+  for (let x = -20; x <= 20; x += 4) box(scene, 0.08, UPPER_Y, 0.1, steel, x, UPPER_Y / 2, 19.9, { shadow: false });
+  box(scene, 40, 0.08, 0.1, steel, 0, UPPER_Y * 0.55, 19.9, { shadow: false });
+  // Glass balustrade atop great-room north wall (overlooking nothing — keeps suite wall solid; skip)
 
-  /* ---------------- atrium / great room ---------------- */
-  // Central market pillar with sourced headline numbers.
-  const marketTex = textTexture(1024, 640, [
-    { text: "RUNG PENTHOUSE", size: 40, y: 30, align: "center", x: 512 },
-    { text: `Roommates • ${COMPANY.banner || "Research only"}`, size: 28, color: "#8fd8ff", y: 92, align: "center", x: 512 },
-    { text: `Own book ${OWN.name || "v16"}: ${OWN.trades || "—"} trades • ${OWN.tradesPerWeek || "—"}/wk • ${OWN.winRate || "—"}% WR`, size: 30, y: 180, align: "center", x: 512 },
-    { text: `+${OWN.avgPts || "—"} pts/trade • PF ${OWN.profitFactor || "—"} • DD ${OWN.maxDrawdownPts || "—"} pts`, size: 30, y: 240, align: "center", x: 512 },
-    { text: `Year sim MNQ +$${(OWN.mnqPnl || 0).toLocaleString()} • NQ +$${(OWN.nqPnl || 0).toLocaleString()}`, size: 30, y: 310, align: "center", x: 512 },
-    { text: `Sim PF ${OWN.simProfitFactor || "—"} • sim DD $${(OWN.simMaxDrawdownUsd || 0).toLocaleString()} • losing weeks ${OWN.losingWeeks || "—"}`, size: 28, color: "#b8ffe4", y: 380, align: "center", x: 512 },
-    { text: `Latest batch ${COMPANY.latestBatch ? COMPANY.latestBatch.id : "—"}: ${COMPANY.latestBatch ? COMPANY.latestBatch.result : "no result"}`, size: 26, color: "#ffd9a0", y: 470, align: "center", x: 512 },
-    { text: "snapshot • not live • not a profit claim", size: 22, color: "#8fa9bb", y: 565, align: "center", x: 512 }
-  ], { bg: "#06101c", color: "#eaf7ff" });
-  const marketGroup = new THREE.Group(); marketGroup.position.set(0, 0, 0); scene.add(marketGroup);
-  cyl(marketGroup, 1.75, 1.9, 0.25, steel, 0, 0.12, 0, 32);
-  const pillar = cyl(marketGroup, 1.45, 1.45, 3.1, new THREE.MeshStandardMaterial({ color: "#0a1626", roughness: 0.35, metalness: 0.55, emissive: new THREE.Color("#67c7ff"), emissiveIntensity: 0.12, transparent: true, opacity: 0.9 }), 0, 1.8, 0, 32);
-  const faces = [];
-  [0, Math.PI / 2, Math.PI, -Math.PI / 2].forEach((ry, i) => {
-    const f = plane(marketGroup, 2.75, 1.7, new THREE.MeshBasicMaterial({ map: marketTex, transparent: false }), Math.sin(ry) * 1.52, 1.8, Math.cos(ry) * 1.52, { rotY: ry });
-    faces.push(f);
-  });
-  cyl(marketGroup, 0.18, 0.18, 3.4, steel, 0, 1.8, 0, 12);
-  neon(marketGroup, 0, 0.32, 0, 3.4, 0.05, "#67c7ff", true).castShadow = false;
-  neon(marketGroup, 0, 3.45, 0, 3.4, 0.05, "#f2c14e", true).castShadow = false;
-  addCircleCollider("ground", 0, 0, 2.05);
-  const marketLight = new THREE.PointLight("#67c7ff", 0.9, 16, 2); marketLight.position.set(0, 3.2, 0); scene.add(marketLight);
-
-  // Suite desks for the eight ground bots, clustered so roommates can talk.
-  roomDefs.forEach((r, i) => {
-    const north = r.side === "north";
-    const podX = ((i % 4) - 1.5) * 6;
-    const podZ = north ? -5.55 : 5.55;
-    const deskZ = north ? -4.55 : 4.55;
-    const pod = deskUnit(scene, podX, deskZ, north ? 0 : Math.PI, r.accent, { screenIntensity: 0.45, monX: -0.2 });
-    chairAt(scene, podX, north ? -6.45 : 6.45, north ? 0 : Math.PI, "#101b28");
-    neon(scene, podX, 0.035, north ? -7.0 : 7.0, 3.4, 0.06, r.accent, true).castShadow = false;
-    r.pod = { x: podX, z: podZ, rot: north ? 0 : Math.PI, deskZ };
-    r.deskScreen = pod.screenMat;
-  });
-
-  // City skyline outside the atrium glass.
-  const buildingTex = canvasTexture(128, 256, (g, w, h) => {
-    g.fillStyle = "#0a1424"; g.fillRect(0, 0, w, h);
-    for (let y = 12; y < h - 10; y += 18) for (let x = 10; x < w - 10; x += 16) {
-      if (Math.random() < 0.36) { g.fillStyle = ["#67c7ff", "#f2c14e", "#b48cff", "#4fd6e0"][(Math.random() * 4) | 0]; g.globalAlpha = 0.35 + Math.random() * 0.5; g.fillRect(x, y, 9, 11); }
-    }
-    g.globalAlpha = 1;
-  });
-  const bMat = new THREE.MeshStandardMaterial({ map: buildingTex, emissiveMap: buildingTex, emissive: new THREE.Color("#ffffff"), emissiveIntensity: 0.22, roughness: 0.9, metalness: 0.1 });
-  for (let i = 0; i < 42; i++) {
-    const side = i % 2 ? 1 : -1;
-    if (side > 0) continue; // east side becomes beach/ocean below
-    const x = side * (30 + Math.random() * 26);
-    const z = -14 + Math.random() * 28;
-    const h = 8 + Math.random() * 26;
-    const b = box(scene, 5 + Math.random() * 7, h, 5 + Math.random() * 6, bMat, x, h / 2 - 0.5, z, { shadow: false });
-    b.castShadow = false;
-  }
-  // Miami beach + ocean on the east side of the atrium.
-  const sandMat = mat("#ead9b0", 0.95, 0.02);
-  const oceanMat = waterMat;
-  plane(scene, 34, 46, sandMat, 45, -0.22, 0, { rotX: -Math.PI / 2 });
-  plane(scene, 70, 90, oceanMat, 92, -0.28, 0, { rotX: -Math.PI / 2 });
-  for (let i = 0; i < 10; i++) {
-    const px = 30 + Math.random() * 22, pz = -18 + Math.random() * 36;
-    cyl(scene, 0.12, 0.18, 3.4 + Math.random() * 2.2, mat("#4a3b28", 0.9, 0.02), px, 1.4, pz, 8, { shadow: false });
-    for (let j = 0; j < 6; j++) {
-      const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.28, 2.2, 4), mat(j % 2 ? "#1f6b45" : "#2b7d52", 0.8, 0.02));
-      leaf.position.set(px + Math.sin(j * 1.05) * 0.7, 3.3 + (j % 2) * 0.4, pz + Math.cos(j * 1.05) * 0.7);
-      leaf.rotation.z = Math.sin(j) * 0.5; leaf.rotation.x = Math.cos(j) * 0.5; scene.add(leaf);
-    }
-  }
-  // Clouds.
-  for (let i = 0; i < 10; i++) {
-    const cl = new THREE.Mesh(new THREE.SphereGeometry(5 + Math.random() * 7, 14, 10), new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 1, transparent: true, opacity: 0.82 }));
-    cl.scale.set(1.6, 0.32, 1); cl.position.set(-90 + Math.random() * 180, 42 + Math.random() * 26, -70 - Math.random() * 60); scene.add(cl);
-  }
-
-  // Elevator pad in the atrium.
-  const elevatorPad = new THREE.Group(); elevatorPad.position.set(22.2, 0, 0); scene.add(elevatorPad);
-  cyl(elevatorPad, 1.35, 1.45, 0.18, steel, 0, 0.09, 0, 28);
-  neon(elevatorPad, 0, 0.2, 0, 2.1, 0.05, "#f2c14e", true).castShadow = false;
-  const elevTex = textTexture(256, 160, [
-    { text: "ELEVATOR", size: 34, y: 20, align: "center", x: 128 },
-    { text: "Owner suite", size: 24, color: "#ffd98a", y: 78, align: "center", x: 128 }
-  ], { bg: "#141007", color: "#fff2cf" });
-  box(elevatorPad, 0.12, 1.0, 1.7, dark, -1.25, 1.35, 0);
-  plane(elevatorPad, 1.55, 0.9, new THREE.MeshBasicMaterial({ map: elevTex }), -1.18, 1.35, 0, { rotY: -Math.PI / 2 });
-  addCircleCollider("ground", 22.2, 0, 1.55);
-
-  /* ---------------- penthouse ---------------- */
-  const PH = areas.penthouse;
-  floorSlab("penthouse", -10, -38, 10, -26, "#141126", 6, "#f2c14e");
-  // Penthouse shell at y=6.
-  function phWall(cx, cz, w, d, h, material) { addWall("penthouse", cx, cz, w, d, h, material, 6); }
-  phWall(0, -38, 20.8, 0.5, 4.4, glassMat("#bfe8ff", 0.16));
-  phWall(0, -25.8, 20.8, 0.5, 4.4, panel);
-  phWall(-10, -31.9, 0.5, 12.6, 4.4, glassMat("#bfe8ff", 0.14));
-  phWall(10, -31.9, 0.5, 12.6, 4.4, glassMat("#bfe8ff", 0.14));
-  const phCeil = new THREE.Mesh(new THREE.PlaneGeometry(21, 13), mat("#0c0a1c", 0.9, 0.3)); phCeil.rotation.x = Math.PI / 2; phCeil.position.set(0, 10.55, -31.9); scene.add(phCeil);
-  neon(scene, 0, 10.35, -34, 12, 0.06, "#f2c14e", true).castShadow = false;
-  neon(scene, -8.5, 8.6, -30, 0.06, 7.5, "#67c7ff", false).castShadow = false;
-  neon(scene, 8.5, 8.6, -30, 0.06, 7.5, "#67c7ff", false).castShadow = false;
-  // Floor-to-ceiling mullions on the glass walls.
-  for (let x = -9; x <= 9; x += 2.25) box(scene, 0.09, 4.35, 0.12, steel, x, 8.2, -37.72, { shadow: false });
-  box(scene, 20.6, 0.09, 0.12, steel, 0, 8.25, -37.72, { shadow: false });
-  box(scene, 20.6, 0.09, 0.12, steel, 0, 6.35, -37.72, { shadow: false });
-  for (let z = -36; z <= -27; z += 2.25) { box(scene, 0.12, 4.35, 0.09, steel, -9.72, 8.2, z, { shadow: false }); box(scene, 0.12, 4.35, 0.09, steel, 9.72, 8.2, z, { shadow: false }); }
-  box(scene, 0.12, 0.09, 12.4, steel, -9.72, 8.25, -31.9, { shadow: false }); box(scene, 0.12, 0.09, 12.4, steel, 9.72, 8.25, -31.9, { shadow: false });
-  // Miami view beyond the penthouse glass: beach, ocean, palms, skyline.
-  plane(scene, 160, 70, sandMat, 0, 5.72, -55, { rotX: -Math.PI / 2 });
-  plane(scene, 220, 160, oceanMat, 0, 5.55, -120, { rotX: -Math.PI / 2 });
-  for (let i = 0; i < 26; i++) {
-    const x = -42 + Math.random() * 84, z = -48 - Math.random() * 14;
-    const h = 10 + Math.random() * 38;
-    const b = box(scene, 4 + Math.random() * 7, h, 4 + Math.random() * 6, bMat, x, 6 + h / 2 - 0.5, z, { shadow: false }); b.castShadow = false;
-  }
-  for (let i = 0; i < 18; i++) {
-    const side = i % 2 ? 1 : -1, x = side * (34 + Math.random() * 30), z = -46 - Math.random() * 26;
-    const h = 8 + Math.random() * 30;
-    const b = box(scene, 4 + Math.random() * 6, h, 4 + Math.random() * 5, bMat, x, 6 + h / 2 - 0.5, z, { shadow: false }); b.castShadow = false;
-  }
-  for (let i = 0; i < 12; i++) {
-    const px = -36 + Math.random() * 72, pz = -49 - Math.random() * 8;
-    cyl(scene, 0.1, 0.16, 3 + Math.random() * 2, mat("#4a3b28", 0.9, 0.02), px, 7.4, pz, 8, { shadow: false });
-    for (let j = 0; j < 6; j++) {
-      const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.24, 2, 4), mat(j % 2 ? "#1f6b45" : "#2b7d52", 0.8, 0.02));
-      leaf.position.set(px + Math.sin(j * 1.05) * 0.6, 8.7 + (j % 2) * 0.35, pz + Math.cos(j * 1.05) * 0.6);
-      leaf.rotation.z = Math.sin(j) * 0.5; leaf.rotation.x = Math.cos(j) * 0.5; scene.add(leaf);
-    }
-  }
-  // Executive desk, facing the north window.
-  const exec = new THREE.Group(); exec.position.set(0, 6, -35.6); scene.add(exec);
-  box(exec, 3.4, 0.12, 1.35, brass, 0, 1.0, 0);
-  neon(exec, 0, 0.92, 0, 3.2, 0.04, "#f2c14e", true).castShadow = false;
-  [-1.55, 1.55].forEach(x => box(exec, 0.12, 0.95, 0.12, steel, x, 0.48, 0));
-  box(exec, 1.25, 0.75, 0.08, dark, -0.75, 1.55, -0.42);
-  plane(exec, 1.12, 0.64, new THREE.MeshStandardMaterial({ color: "#140f04", emissive: new THREE.Color("#f2c14e"), emissiveIntensity: 0.9, roughness: 0.3 }), -0.75, 1.55, -0.37, { rotY: Math.PI });
-  box(exec, 0.8, 0.03, 0.3, dark, -0.55, 1.08, 0.25, { rotY: 0.2 });
-  cyl(exec, 0.09, 0.08, 0.2, mat("#f2c14e", 0.4, 0.5, "#f2c14e", 0.3), 0.95, 1.12, 0.25, 14);
-  chairAt(exec, 0, 2.5, 0, "#241d10");
-  addCollider("penthouse", -1.9, 1.9, -36.4, -34.8);
-  // Intercom console.
-  const intercom = new THREE.Group(); intercom.position.set(-7.2, 6, -31.5); intercom.rotation.y = Math.PI / 3; scene.add(intercom);
-  box(intercom, 1.5, 1.05, 0.65, dark, 0, 0.52, 0);
-  box(intercom, 1.25, 0.72, 0.06, steel, 0, 1.55, -0.18, { rotX: -0.25 });
-  plane(intercom, 1.1, 0.58, new THREE.MeshStandardMaterial({ color: "#07130d", emissive: new THREE.Color("#7ef0c0"), emissiveIntensity: 0.85 }), 0, 1.56, -0.15, { rotX: -0.25 });
-  for (let i = 0; i < 5; i++) cyl(intercom, 0.055, 0.055, 0.05, basic(["#ff7d8a", "#f2c14e", "#6ee7a8", "#67c7ff", "#b48cff"][i], 0.9), -0.45 + i * 0.22, 1.08, 0.28, 10, { shadow: false });
-  neon(intercom, 0, 1.98, -0.2, 1.2, 0.04, "#7ef0c0", true).castShadow = false;
-  addCollider("penthouse", -8.0, -6.4, -32.1, -30.9);
-  // Return pad.
-  const returnPad = new THREE.Group(); returnPad.position.set(0, 6, -27.6); scene.add(returnPad);
-  cyl(returnPad, 1.1, 1.2, 0.16, steel, 0, 0.08, 0, 24);
-  neon(returnPad, 0, 0.18, 0, 1.8, 0.05, "#67c7ff", true).castShadow = false;
-  const retTex = textTexture(256, 140, [
-    { text: "RETURN", size: 32, y: 22, align: "center", x: 128 },
-    { text: "great room", size: 24, color: "#a8ecff", y: 76, align: "center", x: 128 }
-  ], { bg: "#06121d", color: "#e8fbff" });
-  box(returnPad, 1.5, 0.9, 0.1, dark, 0, 1.25, 0.9);
-  plane(returnPad, 1.38, 0.78, new THREE.MeshBasicMaterial({ map: retTex }), 0, 1.25, 0.95, { rotY: Math.PI });
-  // Luxury living corner: rug, sofa, chairs, coffee table, lamp, art.
-  plane(scene, 5.4, 4.2, rugMat, 6.6, 6.03, -31.4, { rotX: -Math.PI / 2 });
-  box(scene, 2.6, 0.5, 1.8, velvetMat, 8.2, 6.42, -31.6);
-  box(scene, 0.3, 1.05, 1.8, velvetMat, 9.55, 6.85, -31.6);
-  box(scene, 0.2, 0.4, 0.55, linenMat, 7.35, 6.9, -32.1);
-  box(scene, 0.2, 0.4, 0.55, linenMat, 7.35, 6.9, -31.1);
-  addCollider("penthouse", 6.8, 9.8, -32.6, -30.6);
-  [-33.8, -29.0].forEach(z => {
-    box(scene, 0.95, 0.45, 0.95, linenMat, 4.7, 6.4, z);
-    box(scene, 0.95, 0.85, 0.2, velvetMat, 4.7, 6.78, z + 0.4);
-    addCollider("penthouse", 4.1, 5.3, z - 0.6, z + 0.65);
-  });
-  box(scene, 1.5, 0.45, 0.9, marbleMat, 6.0, 6.3, -31.2);
-  box(scene, 1.35, 0.34, 0.75, woodMat, 6.0, 6.06, -31.2);
-  addCollider("penthouse", 5.1, 6.9, -31.8, -30.6);
-  cyl(scene, 0.04, 0.05, 1.7, brass, 9.55, 6.85, -35.4, 10, { shadow: false });
-  const shade = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.55, 18, 1, true), mat("#f2c14e", 0.5, 0.3, "#f2c14e", 0.55)); shade.position.set(9.55, 7.8, -35.4); scene.add(shade);
-  const lampLight = new THREE.PointLight("#ffd98a", 0.7, 9, 2); lampLight.position.set(9.55, 7.6, -35.4); scene.add(lampLight);
-  // Dining nook and bar along the south side.
-  const dining = new THREE.Group(); dining.position.set(-4.8, 6, -28.2); dining.rotation.y = 0.12; scene.add(dining);
-  box(dining, 3.1, 0.1, 1.55, marbleMat, 0, 0.78, 0);
-  box(dining, 2.8, 0.68, 1.1, woodMat, 0, 0.36, 0);
-  [-1.25, 1.25].forEach(x => box(dining, 0.12, 0.68, 1.25, steel, x, 0.36, 0, { shadow: false }));
-  for (let i = 0; i < 4; i++) {
-    const side = i < 2 ? -1 : 1, off = (i % 2 ? 0.82 : -0.82);
-    chairAt(dining, off, side * 1.05, side > 0 ? Math.PI : 0, "#efe8da");
-  }
-  addCollider("penthouse", -6.7, -2.9, -29.3, -27.1);
-  const bar = new THREE.Group(); bar.position.set(4.6, 6, -26.7); scene.add(bar);
-  box(bar, 2.4, 0.08, 0.65, marbleMat, 0, 0.92, 0);
-  box(bar, 2.1, 0.72, 0.5, woodMat, 0, 0.46, 0);
-  [-0.95, 0.95].forEach(x => box(bar, 0.07, 0.92, 0.5, brass, x, 0.46, 0, { shadow: false }));
-  for (let i = 0; i < 6; i++) cyl(bar, 0.065, 0.065, 0.34, glassMat(["#7ef0c0", "#67c7ff", "#f2c14e", "#ff9de2"][i % 4], 0.55), -0.85 + i * 0.34, 1.12, 0, 10, { shadow: false });
-  addCollider("penthouse", 3.3, 5.9, -27.1, -26.3);
-  // Bedroom corner with a king bed and nightstands.
-  const bed = new THREE.Group(); bed.position.set(-8.35, 6, -35.9); bed.rotation.y = Math.PI / 2; scene.add(bed);
-  box(bed, 2.0, 0.35, 3.1, mat("#4a3220", 0.7, 0.18), 0, 0.28, 0);
-  box(bed, 1.85, 0.28, 2.95, linenMat, 0, 0.58, 0);
-  box(bed, 1.9, 0.14, 1.35, velvetMat, 0, 0.78, 0.72);
-  [-0.42, 0.42].forEach(x => box(bed, 0.62, 0.16, 0.42, linenMat, x, 0.86, -0.95));
-  box(bed, 0.16, 1.15, 3.1, mat("#3a2718", 0.72, 0.16), -1.0, 0.62, 0);
-  addCollider("penthouse", -9.7, -7.0, -37.6, -34.2);
-  [-34.3, -37.5].forEach(z => {
-    box(scene, 0.62, 0.55, 0.62, woodMat, -9.45, 6.32, z);
-    cyl(scene, 0.05, 0.06, 0.9, brass, -9.45, 6.95, z, 10, { shadow: false });
-    cyl(scene, 0.24, 0.34, 0.3, linenMat, -9.45, 7.5, z, 16, { shadow: false });
-    addCollider("penthouse", -9.85, -9.05, z - 0.35, z + 0.35);
-  });
-  const artTex = canvasTexture(512, 320, (g, w, h) => {
-    g.fillStyle = "#0a1420"; g.fillRect(0, 0, w, h);
+  /* ---------------- owner's den (great room SW) ---------------- */
+  addWall("penthouse", -13, 13.5, 0.4, 3, CEIL_Y, panel);               // x=-13 z 12..15
+  addWall("penthouse", -13, 19, 0.4, 2, CEIL_Y, panel);                 // x=-13 z 18..20
+  addWall("penthouse", -13, 16.5, 0.4, 3, CEIL_Y - 3, panel, 3);         // lintel over den door z15..18
+  addWall("penthouse", -17.5, 12, 9, 0.4, CEIL_Y, panel);               // z=12 x -22..-13
+  // Den door glow.
+  neon(scene, -12.9, 2.9, 16.5, 0.05, 2.7, "#f2c14e", false).castShadow = false;
+  neon(scene, -14.2, 2.9, 15.1, 2.5, 0.05, "#f2c14e", true).castShadow = false;
+  neon(scene, -14.2, 2.9, 17.9, 2.5, 0.05, "#f2c14e", true).castShadow = false;
+  // Den props: exec desk, bed, records, bar cart.
+  const den = new THREE.Group(); den.position.set(-18, 0, 17); den.rotation.y = Math.PI; scene.add(den);
+  box(den, 3.2, 0.12, 1.3, brass, 0, 1.0, -1.2);
+  neon(den, 0, 0.93, -1.2, 3.0, 0.04, "#f2c14e", true).castShadow = false;
+  [-1.45, 1.45].forEach(x => box(den, 0.12, 0.95, 0.12, steel, x, 0.48, -1.2));
+  box(den, 1.3, 0.8, 0.08, dark, -0.8, 1.6, -1.75);
+  plane(den, 1.15, 0.68, new THREE.MeshStandardMaterial({ color: "#140f04", emissive: new THREE.Color("#f2c14e"), emissiveIntensity: 0.9, roughness: 0.3 }), -0.8, 1.6, -1.71, { rotY: Math.PI });
+  box(den, 0.8, 0.03, 0.3, dark, -0.6, 1.08, -0.95, { rotY: 0.2 });
+  chairAt(den, 0, -2.1, Math.PI, "#241d10");
+  addCollider("penthouse", -20.2, -15.8, 18.0, 19.4);
+  const denBed = new THREE.Group(); denBed.position.set(-20.6, 0, 13.6); denBed.rotation.y = Math.PI / 2; scene.add(denBed);
+  box(denBed, 1.9, 0.35, 2.9, mat("#4a3220", 0.7, 0.18), 0, 0.28, 0);
+  box(denBed, 1.75, 0.26, 2.75, linenMat, 0, 0.56, 0);
+  box(denBed, 1.8, 0.13, 1.3, velvetMat, 0, 0.76, 0.7);
+  [-0.4, 0.4].forEach(x => box(denBed, 0.58, 0.15, 0.4, linenMat, x, 0.84, -0.9));
+  addCollider("penthouse", -21.6, -19.6, 12.1, 15.1);
+  // Records shelf + trophies in the den.
+  shelfUnit(scene, -14.6, 19.2, Math.PI, "#ff9f68");
+  trophy(scene, -16.4, 0.62, 19.35); trophy(scene, -14.6, 0.62, 19.35); trophy(scene, -12.8, 0.62, 19.35);
+  const recTex = textTexture(512, 300, [
+    { text: "RECORD.md", size: 38, y: 25 },
+    { text: "campaign complete", size: 26, color: "#ffd9bd", y: 95 },
+    { text: "v16 own book: 241 trades", size: 25, color: "#ffe9d4", y: 150 },
+    { text: "+27.29 pts • PF 2.98 • DD 186", size: 25, color: "#ffd9bd", y: 200 },
+    { text: "research only • not live", size: 22, color: "#ffc9a8", y: 262 }
+  ], { bg: "#1d130c", color: "#fff0df" });
+  wallBoard(scene, -19.5, 2.6, 12.06, 2.6, 1.5, recTex, 0);
+  // Bar cart + art in the den.
+  const cart = new THREE.Group(); cart.position.set(-14.8, 0, 13.4); scene.add(cart);
+  box(cart, 1.4, 0.08, 0.6, marbleMat, 0, 0.9, 0);
+  box(cart, 1.2, 0.7, 0.45, woodMat, 0, 0.45, 0);
+  [-0.6, 0.6].forEach(x => box(cart, 0.06, 0.9, 0.45, brass, x, 0.45, 0, { shadow: false }));
+  for (let i = 0; i < 5; i++) cyl(cart, 0.06, 0.06, 0.32, glassMat(["#7ef0c0", "#67c7ff", "#f2c14e", "#ff9de2", "#b48cff"][i], 0.55), -0.5 + i * 0.25, 1.08, 0, 10, { shadow: false });
+  addCollider("penthouse", -15.6, -14.0, 13.0, 13.8);
+  const denArt = canvasTexture(512, 320, (g, w, h) => {
+    g.fillStyle = "#14090a"; g.fillRect(0, 0, w, h);
     g.strokeStyle = "#f2c14e"; g.lineWidth = 6; g.strokeRect(18, 18, w - 36, h - 36);
-    g.fillStyle = "#67c7ff"; g.beginPath(); g.arc(w * 0.5, h * 0.48, 72, 0, Math.PI * 2); g.fill();
-    g.fillStyle = "#0a1420"; g.beginPath(); g.arc(w * 0.58, h * 0.42, 58, 0, Math.PI * 2); g.fill();
-    g.fillStyle = "#eaf6ff"; g.font = "700 34px system-ui"; g.textAlign = "center"; g.fillText("MIAMI", w / 2, h - 42);
+    g.fillStyle = "#ff9f68"; g.beginPath(); g.arc(w * 0.5, h * 0.5, 80, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#14090a"; g.beginPath(); g.arc(w * 0.62, h * 0.4, 62, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#ffe9d4"; g.font = "700 36px system-ui"; g.textAlign = "center"; g.fillText("OWNER", w / 2, h - 40);
   });
-  plane(scene, 4.4, 2.7, new THREE.MeshStandardMaterial({ map: artTex, roughness: 0.75 }), -4.5, 8.1, -26.06, { rotY: Math.PI });
-  // Penthouse lights.
-  const phLight = new THREE.PointLight("#ffd98a", 1.0, 18, 2); phLight.position.set(0, 9.3, -31); scene.add(phLight);
-  const phBlue = new THREE.PointLight("#67c7ff", 0.55, 14, 2); phBlue.position.set(-6, 8.5, -34); scene.add(phBlue);
-  ceilingFixture(0, -31.9, "#f2c14e", 10.55);
-  addWindow(0, -25.42, 9, 3, "#f2c14e", 0, 6);
+  plane(scene, 3.4, 2.1, new THREE.MeshStandardMaterial({ map: denArt, roughness: 0.75 }), -17.5, 4.6, 12.12, { rotY: 0 });
+  box(scene, 3.55, 2.25, 0.07, brass, -17.5, 4.6, 12.16, { shadow: false });
+  const denLight = new THREE.PointLight("#ffd98a", 0.9, 12, 2); denLight.position.set(-17, 9.5, 16); scene.add(denLight);
+
+  /* ---------------- great room: dashboard wall ---------------- */
+  const dashTex = textTexture(1024, 512, [
+    { text: "RUNG WALL", size: 40, y: 26, x: 30 },
+    { text: `snapshot ${SNAP.floor || "?"} • record ${SNAP.record || "?"} • NOT LIVE`, size: 24, color: "#8fd8ff", y: 78, x: 30 },
+    { text: `OWN BOOK ${OWN.name || "v16"}: ${OWN.trades || "—"} trades • ${OWN.tradesPerWeek || "—"}/wk • ${OWN.winRate || "—"}% WR`, size: 27, y: 140, x: 30 },
+    { text: `+${OWN.avgPts || "—"} pts • PF ${OWN.profitFactor || "—"} • DD ${OWN.maxDrawdownPts || "—"} pts • MNQ +$${(OWN.mnqPnl || 0).toLocaleString()}`, size: 26, y: 192, x: 30 },
+    { text: `EVAL ${COMPANY.evalBook ? COMPANY.evalBook.name : "—"}: ${COMPANY.evalBook ? COMPANY.evalBook.note : "no result"}`, size: 24, color: "#b8ffe4", y: 252, x: 30 },
+    { text: `PAYOUT ${COMPANY.payoutBook ? COMPANY.payoutBook.name : "—"}: ${COMPANY.payoutBook ? COMPANY.payoutBook.tradesPerWeek : "—"}/wk • ${COMPANY.payoutBook ? COMPANY.payoutBook.winRate : "—"}% WR • PF ${COMPANY.payoutBook ? COMPANY.payoutBook.profitFactor : "—"}`, size: 24, color: "#ffd9a0", y: 300, x: 30 },
+    { text: `LATEST BATCH ${COMPANY.latestBatch ? COMPANY.latestBatch.id : "—"}: ${COMPANY.latestBatch ? COMPANY.latestBatch.result : "no result"}`, size: 24, color: "#ffb0b8", y: 352, x: 30 },
+    { text: COMPANY.banner || "Research only", size: 22, color: "#8fa9bb", y: 440, x: 30 },
+    { text: "signals • bots • market — recorded snapshot only", size: 20, color: "#5f7f95", y: 478, x: 30 }
+  ], { bg: "#06101c", color: "#eaf7ff", grid: true });
+  const rosterTex = textTexture(512, 512, (DATA.bots || []).slice(0, 9).flatMap((b, i) => [
+    { text: `${b.name} — ${b.role}`, size: 26, y: 30 + i * 52, color: b.colour },
+    { text: `${b.state} • ${String(b.doing || "").slice(0, 44)}`, size: 19, color: "#9fb4c4", y: 58 + i * 52 }
+  ]), { bg: "#081320", color: "#e8fbff" });
+  const dashG = new THREE.Group(); dashG.position.set(0, 0, -7.8); scene.add(dashG);
+  box(dashG, 16.4, 5.6, 0.18, dark, 0, 3.6, -0.1);
+  plane(dashG, 15.6, 4.4, new THREE.MeshBasicMaterial({ map: dashTex }), 0, 3.6, 0.02);
+  box(dashG, 12.4, 3.4, 0.16, dark, -9.6, 3.1, -0.05);
+  plane(dashG, 11.8, 3.0, new THREE.MeshBasicMaterial({ map: rosterTex }), -9.6, 3.1, 0.0);
+  box(dashG, 12.4, 3.4, 0.16, dark, 9.6, 3.1, -0.05);
+  const tickerTex = textTexture(1024, 80, [
+    { text: `v16 ${OWN.winRate || "—"}% WR • PF ${OWN.profitFactor || "—"} • ${OWN.tradesPerWeek || "—"} trades/wk   |   payout ${COMPANY.payoutBook ? COMPANY.payoutBook.pass40 : "—"} @40% best-day   |   ${COMPANY.banner || "research only"}`, size: 26, y: 24, align: "center", x: 512 }
+  ], { bg: "#0a1420", color: "#ffd9a0", grid: false });
+  plane(dashG, 15.6, 1.0, new THREE.MeshBasicMaterial({ map: tickerTex }), 0, 0.8, 0.02);
+  neon(dashG, 0, 6.55, 0.1, 15.8, 0.04, "#67c7ff", true).castShadow = false;
+  neon(dashG, -8.05, 3.6, 0.1, 0.04, 3.6, "#67c7ff", false).castShadow = false;
+  neon(dashG, 8.05, 3.6, 0.1, 0.04, 3.6, "#67c7ff", false).castShadow = false;
+  addCollider("penthouse", -8.6, 8.6, -8.4, -7.4);
+  const dashLight = new THREE.PointLight("#67c7ff", 0.8, 12, 2); dashLight.position.set(0, 4.5, -5.5); scene.add(dashLight);
+  const signTex = textTexture(512, 120, [
+    { text: "SUITES", size: 40, y: 18, align: "center", x: 256 },
+    { text: "grand stair ↑", size: 26, color: "#ffd9a0", y: 68, align: "center", x: 256 }
+  ], { bg: "#140f04", color: "#ffe9c8", grid: false });
+  plane(scene, 2.2, 0.55, new THREE.MeshBasicMaterial({ map: signTex }), -17.25, 3.6, -7.72);
+
+  /* ---------------- great room: lounge, dining, kitchen, bar ---------------- */
+  // Lounge.
+  plane(scene, 6.4, 4.6, rugMat, 3, 0.035, 10, { rotX: -Math.PI / 2 });
+  box(scene, 3.0, 0.5, 1.9, velvetMat, 3.4, 0.55, 12.4);
+  box(scene, 0.3, 1.1, 1.9, velvetMat, 4.95, 0.95, 12.4);
+  box(scene, 0.2, 0.45, 0.6, linenMat, 2.7, 1.05, 12.0);
+  box(scene, 0.2, 0.45, 0.6, linenMat, 2.7, 1.05, 12.8);
+  [-0.4, 7.2].forEach(x => {
+    box(scene, 0.95, 0.45, 0.95, linenMat, x, 0.42, 9.6);
+    box(scene, 0.95, 0.9, 0.2, velvetMat, x, 0.8, 10.05);
+    addCollider("penthouse", x - 0.6, x + 0.6, 9.0, 10.4);
+  });
+  box(scene, 1.5, 0.45, 0.9, marbleMat, 3.4, 0.34, 10.2);
+  box(scene, 1.35, 0.32, 0.75, woodMat, 3.4, 0.1, 10.2);
+  addCollider("penthouse", 2.5, 4.3, 9.6, 10.8);
+  cyl(scene, 0.04, 0.05, 1.7, brass, 8.6, 0.85, 6.8, 10, { shadow: false });
+  const shade = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.55, 18, 1, true), mat("#f2c14e", 0.5, 0.3, "#f2c14e", 0.55)); shade.position.set(8.6, 1.75, 6.8); scene.add(shade);
+  const lampLight = new THREE.PointLight("#ffd98a", 0.7, 10, 2); lampLight.position.set(8.6, 1.9, 6.8); scene.add(lampLight);
+  addCollider("penthouse", 2.0, 4.8, 11.4, 13.4);
+  // Dining.
+  const dining = new THREE.Group(); dining.position.set(-5.5, 0, 13.2); scene.add(dining);
+  box(dining, 3.2, 0.1, 1.6, marbleMat, 0, 0.78, 0);
+  box(dining, 2.9, 0.68, 1.15, woodMat, 0, 0.36, 0);
+  [-1.35, 1.35].forEach(x => box(dining, 0.12, 0.68, 1.3, steel, x, 0.36, 0, { shadow: false }));
+  for (let i = 0; i < 4; i++) {
+    const side = i < 2 ? -1 : 1, off = (i % 2 ? 0.85 : -0.85);
+    chairAt(dining, off, side * 1.15, side > 0 ? Math.PI : 0, "#efe8da");
+  }
+  addCollider("penthouse", -7.6, -3.4, 12.2, 14.2);
+  // Kitchen along the south glass.
+  box(scene, 11, 0.9, 0.7, panel, -5, 0.45, 19.35);
+  box(scene, 11.2, 0.06, 0.85, marbleMat, -5, 0.93, 19.35);
+  neon(scene, -5, 0.9, 19.0, 10.6, 0.03, "#67c7ff", true).castShadow = false;
+  const island = new THREE.Group(); island.position.set(-5, 0, 16.4); scene.add(island);
+  box(island, 2.7, 0.9, 1.15, woodMat, 0, 0.45, 0);
+  box(island, 2.9, 0.08, 1.3, marbleMat, 0, 0.94, 0);
+  [-0.9, 0.9].forEach(x => box(island, 0.1, 0.9, 1.0, brass, x, 0.45, 0, { shadow: false }));
+  for (let i = 0; i < 3; i++) chairAt(island, -0.8 + i * 0.8, 1.9, 0, "#efe8da");
+  addCollider("penthouse", -6.6, -3.4, 15.7, 17.1);
+  addCollider("penthouse", -10.8, 0.8, 18.9, 19.8);
+  // Bar along the east glass.
+  const bar = new THREE.Group(); bar.position.set(20.6, 0, 14); scene.add(bar);
+  box(bar, 1.0, 2.1, 5.4, panel, 0.4, 1.05, 0);
+  for (let i = 0; i < 4; i++) box(bar, 0.9, 0.05, 1.1, steel, 0.4, 0.5 + i * 0.45, 0);
+  for (let i = 0; i < 12; i++) cyl(bar, 0.06, 0.06, 0.3, glassMat(["#7ef0c0", "#67c7ff", "#f2c14e", "#ff9de2", "#b48cff", "#4fd6e0"][(i * 5) % 6], 0.55), 0.05 + (i % 4) * 0.22, 1.35 + Math.floor(i / 4) * 0.5, -2 + (i % 3) * 1.6, 10, { shadow: false });
+  box(bar, 1.6, 0.08, 5.0, marbleMat, -0.7, 0.95, 0);
+  box(bar, 1.3, 0.8, 4.6, woodMat, -0.7, 0.48, 0);
+  neon(bar, -0.7, 0.9, 0, 1.5, 4.6, "#f2c14e", false).castShadow = false;
+  for (let i = 0; i < 4; i++) chairAt(bar, -1.9, -1.8 + i * 1.2, -Math.PI / 2, "#1b2a38");
+  addCollider("penthouse", 19.2, 21.6, 11.2, 16.8);
+  // Trophy / record case near the bar.
+  const case_ = new THREE.Group(); case_.position.set(21.3, 0, 8.6); scene.add(case_);
+  box(case_, 0.5, 1.6, 2.6, dark, 0, 0.8, 0);
+  box(case_, 0.42, 1.3, 2.4, glassMat("#f2c14e", 0.25), -0.08, 0.95, 0);
+  trophy(case_, 0.1, 0.75, -0.7); trophy(case_, 0.1, 0.75, 0); trophy(case_, 0.1, 0.75, 0.7);
+  addCollider("penthouse", 20.9, 21.6, 7.2, 10.0);
+  // Art on the west wall.
+  const art2 = canvasTexture(512, 320, (g, w, h) => {
+    g.fillStyle = "#0a1420"; g.fillRect(0, 0, w, h);
+    g.strokeStyle = "#67c7ff"; g.lineWidth = 5; g.strokeRect(16, 16, w - 32, h - 32);
+    g.fillStyle = "#67c7ff"; g.beginPath(); g.arc(w * 0.5, h * 0.5, 74, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#0a1420"; g.beginPath(); g.arc(w * 0.66, h * 0.38, 60, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#eaf6ff"; g.font = "700 32px system-ui"; g.textAlign = "center"; g.fillText("DUSK", w / 2, h - 36);
+  });
+  plane(scene, 3.2, 2.0, new THREE.MeshStandardMaterial({ map: art2, roughness: 0.75 }), -22.15, 4.4, -2, { rotY: Math.PI / 2 });
+  box(scene, 3.35, 2.15, 0.07, brass, -22.18, 4.4, -2, { shadow: false });
+  // Intercom pedestal by the dashboard.
+  const intercom = new THREE.Group(); intercom.position.set(-11.6, 0, -6.2); intercom.rotation.y = 0.5; scene.add(intercom);
+  box(intercom, 1.4, 1.0, 0.6, dark, 0, 0.5, 0);
+  box(intercom, 1.15, 0.65, 0.06, steel, 0, 1.45, -0.16, { rotX: -0.25 });
+  plane(intercom, 1.0, 0.5, new THREE.MeshStandardMaterial({ color: "#07130d", emissive: new THREE.Color("#7ef0c0"), emissiveIntensity: 0.85 }), 0, 1.46, -0.13, { rotX: -0.25 });
+  for (let i = 0; i < 5; i++) cyl(intercom, 0.05, 0.05, 0.05, basic(["#ff7d8a", "#f2c14e", "#6ee7a8", "#67c7ff", "#b48cff"][i], 0.9), -0.4 + i * 0.2, 1.0, 0.26, 10, { shadow: false });
+  neon(intercom, 0, 1.85, -0.18, 1.1, 0.04, "#7ef0c0", true).castShadow = false;
+  addCollider("penthouse", -12.5, -10.7, -6.8, -5.6);
+  // Plants + chandelier.
+  plantPod(scene, -20.6, -5.5); plantPod(scene, 20.8, -4.5); plantPod(scene, -20.8, 9.5);
+  const chand = new THREE.Group(); chand.position.set(0, 0, 2); scene.add(chand);
+  cyl(chand, 0.9, 0.9, 0.08, brass, 0, 10.6, 0, 24, { shadow: false });
+  cyl(chand, 0.05, 0.05, 2.2, steel, 0, 11.7, 0, 8, { shadow: false });
+  for (let i = 0; i < 8; i++) {
+    const a = i / 8 * Math.PI * 2;
+    cyl(chand, 0.04, 0.05, 0.5, basic("#ffd9a0", 0.95), Math.sin(a) * 0.9, 10.3, Math.cos(a) * 0.9, 8, { shadow: false });
+    const flame = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), new THREE.MeshBasicMaterial({ color: "#ffca7a" }));
+    flame.position.set(Math.sin(a) * 0.9, 10.62, Math.cos(a) * 0.9); chand.add(flame);
+  }
+  const grLight = new THREE.PointLight("#ffca7a", 1.1, 22, 2); grLight.position.set(0, 9.5, 2); scene.add(grLight);
+  const warm2 = new THREE.PointLight("#ffd98a", 0.6, 14, 2); warm2.position.set(-5, 8, 14); scene.add(warm2);
+  ceilingFixture(-5, 14, "#f2c14e", CEIL_Y);
+  ceilingFixture(12, 2, "#67c7ff", CEIL_Y);
+
+  /* ---------------- grand staircase (no elevator) ---------------- */
+  const STAIR = { x: -18.5, zBot: -8.6, zTop: -31.6 };
+  for (let i = 0; i < 20; i++) {
+    const top = (i + 1) * 0.4, zc = -9 - (i + 0.5) * 1.15;
+    box(scene, 5, top, 1.18, marbleMat, STAIR.x, top / 2, zc);
+    box(scene, 5, 0.035, 0.07, brass, STAIR.x, top + 0.02, -9 - i * 1.15, { shadow: false });
+  }
+  // Glass balustrades along both sides of the flight.
+  const railLen = Math.hypot(23, 8) + 0.6, railAng = Math.atan2(8, 23);
+  [-20.85, -16.15].forEach(rx => {
+    const rail = box(scene, 0.06, 0.06, railLen, steel, rx, 5.1, -20.5, { shadow: false });
+    rail.rotation.x = railAng;
+    for (let i = 0; i < 5; i++) {
+      const pz = -10.5 - i * 4.6, py = 0.4 + ((-9 - pz) / 23) * 7.4;
+      box(scene, 0.05, 0.9, 0.05, steel, rx, py + 0.45, pz, { shadow: false });
+    }
+  });
+  cyl(scene, 0.16, 0.2, 1.1, brass, STAIR.x - 2.4, 0.55, -8.4, 14);
+  const newelBall = new THREE.Mesh(new THREE.SphereGeometry(0.2, 14, 12), brass); newelBall.position.set(STAIR.x - 2.4, 1.25, -8.4); scene.add(newelBall);
+  // Landing rails on the south edge, either side of the stair mouth (x -20.9..-16.1).
+  addWall("penthouse", -21.45, -32, 1.1, 0.15, 1.1, glassMat("#bfe8ff", 0.3), UPPER_Y);
+  addWall("penthouse", -14.55, -32, 3.1, 0.15, 1.1, glassMat("#bfe8ff", 0.3), UPPER_Y);
+  // Invisible side guards so players stay on the stair.
+  addCollider("penthouse", -22, -20.9, -32, -9);
+  addCollider("penthouse", -16.1, -13, -32, -9);
+  const hallLight = new THREE.PointLight("#ffd9a0", 0.8, 16, 2); hallLight.position.set(-18.5, 9, -18); scene.add(hallLight);
+  ceilingFixture(-18.5, -30, "#f2c14e", CEIL_Y);
+
+  /* ---------------- suite level: corridor, hall, eight suites ---------------- */
+  const roomDefs = [
+    { id: "flux", name: "Flux Suite", x1: -10, x2: -2, z1: -34, z2: -21, accent: "#4fd6e0", row: "n", doorX: -6 },
+    { id: "vega", name: "Vega Suite", x1: -2, x2: 6, z1: -34, z2: -21, accent: "#67c7ff", row: "n", doorX: 2 },
+    { id: "halo", name: "Halo Suite", x1: 6, x2: 14, z1: -34, z2: -21, accent: "#b48cff", row: "n", doorX: 10 },
+    { id: "scale", name: "Scale Suite", x1: 14, x2: 22, z1: -34, z2: -21, accent: "#ff7d8a", row: "n", doorX: 18 },
+    { id: "pocket", name: "Pocket Suite", x1: -10, x2: -2, z1: -18, z2: -8, accent: "#b6e26b", row: "s", doorX: -6 },
+    { id: "pixel", name: "Pixel Suite", x1: -2, x2: 6, z1: -18, z2: -8, accent: "#ff9de2", row: "s", doorX: 2 },
+    { id: "yard", name: "Yard Suite", x1: 6, x2: 14, z1: -18, z2: -8, accent: "#7ef0c0", row: "s", doorX: 10 },
+    { id: "till", name: "Till Suite", x1: 14, x2: 22, z1: -18, z2: -8, accent: "#ff9f68", row: "s", doorX: 18 }
+  ];
+  roomDefs.forEach(r => {
+    r.cx = (r.x1 + r.x2) / 2; r.cz = (r.z1 + r.z2) / 2;
+    r.doorZ = r.row === "n" ? r.z2 : r.z1;
+    r.homeZ = r.row === "n" ? r.z2 - 2.4 : r.z1 + 2.4;
+  });
+  // Corridor walls at z=-21 (north suite doors) and z=-18 (south suite doors).
+  function corridorWall(z) {
+    const doors = roomDefs.map(r => r.doorX).sort((a, b) => a - b);
+    let cur = -10;
+    doors.forEach(dx => {
+      if (dx - 0.85 > cur) addWall("penthouse", (cur + dx - 0.85) / 2, z, dx - 0.85 - cur, 0.34, CEIL_Y - UPPER_Y, panel, UPPER_Y);
+      cur = dx + 0.85;
+    });
+    if (22 - cur > 0.1) addWall("penthouse", (cur + 22) / 2, z, 22 - cur, 0.34, CEIL_Y - UPPER_Y, panel, UPPER_Y);
+  }
+  corridorWall(-21); corridorWall(-18);
+  // Column dividers between suites.
+  [-2, 6, 14].forEach(x => {
+    addWall("penthouse", x, -27.5, 0.34, 13, CEIL_Y - UPPER_Y, panel, UPPER_Y);   // north row z -34..-21
+    addWall("penthouse", x, -13, 0.34, 10, CEIL_Y - UPPER_Y, panel, UPPER_Y);     // south row z -18..-8
+  });
+  // West suite walls x=-10 (hallway side), open at the corridor junction.
+  addWall("penthouse", -10, -27.5, 0.34, 13, CEIL_Y - UPPER_Y, panel, UPPER_Y);
+  addWall("penthouse", -10, -13, 0.34, 10, CEIL_Y - UPPER_Y, panel, UPPER_Y);
+  // Hallway east edge is x=-10 above; corridor junction z -21..-18 stays open.
+  // Door name plates above each suite door.
+  roomDefs.forEach(r => {
+    const plate = textTexture(384, 96, [
+      { text: r.name, size: 34, y: 26, align: "center", x: 192 },
+      { text: "suite", size: 20, color: "#8fd8ff", y: 64, align: "center", x: 192 }
+    ], { bg: "#081320", color: "#e8fbff" });
+    const py = UPPER_Y + 2.9, pz = r.doorZ + (r.row === "n" ? 0.22 : -0.22);
+    plane(U8, 1.7, 0.45, new THREE.MeshBasicMaterial({ map: plate }), r.doorX, py - UPPER_Y, pz, { rotY: r.row === "n" ? 0 : Math.PI });
+  });
+  const corrLight = new THREE.PointLight("#cfe8ff", 0.7, 18, 2); corrLight.position.set(5, 11.5, -19.5); scene.add(corrLight);
+  const landLight = new THREE.PointLight("#ffd9a0", 0.7, 12, 2); landLight.position.set(-16, 11, -33); scene.add(landLight);
+
+  function buildSuite(r) {
+    const north = r.row === "n";
+    const x1 = r.x1 + 0.5, x2 = r.x2 - 0.5, z1 = r.z1 + 0.5, z2 = r.z2 - 0.5;
+    const w = x2 - x1, d = z2 - z1, cx = (x1 + x2) / 2;
+    // Rug + bed along the outer wall.
+    plane(U8, Math.min(4.6, w - 1), Math.min(3.2, d - 1), rugMat, cx, 0.04, (z1 + z2) / 2, { rotX: -Math.PI / 2 });
+    const bedZ = north ? z1 + 1.7 : z2 - 1.7;
+    const bedG = new THREE.Group(); bedG.position.set(x1 + 1.5, 0, bedZ); bedG.rotation.y = Math.PI / 2; U8.add(bedG);
+    box(bedG, 1.7, 0.32, 2.5, mat("#4a3220", 0.7, 0.18), 0, 0.26, 0);
+    box(bedG, 1.55, 0.24, 2.35, linenMat, 0, 0.52, 0);
+    box(bedG, 1.6, 0.12, 1.15, velvetMat, 0, 0.72, 0.6);
+    box(bedG, 1.5, 0.15, 0.4, linenMat, 0, 0.76, -0.85);
+    box(bedG, 0.14, 1.0, 2.5, mat("#3a2718", 0.72, 0.16), -0.9, 0.55, 0);
+    addCollider("penthouse", x1 + 0.6, x1 + 2.5, bedZ - 1.4, bedZ + 1.4);
+    // Desk + chair near the door wall.
+    const deskZ = north ? z2 - 1.0 : z1 + 1.0;
+    const deskRot = north ? Math.PI : 0;
+    deskUnit(U8, cx, deskZ, deskRot, r.accent, { screenIntensity: 0.7 });
+    chairAt(U8, cx, north ? deskZ - 0.95 : deskZ + 0.95, deskRot, "#16222e");
+    r.console = { x: cx, z: north ? deskZ - 1.6 : deskZ + 1.6 };
+    // Shelf + lamp + accent board.
+    shelfUnit(U8, x2 - 0.9, north ? z1 + 1.4 : z2 - 1.4, north ? 0 : Math.PI, r.accent);
+    const lampX = x2 - 0.7, lampZ = (z1 + z2) / 2;
+    cyl(U8, 0.15, 0.2, 0.45, brass, lampX, 0.22, lampZ, 12, { shadow: false });
+    cyl(U8, 0.02, 0.03, 1.4, steel, lampX, 1.05, lampZ, 8, { shadow: false });
+    cyl(U8, 0.26, 0.4, 0.34, linenMat, lampX, 1.85, lampZ, 16, { shadow: false });
+    addCircleCollider("penthouse", lampX, lampZ, 0.35);
+    const boardTex = textTexture(512, 220, [
+      { text: r.name, size: 36, y: 24, align: "center", x: 256 },
+      { text: String(r.themeLabel || "SUITE").toUpperCase(), size: 22, color: r.accent, y: 80, align: "center", x: 256 },
+      { text: "recorded snapshot • not live", size: 18, color: "#8fa9bb", y: 130, align: "center", x: 256 }
+    ], { bg: "#081320", color: "#e8fbff" });
+    const by = north ? z2 - 0.2 : z1 + 0.2;
+    wallBoard(U8, cx, 2.1, by, Math.min(3.4, w - 2), 1.5, boardTex, north ? Math.PI : 0);
+    suiteGlow(cx, (z1 + z2) / 2, r.accent);
+    r.build = { actorZ: north ? z2 - 1.9 : z1 + 1.9 };
+  }
+  const THEME_LABELS = { flux: "market data", vega: "research", halo: "product", scale: "risk", pocket: "mobile", pixel: "game lab", yard: "floor ops", till: "records" };
+  roomDefs.forEach(r => { r.themeLabel = THEME_LABELS[r.id] || "suite"; buildSuite(r); });
+
+  /* ---------------- terrace: pool, loungers, string lights ---------------- */
+  // Pool (sunken visual, fenced by collider).
+  box(scene, 7.5, 0.5, 26, mat("#b8ac93", 0.9, 0.05), 29, -0.25, -2);
+  plane(scene, 6.6, 24.6, waterMat, 29, -0.06, -2, { rotX: -Math.PI / 2 });
+  neon(scene, 29, 0.02, -15.2, 7.0, 0.06, "#67c7ff", true).castShadow = false;
+  neon(scene, 29, 0.02, 11.2, 7.0, 0.06, "#67c7ff", true).castShadow = false;
+  addCollider("penthouse", 25.2, 32.8, -15.4, 11.4);
+  // Loungers + umbrellas.
+  [-12, 14].forEach((lz, i) => {
+    const lg = new THREE.Group(); lg.position.set(24.6, 0, lz); lg.rotation.y = Math.PI / 2 + (i ? 0.2 : -0.15); scene.add(lg);
+    box(lg, 0.7, 0.35, 1.9, linenMat, 0, 0.3, 0);
+    box(lg, 0.7, 0.9, 0.18, velvetMat, 0, 0.75, -0.85);
+    box(lg, 0.5, 0.12, 0.9, woodMat, 0, 0.5, 0.55, { rotX: -0.5 });
+    addCollider("penthouse", 24.0, 25.2, lz - 1.1, lz + 1.1);
+    cyl(scene, 0.05, 0.05, 2.3, steel, 25.9, 1.15, lz + 0.9, 8, { shadow: false });
+    const um = new THREE.Mesh(new THREE.ConeGeometry(1.3, 0.6, 10, 1, true), mat(i ? "#7a4a5a" : "#2b4a6e", 0.8, 0.05)); um.position.set(25.9, 2.5, lz + 0.9); scene.add(um);
+  });
+  // Outdoor bar counter on the terrace's south edge.
+  box(scene, 3.2, 1.0, 0.8, marbleMat, 33.2, 0.5, 16);
+  box(scene, 2.8, 0.75, 0.6, woodMat, 33.2, 0.37, 16);
+  addCollider("penthouse", 31.4, 34.0, 15.4, 16.6);
+  // Planters + palms on the terrace.
+  [[23.5, -30], [23.5, 17], [33.2, -30]].forEach(([px, pz]) => plantPod(scene, px, pz));
+  // Glass railings with steel caps.
+  function rail(x1, z1, x2, z2) {
+    const cx = (x1 + x2) / 2, cz = (z1 + z2) / 2, w = Math.abs(x2 - x1) || 0.15, d = Math.abs(z2 - z1) || 0.15;
+    addWall("penthouse", cx, cz, Math.max(w, 0.15), Math.max(d, 0.15), 1.05, glassMat("#bfe8ff", 0.28), 0);
+    box(scene, Math.max(w, 0.2), 0.07, Math.max(d, 0.2), steel, cx, 1.08, cz, { shadow: false });
+  }
+  rail(34, -34, 34, 20); rail(22, 20, 34, 20); rail(22, -34, 34, -34);
+  // String lights from the building to the railing.
+  const bulbGeo = new THREE.SphereGeometry(0.07, 8, 6);
+  const bulbMat = new THREE.MeshBasicMaterial({ color: "#ffd9a0" });
+  for (let s = 0; s < 3; s++) {
+    const z = -18 + s * 14;
+    for (let i = 0; i <= 12; i++) {
+      const t = i / 12, x = 22.5 + t * 11, y = 3.4 - Math.sin(t * Math.PI) * 0.9;
+      const b = new THREE.Mesh(bulbGeo, bulbMat); b.position.set(x, y, z); scene.add(b);
+    }
+  }
+  const terrLight = new THREE.PointLight("#ffca7a", 0.9, 20, 2); terrLight.position.set(28, 5, -2); scene.add(terrLight);
+
 
   /* ---------------- actors ---------------- */
   const actors = [];
@@ -787,7 +809,8 @@
   function nearestFloorPartner(a) {
     let best = null, bd = 7.6;
     for (const b of actors) {
-      if (b === a || b.mode !== "floor" || b.area !== a.area) continue;
+      if (b === a || b.mode !== "floor") continue;
+      if (Math.abs(b.root.position.y - a.root.position.y) > 3) continue;
       const d = Math.hypot(b.root.position.x - a.root.position.x, b.root.position.z - a.root.position.z);
       if (d < bd) { bd = d; best = b; }
     }
@@ -819,10 +842,10 @@
     const room = roomDefs.find(r => r.id === bot.room);
     const isChief = bot.id === "mausbot";
     const home = isChief
-      ? { x: 0, z: -34.2, rot: 0, area: "penthouse" }
-      : { x: room.cx, z: room.build.actorZ, rot: room.side === "north" ? 0 : Math.PI, area: "ground" };
+      ? { x: -19, z: 16.4, rot: Math.PI / 4, area: "penthouse" }
+      : { x: room.cx, z: room.homeZ, rot: room.row === "n" ? 0 : Math.PI, area: "penthouse" };
     const root = new THREE.Group();
-    root.position.set(home.x, isChief ? 6 : 0, home.z);
+    root.position.set(home.x, heightAt(home.x, home.z), home.z);
     root.rotation.y = home.rot;
     scene.add(root);
     const rig = new THREE.Group(); root.add(rig);
@@ -887,7 +910,7 @@
       nextShift: performance.now() + 18000 + Math.random() * 42000,
       floorUntil: 0, phase: Math.random() * Math.PI * 2, rotY: home.rot,
       chatWith: null, chatUntil: 0, chatNext: performance.now() + 5000 + Math.random() * 12000,
-      consolePoint: isChief ? { x: -6.2, z: -31.4 } : { x: room.cx, z: room.build.actorZ },
+      consolePoint: isChief ? { x: -17.5, z: 17.2 } : { x: room.console.x, z: room.console.z },
       pick
     };
     pick.userData.actor = actor; pickMeshes.push(pick);
@@ -897,7 +920,7 @@
   (DATA.bots || []).forEach(buildActor);
 
   /* ---------------- player ---------------- */
-  const player = { x: 0, z: 7.2, yaw: 0, pitch: 0, area: "ground", vx: 0, vz: 0, bob: 0, eye: 1.65 };
+  const player = { x: 0, z: 13, yaw: 0, pitch: 0, area: "penthouse", vx: 0, vz: 0, bob: 0, eye: 1.65 };
   const keys = new Set();
   const isTouch = matchMedia("(pointer: coarse)").matches || "ontouchstart" in window;
   let touchActive = false, touchSprint = false;
@@ -906,17 +929,19 @@
   const raycaster = new THREE.Raycaster(); const center = new THREE.Vector2(0, 0);
   const veil = document.getElementById("veil"), nearEl = document.getElementById("near"), card = document.getElementById("card");
 
-  function floorY() { return player.area === "penthouse" ? 6 : 0; }
+  function playerY() { return heightAt(player.x, player.z); }
   function placeCamera() {
     const bobY = player.bob;
-    camera.position.set(player.x, floorY() + player.eye + bobY, player.z);
+    camera.position.set(player.x, playerY() + player.eye + bobY, player.z);
     camera.rotation.set(player.pitch, player.yaw, Math.sin(player.bob * 2.2) * 0.006, "YXZ");
   }
   placeCamera();
 
   function actorBlocks(x, z) {
+    const py = playerY();
     for (const a of actors) {
       if (a.area !== player.area) continue;
+      if (Math.abs(a.root.position.y - py) > 3) continue;
       const p = a.root.position;
       if (Math.hypot(x - p.x, z - p.z) < 0.62) return true;
     }
@@ -925,7 +950,9 @@
   function collides(areaName, x, z) {
     const a = areas[areaName];
     if (x < a.minX || x > a.maxX || z < a.minZ || z > a.maxZ) return true;
+    const py = playerY();
     for (const c of a.colliders) {
+      if (py <= (c.y0 || -Infinity) - 0.55 || py >= (c.y1 == null ? Infinity : c.y1) - 0.05) continue;
       if (c.circle) {
         if (Math.hypot(x - c.x, z - c.z) < c.r + 0.34) return true;
       } else if (x > c.minX - 0.34 && x < c.maxX + 0.34 && z > c.minZ - 0.34 && z < c.maxZ + 0.34) return true;
@@ -939,7 +966,7 @@
 
   function teleport(areaName, x, z, yaw) {
     player.area = areaName; player.x = x; player.z = z; player.yaw = yaw; player.pitch = 0; player.vx = player.vz = 0;
-    toast(areaName === "penthouse" ? "Owner suite" : "Great room");
+    toast(zoneName(player.x, player.z, playerY()));
     updatePlace();
   }
   function toast(text) {
@@ -948,30 +975,44 @@
     setTimeout(() => t.remove(), 2600);
   }
 
-  const roomOrder = ["flux", "vega", "halo", "scale", "pocket", "pixel", "yard", "till"];
   const visited = new Set();
-  let allRoomsToasted = false, allAreasToasted = false;
-  function roomAt(x, z) {
-    for (const r of roomDefs) {
-      const x1 = r.cx - 6.4, x2 = r.cx + 6.4, z1 = r.side === "north" ? -20.8 : 8.2, z2 = r.side === "north" ? -8.2 : 20.8;
-      if (x >= x1 && x <= x2 && z >= z1 && z <= z2) return r;
+  let allSuitesToasted = false, allAreasToasted = false, sawDen = false, sawTerrace = false;
+  function zoneName(x, z, y) {
+    if (y > 4) {
+      if (inRect(x, z, -22, -34, -13, -32)) return "Stair landing";
+      if (inRect(x, z, -21, -32, -16, -9)) return "Grand stair";
+      if (x < -10) return "Suite hall";
+      if (z >= -21 && z <= -18) return "Suite corridor";
+      for (const r of roomDefs) if (x >= r.x1 && x <= r.x2 && z >= r.z1 && z <= r.z2) return r.name;
+      return "Suite level";
     }
-    return null;
+    if (inRect(x, z, -22, 12, -13, 20)) return "Owner's den";
+    if (x < -13 && z < -8) return y > 0.6 && y < 7.4 && inRect(x, z, -21, -32, -16, -9) ? "Grand stair" : "Stair hall";
+    if (x > 22) return "Terrace";
+    return "Great room";
   }
   function updatePlace() {
-    const r = player.area === "penthouse" ? null : roomAt(player.x, player.z);
-    if (player.area === "penthouse") document.getElementById("place").textContent = "Owner suite";
-    else if (r) { document.getElementById("place").textContent = r.name; visited.add(r.id); }
-    else document.getElementById("place").textContent = "Great room";
-    if (visited.size === roomDefs.length && player.area === "penthouse" && !allAreasToasted) { allAreasToasted = true; toast("All suites found — owner suite reached"); }
-    else if (visited.size === roomDefs.length && !allRoomsToasted) { allRoomsToasted = true; toast("All eight suites visited"); }
+    const y = playerY();
+    const zone = zoneName(player.x, player.z, y);
+    if (zone === "Owner's den") sawDen = true;
+    if (zone === "Terrace") sawTerrace = true;
+    if (y > 4) {
+      for (const r of roomDefs) {
+        if (player.x >= r.x1 && player.x <= r.x2 && player.z >= r.z1 && player.z <= r.z2) visited.add(r.id);
+      }
+    }
+    document.getElementById("place").textContent = zone;
+    if (visited.size === roomDefs.length && !allSuitesToasted) { allSuitesToasted = true; toast("All eight suites visited"); }
+    if (visited.size === roomDefs.length && sawDen && sawTerrace && !allAreasToasted) { allAreasToasted = true; toast("Penthouse fully explored — suites, den, terrace"); }
   }
 
   /* ---------------- interaction ---------------- */
   function nearestActorFallback(maxDist = 2.1) {
     let best = null, bd = maxDist;
+    const py = playerY();
     for (const a of actors) {
       if (a.area !== player.area) continue;
+      if (Math.abs(a.root.position.y - py) > 3) continue;
       const d = Math.hypot(player.x - a.root.position.x, player.z - a.root.position.z);
       if (d < bd) { bd = d; best = a; }
     }
@@ -980,29 +1021,53 @@
   function aimedActor() {
     raycaster.setFromCamera(center, camera);
     const hits = raycaster.intersectObjects(pickMeshes, false);
+    const py = playerY();
     for (const h of hits) {
       const a = h.object.userData.actor;
-      if (a && h.distance < 4.2 && a.area === player.area) return a;
+      if (a && h.distance < 4.2 && a.area === player.area && Math.abs(a.root.position.y - py) < 3) return a;
     }
     return null;
   }
   function currentInteractable() {
     const a = aimedActor() || nearestActorFallback();
     if (a) return { type: "actor", actor: a };
-    if (player.area === "ground") {
-      if (Math.hypot(player.x - 22.2, player.z - 0) < 2.6) return { type: "elevator" };
-    } else {
-      if (Math.hypot(player.x, player.z + 27.6) < 2.5) return { type: "return" };
-      if (Math.hypot(player.x + 7.2, player.z + 31.5) < 2.8) return { type: "intercom" };
+    const y = playerY();
+    if (y < 4) {
+      if (Math.abs(player.x) < 9 && player.z > -8.6 && player.z < -6.4) return { type: "wall" };
+      if (Math.hypot(player.x + 11.6, player.z + 6.2) < 2.6) return { type: "intercom" };
+      if (Math.hypot(player.x - 19.6, player.z - 14) < 3.2) return { type: "bar" };
+      if (Math.hypot(player.x - 25.6, player.z + 2) < 2.4) return { type: "pool" };
+      if (Math.hypot(player.x - 33, player.z + 2) < 2.6) return { type: "view" };
     }
     return null;
   }
   function interact() {
     if (!nearThing) return;
     if (nearThing.type === "actor") openCard(nearThing.actor);
-    else if (nearThing.type === "elevator") teleport("penthouse", 0, -27.7, 0);
-    else if (nearThing.type === "return") teleport("ground", 0, 6.8, 0);
+    else if (nearThing.type === "wall") openWall();
     else if (nearThing.type === "intercom") openIntercom();
+    else if (nearThing.type === "bar") toast("Bar: warm lights, good playlists — local flavor only");
+    else if (nearThing.type === "pool") toast("Infinity edge — the Atlantic is right there");
+    else if (nearThing.type === "view") toast("Miami at dusk — recorded scene, not a live feed");
+  }
+  function openWall() {
+    cardActor = { data: { name: "Rung Wall", role: "Penthouse dashboard", state: "available", colour: "#67c7ff", doing: "Signals, bot status and market numbers — a recorded snapshot, not live.", result: `Own book ${OWN.name || "v16"}: ${OWN.trades || "—"} trades, ${OWN.winRate || "—"}% WR, +${OWN.avgPts || "—"} pts, PF ${OWN.profitFactor || "—"}.` }, room: null, inspected: true };
+    cardOpen = true; card.style.display = "block";
+    if (locked) { try { document.exitPointerLock(); } catch (e) {} }
+    document.documentElement.style.setProperty("--accent", "#67c7ff");
+    document.getElementById("cName").textContent = "Rung Wall";
+    document.getElementById("cRole").textContent = "Penthouse dashboard · snapshot only";
+    document.getElementById("doing").textContent = "Signals, bot status and market numbers — a recorded snapshot, not live.";
+    document.getElementById("stats").innerHTML = companyStatsHtml() +
+      `<div class="stat"><b>${COMPANY.payoutBook ? COMPANY.payoutBook.pass40 : "—"}</b><span>payout book @40% rule</span></div>
+       <div class="stat"><b>${COMPANY.evalBook ? COMPANY.evalBook.name : "—"}</b><span>eval book</span></div>`;
+    document.getElementById("cardfoot").textContent = `Snapshot: floor ${SNAP.floor || "unknown"}; record ${SNAP.record || "unknown"}. Sources: ${SNAP.sources || "floor/status.js, RECORD.md, results/"}.`;
+    replyEl.style.display = "none"; document.getElementById("askInput").value = "";
+    cmdsEl.innerHTML = "";
+    [["Clear", "clear"]].forEach(([label, kind, cls]) => {
+      const b = document.createElement("button"); b.className = "cmd" + (cls ? " " + cls : ""); b.textContent = label;
+      b.onclick = () => cardCommand(kind); cmdsEl.appendChild(b);
+    });
   }
 
   /* ---------------- bot card / local replies ---------------- */
@@ -1084,21 +1149,20 @@
     a.bubbleUntil = performance.now() + ms;
   }
 
-  /* ---------------- actor tasks / floor shifts ---------------- */
-  function waypointsHome(a) {
-    if (a.room.side === "north") return [
-      { x: a.room.cx, z: -7.3 }, { x: a.room.cx, z: -9.5 }, { x: a.room.cx, z: a.home.z }
-    ];
+  /* ---------------- actor tasks / penthouse shifts ---------------- */
+  const FLOOR_SPOTS = [{ x: 3, z: 9.5 }, { x: 18.5, z: 15 }, { x: -5, z: 12 }];
+  function routeDown(a, spot) {
     return [
-      { x: a.room.cx, z: 7.3 }, { x: a.room.cx, z: 9.5 }, { x: a.room.cx, z: a.home.z }
+      { x: a.room.doorX, z: -19.5 }, { x: -11.5, z: -19.5 }, { x: -11.5, z: -33 },
+      { x: -15, z: -33 }, { x: STAIR.x, z: STAIR.zTop }, { x: STAIR.x, z: STAIR.zBot },
+      { x: -17.4, z: -6.6 }, { x: -2, z: 2 }, spot
     ];
   }
-  function waypointsFloor(a) {
-    if (a.room.side === "north") return [
-      { x: a.room.cx, z: -9.5 }, { x: a.room.pod.x, z: a.room.pod.z }
-    ];
+  function routeUp(a) {
     return [
-      { x: a.room.cx, z: 9.5 }, { x: a.room.pod.x, z: a.room.pod.z }
+      { x: 0, z: 2 }, { x: -17.4, z: -6.6 }, { x: STAIR.x, z: STAIR.zBot }, { x: STAIR.x, z: STAIR.zTop },
+      { x: -15, z: -33 }, { x: -11.5, z: -33 }, { x: -11.5, z: -19.5 },
+      { x: a.room.doorX, z: -19.5 }, { x: a.room.cx, z: a.room.homeZ }
     ];
   }
   function assignTask(a) {
@@ -1106,12 +1170,12 @@
     a.task = true; a.taskStart = now; a.taskDur = 9000 + Math.random() * 7000; a.taskUntil = now + a.taskDur; a.taskStage = 0; a.taskPing = now + 1800;
     if (a.data.id === "mausbot") {
       a.mode = "task"; a.waypoints = [{ x: a.consolePoint.x, z: a.consolePoint.z }];
-      say(a, "On it — intercom check queued (visual only)", 3000);
+      say(a, "On it — den desk queued (visual only)", 3000);
       return;
     }
     if (a.mode === "floor" || a.mode === "toFloor") {
-      a.mode = "toRoom"; a.waypoints = waypointsHome(a);
-      say(a, "Copy — heading back to my suite first (visual only)", 3000);
+      a.mode = "task"; a.waypoints = [{ x: -2, z: 0 }, { x: 0, z: -6.9 }];
+      say(a, "Copy — I'll check the wall down here (visual only)", 3000);
       return;
     }
     if (a.mode === "toRoom") return;
@@ -1119,9 +1183,11 @@
     say(a, "On it — I'll update you here (visual only)", 3000);
   }
   function startFloorShift(a) {
-    a.mode = "toFloor"; a.waypoints = waypointsFloor(a);
+    const spot = FLOOR_SPOTS[(Math.random() * FLOOR_SPOTS.length) | 0];
+    a.spot = spot;
+    a.mode = "toFloor"; a.waypoints = routeDown(a, spot);
     a.floorUntil = performance.now() + 16000 + Math.random() * 16000;
-    say(a, "Heading to the great room", 2600);
+    say(a, "Heading down to the great room", 2600);
   }
 
   // Great-room chat: roommates facing each other swap chatter.
@@ -1141,6 +1207,7 @@
 
   function updateActor(a, dt, now) {
     const t = now / 1000 + a.phase;
+    a.root.position.y = heightAt(a.root.position.x, a.root.position.z);
     const speedWalk = a.mode === "task" ? 1.55 : 1.25;
     a.rig.position.y = Math.sin(t * 2.1) * 0.018;
     a.rig.rotation.z = Math.sin(t * 1.4) * 0.02;
@@ -1187,20 +1254,21 @@
     }
     if (a.task && now > a.taskUntil) {
       a.task = false;
-      if (a.data.id === "mausbot") { a.mode = "penthouse"; say(a, "Intercom check complete — visual only", 2600); }
+      if (a.data.id === "mausbot") { a.mode = "penthouse"; say(a, "Den desk check complete — visual only", 2600); }
+      else if (heightAt(a.root.position.x, a.root.position.z) < 4) { a.mode = "toRoom"; a.waypoints = routeUp(a); say(a, "Done — heading back upstairs", 5200); }
       else { a.mode = "room"; say(a, `Done — ${String(a.data.result || "no results yet").slice(0, 110)}`, 5200); }
     }
     if (a.mode === "floor" && now > a.floorUntil) {
-      a.mode = "toRoom"; a.waypoints = waypointsHome(a); say(a, "Back to my suite", 2400);
+      a.mode = "toRoom"; a.waypoints = routeUp(a); say(a, "Back upstairs to my suite", 2400);
     }
   }
   function arriveActor(a, now) {
     if (a.mode === "toFloor") {
       a.mode = "floor";
-      a.root.position.y = 0; a.root.rotation.y = a.room.pod.rot;
+      a.root.rotation.y = a.rotY || a.home.rot;
       a.floorUntil = now + 16000 + Math.random() * 16000;
     } else if (a.mode === "toRoom") {
-      a.mode = "room"; a.root.position.y = 0; a.root.rotation.y = a.home.rot;
+      a.mode = "room"; a.root.rotation.y = a.home.rot;
     } else if (a.mode === "task") {
       a.mode = a.data.id === "mausbot" ? "penthouse" : "room";
       a.root.rotation.y = a.home.rot;
@@ -1250,11 +1318,7 @@
     if (intercomOpen && e.key === "Escape") closeIntercom();
     if (!cardOpen && !intercomOpen) {
       const n = parseInt(e.key, 10);
-      if (n >= 1 && n <= 8) teleportToRoom(roomOrder[n - 1]);
-      if (n === 9) {
-        if (player.area === "ground") teleport("penthouse", 0, -27.7, 0);
-        else teleport("ground", 0, 6.8, 0);
-      }
+      if (n >= 1 && n <= 8) teleportToRoom(roomDefs[n - 1].id);
     }
   });
   document.addEventListener("keyup", e => keys.delete(e.key.toLowerCase()));
@@ -1305,10 +1369,10 @@
   }
   function teleportToRoom(id) {
     const r = roomDefs.find(x => x.id === id); if (!r) return;
-    const z = r.side === "north" ? -9.7 : 9.7;
-    const yaw = r.side === "north" ? 0 : Math.PI;
-    teleport("ground", r.cx, z, yaw);
-    toast(`Entered ${r.name}`);
+    const z = r.row === "n" ? r.z2 - 1.3 : r.z1 + 1.3;
+    const yaw = r.row === "n" ? 0 : Math.PI;
+    teleport("penthouse", r.doorX, z, yaw);
+    toast(`Upstairs — ${r.name}`);
   }
 
   /* ---------------- HUD clock ---------------- */
@@ -1353,7 +1417,7 @@
     placeCamera();
 
     for (const a of actors) updateActor(a, dt, now);
-    marketGroup.rotation.y = Math.sin(now / 14000) * 0.18;
+    waterTex.offset.x = (now / 9000) % 1; waterTex.offset.y = (now / 14000) % 1;
 
     nearActor = null; nearThing = null;
     if ((locked || touchActive) && !cardOpen && !intercomOpen) {
@@ -1361,9 +1425,11 @@
       if (it) {
         nearThing = it;
         if (it.type === "actor") nearEl.textContent = `E — inspect ${it.actor.data.name}`;
-        else if (it.type === "elevator") nearEl.textContent = "E — go to owner suite";
-        else if (it.type === "return") nearEl.textContent = "E — return to great room";
+        else if (it.type === "wall") nearEl.textContent = "E — open the Rung wall";
         else if (it.type === "intercom") nearEl.textContent = "E — open penthouse intercom";
+        else if (it.type === "bar") nearEl.textContent = "E — the bar";
+        else if (it.type === "pool") nearEl.textContent = "E — pool edge";
+        else if (it.type === "view") nearEl.textContent = "E — the view";
         nearEl.style.display = "block";
       } else nearEl.style.display = "none";
     } else nearEl.style.display = "none";
@@ -1378,6 +1444,7 @@
     setLocked(v) { locked = !!v; },
     setTouchActive(v) { touchActive = !!v; if (touchActive) document.getElementById("touch").style.display = "block"; }
   };
+  updatePlace();
   requestAnimationFrame(animate);
 
   addEventListener("resize", () => {
