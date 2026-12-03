@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rung — My Links</title>
+<style>
+  :root { --bg:#0a0e14; --card:#121826; --line:#22304a; --ink:#e8eef7; --dim:#8b98ad; --acc:#35d0a0; --acc2:#5aa2ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(1200px 600px at 70% -10%, #14233d 0%, var(--bg) 55%); color:var(--ink);
+         font-family:system-ui,-apple-system,"Segoe UI",sans-serif; min-height:100vh; padding:32px 16px; }
+  .wrap { max-width:640px; margin:0 auto; }
+  h1 { font-size:26px; margin:0 0 4px; letter-spacing:.5px; }
+  h1 span { color:var(--acc); }
+  .sub { color:var(--dim); font-size:14px; margin-bottom:24px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px; }
+  .card h2 { font-size:13px; text-transform:uppercase; letter-spacing:1.5px; color:var(--dim); margin:0 0 10px; }
+  a.link { display:flex; align-items:center; justify-content:space-between; text-decoration:none; color:var(--ink);
+           padding:12px 14px; border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:#0d1420;
+           transition:transform .15s ease, border-color .15s ease; }
+  a.link:hover { transform:translateX(4px); border-color:var(--acc); }
+  a.link .t { font-weight:600; font-size:15px; }
+  a.link .d { color:var(--dim); font-size:12.5px; margin-top:2px; }
+  a.link .arrow { color:var(--acc); font-size:18px; }
+  .note { font-size:13px; color:var(--dim); line-height:1.6; }
+  .note code { background:#0d1420; border:1px solid var(--line); border-radius:6px; padding:1px 6px; color:var(--acc2); font-size:12px; }
+  footer { margin-top:26px; font-size:12px; color:#5b6a80; text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Rung <span>Links</span></h1>
+  <div class="sub">Private page — only people with this link can see it. Works on phone, MacBook, anywhere.</div>
+
+  <div class="card">
+    <h2>Apps</h2>
+    <a class="link" href="../">
+      <div><div class="t">Signals app</div><div class="d">NQ signals — opens the app; unlock with your access code, then Add to Home Screen</div></div>
+      <div class="arrow">→</div>
+    </a>
+    <a class="link" href="../game/">
+      <div><div class="t">Office game</div><div class="d">Walk the Rung penthouse — WASD move, E interact, 1–8 rooms, 9 elevator, F fullscreen</div></div>
+      <div class="arrow">→</div>
+    </a>
+    <a class="link" href="#dashboard">
+      <div><div class="t">Desktop dashboard</div><div class="d">Live mission control — still being built, link lands here soon</div></div>
+      <div class="arrow">→</div>
+    </a>
+  </div>
+
+  <div class="card">
+    <h2>Local files on the PC</h2>
+    <div class="note">
+      These only work on the main Windows PC (double-click to open):<br><br>
+      • Game files: <code>rung\floor_game\index.html</code><br>
+      • Phone app files: <code>rung\app\index.html</code><br>
+      • Saved links note: <code>rung\MY_LINKS.md</code><br>
+      • All research: <code>rung\RECORD.md</code> and <code>rung\results\</code>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Trading status</h2>
+    <div class="note">
+      Books: own-capital <b>v16</b> · eval <b>v8mon</b> · payout <b>v8pay</b> — campaign batches 1–100 done 2026-12-03.<br>
+      Signal watcher runs every ~5 min during the NY session; emails fire on new signals.
+    </div>
+  </div>
+
+  <footer>Made by MausBot for the boss · updates live on GitHub Pages</footer>
+</div>
+</body>
+</html>
