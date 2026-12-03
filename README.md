@@ -9,9 +9,10 @@ Static, token-gated research PWA.
 - `manifest.webmanifest` — PWA metadata and icon declarations.
 - `sw.js` — same-origin offline app-shell cache.
 - `icon.png`, `icon-512.png` — install icons.
-- `data/signals.json` — current L20_Q70 signal data (empty until the daily run writes one).
+- `data/signals.json` — current frozen-rule signal data, including `dsBucket`, `bookMember`, and `bookDrops` when present.
 - `data/signals_next.json` — optional next-signal feed; read first when present.
 - `data/record.json` — strategy record, candidates (V17_SCRATCH8_NOFRI primary), and sizing notes.
+- `data/books.json` — adopted book membership and rules (`own_v20`, `eval_ds_ru175`, `payout_ds_ru200`) plus the ds-drop/stretch audit note.
 - `data/version.json` — deploy marker; bump `"v"` on every app update so open apps reload themselves.
 
 The app re-fetches `data/*.json` with `cache: 'no-store'` every minute, so new signals appear without a reload. App-shell updates are picked up two ways: the service worker update check (bump the `nq-desk-vNN` cache name in `sw.js`) and the `version.json` poll (every 30s); either one reloads the open app automatically.
