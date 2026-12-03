@@ -1,27 +1,43 @@
 {
- "source": "rung/RECORD.md (final campaign status, batch 30, 2026-12-03); results/campaign_progress.json; results/YEAR_SIM_V11_20261203.md",
- "status": "CAMPAIGN COMPLETE \u2014 NOT PAPER-READY. The own-capital book is now v11 with a full 116-week in-sample year simulation, but everything is still backtest/simulated: the post-2026-11-30 hold-out has never been scored, there are no forward or paper fills, and the risk desk has signed no PASS. No profitability claim.",
- "sample": "About two years of NQ 5-minute bars (2024-07-15 to 2026-10-05, 116 weeks), 1-point round-trip cost, Fridays excluded, MNQ dollars, LucidPro 50K eval model. About 945 setup variants across 30 research batches. Backtest and simulation only; no money traded.",
- "gate": "Design: expectancy after costs > 0, profit factor > 1, at least 15 trades. Untouched hold-out: at least 8 trades and positive expectancy. A signed risk-desk PASS is also required. No book has passed the hold-out or the risk desk.",
- "nextStep": "The campaign is done and the books are frozen: own = v11, eval = v8mon family on v8 members, payout = v8pay_dc550c5@$300. Next steps are real-world only: forward paper trading on the frozen rules, real fills/slippage checks, then the sealed hold-out and risk-desk sign-off. v12drop (best quality, 3.4 trades/wk) stays a documented fallback \u2014 under the ~3-4/week frequency bar.",
+ "source": "rung/RECORD.md (campaign final, batch 60, 2026-12-03); results/CAMPAIGN_41_60_FINAL_20261203.md; results/YEAR_SIM_V15_20261203.md; results/YEAR_SIM_V16_20261203.md",
+ "status": "CAMPAIGN COMPLETE at batch 60 \u2014 NOT PAPER-READY. The own-capital book is v16 with a full in-sample year simulation, but everything is still backtest/simulated: the post-2026-11-30 hold-out has never been scored, there are no forward or paper fills, and the risk desk has signed no PASS. No profitability claim.",
+ "sample": "About two years of NQ 5-minute bars (2024-07-25 to 2026-10-05, 115 weeks), 1-point round-trip cost, Fridays excluded, MNQ dollars, LucidPro 50K eval model. About 1,000 setup variants across 60 research batches. Backtest and simulation only; no money traded.",
+ "gate": "Design: expectancy after costs > 0, profit factor > 1, at least 15 trades (200-trade floor for adopted cuts). Untouched hold-out: at least 8 trades and positive expectancy. A signed risk-desk PASS is also required. No book has passed the hold-out or the risk desk.",
+ "nextStep": "Campaign done \u2014 all authorized veins closed (exits, afternoon momentum, lunch-chop, ORB sleeve, Asia, overnight, FVG, calendar cells, sequence filters). Books frozen: own = v16 (v15 as the higher-frequency alternative), eval = v8mon family on v8 members, payout = v8pay_dc550c5@$300. Next steps are real-world only: forward paper trading on the frozen rules, real fills/slippage checks, then the sealed hold-out and risk-desk sign-off. One open curiosity: cool1 post-loss cooldown (+33.69 exp but only 152 trades \u2014 under the 200-trade floor, logged for a possible future study).",
  "candidates": {
   "primary": {
-   "id": "v11",
-   "name": "Own-capital book v11",
-   "role": "Own-capital book \u2014 the campaign champion (owner decision). Not a prop-firm book: it fails eval daily-loss rules, so it is for your own money only.",
-   "rule": "v8 minus the V17 sleeve and minus London late-session (05:30-08:30 ET) trades. Best day-trade setups across London-early and New York sessions on higher-volatility days; Fridays excluded. One-point round-trip cost.",
+   "id": "v16",
+   "name": "Own-capital book v16",
+   "role": "Own-capital book \u2014 the campaign champion. Not a prop-firm book: it fails eval daily-loss rules, so it is for your own money only.",
+   "rule": "v15 minus RTH trades with VWAP-stretch above +40 points at entry. Best day-trade setups across London-early and New York sessions on higher-volatility days; Fridays excluded. One-point round-trip cost.",
    "stats": {
-    "trades": "486 trades (116-week sim)",
-    "tradesPerWeek": "4.1",
-    "winRate": "52.3%",
-    "expectancy": "+14.11 pts/trade",
-    "profitFactor": "1.77",
-    "maxDrawdown": "333 pts"
+    "trades": "241 trades (115-week sim)",
+    "tradesPerWeek": "2.1",
+    "winRate": "63.1%",
+    "expectancy": "+27.29 pts/trade (OOS)",
+    "profitFactor": "2.98 (OOS) / 3.05 (sim)",
+    "maxDrawdown": "186 pts / $4,458"
    },
    "label": "SIMULATED \u2014 NOT PROVEN",
-   "caveat": "Positive in every period tested separately (2024H2 +12.01/PF 1.66, 2025 +14.22/PF 1.79, 2026 +18.49/PF 1.87). Year sim at 1% risk on $100k: MNQ +$176.7k, NQ +$130.7k, PF 1.81, max drawdown $8.9k, worst losing streak 9, 41% of weeks negative \u2014 all in-sample. The sealed hold-out has never been scored and the risk desk has not signed a pass."
+   "caveat": "Positive in both halves (h1 +30.86, h2 +27.82). Year sim at 1% risk on $100k: MNQ +$166.9k, NQ +$123.5k, PF 3.05, max drawdown $4.5k, longest losing streak 5, 30% of weeks negative \u2014 all in-sample. The sealed hold-out has never been scored and the risk desk has not signed a pass."
   },
   "secondary": [
+   {
+    "id": "v15",
+    "name": "Own-capital book v15 (higher-frequency alternative)",
+    "role": "Same book before the VWAP-stretch cut \u2014 more trades, a bit less quality per trade. Kept as the documented frequency alternative.",
+    "rule": "v12 minus 9 weekday-member cells that lost money. Same sessions and cost model as v16.",
+    "stats": {
+     "trades": "328 trades (115-week sim)",
+     "tradesPerWeek": "2.9",
+     "winRate": "60.1%",
+     "expectancy": "+22.16 pts/trade",
+     "profitFactor": "2.46",
+     "maxDrawdown": "196 pts / $4,915"
+    },
+    "label": "SIMULATED \u2014 NOT PROVEN",
+    "caveat": "More total simulated profit than v16 (MNQ +$195.7k vs +$166.9k) at slightly lower quality (PF 2.59 vs 3.05, DD $4.9k vs $4.5k). Pick v16 for quality, v15 for frequency \u2014 both in-sample only."
+   },
    {
     "id": "v8mon_lb400",
     "name": "Eval book (prop challenge)",
@@ -59,15 +75,22 @@
  "sizing": {
   "account": "$100,000 own-capital year sim",
   "method": "The year sim risks 1% per trade ($1,000) on a $100k account and sizes by stop distance: contracts = floor($1,000 / (stop points x $20 per NQ point)). Fees, slippage, gaps and daily-loss headroom are not fully modeled \u2014 the sim uses a 1-point round-trip cost.",
-  "example": "A 15-point stop risks $300 on one NQ contract, or $30 on one MNQ. A 50-point stop risks $1,000 on one NQ. At MNQ scale the same sim made +$176.7k; at NQ scale +$130.7k over 116 weeks \u2014 in-sample only."
+  "example": "A 15-point stop risks $300 on one NQ contract, or $30 on one MNQ. A 50-point stop risks $1,000 on one NQ. At MNQ scale the v16 sim made +$166.9k; at NQ scale +$123.5k over 115 weeks \u2014 in-sample only."
  },
  "rows": [
   {
-   "strategy": "Own-capital book v11",
-   "trades": "486 (116-week sim)",
-   "expectancy": "+14.11 pts/trade",
-   "profitFactor": "1.77",
+   "strategy": "Own-capital book v16",
+   "trades": "241 (115-week sim)",
+   "expectancy": "+27.29 pts/trade",
+   "profitFactor": "2.98-3.05",
    "verdict": "Simulated only \u2014 not proven; no risk-desk pass"
+  },
+  {
+   "strategy": "Own-capital book v15 (alt)",
+   "trades": "328 (115-week sim)",
+   "expectancy": "+22.16 pts/trade",
+   "profitFactor": "2.46-2.59",
+   "verdict": "More profit, less quality \u2014 simulated only"
   },
   {
    "strategy": "Eval book v8mon (LucidPro 50K model)",
@@ -82,13 +105,6 @@
    "expectancy": "+9.79 pts/trade",
    "profitFactor": "1.49",
    "verdict": "73% simulated pass at 40% consistency \u2014 not proven"
-  },
-  {
-   "strategy": "v12drop (documented fallback)",
-   "trades": "backtest",
-   "expectancy": "+15.28 pts/trade",
-   "profitFactor": "1.84",
-   "verdict": "Best quality but only 3.4 trades/week \u2014 under the frequency bar"
   }
  ]
 }
