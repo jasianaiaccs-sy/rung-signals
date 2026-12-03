@@ -20,8 +20,8 @@
   document.body.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color("#050b12");
-  scene.fog = new THREE.Fog("#071321", 45, 140);
+  scene.background = new THREE.Color("#9fd0f0");
+  scene.fog = new THREE.Fog("#cfe6f5", 55, 170);
 
   const camera = new THREE.PerspectiveCamera(74, window.innerWidth / window.innerHeight, 0.08, 220);
   camera.rotation.order = "YXZ";
@@ -34,8 +34,8 @@
     document.body.appendChild(labelRenderer.domElement);
   }
 
-  scene.add(new THREE.HemisphereLight(0x9fd8ff, 0x0a1220, 0.85));
-  const keyLight = new THREE.DirectionalLight(0xd8ecff, 0.95);
+  scene.add(new THREE.HemisphereLight(0xcfeaff, 0x9a7b52, 1.12));
+  const keyLight = new THREE.DirectionalLight(0xfff1d6, 1.18);
   keyLight.position.set(18, 34, 22);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.set(2048, 2048);
@@ -56,8 +56,67 @@
     emissive: new THREE.Color(color), emissiveIntensity: 0.18
   });
 
+  /* ---------------- procedural materials ---------------- */
+  const wallTex = canvasTexture(256, 256, (g, w, h) => {
+    g.fillStyle = "#ece4d4"; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2600; i++) {
+      g.fillStyle = `rgba(${120 + Math.random() * 80 | 0},${100 + Math.random() * 60 | 0},${70 + Math.random() * 50 | 0},${Math.random() * 0.08})`;
+      g.fillRect(Math.random() * w, Math.random() * h, 1.6, 1.6);
+    }
+    g.strokeStyle = "rgba(120,100,80,.08)"; g.lineWidth = 1;
+    for (let y = 0; y < h; y += 42) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+  });
+  const woodTex = canvasTexture(512, 512, (g, w, h) => {
+    g.fillStyle = "#b08254"; g.fillRect(0, 0, w, h);
+    const rows = 8;
+    for (let r = 0; r < rows; r++) {
+      const y = r * h / rows;
+      g.fillStyle = r % 2 ? "rgba(255,235,210,.10)" : "rgba(70,40,20,.10)";
+      g.fillRect(0, y, w, h / rows);
+      g.strokeStyle = "rgba(58,34,18,.55)"; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke();
+      for (let i = 0; i < 18; i++) {
+        g.strokeStyle = `rgba(60,35,18,${0.08 + Math.random() * 0.16})`; g.lineWidth = 1 + Math.random() * 1.6;
+        g.beginPath(); const yy = y + Math.random() * h / rows;
+        g.moveTo(0, yy); for (let x = 0; x <= w; x += 42) g.lineTo(x, yy + Math.sin(x * 0.02 + r) * 3);
+        g.stroke();
+      }
+    }
+  });
+  const marbleTex = canvasTexture(512, 512, (g, w, h) => {
+    g.fillStyle = "#f2eee6"; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 26; i++) {
+      g.strokeStyle = `rgba(${105 + Math.random() * 55 | 0},${105 + Math.random() * 55 | 0},${100 + Math.random() * 50 | 0},${0.10 + Math.random() * 0.18})`;
+      g.lineWidth = 0.8 + Math.random() * 2.2; g.beginPath();
+      let x = Math.random() * w, y = Math.random() * h; g.moveTo(x, y);
+      for (let s = 0; s < 5; s++) { x += (Math.random() - 0.5) * 180; y += (Math.random() - 0.5) * 180; g.lineTo(x, y); }
+      g.stroke();
+    }
+  });
+  const fabricTex = canvasTexture(256, 256, (g, w, h) => {
+    g.fillStyle = "#f4efe4"; g.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x += 4) { g.fillStyle = "rgba(90,80,70,.07)"; g.fillRect(x, 0, 1, h); }
+    for (let y = 0; y < h; y += 4) { g.fillStyle = "rgba(255,255,255,.10)"; g.fillRect(0, y, w, 1); }
+    for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(80,70,60,${Math.random() * 0.08})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+  });
+  const waterTex = canvasTexture(512, 256, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#2fa8c9"); gr.addColorStop(1, "#0d5f86");
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.strokeStyle = "rgba(255,255,255,.16)"; g.lineWidth = 2;
+    for (let i = 0; i < 46; i++) { g.beginPath(); const y = Math.random() * h; g.moveTo(0, y); for (let x = 0; x <= w; x += 28) g.lineTo(x, y + Math.sin(x * 0.05 + i) * 5); g.stroke(); }
+  });
+  [wallTex, woodTex, marbleTex, fabricTex, waterTex].forEach(t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; });
+  wallTex.repeat.set(5, 3); woodTex.repeat.set(3, 3); marbleTex.repeat.set(2, 2); fabricTex.repeat.set(8, 8); waterTex.repeat.set(12, 10);
+  const wallMat = new THREE.MeshStandardMaterial({ map: wallTex, color: "#ffffff", roughness: 0.94, metalness: 0.02 });
+  const woodMat = new THREE.MeshStandardMaterial({ map: woodTex, color: "#ffffff", roughness: 0.58, metalness: 0.05 });
+  const marbleMat = new THREE.MeshStandardMaterial({ map: marbleTex, color: "#ffffff", roughness: 0.22, metalness: 0.06 });
+  const velvetMat = new THREE.MeshStandardMaterial({ map: fabricTex, color: "#7a4a5a", roughness: 0.96, metalness: 0 });
+  const linenMat = new THREE.MeshStandardMaterial({ map: fabricTex, color: "#efe8da", roughness: 0.96, metalness: 0 });
+  const rugMat = new THREE.MeshStandardMaterial({ map: fabricTex, color: "#9c5a4a", roughness: 0.98, metalness: 0 });
+  const waterMat = new THREE.MeshStandardMaterial({ map: waterTex, color: "#ffffff", roughness: 0.16, metalness: 0.32, emissive: new THREE.Color("#0a3d55"), emissiveIntensity: 0.22, transparent: true, opacity: 0.94 });
+
   const dark = mat("#0d1722", 0.82, 0.2);
-  const panel = mat("#142335", 0.68, 0.28);
+  const panel = wallMat;
   const steel = mat("#29404f", 0.42, 0.68);
   const brass = mat("#8f7434", 0.35, 0.75, "#3a2c10", 0.15);
 
@@ -149,9 +208,9 @@
   floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping;
   floorTex.repeat.set(18, 14);
 
-  function floorSlab(area, x1, z1, x2, z2, color = "#0d1a28", y = 0, accent = null) {
+  function floorSlab(area, x1, z1, x2, z2, color = "#b08254", y = 0, accent = null) {
     const w = x2 - x1, d = z2 - z1;
-    const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.18, d), mat(color, 0.86, 0.18));
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.18, d), area === "penthouse" ? marbleMat : woodMat);
     m.position.set((x1 + x2) / 2, y - 0.09, (z1 + z2) / 2);
     m.receiveShadow = true; m.castShadow = false;
     scene.add(m);
@@ -163,7 +222,7 @@
   }
 
   // Atrium and room floors.
-  const atriumFloor = new THREE.Mesh(new THREE.PlaneGeometry(52, 16), new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.82, metalness: 0.22, color: "#b8d9ef" }));
+  const atriumFloor = new THREE.Mesh(new THREE.PlaneGeometry(52, 16), woodMat);
   atriumFloor.rotation.x = -Math.PI / 2; atriumFloor.position.set(0, 0.01, 0); atriumFloor.receiveShadow = true; scene.add(atriumFloor);
   [
     [-26, -21, -13, -8, "#4fd6e0"], [-13, -21, 0, -8, "#67c7ff"], [0, -21, 13, -8, "#b48cff"], [13, -21, 26, -8, "#ff7d8a"],
@@ -321,15 +380,33 @@
 
   /* ---------------- rooms ---------------- */
   const roomDefs = [
-    { id: "flux", name: "Flux — Data Foundry", cx: -19.5, cz: -14.5, side: "north", accent: "#4fd6e0", theme: "flux" },
-    { id: "vega", name: "Vega — Research Lab", cx: -6.5, cz: -14.5, side: "north", accent: "#67c7ff", theme: "vega" },
-    { id: "halo", name: "Halo — Product Studio", cx: 6.5, cz: -14.5, side: "north", accent: "#b48cff", theme: "halo" },
-    { id: "scale", name: "Scale — Risk Vault", cx: 19.5, cz: -14.5, side: "north", accent: "#ff7d8a", theme: "scale" },
-    { id: "pocket", name: "Pocket — Mobile Workshop", cx: -19.5, cz: 14.5, side: "south", accent: "#b6e26b", theme: "pocket" },
-    { id: "pixel", name: "Pixel — Game Lab", cx: -6.5, cz: 14.5, side: "south", accent: "#ff9de2", theme: "pixel" },
-    { id: "yard", name: "Yard — Floor Control", cx: 6.5, cz: 14.5, side: "south", accent: "#7ef0c0", theme: "yard" },
-    { id: "till", name: "Till — Archive", cx: 19.5, cz: 14.5, side: "south", accent: "#ff9f68", theme: "till" }
+    { id: "flux", name: "Flux Suite", cx: -19.5, cz: -14.5, side: "north", accent: "#4fd6e0", theme: "flux" },
+    { id: "vega", name: "Vega Suite", cx: -6.5, cz: -14.5, side: "north", accent: "#67c7ff", theme: "vega" },
+    { id: "halo", name: "Halo Suite", cx: 6.5, cz: -14.5, side: "north", accent: "#b48cff", theme: "halo" },
+    { id: "scale", name: "Scale Suite", cx: 19.5, cz: -14.5, side: "north", accent: "#ff7d8a", theme: "scale" },
+    { id: "pocket", name: "Pocket Suite", cx: -19.5, cz: 14.5, side: "south", accent: "#b6e26b", theme: "pocket" },
+    { id: "pixel", name: "Pixel Suite", cx: -6.5, cz: 14.5, side: "south", accent: "#ff9de2", theme: "pixel" },
+    { id: "yard", name: "Yard Suite", cx: 6.5, cz: 14.5, side: "south", accent: "#7ef0c0", theme: "yard" },
+    { id: "till", name: "Till Suite", cx: 19.5, cz: 14.5, side: "south", accent: "#ff9f68", theme: "till" }
   ];
+
+  function suiteProps(r) {
+    const north = r.side === "north";
+    const midZ = north ? -13.9 : 13.9;
+    const bedX = r.cx - 5.05;
+    plane(scene, 4.8, 3.4, rugMat, r.cx, 0.035, north ? -11.4 : 11.4, { rotX: -Math.PI / 2 });
+    box(scene, 1.6, 0.35, 2.3, mat("#4a3220", 0.7, 0.18), bedX, 0.32, midZ);
+    box(scene, 1.45, 0.22, 2.1, linenMat, bedX, 0.58, midZ);
+    box(scene, 1.5, 0.12, 1.2, velvetMat, bedX, 0.72, midZ + 0.42);
+    box(scene, 1.4, 0.16, 0.45, linenMat, bedX, 0.76, midZ - 0.78);
+    box(scene, 1.6, 1.0, 0.14, mat("#3a2718", 0.72, 0.16), bedX, 0.95, midZ - 1.18);
+    addCollider("ground", bedX - 0.9, bedX + 0.9, midZ - 1.32, midZ + 1.32);
+    const lampX = r.cx + 5.0, lampZ = midZ + 1.7;
+    cyl(scene, 0.17, 0.22, 0.5, brass, lampX, 0.28, lampZ, 14);
+    cyl(scene, 0.025, 0.025, 1.55, steel, lampX, 1.15, lampZ, 8, { shadow: false });
+    cyl(scene, 0.3, 0.46, 0.38, linenMat, lampX, 2.0, lampZ, 18, { shadow: false });
+    addCircleCollider("ground", lampX, lampZ, 0.38);
+  }
 
   function roomShell(r) {
     const x1 = r.cx - 6.5, x2 = r.cx + 6.5;
@@ -348,10 +425,11 @@
     const backZ = r.side === "north" ? -20.65 : 20.65;
     const tex = textTexture(640, 180, [
       { text: r.name, size: 44, y: 45 },
-      { text: "RECORDED SNAPSHOT • LOCAL GAME ROOM", size: 22, color: "#8fd8ff", y: 112 }
+      { text: "SUITE • RECORDED SNAPSHOT", size: 22, color: "#8fd8ff", y: 112 }
     ], { bg: "#081320", color: "#e8fbff", align: "center" });
     wallBoard(scene, r.cx, 2.75, backZ, 5.4, 1.5, tex, r.side === "north" ? 0 : Math.PI);
     plantPod(scene, x1 + 1.15, r.side === "north" ? z2 - 1.0 : z1 + 1.0);
+    suiteProps(r);
   }
 
   function themeRoom(r) {
@@ -435,7 +513,7 @@
       const map = textTexture(640, 420, [
         { text: "FLOOR CONTROL", size: 38, y: 28 },
         { text: "snapshot 2026-12-02 17:56 ET", size: 26, color: "#b8ffe4", y: 96 },
-        { text: "9 desks • 8 Rung + Yard", size: 26, color: "#d9fff2", y: 150 },
+        { text: "9 rooms • 8 Rung + Yard", size: 26, color: "#d9fff2", y: 150 },
         { text: "status.js is edited by hand", size: 24, color: "#9fe8d0", y: 225 },
         { text: "not live activity", size: 24, color: "#ffb0b8", y: 300 }
       ], { bg: "#071a16", color: "#eafff7" });
@@ -465,11 +543,11 @@
 
   roomDefs.forEach(r => { roomShell(r); r.build = themeRoom(r); });
 
-  /* ---------------- atrium / trading floor ---------------- */
+  /* ---------------- atrium / great room ---------------- */
   // Central market pillar with sourced headline numbers.
   const marketTex = textTexture(1024, 640, [
-    { text: "RUNG RESEARCH FLOOR", size: 40, y: 30, align: "center", x: 512 },
-    { text: COMPANY.banner || "Research only", size: 28, color: "#8fd8ff", y: 92, align: "center", x: 512 },
+    { text: "RUNG PENTHOUSE", size: 40, y: 30, align: "center", x: 512 },
+    { text: `Roommates • ${COMPANY.banner || "Research only"}`, size: 28, color: "#8fd8ff", y: 92, align: "center", x: 512 },
     { text: `Own book ${OWN.name || "v16"}: ${OWN.trades || "—"} trades • ${OWN.tradesPerWeek || "—"}/wk • ${OWN.winRate || "—"}% WR`, size: 30, y: 180, align: "center", x: 512 },
     { text: `+${OWN.avgPts || "—"} pts/trade • PF ${OWN.profitFactor || "—"} • DD ${OWN.maxDrawdownPts || "—"} pts`, size: 30, y: 240, align: "center", x: 512 },
     { text: `Year sim MNQ +$${(OWN.mnqPnl || 0).toLocaleString()} • NQ +$${(OWN.nqPnl || 0).toLocaleString()}`, size: 30, y: 310, align: "center", x: 512 },
@@ -491,7 +569,7 @@
   addCircleCollider("ground", 0, 0, 2.05);
   const marketLight = new THREE.PointLight("#67c7ff", 0.9, 16, 2); marketLight.position.set(0, 3.2, 0); scene.add(marketLight);
 
-  // Floor pods for the eight ground bots, clustered so coworkers can talk.
+  // Suite desks for the eight ground bots, clustered so roommates can talk.
   roomDefs.forEach((r, i) => {
     const north = r.side === "north";
     const podX = ((i % 4) - 1.5) * 6;
@@ -512,7 +590,7 @@
     }
     g.globalAlpha = 1;
   });
-  const bMat = new THREE.MeshStandardMaterial({ map: buildingTex, emissiveMap: buildingTex, emissive: new THREE.Color("#ffffff"), emissiveIntensity: 0.55, roughness: 0.9, metalness: 0.1 });
+  const bMat = new THREE.MeshStandardMaterial({ map: buildingTex, emissiveMap: buildingTex, emissive: new THREE.Color("#ffffff"), emissiveIntensity: 0.22, roughness: 0.9, metalness: 0.1 });
   for (let i = 0; i < 42; i++) {
     const side = i % 2 ? 1 : -1;
     if (side > 0) continue; // east side becomes beach/ocean below
@@ -523,8 +601,8 @@
     b.castShadow = false;
   }
   // Miami beach + ocean on the east side of the atrium.
-  const sandMat = mat("#d9c39a", 0.95, 0.02);
-  const oceanMat = new THREE.MeshStandardMaterial({ color: "#0b5f8a", roughness: 0.25, metalness: 0.55, emissive: new THREE.Color("#0e3d5c"), emissiveIntensity: 0.35 });
+  const sandMat = mat("#ead9b0", 0.95, 0.02);
+  const oceanMat = waterMat;
   plane(scene, 34, 46, sandMat, 45, -0.22, 0, { rotX: -Math.PI / 2 });
   plane(scene, 70, 90, oceanMat, 92, -0.28, 0, { rotX: -Math.PI / 2 });
   for (let i = 0; i < 10; i++) {
@@ -536,13 +614,11 @@
       leaf.rotation.z = Math.sin(j) * 0.5; leaf.rotation.x = Math.cos(j) * 0.5; scene.add(leaf);
     }
   }
-  // Stars.
-  (function stars() {
-    const n = 350, pos = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) { pos[i * 3] = (Math.random() - 0.5) * 180; pos[i * 3 + 1] = 12 + Math.random() * 80; pos[i * 3 + 2] = (Math.random() - 0.5) * 180; }
-    const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    scene.add(new THREE.Points(geo, new THREE.PointsMaterial({ color: "#9fd8ff", size: 0.55, transparent: true, opacity: 0.7, sizeAttenuation: true })));
-  })();
+  // Clouds.
+  for (let i = 0; i < 10; i++) {
+    const cl = new THREE.Mesh(new THREE.SphereGeometry(5 + Math.random() * 7, 14, 10), new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 1, transparent: true, opacity: 0.82 }));
+    cl.scale.set(1.6, 0.32, 1); cl.position.set(-90 + Math.random() * 180, 42 + Math.random() * 26, -70 - Math.random() * 60); scene.add(cl);
+  }
 
   // Elevator pad in the atrium.
   const elevatorPad = new THREE.Group(); elevatorPad.position.set(22.2, 0, 0); scene.add(elevatorPad);
@@ -550,7 +626,7 @@
   neon(elevatorPad, 0, 0.2, 0, 2.1, 0.05, "#f2c14e", true).castShadow = false;
   const elevTex = textTexture(256, 160, [
     { text: "ELEVATOR", size: 34, y: 20, align: "center", x: 128 },
-    { text: "MausBot penthouse", size: 24, color: "#ffd98a", y: 78, align: "center", x: 128 }
+    { text: "Owner suite", size: 24, color: "#ffd98a", y: 78, align: "center", x: 128 }
   ], { bg: "#141007", color: "#fff2cf" });
   box(elevatorPad, 0.12, 1.0, 1.7, dark, -1.25, 1.35, 0);
   plane(elevatorPad, 1.55, 0.9, new THREE.MeshBasicMaterial({ map: elevTex }), -1.18, 1.35, 0, { rotY: -Math.PI / 2 });
@@ -561,21 +637,32 @@
   floorSlab("penthouse", -10, -38, 10, -26, "#141126", 6, "#f2c14e");
   // Penthouse shell at y=6.
   function phWall(cx, cz, w, d, h, material) { addWall("penthouse", cx, cz, w, d, h, material, 6); }
-  phWall(0, -38, 20.8, 0.5, 4.4, glassMat("#f2c14e", 0.18));
+  phWall(0, -38, 20.8, 0.5, 4.4, glassMat("#bfe8ff", 0.16));
   phWall(0, -25.8, 20.8, 0.5, 4.4, panel);
-  phWall(-10, -31.9, 0.5, 12.6, 4.4, panel);
-  phWall(10, -31.9, 0.5, 12.6, 4.4, panel);
+  phWall(-10, -31.9, 0.5, 12.6, 4.4, glassMat("#bfe8ff", 0.14));
+  phWall(10, -31.9, 0.5, 12.6, 4.4, glassMat("#bfe8ff", 0.14));
   const phCeil = new THREE.Mesh(new THREE.PlaneGeometry(21, 13), mat("#0c0a1c", 0.9, 0.3)); phCeil.rotation.x = Math.PI / 2; phCeil.position.set(0, 10.55, -31.9); scene.add(phCeil);
   neon(scene, 0, 10.35, -34, 12, 0.06, "#f2c14e", true).castShadow = false;
   neon(scene, -8.5, 8.6, -30, 0.06, 7.5, "#67c7ff", false).castShadow = false;
   neon(scene, 8.5, 8.6, -30, 0.06, 7.5, "#67c7ff", false).castShadow = false;
+  // Floor-to-ceiling mullions on the glass walls.
+  for (let x = -9; x <= 9; x += 2.25) box(scene, 0.09, 4.35, 0.12, steel, x, 8.2, -37.72, { shadow: false });
+  box(scene, 20.6, 0.09, 0.12, steel, 0, 8.25, -37.72, { shadow: false });
+  box(scene, 20.6, 0.09, 0.12, steel, 0, 6.35, -37.72, { shadow: false });
+  for (let z = -36; z <= -27; z += 2.25) { box(scene, 0.12, 4.35, 0.09, steel, -9.72, 8.2, z, { shadow: false }); box(scene, 0.12, 4.35, 0.09, steel, 9.72, 8.2, z, { shadow: false }); }
+  box(scene, 0.12, 0.09, 12.4, steel, -9.72, 8.25, -31.9, { shadow: false }); box(scene, 0.12, 0.09, 12.4, steel, 9.72, 8.25, -31.9, { shadow: false });
   // Miami view beyond the penthouse glass: beach, ocean, palms, skyline.
-  plane(scene, 120, 40, sandMat, 0, 5.72, -52, { rotX: -Math.PI / 2 });
+  plane(scene, 160, 70, sandMat, 0, 5.72, -55, { rotX: -Math.PI / 2 });
   plane(scene, 220, 160, oceanMat, 0, 5.55, -120, { rotX: -Math.PI / 2 });
   for (let i = 0; i < 26; i++) {
     const x = -42 + Math.random() * 84, z = -48 - Math.random() * 14;
     const h = 10 + Math.random() * 38;
     const b = box(scene, 4 + Math.random() * 7, h, 4 + Math.random() * 6, bMat, x, 6 + h / 2 - 0.5, z, { shadow: false }); b.castShadow = false;
+  }
+  for (let i = 0; i < 18; i++) {
+    const side = i % 2 ? 1 : -1, x = side * (34 + Math.random() * 30), z = -46 - Math.random() * 26;
+    const h = 8 + Math.random() * 30;
+    const b = box(scene, 4 + Math.random() * 6, h, 4 + Math.random() * 5, bMat, x, 6 + h / 2 - 0.5, z, { shadow: false }); b.castShadow = false;
   }
   for (let i = 0; i < 12; i++) {
     const px = -36 + Math.random() * 72, pz = -49 - Math.random() * 8;
@@ -611,28 +698,58 @@
   neon(returnPad, 0, 0.18, 0, 1.8, 0.05, "#67c7ff", true).castShadow = false;
   const retTex = textTexture(256, 140, [
     { text: "RETURN", size: 32, y: 22, align: "center", x: 128 },
-    { text: "trading floor", size: 24, color: "#a8ecff", y: 76, align: "center", x: 128 }
+    { text: "great room", size: 24, color: "#a8ecff", y: 76, align: "center", x: 128 }
   ], { bg: "#06121d", color: "#e8fbff" });
   box(returnPad, 1.5, 0.9, 0.1, dark, 0, 1.25, 0.9);
   plane(returnPad, 1.38, 0.78, new THREE.MeshBasicMaterial({ map: retTex }), 0, 1.25, 0.95, { rotY: Math.PI });
   // Luxury living corner: rug, sofa, chairs, coffee table, lamp, art.
-  plane(scene, 4.6, 3.4, mat("#3d1f2b", 0.95, 0.02), 6.4, 6.03, -31, { rotX: -Math.PI / 2 });
-  box(scene, 2.3, 0.55, 1.7, mat("#4a2637", 0.85, 0.05), 8.0, 6.42, -31);
-  box(scene, 0.28, 1.0, 1.7, mat("#4a2637", 0.85, 0.05), 9.05, 6.85, -31);
-  box(scene, 0.18, 0.35, 0.5, mat("#2c1620", 0.9, 0.02), 7.25, 6.85, -31.45);
-  box(scene, 0.18, 0.35, 0.5, mat("#2c1620", 0.9, 0.02), 7.25, 6.85, -30.55);
-  addCollider("penthouse", 6.7, 9.3, -32.1, -29.9);
-  [-33.6, -28.4].forEach(z => {
-    box(scene, 0.9, 0.45, 0.9, mat("#243447", 0.8, 0.08), 4.6, 6.38, z);
-    box(scene, 0.9, 0.8, 0.18, mat("#243447", 0.8, 0.08), 4.6, 6.75, z + 0.36);
-    addCollider("penthouse", 4.0, 5.2, z - 0.55, z + 0.55);
+  plane(scene, 5.4, 4.2, rugMat, 6.6, 6.03, -31.4, { rotX: -Math.PI / 2 });
+  box(scene, 2.6, 0.5, 1.8, velvetMat, 8.2, 6.42, -31.6);
+  box(scene, 0.3, 1.05, 1.8, velvetMat, 9.55, 6.85, -31.6);
+  box(scene, 0.2, 0.4, 0.55, linenMat, 7.35, 6.9, -32.1);
+  box(scene, 0.2, 0.4, 0.55, linenMat, 7.35, 6.9, -31.1);
+  addCollider("penthouse", 6.8, 9.8, -32.6, -30.6);
+  [-33.8, -29.0].forEach(z => {
+    box(scene, 0.95, 0.45, 0.95, linenMat, 4.7, 6.4, z);
+    box(scene, 0.95, 0.85, 0.2, velvetMat, 4.7, 6.78, z + 0.4);
+    addCollider("penthouse", 4.1, 5.3, z - 0.6, z + 0.65);
   });
-  cyl(scene, 0.65, 0.65, 0.09, brass, 6.0, 6.28, -31, 24);
-  cyl(scene, 0.07, 0.09, 0.42, steel, 6.0, 6.1, -31, 12);
-  addCollider("penthouse", 5.35, 6.65, -31.65, -30.35);
-  cyl(scene, 0.04, 0.05, 1.7, steel, 9.55, 6.85, -35.4, 10, { shadow: false });
+  box(scene, 1.5, 0.45, 0.9, marbleMat, 6.0, 6.3, -31.2);
+  box(scene, 1.35, 0.34, 0.75, woodMat, 6.0, 6.06, -31.2);
+  addCollider("penthouse", 5.1, 6.9, -31.8, -30.6);
+  cyl(scene, 0.04, 0.05, 1.7, brass, 9.55, 6.85, -35.4, 10, { shadow: false });
   const shade = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.55, 18, 1, true), mat("#f2c14e", 0.5, 0.3, "#f2c14e", 0.55)); shade.position.set(9.55, 7.8, -35.4); scene.add(shade);
   const lampLight = new THREE.PointLight("#ffd98a", 0.7, 9, 2); lampLight.position.set(9.55, 7.6, -35.4); scene.add(lampLight);
+  // Dining nook and bar along the south side.
+  const dining = new THREE.Group(); dining.position.set(-4.8, 6, -28.2); dining.rotation.y = 0.12; scene.add(dining);
+  box(dining, 3.1, 0.1, 1.55, marbleMat, 0, 0.78, 0);
+  box(dining, 2.8, 0.68, 1.1, woodMat, 0, 0.36, 0);
+  [-1.25, 1.25].forEach(x => box(dining, 0.12, 0.68, 1.25, steel, x, 0.36, 0, { shadow: false }));
+  for (let i = 0; i < 4; i++) {
+    const side = i < 2 ? -1 : 1, off = (i % 2 ? 0.82 : -0.82);
+    chairAt(dining, off, side * 1.05, side > 0 ? Math.PI : 0, "#efe8da");
+  }
+  addCollider("penthouse", -6.7, -2.9, -29.3, -27.1);
+  const bar = new THREE.Group(); bar.position.set(4.6, 6, -26.7); scene.add(bar);
+  box(bar, 2.4, 0.08, 0.65, marbleMat, 0, 0.92, 0);
+  box(bar, 2.1, 0.72, 0.5, woodMat, 0, 0.46, 0);
+  [-0.95, 0.95].forEach(x => box(bar, 0.07, 0.92, 0.5, brass, x, 0.46, 0, { shadow: false }));
+  for (let i = 0; i < 6; i++) cyl(bar, 0.065, 0.065, 0.34, glassMat(["#7ef0c0", "#67c7ff", "#f2c14e", "#ff9de2"][i % 4], 0.55), -0.85 + i * 0.34, 1.12, 0, 10, { shadow: false });
+  addCollider("penthouse", 3.3, 5.9, -27.1, -26.3);
+  // Bedroom corner with a king bed and nightstands.
+  const bed = new THREE.Group(); bed.position.set(-8.35, 6, -35.9); bed.rotation.y = Math.PI / 2; scene.add(bed);
+  box(bed, 2.0, 0.35, 3.1, mat("#4a3220", 0.7, 0.18), 0, 0.28, 0);
+  box(bed, 1.85, 0.28, 2.95, linenMat, 0, 0.58, 0);
+  box(bed, 1.9, 0.14, 1.35, velvetMat, 0, 0.78, 0.72);
+  [-0.42, 0.42].forEach(x => box(bed, 0.62, 0.16, 0.42, linenMat, x, 0.86, -0.95));
+  box(bed, 0.16, 1.15, 3.1, mat("#3a2718", 0.72, 0.16), -1.0, 0.62, 0);
+  addCollider("penthouse", -9.7, -7.0, -37.6, -34.2);
+  [-34.3, -37.5].forEach(z => {
+    box(scene, 0.62, 0.55, 0.62, woodMat, -9.45, 6.32, z);
+    cyl(scene, 0.05, 0.06, 0.9, brass, -9.45, 6.95, z, 10, { shadow: false });
+    cyl(scene, 0.24, 0.34, 0.3, linenMat, -9.45, 7.5, z, 16, { shadow: false });
+    addCollider("penthouse", -9.85, -9.05, z - 0.35, z + 0.35);
+  });
   const artTex = canvasTexture(512, 320, (g, w, h) => {
     g.fillStyle = "#0a1420"; g.fillRect(0, 0, w, h);
     g.strokeStyle = "#f2c14e"; g.lineWidth = 6; g.strokeRect(18, 18, w - 36, h - 36);
@@ -654,14 +771,14 @@
   const skinTones = ["#f2c9a0", "#d9a066", "#b97a4e", "#8d5a3b"];
   const hairColors = ["#241a12", "#4a2f1d", "#6e4a2a", "#8a8f98", "#c9a15a"];
   const CHAT_LINES = {
-    flux: ["Data feed is quiet — snapshot only.", "Copy — keeping the record straight.", "Batch notes are filed, nothing live."],
-    vega: ["V16 book stays frozen; research continues.", "Hold-out seal is still closed.", "Copy — numbers are recorded, not live."],
-    halo: ["Dashboard still needs the v22 pass.", "Product notes are in the snapshot.", "Copy — no live build from here."],
-    scale: ["No size is ready on my desk.", "Monte Carlo said the same thing.", "Risk notes are filed — research only."],
-    pocket: ["App shell updated this afternoon.", "Phone layout is in the snapshot.", "Copy — not a live build."],
-    pixel: ["Movement bug is fixed — W is true forward now.", "Game lab is smoother after the pass.", "Copy — local build only."],
-    yard: ["Floor status is a snapshot, not live.", "status.js was edited by hand.", "Copy — nine desks, eight bots."],
-    till: ["RECORD.md has the latest batch note.", "Archive is complete through the campaign.", "Copy — hold-out sealed."]
+    flux: ["Data feed is quiet — snapshot only.", "Who finished the cold brew?", "Ocean light in here is unreal.", "Batch notes are filed, nothing live."],
+    vega: ["V16 book stays frozen; research continues.", "Saved you the window seat.", "Hold-out seal is still closed.", "Copy — numbers are recorded, not live."],
+    halo: ["Dashboard still needs the v22 pass.", "Product notes are in the snapshot.", "Movie night? I found the good snacks.", "Copy — no live build from here."],
+    scale: ["No size is ready on my desk.", "Monte Carlo said the same thing.", "Risk notes are filed — research only.", "Pass the salt, please."],
+    pocket: ["App shell updated this afternoon.", "Phone layout is in the snapshot.", "Copy — not a live build.", "Beach walk after this?"],
+    pixel: ["Movement bug is fixed — W is true forward now.", "Game lab is smoother after the pass.", "Copy — local build only.", "I made the penthouse cozier."],
+    yard: ["Floor status is a snapshot, not live.", "status.js was edited by hand.", "Copy — eight suites, nine of us.", "Trash night is Thursday."],
+    till: ["RECORD.md has the latest batch note.", "Archive is complete through the campaign.", "Copy — hold-out sealed.", "I labeled the good towels."]
   };
   function chatLine(a) {
     const pool = CHAT_LINES[a.data.id] || ["Copy — snapshot only.", "Keeping the record straight.", "Nothing live from this desk."];
@@ -766,7 +883,7 @@
       data: bot, room, root, rig, head, core, bulb, ringMat, label,
       bubble, bubbleEl: bubble ? bubble.element : null,
       home, area: home.area, mode: isChief ? "penthouse" : "room",
-      waypoints: [], task: false, taskUntil: 0, bubbleUntil: 0,
+      waypoints: [], task: false, taskUntil: 0, taskStart: 0, taskDur: 0, taskStage: 0, taskPing: 0, bubbleUntil: 0,
       nextShift: performance.now() + 18000 + Math.random() * 42000,
       floorUntil: 0, phase: Math.random() * Math.PI * 2, rotY: home.rot,
       chatWith: null, chatUntil: 0, chatNext: performance.now() + 5000 + Math.random() * 12000,
@@ -822,7 +939,7 @@
 
   function teleport(areaName, x, z, yaw) {
     player.area = areaName; player.x = x; player.z = z; player.yaw = yaw; player.pitch = 0; player.vx = player.vz = 0;
-    toast(areaName === "penthouse" ? "MausBot penthouse" : "Trading floor");
+    toast(areaName === "penthouse" ? "Owner suite" : "Great room");
     updatePlace();
   }
   function toast(text) {
@@ -843,11 +960,11 @@
   }
   function updatePlace() {
     const r = player.area === "penthouse" ? null : roomAt(player.x, player.z);
-    if (player.area === "penthouse") document.getElementById("place").textContent = "MausBot penthouse";
+    if (player.area === "penthouse") document.getElementById("place").textContent = "Owner suite";
     else if (r) { document.getElementById("place").textContent = r.name; visited.add(r.id); }
-    else document.getElementById("place").textContent = "Trading-floor atrium";
-    if (visited.size === roomDefs.length && player.area === "penthouse" && !allAreasToasted) { allAreasToasted = true; toast("All rooms found — MausBot penthouse reached"); }
-    else if (visited.size === roomDefs.length && !allRoomsToasted) { allRoomsToasted = true; toast("All eight bot rooms visited"); }
+    else document.getElementById("place").textContent = "Great room";
+    if (visited.size === roomDefs.length && player.area === "penthouse" && !allAreasToasted) { allAreasToasted = true; toast("All suites found — owner suite reached"); }
+    else if (visited.size === roomDefs.length && !allRoomsToasted) { allRoomsToasted = true; toast("All eight suites visited"); }
   }
 
   /* ---------------- interaction ---------------- */
@@ -905,7 +1022,7 @@
     if (locked) { try { document.exitPointerLock(); } catch (e) {} }
     document.documentElement.style.setProperty("--accent", a.data.colour);
     document.getElementById("cName").textContent = a.data.name;
-    document.getElementById("cRole").textContent = `${a.data.role} · ${a.data.state} · ${a.room ? a.room.name : "MausBot penthouse"}`;
+    document.getElementById("cRole").textContent = `${a.data.role} · ${a.data.state} · ${a.room ? a.room.name : "Owner suite"}`;
     document.getElementById("doing").textContent = a.data.doing || "No results yet.";
     document.getElementById("stats").innerHTML = companyStatsHtml();
     document.getElementById("cardfoot").textContent = `Snapshot: floor ${SNAP.floor || "unknown"}; record ${SNAP.record || "unknown"}. Sources: ${SNAP.sources || "floor/status.js, RECORD.md, results/"}.`;
@@ -925,7 +1042,7 @@
     if (kind === "clear") { replyEl.style.display = "none"; return; }
     if (kind === "status") { showReply(`${cardActor.data.name} — ${cardActor.data.state}. ${cardActor.data.doing || "No results yet."}`); return; }
     if (kind === "result") { showReply(cardActor.data.result || "No results yet."); return; }
-    if (kind === "task") { assignTask(cardActor); showReply(`Visual task queued for ${cardActor.data.name}. This is game animation only — no live job was started.`); return; }
+    if (kind === "task") { assignTask(cardActor); showReply(`Task assigned to ${cardActor.data.name} — watch the bubble for progress and result. Visual only.`); return; }
   }
   function localReply(a, text) {
     const q = String(text || "").toLowerCase();
@@ -936,7 +1053,7 @@
     if (q.includes("app") || q.includes("phone") || q.includes("mobile")) return "Pocket snapshot: phone app shell in app/ last updated 14:40 on Dec 2.";
     if (q.includes("game") || q.includes("pixel") || q.includes("floor_game")) return "Pixel snapshot: this local game was upgraded 2026-12-03; replies here are not live bot traffic.";
     if (q.includes("floor") || q.includes("yard") || q.includes("status.js")) return "Yard snapshot: floor/status.js was updated 17:56 on Dec 2 and is a hand-edited snapshot, not live.";
-    if (q.includes("hello") || q.includes("hi") || q.includes("hey")) return `${a.data.name}: ${a.data.role} desk online in the game snapshot. Ask for status or latest result.`;
+    if (q.includes("hello") || q.includes("hi") || q.includes("hey")) return `${a.data.name}: home in the penthouse snapshot. Ask for status or latest result.`;
     return `${a.data.name} only has the recorded snapshot in this game. I can't start live work or send real messages from here.`;
   }
   function closeCard() { cardOpen = false; card.style.display = "none"; cardActor = null; }
@@ -956,7 +1073,7 @@
     const input = document.getElementById("intercomInput");
     const msg = input.value.trim() || "Intercom check — recorded snapshot only.";
     actors.forEach(a => say(a, `Intercom: ${msg}`, 5200));
-    toast("Intercom broadcast to all bot bubbles");
+    toast("Penthouse broadcast to all roommate bubbles");
     input.value = "";
   };
   document.getElementById("intercomInput").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("broadcast").click(); e.stopPropagation(); });
@@ -985,7 +1102,8 @@
     ];
   }
   function assignTask(a) {
-    a.task = true; a.taskUntil = performance.now() + 8000;
+    const now = performance.now();
+    a.task = true; a.taskStart = now; a.taskDur = 9000 + Math.random() * 7000; a.taskUntil = now + a.taskDur; a.taskStage = 0; a.taskPing = now + 1800;
     if (a.data.id === "mausbot") {
       a.mode = "task"; a.waypoints = [{ x: a.consolePoint.x, z: a.consolePoint.z }];
       say(a, "On it — intercom check queued (visual only)", 3000);
@@ -993,20 +1111,20 @@
     }
     if (a.mode === "floor" || a.mode === "toFloor") {
       a.mode = "toRoom"; a.waypoints = waypointsHome(a);
-      say(a, "Copy — heading back to my desk (visual only)", 3000);
+      say(a, "Copy — heading back to my suite first (visual only)", 3000);
       return;
     }
     if (a.mode === "toRoom") return;
     a.mode = "task"; a.waypoints = [{ x: a.consolePoint.x, z: a.consolePoint.z }];
-    say(a, "On it — working the task (visual only)", 3000);
+    say(a, "On it — I'll update you here (visual only)", 3000);
   }
   function startFloorShift(a) {
     a.mode = "toFloor"; a.waypoints = waypointsFloor(a);
     a.floorUntil = performance.now() + 16000 + Math.random() * 16000;
-    say(a, "Heading to the trading floor", 2600);
+    say(a, "Heading to the great room", 2600);
   }
 
-  // Floor chat: coworkers facing each other swap work chatter.
+  // Great-room chat: roommates facing each other swap chatter.
   function floorChat(a, now) {
     if (a.mode !== "floor") { a.chatWith = null; return; }
     const p = nearestFloorPartner(a);
@@ -1058,15 +1176,22 @@
     if (!a.task && a.mode === "room" && a.data.id !== "mausbot" && now > a.nextShift) {
       a.nextShift = now + 30000 + Math.random() * 45000;
       if (Math.random() < (a.data.state === "working" ? 0.72 : 0.45)) startFloorShift(a);
-      else { say(a, "Still at my desk — snapshot only", 2400); a.nextShift = now + 12000; }
+      else { say(a, "Still in my suite — snapshot only", 2400); a.nextShift = now + 12000; }
+    }
+    if (a.task && !a.waypoints.length && now > a.taskPing) {
+      const p = Math.min(0.98, (now - a.taskStart) / Math.max(1, a.taskDur));
+      const stage = p < 0.35 ? 0 : p < 0.75 ? 1 : 2;
+      const msgs = ["On it — gathering the snapshot…", "Still on it — checking details…", "Almost done — writing it up…"];
+      if (stage !== a.taskStage) { a.taskStage = stage; say(a, msgs[stage], 2400); }
+      a.taskPing = now + 2600;
     }
     if (a.task && now > a.taskUntil) {
       a.task = false;
       if (a.data.id === "mausbot") { a.mode = "penthouse"; say(a, "Intercom check complete — visual only", 2600); }
-      else { a.mode = "room"; say(a, "Done — visual task only, no live job started", 3200); }
+      else { a.mode = "room"; say(a, `Done — ${String(a.data.result || "no results yet").slice(0, 110)}`, 5200); }
     }
     if (a.mode === "floor" && now > a.floorUntil) {
-      a.mode = "toRoom"; a.waypoints = waypointsHome(a); say(a, "Back to my room", 2400);
+      a.mode = "toRoom"; a.waypoints = waypointsHome(a); say(a, "Back to my suite", 2400);
     }
   }
   function arriveActor(a, now) {
@@ -1191,7 +1316,7 @@
     const d = new Date();
     document.getElementById("clock").textContent = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   }
-  document.getElementById("snap").textContent = `Floor snapshot ${SNAP.floor || "unknown"} • record ${SNAP.record || "unknown"} • ${DATA.bots ? DATA.bots.length : 0} bot rooms • research only, not live`;
+  document.getElementById("snap").textContent = `Snapshot ${SNAP.floor || "unknown"} • record ${SNAP.record || "unknown"} • ${DATA.bots ? DATA.bots.length : 0} roommates • research only, not live`;
   updateClock(); setInterval(updateClock, 1000);
 
   /* ---------------- loop ---------------- */
@@ -1236,9 +1361,9 @@
       if (it) {
         nearThing = it;
         if (it.type === "actor") nearEl.textContent = `E — inspect ${it.actor.data.name}`;
-        else if (it.type === "elevator") nearEl.textContent = "E — go to MausBot penthouse";
-        else if (it.type === "return") nearEl.textContent = "E — return to trading floor";
-        else if (it.type === "intercom") nearEl.textContent = "E — open MausBot intercom";
+        else if (it.type === "elevator") nearEl.textContent = "E — go to owner suite";
+        else if (it.type === "return") nearEl.textContent = "E — return to great room";
+        else if (it.type === "intercom") nearEl.textContent = "E — open penthouse intercom";
         nearEl.style.display = "block";
       } else nearEl.style.display = "none";
     } else nearEl.style.display = "none";
