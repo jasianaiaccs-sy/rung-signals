@@ -1,25 +1,25 @@
 {
  "source": "rung/RECORD.md (campaign final, batch 60, 2026-12-03); results/CAMPAIGN_41_60_FINAL_20261203.md; results/YEAR_SIM_V15_20261203.md; results/YEAR_SIM_V16_20261203.md",
  "status": "CAMPAIGN COMPLETE at batch 60 \u2014 NOT PAPER-READY. The own-capital book is v16 with a full in-sample year simulation, but everything is still backtest/simulated: the post-2026-11-30 hold-out has never been scored, there are no forward or paper fills, and the risk desk has signed no PASS. No profitability claim.",
- "sample": "About two years of NQ 5-minute bars (2024-07-25 to 2026-10-05, 115 weeks), 1-point round-trip cost, Fridays excluded, MNQ dollars, LucidPro 50K eval model. About 1,000 setup variants across 60 research batches. Backtest and simulation only; no money traded.",
+ "sample": "About two years of NQ 5-minute bars (2024-07-25 to 2026-10-05, 115 weeks), 1-point round-trip cost, Fridays excluded, MNQ dollars at 1% risk per trade. About 1,000 setup variants across 60 research batches. Backtest and simulation only; no money traded.",
  "gate": "Design: expectancy after costs > 0, profit factor > 1, at least 15 trades (200-trade floor for adopted cuts). Untouched hold-out: at least 8 trades and positive expectancy. A signed risk-desk PASS is also required. No book has passed the hold-out or the risk desk.",
  "nextStep": "Campaign done \u2014 all authorized veins closed (exits, afternoon momentum, lunch-chop, ORB sleeve, Asia, overnight, FVG, calendar cells, sequence filters). Books frozen: own = v16 (v15 as the higher-frequency alternative), eval = v8mon family on v8 members, payout = v8pay_dc550c5@$300. Next steps are real-world only: forward paper trading on the frozen rules, real fills/slippage checks, then the sealed hold-out and risk-desk sign-off. One open curiosity: cool1 post-loss cooldown (+33.69 exp but only 152 trades \u2014 under the 200-trade floor, logged for a possible future study).",
  "candidates": {
   "primary": {
    "id": "v16",
    "name": "Own-capital book v16",
-   "role": "Own-capital book \u2014 the campaign champion. Not a prop-firm book: it fails eval daily-loss rules, so it is for your own money only.",
+   "role": "Own-capital book \u2014 the campaign champion. Not scored against prop-firm eval rules: that path uses the separate v8mon book.",
    "rule": "v15 minus RTH trades with VWAP-stretch above +40 points at entry. Best day-trade setups across London-early and New York sessions on higher-volatility days; Fridays excluded. One-point round-trip cost.",
    "stats": {
-    "trades": "241 trades (115-week sim)",
+    "trades": "241 (115-week sim); 190 scored",
     "tradesPerWeek": "2.1",
-    "winRate": "63.1%",
-    "expectancy": "+27.29 pts/trade (OOS)",
-    "profitFactor": "2.98 (OOS) / 3.05 (sim)",
+    "winRate": "63.2% scored / 63.1% sim",
+    "expectancy": "+27.29 pts/trade (scored)",
+    "profitFactor": "2.98 (scored) / 3.05 (sim)",
     "maxDrawdown": "186 pts / $4,458"
    },
    "label": "SIMULATED \u2014 NOT PROVEN",
-   "caveat": "Positive in both halves (h1 +30.86, h2 +27.82). Year sim at 1% risk on $100k: MNQ +$166.9k, NQ +$123.5k, PF 3.05, max drawdown $4.5k, longest losing streak 5, 30% of weeks negative \u2014 all in-sample. The sealed hold-out has never been scored and the risk desk has not signed a pass."
+   "caveat": "Positive in both halves (h1 +30.86, h2 +27.82). Year sim at 1% risk on $100k: MNQ +$166.9k, NQ +$123.5k, PF 3.05, max drawdown $4.5k, longest losing streak 5, 30% of the 92 weeks that traded were negative \u2014 all in-sample. The sealed hold-out has never been scored and the risk desk has not signed a pass."
   },
   "secondary": [
    {
@@ -28,11 +28,11 @@
     "role": "Same book before the VWAP-stretch cut \u2014 more trades, a bit less quality per trade. Kept as the documented frequency alternative.",
     "rule": "v12 minus 9 weekday-member cells that lost money. Same sessions and cost model as v16.",
     "stats": {
-     "trades": "328 trades (115-week sim)",
+     "trades": "328 (115-week sim)",
      "tradesPerWeek": "2.9",
      "winRate": "60.1%",
-     "expectancy": "+22.16 pts/trade",
-     "profitFactor": "2.46",
+     "expectancy": "+22.16 pts/trade (scored)",
+     "profitFactor": "2.46 (scored) / 2.59 (sim)",
      "maxDrawdown": "196 pts / $4,915"
     },
     "label": "SIMULATED \u2014 NOT PROVEN",
