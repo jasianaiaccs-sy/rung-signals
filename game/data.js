@@ -85,7 +85,7 @@ window.RUNG_GAME_DATA = {
     },
     {
       id: "pixel", name: "Pixel", role: "Game", state: "available", colour: "#ff9de2",
-      doing: "First-person office in floor_game/ — upgraded 2026-12-03 with rooms, smooth movement, bot interaction, and intercom",
+      doing: "First-person Miami penthouse in floor_game/ — roommates, suites, ocean views, and local bot interaction",
       result: "This is the local game build. Movement, rooms, and bot replies here are game features, not live bot connections.",
       room: "pixel"
     },
