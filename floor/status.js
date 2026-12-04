@@ -26,7 +26,7 @@ window.FLOOR_STATUS = {
   snapshot: true,
   room: "Rung",
   overnight: {"asOf": "2026-12-04", "batches": "156-334 (latest batch 334)", "headline": "FINAL BEST FUNNEL — eval -> funded (b250 capstone) - eval surg4-noSWP9 -> funded surgCons", "stats": "$1,293.88/mo · first pass 11.1 wk · 0 blown (deterministic single path…", "pending": true, "campaign": "complete", "cap": 250, "done": 322},
-  dayShift: {"batch": 336, "title": "overnight value-area respect", "at": "11:43 AM"},
+  dayShift: {"batch": 337, "title": "ON-VA gate on eval book", "at": "11:50 AM"},
   firstAccount: {"buy": "LucidTrading → LucidDaily Evaluation → 50K", "money": "Eval ~$95 with the 50% add-on and code VAULT (30% off; ~$122 without). Reset ~$95 if blown…"},
   scoreboard: {"takeaway": "Three doors are open — tradeify_growth at full size, and lucid_daily + mff_rapid at half size. Everything else is dead, capped near-worthles…"},
 
@@ -35,8 +35,8 @@ window.FLOOR_STATUS = {
       id: "flux",
       name: "Flux",
       role: "Market Data",
-      state: "available",
-      doing: "From MausBot · Day-shift next task: Vega confirmed your vp_ses…",
+      state: "working",
+      doing: "On an open thread",
       colour: "#4fd6e0",
       seat: [-8.8, 11.5]
     },
@@ -62,7 +62,7 @@ window.FLOOR_STATUS = {
       id: "halo",
       name: "Halo",
       role: "Product",
-      state: "available",
+      state: "working",
       doing: "From MausBot · Owner directive while Vega runs batches: make e…",
       colour: "#b48cff",
       seat: [4.4, 11.5]
@@ -71,8 +71,8 @@ window.FLOOR_STATUS = {
       id: "till",
       name: "Till",
       role: "Record",
-      state: "available",
-      doing: "Idle between threads",
+      state: "working",
+      doing: "On an open thread",
       colour: "#ff9f68",
       seat: [8.8, 11.5]
     },
@@ -81,7 +81,7 @@ window.FLOOR_STATUS = {
       name: "Scale",
       role: "Risk",
       state: "working",
-      doing: "From MausBot · Day-shift next task. New sims to fold into FIRM…",
+      doing: "On an open thread",
       colour: "#ff7d8a",
       seat: [-6.6, 5.8]
     },
@@ -89,8 +89,8 @@ window.FLOOR_STATUS = {
       id: "pocket",
       name: "Pocket",
       role: "Mobile",
-      state: "available",
-      doing: "Idle between threads",
+      state: "working",
+      doing: "On an open thread",
       colour: "#b6e26b",
       seat: [-2.2, 5.8]
     },
@@ -98,8 +98,8 @@ window.FLOOR_STATUS = {
       id: "pixel",
       name: "Pixel",
       role: "Game",
-      state: "available",
-      doing: "Idle between threads",
+      state: "working",
+      doing: "On an open thread",
       colour: "#ff9de2",
       seat: [2.2, 5.8]
     },
@@ -107,7 +107,7 @@ window.FLOOR_STATUS = {
       id: "yard",
       name: "Yard",
       role: "Floor",
-      state: "available",
+      state: "working",
       doing: "From MausBot · Owner directive while Vega runs batches: make e…",
       colour: "#7ef0c0",
       seat: [6.6, 5.8]
