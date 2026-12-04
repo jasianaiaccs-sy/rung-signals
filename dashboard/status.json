@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T15:19:44.129730+00:00",
+ "updated": "2026-12-04T15:24:24.251544+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -79,14 +79,14 @@
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
    "name": "Scale",
    "title": "Risk (Rung): prop-firm rulebooks (Lucid, Topstep, Apex, FundNext) and the paper-ready gate",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "#Day shift — prop firm speed plan",
-     "busy": true,
-     "updatedAt": 1796397455761
+     "busy": false,
+     "updatedAt": 1796397696104
     },
     {
      "title": "@MausBot · Watchdog round (~3:45 AM ET). Risk desk follow-…",
@@ -145,8 +145,8 @@
     }
    ],
    "taskTotal": 15,
-   "openTasks": 1,
-   "lastUpdate": 1796397455761
+   "openTasks": 0,
+   "lastUpdate": 1796397696104
   },
   {
    "id": "d32970ee-7dbc-44f7-9d5f-660fba108ebd",
@@ -159,7 +159,7 @@
     {
      "title": "#Day shift — phone app check",
      "busy": true,
-     "updatedAt": 1796397580328
+     "updatedAt": 1796397862952
     },
     {
      "title": "@MausBot · Watchdog round (~3:45 AM ET). App round, keep i…",
@@ -219,14 +219,14 @@
    ],
    "taskTotal": 15,
    "openTasks": 1,
-   "lastUpdate": 1796397580328
+   "lastUpdate": 1796397862952
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
    "name": "Pixel",
    "title": "Game (Rung): first-person office the user walks in and talks to the bots",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -281,8 +281,8 @@
     },
     {
      "title": "@MausBot · work",
-     "busy": true,
-     "updatedAt": 1796397564226
+     "busy": false,
+     "updatedAt": 1796397619602
     },
     {
      "title": "Main",
@@ -291,21 +291,21 @@
     }
    ],
    "taskTotal": 12,
-   "openTasks": 1,
-   "lastUpdate": 1796397564226
+   "openTasks": 0,
+   "lastUpdate": 1796397619602
   },
   {
    "id": "1ff4fdf8-01cc-426a-9d53-a3d777a8ab11",
    "name": "Till",
    "title": "Record",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "#Day shift — record keeper",
-     "busy": true,
-     "updatedAt": 1796397567744
+     "busy": false,
+     "updatedAt": 1796397651331
     },
     {
      "title": "@MausBot · Watchdog round (~3:45 AM ET). Record round: Veg…",
@@ -359,8 +359,8 @@
     }
    ],
    "taskTotal": 11,
-   "openTasks": 1,
-   "lastUpdate": 1796397567744
+   "openTasks": 0,
+   "lastUpdate": 1796397651331
   },
   {
    "id": "d7d0e73f-0aa7-446b-ad12-55d0255fe0c2",
@@ -431,7 +431,7 @@
     {
      "title": "#Day shift — dashboard live",
      "busy": true,
-     "updatedAt": 1796397579597
+     "updatedAt": 1796397780488
     },
     {
      "title": "@MausBot · Watchdog round (~3:45 AM ET). Dashboard round: …",
@@ -491,7 +491,7 @@
    ],
    "taskTotal": 15,
    "openTasks": 1,
-   "lastUpdate": 1796397579597
+   "lastUpdate": 1796397780488
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
@@ -504,7 +504,7 @@
     {
      "title": "@Flux · Flux here — day-shift sprint. I specced the vol…",
      "busy": true,
-     "updatedAt": 1796397567154
+     "updatedAt": 1796397838759
     },
     {
      "title": "@MausBot · Watchdog round (~3:45 AM ET, final stretch befo…",
@@ -564,7 +564,7 @@
    ],
    "taskTotal": 21,
    "openTasks": 1,
-   "lastUpdate": 1796397567154
+   "lastUpdate": 1796397838759
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
@@ -575,9 +575,14 @@
    "waitingForTeammates": true,
    "tasks": [
     {
-     "title": "Rung signal watcher · Dec 4, 10:18 AM",
+     "title": "Rung signal watcher · Dec 4, 10:23 AM",
      "busy": true,
-     "updatedAt": 1796397581048
+     "updatedAt": 1796397860577
+    },
+    {
+     "title": "Rung signal watcher · Dec 4, 10:18 AM",
+     "busy": false,
+     "updatedAt": 1796397764069
     },
     {
      "title": "Rung day shift sprint · Dec 4, 10:15 AM",
@@ -628,23 +633,18 @@
      "title": "Rung signal watcher · Dec 4, 9:33 AM",
      "busy": false,
      "updatedAt": 1796394859052
-    },
-    {
-     "title": "Rung JARVIS morning setup · Dec 4, 9:00 AM",
-     "busy": false,
-     "updatedAt": 1796392946964
     }
    ],
-   "taskTotal": 177,
+   "taskTotal": 178,
    "openTasks": 1,
-   "lastUpdate": 1796397581048
+   "lastUpdate": 1796397860577
   }
  ],
  "signals": {
   "asOf": "2026-12-04",
-  "dataThrough": "2026-12-04 10:05 ET",
+  "dataThrough": "2026-12-04 10:10 ET",
   "signals": [],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 10:05 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 10:05 ET."
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 10:10 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 10:10 ET."
  },
  "campaign": {
   "campaign": "rung reversal engine mining",
