@@ -225,8 +225,8 @@ window.RUNG_GAME_DATA = {
     },
     {
       id: "pixel", name: "Pixel", role: "Game", state: "available", colour: "#ff9de2",
-      doing: "First-person Miami penthouse in floor_game/ — round-14 watchdog synced the office to the final b320 picture",
-      result: "This is the local game build. Movement, rooms, dashboard data, and bot replies here are game features, not live bot connections.",
+      doing: "First-person Miami penthouse in floor_game/ — day-shift bug sweep: live doing text, intercom lock, crew board refresh",
+      result: "Bug sweep pass: actor/suite/intercom 'doing' now prefers floor/status.js live task; MausBot card shows Owner's den; crew board refetches bot_status.json every 60s over http(s). Local game features, not live bot connections.",
       room: "pixel"
     },
     {
