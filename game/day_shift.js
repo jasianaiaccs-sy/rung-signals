@@ -1,5 +1,5 @@
 window.RUNG_DAY_SHIFT = {
-    "generated":  "2026-12-04T11:55:03-05:00",
+    "generated":  "2026-12-04T11:55:46-05:00",
     "date":  "2026-12-04",
     "latest":  {
                    "id":  337,
@@ -30,16 +30,15 @@ window.RUNG_DAY_SHIFT = {
                     },
                     {
                         "id":  336,
-                        "title":  "overnight value-area respect",
-                        "date":  "2026-12-04 11:43 ET",
+                        "title":  "eval news-blackout pass delta",
+                        "date":  "2026-12-04 11:55 ET",
                         "file":  "results/BATCH336_20261204.md",
-                        "modified":  "2026-12-04T11:43:38-05:00",
+                        "modified":  "2026-12-04T11:55:23-05:00",
                         "spec":  "RULES_mine_batch336.md",
                         "focus":  [
-                                      "Descriptives",
-                                      "FADE (reclaim â†’ POC)",
-                                      "FOLLOW (acceptance continuation)",
-                                      "Per-year sums (fade_f / follow_o)"
+                                      "ru",
+                                      "ru250",
+                                      "ru275"
                                   ]
                     },
                     {
