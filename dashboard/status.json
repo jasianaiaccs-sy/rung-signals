@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-04T16:59:25.955236+00:00",
+ "updated": "2026-12-04T16:59:58.758177+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
    "name": "Flux",
    "title": "Market Data & Microstructure",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -79,8 +79,8 @@
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
    "name": "Scale",
    "title": "Risk (Rung): prop-firm rulebooks (Lucid, Topstep, Apex, FundNext) and the paper-ready gate",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -152,8 +152,8 @@
    "id": "d32970ee-7dbc-44f7-9d5f-660fba108ebd",
    "name": "Pocket",
    "title": "Mobile (Rung): private phone app for the user's NQ signals",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -225,8 +225,8 @@
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
    "name": "Pixel",
    "title": "Game (Rung): first-person office the user walks in and talks to the bots",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -281,8 +281,8 @@
     },
     {
      "title": "@MausBot · work",
-     "busy": false,
-     "updatedAt": 1796403419689
+     "busy": true,
+     "updatedAt": 1796403584677
     },
     {
      "title": "Main",
@@ -291,15 +291,15 @@
     }
    ],
    "taskTotal": 12,
-   "openTasks": 0,
-   "lastUpdate": 1796403419689
+   "openTasks": 1,
+   "lastUpdate": 1796403584677
   },
   {
    "id": "1ff4fdf8-01cc-426a-9d53-a3d777a8ab11",
    "name": "Till",
    "title": "Record",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -334,8 +334,8 @@
     },
     {
      "title": "@MausBot · work",
-     "busy": false,
-     "updatedAt": 1796403333259
+     "busy": true,
+     "updatedAt": 1796403584733
     },
     {
      "title": "V3 Record Reconciliation",
@@ -359,15 +359,15 @@
     }
    ],
    "taskTotal": 11,
-   "openTasks": 0,
-   "lastUpdate": 1796403333259
+   "openTasks": 1,
+   "lastUpdate": 1796403584733
   },
   {
    "id": "d7d0e73f-0aa7-446b-ad12-55d0255fe0c2",
    "name": "Yard",
    "title": "Floor",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -387,8 +387,8 @@
     },
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
-     "busy": false,
-     "updatedAt": 1796403310259
+     "busy": true,
+     "updatedAt": 1796403596599
     },
     {
      "title": "#Rung floor status update",
@@ -417,15 +417,15 @@
     }
    ],
    "taskTotal": 9,
-   "openTasks": 0,
-   "lastUpdate": 1796403310259
+   "openTasks": 1,
+   "lastUpdate": 1796403596599
   },
   {
    "id": "adeca43e-299d-4d8a-9cbb-e7f1fe71e2b2",
    "name": "Halo",
    "title": "Product",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -455,8 +455,8 @@
     },
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
-     "busy": false,
-     "updatedAt": 1796403462932
+     "busy": true,
+     "updatedAt": 1796403594930
     },
     {
      "title": "Dashboard v2: tabs + bot dispatch",
@@ -490,8 +490,8 @@
     }
    ],
    "taskTotal": 15,
-   "openTasks": 0,
-   "lastUpdate": 1796403462932
+   "openTasks": 1,
+   "lastUpdate": 1796403594930
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
@@ -570,14 +570,14 @@
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "working",
-   "busy": true,
-   "waitingForTeammates": false,
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": true,
    "tasks": [
     {
      "title": "Rung signal watcher · Dec 4, 11:58 AM",
-     "busy": true,
-     "updatedAt": 1796403562418
+     "busy": false,
+     "updatedAt": 1796403582497
     },
     {
      "title": "Rung signal watcher · Dec 4, 11:53 AM",
@@ -636,8 +636,8 @@
     }
    ],
    "taskTotal": 199,
-   "openTasks": 1,
-   "lastUpdate": 1796403562418
+   "openTasks": 0,
+   "lastUpdate": 1796403582497
   }
  ],
  "signals": {
