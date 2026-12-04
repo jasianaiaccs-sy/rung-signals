@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-04 10:17 ET",
+  "asOf": "2026-12-04 11:21 ET",
   "note": "Overnight crew board. Bots update this file to change what the penthouse board shows; no game code changes needed. Snapshot, not live.",
   "bots": [
     {
@@ -39,8 +39,8 @@
     },
     {
       "id": "pixel",
-      "assignment": "Day-shift bug sweep — penthouse movement/cards/intercom polish",
-      "lastResult": "Fixed actor/suite/intercom doing text to prefer floor/status.js live task; MausBot card now reads Owner's den; crew board refetches bot_status.json every 60s over http(s); game.js parses clean"
+      "assignment": "Day-shift card polish — Wave shortcut, typed wave replies, penthouse movement/intercom polish",
+      "lastResult": "Added Wave button + typed 'wave' reply: bot raises right arm ~2.1s with local bubble; earlier live-doing/crew-board fixes still in. game.js parses clean"
     },
     {
       "id": "mausbot",
