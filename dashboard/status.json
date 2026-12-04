@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T03:20:10.539985+00:00",
+ "updated": "2026-12-04T05:09:44.690973+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -48,7 +48,7 @@
     {
      "title": "@MausBot · work",
      "busy": false,
-     "updatedAt": 1796354360113
+     "updatedAt": 1796360966258
     },
     {
      "title": "Rung v13/v14 batteries",
@@ -73,7 +73,7 @@
    ],
    "taskTotal": 16,
    "openTasks": 0,
-   "lastUpdate": 1796354360113
+   "lastUpdate": 1796360966258
   },
   {
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
@@ -126,7 +126,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796354407664
+     "updatedAt": 1796360983802
     },
     {
      "title": "New thread",
@@ -136,7 +136,7 @@
    ],
    "taskTotal": 10,
    "openTasks": 1,
-   "lastUpdate": 1796354407664
+   "lastUpdate": 1796360983802
   },
   {
    "id": "d32970ee-7dbc-44f7-9d5f-660fba108ebd",
@@ -189,7 +189,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796354408120
+     "updatedAt": 1796360936856
     },
     {
      "title": "New thread",
@@ -199,7 +199,7 @@
    ],
    "taskTotal": 10,
    "openTasks": 1,
-   "lastUpdate": 1796354408120
+   "lastUpdate": 1796360936856
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
@@ -242,7 +242,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796354398638
+     "updatedAt": 1796360955288
     },
     {
      "title": "New thread",
@@ -252,7 +252,7 @@
    ],
    "taskTotal": 8,
    "openTasks": 1,
-   "lastUpdate": 1796354398638
+   "lastUpdate": 1796360955288
   },
   {
    "id": "1ff4fdf8-01cc-426a-9d53-a3d777a8ab11",
@@ -270,7 +270,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796354381944
+     "updatedAt": 1796360969467
     },
     {
      "title": "V3 Record Reconciliation",
@@ -295,7 +295,7 @@
    ],
    "taskTotal": 6,
    "openTasks": 1,
-   "lastUpdate": 1796354381944
+   "lastUpdate": 1796360969467
   },
   {
    "id": "d7d0e73f-0aa7-446b-ad12-55d0255fe0c2",
@@ -308,7 +308,7 @@
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
      "busy": true,
-     "updatedAt": 1796354374602
+     "updatedAt": 1796360918032
     },
     {
      "title": "#Rung floor status update",
@@ -338,7 +338,7 @@
    ],
    "taskTotal": 6,
    "openTasks": 1,
-   "lastUpdate": 1796354374602
+   "lastUpdate": 1796360918032
   },
   {
    "id": "adeca43e-299d-4d8a-9cbb-e7f1fe71e2b2",
@@ -351,7 +351,7 @@
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
      "busy": true,
-     "updatedAt": 1796354409941
+     "updatedAt": 1796360984165
     },
     {
      "title": "Dashboard v2: tabs + bot dispatch",
@@ -401,14 +401,14 @@
    ],
    "taskTotal": 10,
    "openTasks": 1,
-   "lastUpdate": 1796354409941
+   "lastUpdate": 1796360984165
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -453,8 +453,8 @@
     },
     {
      "title": "@MausBot · work",
-     "busy": true,
-     "updatedAt": 1796354380159
+     "busy": false,
+     "updatedAt": 1796357184398
     },
     {
      "title": "v15 mix-and-match NQ strategy battery",
@@ -473,8 +473,8 @@
     }
    ],
    "taskTotal": 16,
-   "openTasks": 1,
-   "lastUpdate": 1796354380159
+   "openTasks": 0,
+   "lastUpdate": 1796357184398
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
