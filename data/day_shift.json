@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T11:04:23-05:00",
+ "generated": "2026-12-04T11:09:12-05:00",
  "date": "2026-12-04",
  "latest": {
   "id": 333,
@@ -122,7 +122,7 @@
  },
  "sprint": {
   "file": "results/SPRINT_20261204.md",
-  "updated": "~11:05 ET",
+  "updated": "~11:20 ET",
   "board": [
    {
     "item": "Databento bulk pull (NQ/ES/YM/RTY 1m)",
@@ -139,7 +139,7 @@
    {
     "item": "Per-session strategy coverage (every session × strategy)",
     "who": "Vega",
-    "result": "vp_session table BUILT by Flux (20,940 rows, 2010→2026, verified); strategy re-run pending",
+    "result": "Data stack BUILT by Flux: vp_session (20,940 rows) + session_returns_daily/baseline (25,186/1,220) + daily regime ×4 symbols + index_divergence (11,462); strategy re-run pending",
     "status": "PARTIAL"
    },
    {
