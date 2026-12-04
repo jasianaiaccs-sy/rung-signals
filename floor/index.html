@@ -160,7 +160,11 @@
   @media (max-width: 860px) {
     #help, #note { display: none; }
     #panel { width: calc(100vw - 36px); top: auto; bottom: 92px; }
-    #people { bottom: 14px; }
+    #people {
+      bottom: 14px; flex-wrap: nowrap; overflow-x: auto;
+      padding-bottom: 4px; max-width: calc(100vw - 36px);
+    }
+    .chip { flex: 0 0 auto; }
     #hud { top: 10px; left: 10px; padding: 10px 12px 9px; min-width: 0; }
     #hud h1 { font-size: 19px; }
     #hud .meta { font-size: 10px; }
