@@ -293,6 +293,7 @@ details.rgrp>summary:hover{color:var(--text)}
 
   <section class="pane" data-pane="roadmap" hidden data-name="roadmap">
     <div class="card"><p class="eyebrow">Road to payout</p>
+      <details class="rgrp" open><summary>Recommended config — current best answer</summary><div class="detailbody" id="recommendedConfig"></div></details>
       <details class="rgrp" open><summary>How the strategy improved</summary><div class="detailbody"><div class="chartwrap"><svg id="progressionChart" viewBox="0 0 680 250" role="img" aria-label="Strategy improvement over research rounds"></svg><div class="chartlegend" id="progressionLegend"></div></div><p class="note" id="progressionNote"></p></div></details>
       <details class="rgrp" open><summary>The three books — leaderboard</summary><div class="detailbody" id="booksBoard"></div></details>
       <details class="rgrp" open id="overnightGrp"><summary>Overnight research — candidate stack (Dec 3–4)</summary><div class="detailbody"><div id="overnightBody"></div><div id="regimeGate"></div></div></details>
@@ -490,7 +491,10 @@ var neg=(negArr||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
 var cav=(cavArr||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
 el.innerHTML='<span class="badge">Research — not adopted</span><p class="note" style="margin-top:0"><strong>'+esc(o.statusLabel||'')+'</strong>'+(o.batches?' · batches '+esc(o.batches):'')+(o.asOf?' · '+esc(o.asOf):'')+'</p>'+(o.summary?'<p class="note">'+esc(o.summary)+'</p>':'')+(pend?'<h3>Pending your decision — research, not adopted</h3><div class="books">'+pend+'</div>':'')+'<h3>Candidate stack by phase</h3><div class="books">'+stack+'</div>'+(fun?'<div class="metric" style="margin:10px 0"><label>'+esc(fun.label||'Funnel estimate')+'</label><strong>'+esc(fun.value||'')+'</strong><span class="note" style="display:block;margin-top:4px">'+esc(fun.detail||'')+'</span></div>':'')+(neg?'<h3>What did not work</h3><ul class="road" style="padding-left:18px;margin:6px 0">'+neg+'</ul>':'')+(cav?'<h3>Honest limits</h3><ul class="road" style="padding-left:18px;margin:6px 0">'+cav+'</ul>':'')+(o.riskFootnote?'<p class="note" style="margin-top:10px;border-top:1px solid var(--line);padding-top:8px"><strong>Risk-profile footnote:</strong> '+esc(o.riskFootnote)+'</p>':'')+'<p class="note">Source: '+esc(o.source||'results/OVERNIGHT_20261203.md')+' · display only — books.json and rules unchanged.</p>'}
 
-function renderRoadmap(){renderBooksBoard();renderRecordContent();renderOvernight()}
+function renderRecommended(){var el=$('#recommendedConfig');if(!el)return;var r=APP&&APP.first_account&&APP.first_account.recommended;if(!r){el.innerHTML='<div class="empty">Recommended config unavailable.</div>';return}
+el.innerHTML=(r.title?'<p class="note" style="margin:0 0 6px"><strong>'+esc(r.title)+'</strong></p>':'')+['eval','funded','own'].map(function(k){return r[k]?'<div class="jmain" style="margin:5px 0"><span style="min-width:52px"><b>'+esc(k==='eval'?'Eval':k==='funded'?'Funded':'Own cap.')+'</b></span><span class="note" style="flex:1">'+esc(r[k])+'</span></div>':''}).join('')+(r.note?'<p class="note" style="margin-top:8px"><em>'+esc(r.note)+'</em></p>':'')}
+
+function renderRoadmap(){renderBooksBoard();renderRecordContent();renderOvernight();renderRecommended()}
 
 function renderPlan(){var pf=APP&&APP.propfirms,p=plan(),el=$('#plan');if(!pf){el.innerHTML='<div class="empty">Firm data unavailable.</div>';return}
 var mode=p.mode||'own';var firms=(pf.firms||[]).map(function(f){return f});var isOwn=mode==='own';var f=isOwn?(pf.ownCapital||null):(firms.find(function(x){return x.id===p.firm})||firms[0]);var accounts=(f&&f.accounts)||[];var ai=isOwn?0:(p.acct!==undefined&&p.acct!==''?+p.acct:0);var a=accounts[ai]||accounts[0]||{};
