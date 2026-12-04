@@ -18,6 +18,8 @@
   const OVERNIGHT = COMPANY.overnight || {};
   const FLOOR = window.FLOOR_STATUS || {};
   const FLOOR_BOTS = FLOOR.bots || [];
+  const DAY_SHIFT = window.RUNG_DAY_SHIFT || {};
+  const DAY_SPRINT = (((DAY_SHIFT.sprint || {}).board) || []);
   const floorById = {};
   FLOOR_BOTS.forEach(b => { floorById[b.id] = b; });
   (DATA.bots || []).forEach(b => {
@@ -649,16 +651,40 @@
     { text: "signals • bots • market — recorded snapshot only", size: 18, color: "#5f7f95", y: 478, x: 30 }
   ], { bg: "#06101c", color: "#eaf7ff", grid: true });
   // Crew board: each bot's overnight assignment + last shipped result, driven
-  // by office/bot_status.json (window.RUNG_BOT_STATUS / fetched bot_status.json).
+  // by office/bot_status.json (window.RUNG_BOT_STATUS / fetched bot_status.json)
+  // plus day_shift.js sprint lines when they name the bot.
+  function clipText(s, n) {
+    s = String(s || "").replace(/\s+/g, " ").trim();
+    return s.length > n ? s.slice(0, n - 1).trim() + "…" : s;
+  }
+  function dayShiftLineFor(b) {
+    const name = String(b.name || "").toLowerCase();
+    const id = String(b.id || "").toLowerCase();
+    const hits = DAY_SPRINT.filter(s => {
+      const who = String(s.who || "").toLowerCase();
+      if (!who) return false;
+      if (id === "mausbot") return who.includes("maus") || who.includes("chief");
+      return who.includes(name) || who.includes(id);
+    });
+    if (!hits.length) return "";
+    const hit = hits.reduce((best, s) => (String(s.result || "").length > String(best.result || "").length ? s : best), hits[0]);
+    const result = String(hit.result || "").replace(/\s+/g, " ").trim();
+    if (result.length < 20 || /^(working|done|live|partial|pending)$/i.test(result)) return "";
+    const status = String(hit.status || "").trim();
+    const prefix = status && !/^done$/i.test(status) ? `${status}: ` : "";
+    return clipText(`${prefix}${result}`, 120);
+  }
   const rosterScr = hudScreen(1024, 460);
   rosterScr.draw = (g, w, h) => {
     hudChrome(g, w, h, "#67c7ff");
     g.textAlign = "left"; g.textBaseline = "top";
     g.fillStyle = "#9fe8ff"; g.font = "800 30px system-ui";
     g.fillText("CREW BOARD", 24, 14);
-    g.fillStyle = "#5f7f95"; g.font = "600 16px system-ui";
     const asOf = (crewStatus() || {}).asOf ? `as of ${(crewStatus() || {}).asOf} • ` : "";
-    g.fillText(`${asOf}overnight assignments & last shipped • snapshot, not live`, 24, 50);
+    const latestBatch = DAY_SHIFT.latest || {};
+    const todayLabel = latestBatch.id ? `today b${latestBatch.id} ${clipText(latestBatch.title || "", 54)}` : "today batch pending";
+    g.fillStyle = "#5f7f95"; g.font = "600 14px system-ui";
+    g.fillText(`${asOf}assignments + latest research • ${todayLabel} • snapshot, not live`, 24, 50);
     const smap = crewStatusMap();
     const cells = (DATA.bots || []).slice(0, 9);
     const cols = 3, cw = (w - 48) / cols, ch = (h - 76) / 3;
@@ -666,7 +692,7 @@
       const cx = 24 + (i % cols) * cw, cy = 76 + Math.floor(i / cols) * ch;
       const st = smap[b.id] || {};
       const assignment = b.floorDoing || st.assignment || b.doing || "no assignment logged";
-      const lastResult = st.lastResult || b.result || "no results yet";
+      const latestLine = dayShiftLineFor(b) || st.lastResult || b.result || "no results yet";
       g.fillStyle = b.colour || "#67c7ff"; g.font = "800 21px system-ui";
       g.fillText(b.name, cx, cy);
       g.fillStyle = "#5f7f95"; g.font = "600 13px system-ui";
@@ -676,9 +702,9 @@
       g.fillStyle = "#eaf7ff"; g.font = "600 16px system-ui";
       wrapLines(g, assignment, cx, cy + 56, cw - 14, 18, 2);
       g.fillStyle = "#7ef0c0"; g.font = "700 13px system-ui";
-      g.fillText("LAST", cx, cy + 96);
+      g.fillText("LATEST", cx, cy + 96);
       g.fillStyle = "#9fb4c4"; g.font = "600 15px system-ui";
-      wrapLines(g, lastResult, cx, cy + 109, cw - 14, 16, 1);
+      wrapLines(g, latestLine, cx, cy + 109, cw - 14, 16, 1);
     });
   };
   rosterScr.redraw();
