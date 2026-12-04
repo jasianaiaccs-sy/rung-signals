@@ -1,121 +1,127 @@
 window.RUNG_DAY_SHIFT = {
-    "generated":  "2026-12-04T13:29:35-05:00",
+    "generated":  "2026-12-04T16:24:57-05:00",
     "date":  "2026-12-04",
     "latest":  {
-                   "id":  346,
-                   "title":  "gate-v2 tilt book eval, pre-2023 edges",
+                   "id":  358,
+                   "title":  "BATCH358_MEMBERMAP_v1",
                    "date":  "2026-12-04",
-                   "file":  "results/BATCH346_20261204.md",
-                   "modified":  "2026-12-04T13:23:31-05:00",
+                   "file":  "results/BATCH358_20261204.md",
+                   "modified":  "2026-12-04T16:18:22-05:00",
                    "spec":  "",
                    "focus":  [
-                                 "eval (n_days=1700)",
-                                 "funded (n_days=2321)"
+                                 "Funded book, per member (fit / test / all)",
+                                 "Deployable cell (G5+vix\u003e=14, RTH only), all-era",
+                                 "Verdict (Vega)"
                              ]
                },
     "batches":  [
                     {
-                        "id":  346,
-                        "title":  "gate-v2 tilt book eval, pre-2023 edges",
+                        "id":  358,
+                        "title":  "BATCH358_MEMBERMAP_v1",
                         "date":  "2026-12-04",
-                        "file":  "results/BATCH346_20261204.md",
-                        "modified":  "2026-12-04T13:23:31-05:00",
+                        "file":  "results/BATCH358_20261204.md",
+                        "modified":  "2026-12-04T16:18:22-05:00",
                         "spec":  "",
                         "focus":  [
-                                      "eval (n_days=1700)",
-                                      "funded (n_days=2321)"
-                                  ]
-                    },
-                    {
-                        "id":  345,
-                        "title":  "gate-v2 quintile edges, pre-2023 fit",
-                        "date":  "2026-12-04",
-                        "file":  "results/BATCH345_20261204.md",
-                        "modified":  "2026-12-04T13:22:22-05:00",
-                        "spec":  "",
-                        "focus":  [
-                                      "vp_pre_atr14_pts",
-                                      "on_vol_share_lag1",
-                                      "mac_dxy",
-                                      "mac_ust_10y30y"
-                                  ]
-                    },
-                    {
-                        "id":  343,
-                        "title":  "combined sizing tilts (wide-Asia x G_OUT)",
-                        "date":  "2026-12-04 13:09 ET",
-                        "file":  "results/BATCH343_20261204.md",
-                        "modified":  "2026-12-04T13:09:39-05:00",
-                        "spec":  "RULES_mine_batch343.md",
-                        "focus":  [
+                                      "Funded book, per member (fit / test / all)",
+                                      "Deployable cell (G5+vix\u003e=14, RTH only), all-era",
                                       "Verdict (Vega)"
                                   ]
                     },
                     {
-                        "id":  342,
-                        "title":  "wide-Asia day sizing tilt",
-                        "date":  "2026-12-04 12:56 ET",
-                        "file":  "results/BATCH342_20261204.md",
-                        "modified":  "2026-12-04T12:56:34-05:00",
-                        "spec":  "RULES_mine_batch342.md",
+                        "id":  357,
+                        "title":  "BATCH357_UNION_v1",
+                        "date":  "2026-12-04",
+                        "file":  "results/BATCH357_20261204.md",
+                        "modified":  "2026-12-04T15:49:17-05:00",
+                        "spec":  "",
                         "focus":  [
+                                      "Per-cell ($/day-level)",
+                                      "Combined book (NQ_funded + YM + ES, one micro each)",
                                       "Verdict (Vega)"
                                   ]
                     },
                     {
-                        "id":  341,
-                        "title":  "member pruning check",
-                        "date":  "2026-12-04 12:48 ET",
-                        "file":  "results/BATCH341_20261204.md",
-                        "modified":  "2026-12-04T12:48:51-05:00",
-                        "spec":  "RULES_mine_batch341.md",
+                        "id":  356,
+                        "title":  "VIXSKIP_ES_v1: vix\u003c14 skip on the ES book",
+                        "date":  "2026-12-04",
+                        "file":  "results/BATCH356_20261204.md",
+                        "modified":  "2026-12-04T15:32:04-05:00",
+                        "spec":  "",
                         "focus":  [
-                                      "Prune criterion check (universe rows, net pts)",
-                                      "eval book (canonical, prune set applied = none)",
-                                      "funded book (canonical, prune set applied = none)",
-                                      "Verdict"
+                                      "day-level book (ES pts)",
+                                      "ES G5 trades under the skip (ES pts)",
+                                      "Verdict (Vega)"
                                   ]
                     },
                     {
-                        "id":  340,
-                        "title":  "S1b failed Asia break → fade back inside",
-                        "date":  "2026-12-04 13:24 ET",
-                        "file":  "results/BATCH340_20261204.md",
-                        "modified":  "2026-12-04T13:24:59-05:00",
-                        "spec":  "RULES_mine_batch340.md",
+                        "id":  355,
+                        "title":  "DROP_NEWSSP5_v1",
+                        "date":  "2026-12-04",
+                        "file":  "results/BATCH355_20261204.md",
+                        "modified":  "2026-12-04T15:05:38-05:00",
+                        "spec":  "",
                         "focus":  [
-                                      "Overall",
-                                      "Per-year",
-                                      "Skip reasons / exit mix / confirm time"
+                                      "eval book (1700 book-days / 1636 drop-days, 232 NEWSSP5 trades removed)",
+                                      "funded book (2321 book-days / 2262 drop-days, 247 NEWSSP5 trades removed)",
+                                      "Verdict (Vega)"
                                   ]
                     },
                     {
-                        "id":  339,
-                        "title":  "S1 Asia coil → London break → RTH continuation",
-                        "date":  "2026-12-04 12:27 ET",
-                        "file":  "results/BATCH339_20261204.md",
-                        "modified":  "2026-12-04T12:27:20-05:00",
-                        "spec":  "RULES_mine_batch339.md",
+                        "id":  354,
+                        "title":  "DROP_LONDRV_v1",
+                        "date":  "2026-12-04",
+                        "file":  "results/BATCH354_20261204.md",
+                        "modified":  "2026-12-04T15:02:44-05:00",
+                        "spec":  "",
                         "focus":  [
-                                      "Overall",
-                                      "Per-year",
-                                      "Skip reasons"
+                                      "eval book (1700 book-days / 1348 drop-days, 1163 LONDRV trades removed)",
+                                      "funded book (2321 book-days / 1941 drop-days, 1447 LONDRV trades removed)",
+                                      "Verdict (Vega)"
                                   ]
                     },
                     {
-                        "id":  338,
-                        "title":  "ON-VA open-location sizing tilt",
-                        "date":  "2026-12-04 12:09 ET",
-                        "file":  "results/BATCH338_20261204.md",
-                        "modified":  "2026-12-04T12:09:38-05:00",
-                        "spec":  "RULES_mine_batch338.md",
+                        "id":  353,
+                        "title":  "LOWPART_V2_XSYM: vix\u003c18 on the YM book",
+                        "date":  "2026-12-04",
+                        "file":  "results/BATCH353_20261204.md",
+                        "modified":  "2026-12-04T14:53:08-05:00",
+                        "spec":  "",
                         "focus":  [
+                                      "day-level book (YM pts)",
+                                      "G5 trades under each skip (YM pts)",
+                                      "Verdict (Vega)"
+                                  ]
+                    },
+                    {
+                        "id":  352,
+                        "title":  "post-stack residual-bleed ledger",
+                        "date":  "2026-12-04",
+                        "file":  "results/BATCH352_20261204.md",
+                        "modified":  "2026-12-04T14:42:04-05:00",
+                        "spec":  "",
+                        "focus":  [
+                                      "eval — ALL3 $sum by calendar year",
+                                      "funded — ALL3 $sum by calendar year",
+                                      "Verdict (Vega)"
+                                  ]
+                    },
+                    {
+                        "id":  351,
+                        "title":  "TRAILGATE_XSYM_v1 on the YM funded book",
+                        "date":  "2026-12-04",
+                        "file":  "results/BATCH351_20261204.md",
+                        "modified":  "2026-12-04T14:37:29-05:00",
+                        "spec":  "",
+                        "focus":  [
+                                      "day-level book (YM pts)",
+                                      "G5 trades under the layers (YM pts)",
                                       "Verdict (Vega)"
                                   ]
                     }
                 ],
-    "batchCount":  198,
-    "latestBatchId":  346,
+    "batchCount":  209,
+    "latestBatchId":  358,
     "campaign":  {
                      "updated":  "2026-12-04T04:05:00-04:00",
                      "batchesDone":  322,
@@ -169,14 +175,14 @@ window.RUNG_DAY_SHIFT = {
     "today":  {
                   "signals":  0,
                   "asOf":  "2026-12-04",
-                  "dataThrough":  "2026-12-04 13:15 ET",
-                  "note":  "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 13:15 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 13:15 ET.",
+                  "dataThrough":  "2026-12-04 15:45 ET",
+                  "note":  "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 15:45 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 15:45 ET. vixSkip=False (prior VIX close 18.46 \u003c 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts — warming up, needs 20 logged book-days to arm).",
                   "sessionDate":  "2026-12-04",
-                  "marketThrough":  "2026-12-04 13:15 ET",
-                  "practiceRows":  586,
-                  "practiceClosed":  418,
-                  "journalRows":  586,
-                  "journalClosed":  418
+                  "marketThrough":  "2026-12-04 15:45 ET",
+                  "practiceRows":  722,
+                  "practiceClosed":  722,
+                  "journalRows":  722,
+                  "journalClosed":  722
               },
     "pending":  {
                     "funnelLabel":  "Funnel estimate — deterministic path is OPTIMISTIC; bootstrap is the honest range",
