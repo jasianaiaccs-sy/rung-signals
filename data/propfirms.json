@@ -262,6 +262,42 @@
       "accounts": [
         {"plan": "TCP Evaluation", "size": 50000, "dll": null, "trailingDD": null, "target": null, "consistency": "30% eval (non-failing); none funded", "minDays": null, "maxContracts": "unverified", "suggestedMaxRiskPerTrade": null, "verified": false, "payout": {"verified": true, "checked": "2026-12-03", "consistency_type": "none", "consistency_value": null, "consistency_note": "no funded consistency rule", "min_days": 5, "min_day_profit": 150, "profit_goal": null, "buffer": null, "min_request": 100, "max_per_request": "varies by withdrawal size tier", "max_payouts": null, "frequency": "weekly processing (Fri request -> Wed payment)", "split": "50% rising to 80% by withdrawal size", "source": "https://help.earn2trade.com/en/articles/5452472-what-is-the-withdrawal-policy"}, "notes": "UNVERIFIED eval params (target/DD/contracts not confirmed); rules changed 2026-11-02 — subscriptions before that date keep old rules."}
       ]
+    },
+    {
+      "id": "tradeday",
+      "name": "TradeDay",
+      "evalType": "Quick Pay or Fast Pass evaluation -> Funded Sim -> Funded Live",
+      "checked": "2026-12-04",
+      "_automation": "Own systems ALLOWED on NinjaTrader/Tradovate/TradingView/Jigsaw/Quantower, but TradeDay does NOT expose the Tradovate API — app auto-execution blocked; platform-native automation or manual signals only. Third-party bots banned; >200 trades/day banned.",
+      "sources": [
+        "https://www.tradeday.com/how-it-works",
+        "https://tradeday.freshdesk.com/en/support/solutions/articles/103000085101-automated-algo-and-bot-trading",
+        "https://tradeday.freshdesk.com/en/support/solutions/articles/103000121031-prohibited-trade-practices",
+        "https://propdesknews.com/firms/tradeday/rules/"
+      ],
+      "notes": "NEW FIRM added 2026-12-04 — Quick Pay is the best FIRST-PAYOUT speed tracked: funded payouts ANY time balance positive from day one, NO buffer, $250 min, NO funded consistency. Split 50/50 while profit <$4,000 then 80/20; Funded Live 90/10. Eval: 30% consistency non-failing (Quick Pay) / 45% (Fast Pass, also funded), 5 days min Quick Pay, NO daily loss limit, DD $2,000 on 50K (intraday or EOD in eval; funded Quick Pay always intraday-trailing on gross profit incl payouts). $10K gross profit pauses account for Funded Live review. Fast Pass: 5 profitable days per payout, 80/20, moves to Funded Live on 5th request.",
+      "accounts": [
+        {"plan": "Quick Pay (Intraday/EOD eval)", "size": 50000, "dll": null, "trailingDD": 2000, "target": 3000, "consistency": "30% eval (non-failing); none funded", "minDays": 5, "maxContracts": "5 mini / 50 micro", "suggestedMaxRiskPerTrade": 130, "verified": true, "payout": {"verified": true, "checked": "2026-12-04", "consistency_type": "none", "consistency_value": null, "consistency_note": "no funded consistency; NO buffer — withdraw any time balance positive", "min_days": null, "min_day_profit": null, "profit_goal": null, "buffer": null, "min_request": 250, "max_per_request": "any time balance positive", "max_payouts": null, "frequency": "daily, any time", "split": "50/50 below $4,000 profit; 80/20 above; 90/10 Funded Live", "source": "https://propdesknews.com/firms/tradeday/rules/"}, "notes": "Funded Sim DD trails gross profit incl payouts — payouts don't lower floor. First payout reachable in days. 50/50 early split halves early cadence."},
+        {"plan": "Fast Pass", "size": 50000, "dll": null, "trailingDD": 2000, "target": 3000, "consistency": "45% eval + funded", "minDays": 3, "maxContracts": "eval 5 mini; funded starts 2", "suggestedMaxRiskPerTrade": 130, "verified": true, "payout": {"verified": true, "checked": "2026-12-04", "consistency_type": "percent", "consistency_value": 45, "consistency_note": "45% best-day of cycle profit (accounts from 2026-07-26)", "min_days": null, "min_day_profit": null, "profit_goal": null, "buffer": null, "min_request": 250, "max_per_request": "50% of balance, capped $1,500 (50K)", "max_payouts": null, "frequency": "every 5 profitable days", "split": "80/20 Funded Sim; 90/10 Funded Live on 5th request", "source": "https://propdesknews.com/firms/tradeday/rules/"}, "notes": "EOD drawdown funded; slower cadence than Quick Pay but funded consistency is loose at 45%."}
+      ]
+    },
+    {
+      "id": "e8markets",
+      "name": "E8 Markets (Futures)",
+      "evalType": "E8 Zero / E8 Signature / E8 Pro / E8 One evaluations -> SimFi Performance funded",
+      "checked": "2026-12-04",
+      "_automation": "BANNED on Futures products — semi/fully automated trading, bots, AI tools prohibited (EAs allowed on E8 forex products only). Manual-only like TPT/Apex.",
+      "sources": [
+        "https://helpfutures.e8markets.com/en/articles/11755943-e8-signature",
+        "https://help.e8markets.com/en/articles/9448349-what-is-payout-on-demand",
+        "https://helpfutures.e8markets.com/en/articles/11940573-payout-caps-and-buffers-for-e8-signature-explained",
+        "https://helpfutures.e8markets.com/en/articles/10209270-trading-policies-and-prohibited-trading-strategies"
+      ],
+      "notes": "NEW FIRM added 2026-12-04 — E8 Zero funded: daily payouts, $100 min, NO funded consistency, no min days, no daily profit cap (eval params UNVERIFIED). E8 Pro: no consistency, daily payouts min 1%, but 2% daily profit cap. E8 Signature: 35% best-day funded rule, 5 profitable days (>=0.3%) between payouts after first, buffer = EOD drawdown, MAX 4 PAYOUTS PER ACCOUNT. E8 Signature eval verified: 6% target ($3,000 on 50K), EOD dynamic DD $2,000, 2% daily pause $1,000 soft.",
+      "accounts": [
+        {"plan": "E8 Zero", "size": 50000, "dll": null, "trailingDD": null, "target": null, "consistency": "eval unverified; none funded", "minDays": null, "maxContracts": "unverified", "suggestedMaxRiskPerTrade": null, "verified": false, "payout": {"verified": true, "checked": "2026-12-04", "consistency_type": "none", "consistency_value": null, "consistency_note": "no funded consistency; no min days; no daily profit cap", "min_days": null, "min_day_profit": null, "profit_goal": null, "buffer": null, "min_request": 100, "max_per_request": null, "max_payouts": null, "frequency": "daily", "split": "80%", "source": "https://help.e8markets.com/en/articles/9448349-what-is-payout-on-demand"}, "notes": "UNVERIFIED eval params — Zero eval target/DD/contracts not confirmed. Funded rules verified."},
+        {"plan": "E8 Signature", "size": 50000, "dll": null, "trailingDD": null, "target": 3000, "consistency": "35% best-day funded (on-demand); eval consistency unverified", "minDays": null, "maxContracts": "unverified", "suggestedMaxRiskPerTrade": null, "verified": false, "payout": {"verified": true, "checked": "2026-12-04", "consistency_type": "percent", "consistency_value": 35, "consistency_note": "35% best day of total profit", "min_days": 5, "min_day_profit": null, "profit_goal": null, "buffer": 2000, "min_request": 100, "max_per_request": 1250, "max_payouts": 4, "frequency": "on-demand; 5 profitable days >=0.3% between payouts after first", "split": "80%", "source": "https://helpfutures.e8markets.com/en/articles/11940573-payout-caps-and-buffers-for-e8-signature-explained"}, "notes": "Buffer = EOD drawdown $2,000. MAX 4 PAYOUTS then account done. 2% daily pause $1,000 soft in funded. Eval: EOD dynamic DD $2,000, target $3,000."}
+      ]
     }
   ],
   "ownCapital": {
