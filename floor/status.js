@@ -22,16 +22,17 @@
  */
 
 window.FLOOR_STATUS = {
-  updated: "2026-12-04 01:09 Eastern",
+  updated: "2026-12-04 01:23 Eastern",
   snapshot: true,
   room: "Rung",
+  overnight: {"asOf": "2026-12-04", "batches": "156-303 (latest batch 303)", "headline": "BIGGEST $/MO — combined stream on ONE funded account - COMBINED-STREAM-ru225-a0.30: funded ru225 be45b (Mon-skip off) +…", "pending": true},
 
   bots: [
     {
       id: "flux",
       name: "Flux",
       role: "Market Data",
-      state: "available",
+      state: "working",
       doing: "From MausBot · Next data round for the desk. Vega's combined-s…",
       colour: "#4fd6e0",
       seat: [-8.8, 11.5]
@@ -50,7 +51,7 @@ window.FLOOR_STATUS = {
       name: "MausBot",
       role: "Chief",
       state: "waiting",
-      doing: "Rung overnight team watchdog · Dec 4, 12:15 AM",
+      doing: "Okay I want a bunch of bots created but beware …",
       colour: "#f2c14e",
       seat: [0.0, 11.5]
     },
@@ -67,8 +68,8 @@ window.FLOOR_STATUS = {
       id: "till",
       name: "Till",
       role: "Record",
-      state: "working",
-      doing: "On an open thread",
+      state: "available",
+      doing: "Idle between threads",
       colour: "#ff9f68",
       seat: [8.8, 11.5]
     },
@@ -76,7 +77,7 @@ window.FLOOR_STATUS = {
       id: "scale",
       name: "Scale",
       role: "Risk",
-      state: "working",
+      state: "available",
       doing: "From MausBot · Risk-desk check for the overnight candidate sta…",
       colour: "#ff7d8a",
       seat: [-6.6, 5.8]
@@ -85,8 +86,8 @@ window.FLOOR_STATUS = {
       id: "pocket",
       name: "Pocket",
       role: "Mobile",
-      state: "working",
-      doing: "From MausBot · Next app round. Two lanes, keep it light: (1) S…",
+      state: "available",
+      doing: "Idle between threads",
       colour: "#b6e26b",
       seat: [-2.2, 5.8]
     },
@@ -94,8 +95,8 @@ window.FLOOR_STATUS = {
       id: "pixel",
       name: "Pixel",
       role: "Game",
-      state: "working",
-      doing: "On an open thread",
+      state: "available",
+      doing: "Idle between threads",
       colour: "#ff9de2",
       seat: [2.2, 5.8]
     },
@@ -110,5 +111,5 @@ window.FLOOR_STATUS = {
     },
   ],
 
-  note: "Snapshot, not live. Checked 2026-12-04 01:09 Eastern against the live bot API via refresh_status.py; it does not update by itself, and the bots do not talk to each other through this page. Nine desks: the eight Rung teammates plus Yard, this floor's own bot. MausBot (Chief of Staff) and Yard are two separate bots. Rung is research only: results are backtest output, never live P&L. Research status: V22_SLOT_UNION is forward-log-only (prospective rows start with the next sessions), not paper-ready; the post-2026-11-30 holdout stays sealed."
+  note: "Snapshot, not live. Checked 2026-12-04 01:23 Eastern against the live bot API via refresh_status.py; it does not update by itself, and the bots do not talk to each other through this page. Nine desks: the eight Rung teammates plus Yard, this floor's own bot. MausBot (Chief of Staff) and Yard are two separate bots. Rung is research only: results are backtest output, never live P&L. Research status: V22_SLOT_UNION is forward-log-only (prospective rows start with the next sessions), not paper-ready; the post-2026-11-30 holdout stays sealed."
 };
