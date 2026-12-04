@@ -2,7 +2,7 @@
  "asOf": "2026-12-04",
  "batches": "156-303 (latest batch 303)",
  "statusLabel": "IN-SAMPLE · PENDING OWNER DECISION — not adopted, not proven live",
- "summary": "Overnight research run through batch 304 — campaign capstone landed at b250 with a final stack. Surgical (member,weekday) drops produced the new best funnel and funded book; a combined-stream overlay on one funded account is the biggest $/mo candidate. All in-sample on the design window, ds-grid verified; two engine bugs were found and fixed overnight. Holdout sealed until about Dec 11-12. Source: results/OVERNIGHT_20261203.md (Vega's running log).",
+ "summary": "Overnight research run through batch 303 — campaign capstone landed at b250 with a final stack. Surgical (member,weekday) drops produced the new best funnel and funded book; a combined-stream overlay on one funded account is the biggest $/mo candidate. All in-sample on the design window, ds-grid verified; two engine bugs were found and fixed overnight. Holdout sealed until about Dec 11-12. Source: results/OVERNIGHT_20261203.md (Vega's running log).",
  "stack": [
   {
    "phase": "★ FINAL BEST FUNNEL — eval → funded (b250 capstone)",
@@ -14,7 +14,7 @@
    "phase": "★ BIGGEST $/MO — combined stream on ONE funded account",
    "book": "COMBINED-STREAM-ru225-a0.30: funded ru225 be45b (Mon-skip off) + 30% of own v21 be45b day P&L",
    "stats": "~$1,811/mo net (vs ~$1,129 funded-only, +$682) · 0 blown on all 6 daily firms · ds-robust 5/5 · slip-robust ≤ +1 pt",
-   "note": "b304 eligibility re-rank: LucidDaily DISQUALIFIED (funded news ban); Apex PA, TPT Pro, E8 Zero/Signature banned by automation rules. Eligible 0-blown ranking: mff_rapid $1,811, mff_builder $1,647, tradeify_daily $1,403, tradeify_growth $1,327, tradeday_qp $1,045. Also lifts consistency-gated firms (Tradeify Growth $529→$1,159/mo). Caveats: fractional-size approximation, own-book selection bias, automation policy unverified. Aggressive alt a=1.0 ≈ $3,490/mo but ~33% blowup — owner's risk call."
+   "note": "latest eligibility re-rank: LucidDaily DISQUALIFIED (funded news ban); Apex PA, TPT Pro, E8 Zero/Signature banned by automation rules. Eligible 0-blown ranking: mff_rapid $1,811, mff_builder $1,647, tradeify_daily $1,403, tradeify_growth $1,327, tradeday_qp $1,045. Also lifts consistency-gated firms (Tradeify Growth $529→$1,159/mo). Caveats: fractional-size approximation, own-book selection bias, automation policy unverified. Aggressive alt a=1.0 ≈ $3,490/mo but ~33% blowup — owner's risk call."
   },
   {
    "phase": "1 · Eval — get funded (surgical variants)",
