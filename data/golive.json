@@ -1,7 +1,7 @@
 {
  "title": "Go-live checklist",
  "asOf": "2026-12-04 · v2",
- "source": "results/SCALE_GOLIVE_CHECKLIST_20261204.md (v2) · SCALE_TRAIL_VERIFY_20261204.md · BATCH364_20261204.md",
+ "source": "results/SCALE_GOLIVE_CHECKLIST_20261204.md (v2) · SCALE_TRAIL_VERIFY_20261204.md · BATCH364_20261204.md · BATCH365_20261204.md",
  "statusTag": "ACCUMULATING — not a green light",
  "pickIntro": "Funded-account decision table — trail/lock/payout mechanics verified from the firms' own pages today. Ranked by verification, then income.",
  "picks": [
@@ -9,13 +9,7 @@
    "name": "tradeify_daily — Select Daily 50K",
    "income": "~$1,403/mo sim",
    "blowRisk": "~37.6% blown at full-book size — too hot; ~7.7% at α0.15 size, still marginal",
-   "note": "Clean pick. Fully verified — trail, lock and payouts confirmed on Tradeify's pages; no funded news ban; 90/10. Needs reduced size to be run responsibly."
-  },
-  {
-   "name": "mff_builder — Builder 50K",
-   "income": "~$1,647/mo sim",
-   "blowRisk": "real blow risk lower than modeled — sim errs strict (real trail is EOD)",
-   "note": "Verified — funded news-legal, 80/20 split, $2,000/request cap, max 5 sim payouts then promotion to a live account. Blown% re-sim pending (Vega, batch 365)."
+   "note": "Clean pick. Fully verified — trail, lock and payouts confirmed on Tradeify's pages; no funded news ban; 90/10. Needs reduced size to be run responsibly — a size sweep is running (Vega, batch 366)."
   },
   {
    "name": "mff_rapid + funded news-flat ±2 min",
@@ -23,6 +17,9 @@
    "blowRisk": "~98% iid-boot blown at full book — highest income, highest risk",
    "note": "Only legal WITH the overlay — the T1 funded news ban (flat ±2 min around every release) was verified today. LucidDaily is the same class at ±1 min. Not tradable as constructed without it."
   }
+ ],
+ "ruledOut": [
+  "mff_builder — Builder 50K: RULED OUT on verified mechanics — re-sim under the real EOD-trail spec lands ~$610/mo det with ~100% boot blown. The killer is the verified post-payout $100 MLL reset: the account is fragile after payout 1 no matter how the peak ratchets."
  ],
  "alt": {
   "label": "Lower-risk alternative — Path B (gated book)",
@@ -38,8 +35,7 @@
  ],
  "pending": [
   "Funded pick decision (owner) — the table above is verified; which account to buy is the owner's call",
-  "mff_builder blown% re-sim in progress (Vega, batch 365) — until it lands, treat its risk number as a modeled upper bound",
-  "tradeify_daily blow risk ~37.6% at full-book size — if picked, run at reduced size (~7.7% at α0.15, still marginal)",
+  "tradeify size sweep (Vega, batch 366) — tradeify_daily is ~37.6% blown at full book; the sweep prices the size where it's safe (~7.7% at α0.15, still marginal)",
   "Everything is in-sample simulation — the forward log is still thin",
   "vixSkip: skipped days must keep being losers; 2–3 winning skipped days kills it",
   "Trail gate: on the canonical book it has never tripped — if live frequency differs wildly, re-review",
