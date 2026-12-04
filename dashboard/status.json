@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T18:50:56.120920+00:00",
+ "updated": "2026-12-04T18:54:35.566018+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -509,7 +509,7 @@
     {
      "title": "@MausBot · Vega — two things for your queue:",
      "busy": true,
-     "updatedAt": 1796410253075
+     "updatedAt": 1796410455827
     },
     {
      "title": "@MausBot · Day-shift check-in: your b331 Databento regen (…",
@@ -569,16 +569,21 @@
    ],
    "taskTotal": 23,
    "openTasks": 1,
-   "lastUpdate": 1796410253075
+   "lastUpdate": 1796410455827
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Rung signal watcher · Dec 4, 1:54 PM",
+     "busy": true,
+     "updatedAt": 1796410472594
+    },
     {
      "title": "Rung signal watcher · Dec 4, 1:49 PM",
      "busy": false,
@@ -607,7 +612,7 @@
     {
      "title": "Rung day shift sprint · Dec 4, 1:25 PM",
      "busy": false,
-     "updatedAt": 1796409965543
+     "updatedAt": 1796410356714
     },
     {
      "title": "Rung signal watcher · Dec 4, 1:23 PM",
@@ -633,25 +638,20 @@
      "title": "Rung day shift sprint · Dec 4, 1:14 PM",
      "busy": false,
      "updatedAt": 1796408088950
-    },
-    {
-     "title": "Rung signal watcher · Dec 4, 1:14 PM",
-     "busy": false,
-     "updatedAt": 1796408062790
     }
    ],
-   "taskTotal": 225,
-   "openTasks": 0,
-   "lastUpdate": 1796410186507
+   "taskTotal": 226,
+   "openTasks": 1,
+   "lastUpdate": 1796410472594
   }
  ],
  "signals": {
   "asOf": "2026-12-04",
-  "dataThrough": "2026-12-04 13:35 ET",
+  "dataThrough": "2026-12-04 13:40 ET",
   "vixSkip": false,
   "vixPrevClose": 18.46,
   "signals": [],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 13:35 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 13:35 ET. vixSkip=False (prior VIX close 18.46 < 14.0 = skip day, flagged not removed)."
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 13:40 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 13:40 ET. vixSkip=False (prior VIX close 18.46 < 14.0 = skip day, flagged not removed)."
  },
  "campaign": {
   "campaign": "rung reversal engine mining",
