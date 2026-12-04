@@ -66,6 +66,9 @@
   .mbadge.open {
     border-color: rgba(110,231,168,0.55); color: #6ee7a8;
   }
+  .mbadge.sprint {
+    border-color: rgba(180,140,255,0.5); color: #b48cff;
+  }
   #hud .snap {
     display: inline-block; margin-left: 7px; padding: 1px 7px 2px;
     border: 1px solid rgba(255,177,92,0.45); border-radius: 999px;
@@ -194,7 +197,7 @@
   <div class="kicker">Rung research floor</div>
   <h1>RUNG<span> · </span>FLOOR</h1>
   <div class="meta">
-    <div><b id="clock">--:--</b> local · <span id="headcount">0</span> on the floor · <span id="workingcount">0/9 working</span> · <span id="marketbadge" class="mbadge">MARKET CLOSED</span></div>
+    <div><b id="clock">--:--</b> local · <span id="headcount">0</span> on the floor · <span id="workingcount">0/9 working</span> · <span id="marketbadge" class="mbadge">MARKET CLOSED</span><span id="sprintbadge" class="mbadge sprint" style="display:none">WEEKEND SPRINT</span></div>
     <div>Status read from <b>status.js</b> · <span id="updated">—</span><span class="snap" id="snap">Snapshot · not live</span></div>
     <div id="latestResult" class="hudline"></div>
     <div id="firstAccount" class="hudline"></div>
@@ -2230,6 +2233,8 @@
     var mb = document.getElementById("marketbadge");
     mb.textContent = open ? "MARKET OPEN" : "MARKET CLOSED";
     mb.classList.toggle("open", open);
+    var sb = document.getElementById("sprintbadge");
+    if (sb) sb.style.display = (dayShiftInfo && (et.dow === 0 || et.dow === 6)) ? "" : "none";
   }
   tickClock();
   updateAmbience();
