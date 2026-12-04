@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T22:05:58.616523+00:00",
+ "updated": "2026-12-04T22:06:50.657670+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -13,7 +13,7 @@
     {
      "title": "@MausBot · Next day-shift task for you, Flux — the pre-202…",
      "busy": true,
-     "updatedAt": 1796421955082
+     "updatedAt": 1796421994930
     },
     {
      "title": "@MausBot · Day-shift next task: Vega confirmed your vp_ses…",
@@ -73,7 +73,7 @@
    ],
    "taskTotal": 23,
    "openTasks": 1,
-   "lastUpdate": 1796421955082
+   "lastUpdate": 1796421994930
   },
   {
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
@@ -340,7 +340,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796421952404
+     "updatedAt": 1796421959443
     },
     {
      "title": "V3 Record Reconciliation",
@@ -365,7 +365,7 @@
    ],
    "taskTotal": 12,
    "openTasks": 1,
-   "lastUpdate": 1796421953757
+   "lastUpdate": 1796421959443
   },
   {
    "id": "d7d0e73f-0aa7-446b-ad12-55d0255fe0c2",
@@ -461,7 +461,7 @@
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
      "busy": true,
-     "updatedAt": 1796421957436
+     "updatedAt": 1796421980946
     },
     {
      "title": "Dashboard v2: tabs + bot dispatch",
@@ -496,7 +496,7 @@
    ],
    "taskTotal": 15,
    "openTasks": 1,
-   "lastUpdate": 1796421957436
+   "lastUpdate": 1796421980946
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
@@ -509,7 +509,7 @@
     {
      "title": "@MausBot · Vega — two things for your queue:",
      "busy": true,
-     "updatedAt": 1796421954389
+     "updatedAt": 1796422005117
     },
     {
      "title": "@MausBot · Day-shift check-in: your b331 Databento regen (…",
@@ -569,7 +569,7 @@
    ],
    "taskTotal": 23,
    "openTasks": 1,
-   "lastUpdate": 1796421954389
+   "lastUpdate": 1796422005117
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
@@ -698,6 +698,15 @@
     "cellSignalsToday": 0,
     "signals": [],
     "note": "ES funded-book member specs on ES Yahoo 5m bars — pts space, NQ-fitted thresholds. Cell = G5+vix>=14+book gates, flagged not removed."
+   },
+   "RTY": {
+    "g5PassToday": false,
+    "hi50Today": false,
+    "vixSkip": false,
+    "signalsToday": 0,
+    "cellSignalsToday": 0,
+    "signals": [],
+    "note": "RTY funded-book member specs on RTY Yahoo 5m bars — pts space, NQ-fitted thresholds. Cell = G5+vix>=14+book gates, flagged not removed."
    }
   }
  },
