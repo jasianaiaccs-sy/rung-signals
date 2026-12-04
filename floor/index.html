@@ -178,6 +178,7 @@
     <div>Status read from <b>status.js</b> · <span id="updated">—</span><span class="snap" id="snap">Snapshot · not live</span></div>
     <div id="latestResult"></div>
     <div id="firstAccount"></div>
+    <div id="scoreboard"></div>
     <div id="note"></div>
   </div>
 </div>
@@ -230,6 +231,7 @@
   var overnightInfo = CFG.overnight || null;
   var dayShiftInfo = CFG.dayShift || null;
   var firstAccountInfo = CFG.firstAccount || null;
+  var scoreboardInfo = CFG.scoreboard || null;
 
   var lastBatch = null;
   function renderLatest() {
@@ -258,6 +260,15 @@
       : "";
   }
   renderFirstAccount();
+
+  function renderScoreboard() {
+    var el = document.getElementById("scoreboard");
+    if (!el) return;
+    el.textContent = scoreboardInfo && scoreboardInfo.takeaway
+      ? "Firm scoreboard · " + scoreboardInfo.takeaway
+      : "";
+  }
+  renderScoreboard();
 
   var STATE = {
     working:   { label: "Working",   colour: "#6ee7a8" },
@@ -2048,8 +2059,10 @@
     overnightInfo = cfg.overnight || overnightInfo;
     if (cfg.dayShift !== undefined) dayShiftInfo = cfg.dayShift;
     if (cfg.firstAccount !== undefined) firstAccountInfo = cfg.firstAccount;
+    if (cfg.scoreboard !== undefined) scoreboardInfo = cfg.scoreboard;
     renderLatest();
     renderFirstAccount();
+    renderScoreboard();
     updateCounts();
     document.getElementById("snap").textContent = "Live · auto-refresh";
   }
@@ -2149,7 +2162,8 @@
     drawTicker: drawTicker,
     overnight: function () { return overnightInfo; },
     dayShift: function () { return dayShiftInfo; },
-    firstAccount: function () { return firstAccountInfo; }
+    firstAccount: function () { return firstAccountInfo; },
+    scoreboard: function () { return scoreboardInfo; }
   };
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
