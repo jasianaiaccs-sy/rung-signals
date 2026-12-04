@@ -556,8 +556,11 @@
     BOTS.forEach(function (b) { if (b.state === "working") nw++; });
     var ocMsg = "";
     if (overnightInfo && overnightInfo.headline) {
-      ocMsg = "OVERNIGHT " + (overnightInfo.batches || "") + " · " +
-        overnightInfo.headline +
+      var ocLabel = overnightInfo.campaign === "complete"
+        ? "CAMPAIGN COMPLETE · CAP " + (overnightInfo.cap || "") + " · "
+        : "OVERNIGHT " + (overnightInfo.batches || "") + " · ";
+      ocMsg = ocLabel + overnightInfo.headline +
+        (overnightInfo.stats ? " · " + overnightInfo.stats : "") +
         (overnightInfo.pending ? " · PENDING OWNER" : "") + "  //  ";
     }
     var msg = "RUNG RESEARCH FLOOR  //  " + nw + " OF " + BOTS.length + " WORKING  //  " +
