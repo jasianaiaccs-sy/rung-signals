@@ -1,5 +1,5 @@
 window.RUNG_DAY_SHIFT = {
-    "generated":  "2026-12-04T12:39:37-05:00",
+    "generated":  "2026-12-04T12:44:24-05:00",
     "date":  "2026-12-04",
     "latest":  {
                    "id":  341,
@@ -28,6 +28,19 @@ window.RUNG_DAY_SHIFT = {
                                       "G5_noV17",
                                       "G5_noV17_LONDRV",
                                       "year"
+                                  ]
+                    },
+                    {
+                        "id":  340,
+                        "title":  "S1b failed Asia break → fade back inside",
+                        "date":  "2026-12-04 12:41 ET",
+                        "file":  "results/BATCH340_20261204.md",
+                        "modified":  "2026-12-04T12:41:19-05:00",
+                        "spec":  "RULES_mine_batch340.md",
+                        "focus":  [
+                                      "Overall",
+                                      "Per-year",
+                                      "Skip reasons / exit mix / confirm time"
                                   ]
                     },
                     {
@@ -102,23 +115,9 @@ window.RUNG_DAY_SHIFT = {
                         "focus":  [
                                       "scale"
                                   ]
-                    },
-                    {
-                        "id":  333,
-                        "title":  "Topstep XFA funded + MFF Rapid EOD",
-                        "date":  "2026-12-04 10:35 ET",
-                        "file":  "results/BATCH333_20261204.md",
-                        "modified":  "2026-12-04T10:37:30-05:00",
-                        "spec":  "RULES_mine_batch333.md",
-                        "focus":  [
-                                      "firm/path",
-                                      "xfa_std",
-                                      "xfa_con",
-                                      "mff_rapid_eod"
-                                  ]
                     }
                 ],
-    "batchCount":  193,
+    "batchCount":  194,
     "latestBatchId":  341,
     "campaign":  {
                      "updated":  "2026-12-04T04:05:00-04:00",
