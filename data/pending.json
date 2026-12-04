@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-04",
- "batches": "through batch 322",
+ "batches": "through batch 337",
  "pending": [
   {
    "name": "Final stack — eval surg4-noSWP9 → funded surgCons",
@@ -47,7 +47,8 @@
   "Surgical drops carry selection-bias risk; b239 shows surgical books' edge decaying into 2026 — holdout scoring is the real test.",
   "Combined-stream CORRECTED (b311-315): static-floor/deterministic sims were optimistic — with verified payout rules + corrected per-firm drawdown mechanics (b316) the candidate blows on 7/8 eligible firms (mff_builder/tradeday_qp 100%, mff_rapid 81.3%); b321 verified UProfit DAY mechanics (EOD trail + hard $1,100 DLL breach) rescore to 67.3% blown — effectively disqualified; tradeday_qp lock $50k VERIFIED, still ~100% blown. b322 cross-seed: tradeify_growth DLL-pause penalty is seed-stable — honest range ~2-3.5% blown with pause vs ~0.2-1.3% without, ~$950-960/mo mean — still the ONLY viable firm; still owner's call, NOT adopted.",
   "Alpha boundary is firm-specific (b310), and the whole overlay now fails corrected-mechanics sim on 7/8 firms (b317) — a=0.30 no longer looks adoptable outside possibly tradeify_growth.",
-  "SUPERSEDED by b314: earlier static-floor bootstrap (b309) showed tradeify ~0.1-0.2% blown, mff_rapid ~4.8%, tradeday_qp ~66% — the corrected-mechanics sim overturned all of it; see the b314 negative above."
+  "SUPERSEDED by b314: earlier static-floor bootstrap (b309) showed tradeify ~0.1-0.2% blown, mff_rapid ~4.8%, tradeday_qp ~66% — the corrected-mechanics sim overturned all of it; see the b314 negative above.",
+  "Databento long-history re-test REVISES the stack (b331): on NQ 1m 2010-2026 the surgical edge is REGIME-BOUND — positive only 2015/2020/2022-2026, negative 2010-14, 2016-19, 2021; eval MC pass 26.4% full history vs 99.1% on the 2.4y window; funded_surgCons -$8,371 full span. All funnel/stack numbers above were measured on the short window only. b335 found the first positive regime gate (G5: RTH + rangeRankHi + volZ>0 -> +$26,776 / 13-17 pos yrs on funded_surgCons vs -$8,372 ungated); b336 ON-VA fade/follow also post-2022 only; b337 ON-VA gate on the eval book REJECTED (G_OUT beat G_IN). Regime-gated rebuild is the make-or-break test before paper trading."
  ],
  "caveats": [
   "All in-sample, causal completed-hour verified; the post-2026-11-30 holdout has never been scored (needs 8 sessions).",
