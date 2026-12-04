@@ -1,6 +1,34 @@
 {
  "title": "Own capital — your own account book",
- "status": "pending",
- "note": "Own-capital book numbers are in progress — the research desk is building the same honest sims for trading your own cash (no prop rules, no payouts, just the strategy's raw edge). This card fills automatically when the numbers publish. Same caveat as everything else: in-sample research, regime gate still under validation — not proven live.",
- "source": "pending — own-capital book sim"
+ "headline": "Trade it on your own cash — no prop rules, you keep 100% of profits.",
+ "chips": [
+  [
+   "Quarter size (0.25x), $5k+",
+   "~$654/mo"
+  ],
+  [
+   "Half size (0.5x), $5k+",
+   "~$1,308/mo"
+  ],
+  [
+   "Full size (1.0x), $10k+",
+   "~$2,616/mo"
+  ],
+  [
+   "Wipe risk at 0.5x on $10k",
+   "~0%"
+  ],
+  [
+   "Minimum capital",
+   "$5k at half size / $10k full size"
+  ]
+ ],
+ "lines": [
+  "No eval, no drawdown rules, no payout caps — every loss is real, every dollar is yours.",
+  "Simulated on the own book (v21-minus-NR8, be45b) news-flat, 136 trading days — THIN evidence, treat as early research not proof.",
+  "Worst simulated month at 0.5x: about -$380. Worst losing streak: 4 days.",
+  "At full size the wipe risk jumps (29% on $5k, 0.5% on $10k) — half size on $10k is the verified-safe setting."
+ ],
+ "note": "Source: results/OWNCAP_20261204.md (Scale, 2026-12-04). det = chronological path; boot = resampled days.",
+ "caveat": "136 days is thin evidence — same regime-bound caveat as everything else: the edge only showed up post-2020. In-sample research, not proven live."
 }
