@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T22:25:21.081900+00:00",
+ "updated": "2026-12-04T22:30:48.492269+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -305,7 +305,7 @@
     {
      "title": "@MausBot · Till — fresh results landed since your last rec…",
      "busy": false,
-     "updatedAt": 1796422863448
+     "updatedAt": 1796423271590
     },
     {
      "title": "#Day shift — record keeper",
@@ -365,7 +365,7 @@
    ],
    "taskTotal": 12,
    "openTasks": 0,
-   "lastUpdate": 1796422863448
+   "lastUpdate": 1796423271590
   },
   {
    "id": "d7d0e73f-0aa7-446b-ad12-55d0255fe0c2",
@@ -429,14 +429,14 @@
    "id": "adeca43e-299d-4d8a-9cbb-e7f1fe71e2b2",
    "name": "Halo",
    "title": "Product",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "@MausBot · Halo — dashboard check-in for the new four-symb…",
-     "busy": true,
-     "updatedAt": 1796423119976
+     "busy": false,
+     "updatedAt": 1796423227754
     },
     {
      "title": "#Day shift — dashboard live",
@@ -495,21 +495,21 @@
     }
    ],
    "taskTotal": 16,
-   "openTasks": 1,
-   "lastUpdate": 1796423119976
+   "openTasks": 0,
+   "lastUpdate": 1796423227754
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "@MausBot · Vega — two things for your queue:",
-     "busy": false,
-     "updatedAt": 1796423076356
+     "busy": true,
+     "updatedAt": 1796423443164
     },
     {
      "title": "@MausBot · Day-shift check-in: your b331 Databento regen (…",
@@ -568,17 +568,22 @@
     }
    ],
    "taskTotal": 23,
-   "openTasks": 0,
-   "lastUpdate": 1796423076356
+   "openTasks": 1,
+   "lastUpdate": 1796423443164
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Rung NQ daily research · Dec 4, 5:30 PM",
+     "busy": true,
+     "updatedAt": 1796423445999
+    },
     {
      "title": "Rung signal watcher · Dec 4, 3:59 PM",
      "busy": false,
@@ -633,21 +638,16 @@
      "title": "Rung signal watcher · Dec 4, 3:09 PM",
      "busy": false,
      "updatedAt": 1796414986106
-    },
-    {
-     "title": "Rung signal watcher · Dec 4, 3:04 PM",
-     "busy": false,
-     "updatedAt": 1796414703015
     }
    ],
-   "taskTotal": 251,
-   "openTasks": 0,
-   "lastUpdate": 1796417983124
+   "taskTotal": 252,
+   "openTasks": 1,
+   "lastUpdate": 1796423445999
   }
  ],
  "signals": {
   "asOf": "2026-12-04",
-  "dataThrough": "2026-12-04 15:45 ET",
+  "dataThrough": "2026-12-04 16:55 ET",
   "vixSkip": false,
   "vixPrevClose": 18.46,
   "trailGate": false,
@@ -679,7 +679,7 @@
    }
   },
   "signals": [],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 15:45 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 15:45 ET. vixSkip=False (prior VIX close 18.46 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts — warming up, needs 20 logged book-days to arm).",
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 16:55 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 16:55 ET. vixSkip=False (prior VIX close 18.46 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts — warming up, needs 20 logged book-days to arm).",
   "xsym": {
    "YM": {
     "g5PassToday": false,
@@ -687,6 +687,56 @@
     "vixSkip": false,
     "signalsToday": 0,
     "cellSignalsToday": 0,
+    "memberWatch": {
+     "V17_SCRATCH8_NOFRI": {
+      "flag": false,
+      "state": "INSUFFICIENT",
+      "n": 0,
+      "sum": null,
+      "mean": null,
+      "winPct": null
+     },
+     "V22_SLOT_UNION": {
+      "flag": false,
+      "state": "INSUFFICIENT",
+      "n": 0,
+      "sum": null,
+      "mean": null,
+      "winPct": null
+     },
+     "NEWSSP5_AM_K7_R25": {
+      "flag": false,
+      "state": "INSUFFICIENT",
+      "n": 0,
+      "sum": null,
+      "mean": null,
+      "winPct": null
+     },
+     "NR8_VOLDN_DAY_P40": {
+      "flag": false,
+      "state": "INSUFFICIENT",
+      "n": 0,
+      "sum": null,
+      "mean": null,
+      "winPct": null
+     },
+     "SWP12_WC2_BAL": {
+      "flag": false,
+      "state": "INSUFFICIENT",
+      "n": 0,
+      "sum": null,
+      "mean": null,
+      "winPct": null
+     },
+     "SWP9_RNGCON_P40_R175": {
+      "flag": false,
+      "state": "INSUFFICIENT",
+      "n": 0,
+      "sum": null,
+      "mean": null,
+      "winPct": null
+     }
+    },
     "signals": [],
     "note": "YM funded-book member specs on YM Yahoo 5m bars — pts space, NQ-fitted thresholds. Cell = G5+vix>=14+book gates, flagged not removed."
    },
@@ -696,6 +746,48 @@
     "vixSkip": false,
     "signalsToday": 0,
     "cellSignalsToday": 0,
+    "memberWatch": {
+     "V17_SCRATCH8_NOFRI": {
+      "flag": false,
+      "state": "INSUFFICIENT",
+      "n": 2,
+      "sum": null,
+      "mean": null,
+      "winPct": null
+     },
+     "V22_SLOT_UNION": {
+      "flag": false,
+      "state": "INSUFFICIENT",
+      "n": 1,
+      "sum": null,
+      "mean": null,
+      "winPct": null
+     },
+     "NEWSSP5_AM_K7_R25": {
+      "flag": false,
+      "state": "INSUFFICIENT",
+      "n": 0,
+      "sum": null,
+      "mean": null,
+      "winPct": null
+     },
+     "NR8_VOLDN_DAY_P40": {
+      "flag": false,
+      "state": "INSUFFICIENT",
+      "n": 1,
+      "sum": null,
+      "mean": null,
+      "winPct": null
+     },
+     "SWP9_RNGCON_P40_R175": {
+      "flag": false,
+      "state": "INSUFFICIENT",
+      "n": 1,
+      "sum": null,
+      "mean": null,
+      "winPct": null
+     }
+    },
     "signals": [],
     "note": "ES funded-book member specs on ES Yahoo 5m bars — pts space, NQ-fitted thresholds. Cell = G5+vix>=14+book gates, flagged not removed."
    },
@@ -705,6 +797,56 @@
     "vixSkip": false,
     "signalsToday": 0,
     "cellSignalsToday": 0,
+    "memberWatch": {
+     "V17_SCRATCH8_NOFRI": {
+      "flag": false,
+      "state": "INSUFFICIENT",
+      "n": 5,
+      "sum": null,
+      "mean": null,
+      "winPct": null
+     },
+     "V22_SLOT_UNION": {
+      "flag": false,
+      "state": "INSUFFICIENT",
+      "n": 1,
+      "sum": null,
+      "mean": null,
+      "winPct": null
+     },
+     "NEWSSP5_AM_K7_R25": {
+      "flag": false,
+      "state": "INSUFFICIENT",
+      "n": 0,
+      "sum": null,
+      "mean": null,
+      "winPct": null
+     },
+     "NR8_VOLDN_DAY_P40": {
+      "flag": false,
+      "state": "INSUFFICIENT",
+      "n": 0,
+      "sum": null,
+      "mean": null,
+      "winPct": null
+     },
+     "SWP9_RNGCON_P40_R175": {
+      "flag": false,
+      "state": "INSUFFICIENT",
+      "n": 1,
+      "sum": null,
+      "mean": null,
+      "winPct": null
+     },
+     "SWP12_WC2_BAL": {
+      "flag": false,
+      "state": "INSUFFICIENT",
+      "n": 0,
+      "sum": null,
+      "mean": null,
+      "winPct": null
+     }
+    },
     "signals": [],
     "note": "RTY funded-book member specs on RTY Yahoo 5m bars — pts space, NQ-fitted thresholds. Cell = G5+vix>=14+book gates, flagged not removed."
    }
