@@ -24,17 +24,17 @@
   ],
   [
    "Then monthly",
-   "~$550 funded / ~$850-900 combined"
+   "~$550 funded / ~$670-850 combined"
   ]
  ],
  "lines": [
   "Weeks 1-3: you are in the eval, not getting paid. ~92% pass chance per attempt at $250 risk; about 1 in 11 attempts blows and costs a ~$95 reset.",
   "Weeks 3-4: the funded account starts — and the first ~$2,100 of profit is a locked cushion you cannot withdraw. The first payout needs ~$2,600 total profit above the starting balance.",
   "Even a fast week-3 pass leaves only days of funded trading — nowhere near the first-payout cushion.",
-  "Once payouts flow: daily requests, $500 minimum, you keep 90%. ~$550/month funded book alone, ~$850-900/month with the own-book overlay (after the ~2% news cost).",
-  "Honest caveat (b339): the ~10-16 week first-payout figure is a deterministic-path estimate. Resampled paths are harsher — ungated combined at 0.5x shows ~3.5% blow risk and ~$850/mo, which is the real funded path. Vega's G5 regime gate does NOT make LucidDaily funded safe — on the gated stream 72% of resampled paths blow at 0.5x (~$55/mo) and it pays far less."
+  "Once payouts flow: daily requests, $500 minimum, you keep 90%. ~$550/month funded book alone; combined stream per the funded-path grid: plain 0.4x ~$669/mo @0.5% boot-blown, news-blackout 0.5x ~$681/mo @2.3%, plain 0.5x ~$853/mo @3.5%.",
+  "Honest caveat (b339 + fundgrid): the ~10-16 week first-payout figure is a deterministic-path estimate — resampled paths are harsher. Vega's G5 regime gate does NOT make LucidDaily funded safe (72% of resampled paths blow at 0.5x on the gated stream, ~$55/mo). The verified funded paths are the UNGATED combined book at reduced size or with news-blackout days dropped."
  ],
- "note": "Source: FIRST_ACCOUNT.md month-1 section (risk desk, 2026-12-04 ~12:24 ET, incl. b339 gate check). Simulated at half size on LucidDaily 50K.",
+ "note": "Source: FIRST_ACCOUNT.md month-1 section (risk desk, 2026-12-04 ~12:24 ET) + results/SCALE_FUNDGRID_20261204.md (funded-path grid). Simulated at reduced size on LucidDaily 50K.",
  "caveat": "In-sample research estimates, not promises. The regime gate is still under validation — nothing is paper-ready yet.",
- "asOf": "2026-12-04 ~12:35 ET"
+ "asOf": "2026-12-04 ~12:45 ET"
 }
