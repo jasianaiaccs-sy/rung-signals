@@ -244,6 +244,7 @@
   var firstAccountInfo = CFG.firstAccount || null;
   var scoreboardInfo = CFG.scoreboard || null;
   var regimeGateInfo = CFG.regimeGate || null;
+  var ownBookInfo = CFG.ownBook || null;
 
   var lastBatch = null;
   function renderLatest() {
@@ -1457,6 +1458,13 @@
       g.fillText(label, W - 6 - tw + 3, H - 8.5);
     }
 
+    /* own-capital lane tag on Scale's monitor once real numbers land */
+    if (ownBookInfo && ownBookInfo.money && a.cfg.id === "scale" && st !== "offline") {
+      g.font = "6px 'Consolas', monospace";
+      g.fillStyle = "rgba(255,210,122,0.6)";
+      g.fillText("OWN CAPITAL " + ownBookInfo.money, 6, H - 16);
+    }
+
     var col = a.cfg.colour;
     if (st === "offline") {
       g.fillStyle = "rgba(130,150,180,0.06)";
@@ -2232,7 +2240,8 @@
     firstAccount: function () { return firstAccountInfo; },
     scoreboard: function () { return scoreboardInfo; },
     gateMode: function () { return gateMode; },
-    regimeGate: function () { return regimeGateInfo; }
+    regimeGate: function () { return regimeGateInfo; },
+    ownBook: function () { return ownBookInfo; }
   };
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
