@@ -18,6 +18,7 @@
   const OVERNIGHT = COMPANY.overnight || {};
   const FLOOR = window.FLOOR_STATUS || {};
   const FLOOR_BOTS = FLOOR.bots || [];
+  const REGIME_GATE = window.RUNG_REGIME_GATE || FLOOR.regimeGate || {};
   const DAY_SHIFT = window.RUNG_DAY_SHIFT || {};
   const DAY_SPRINT = (((DAY_SHIFT.sprint || {}).board) || []);
   const floorById = {};
@@ -2209,6 +2210,28 @@
     document.getElementById("clock").textContent = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   }
   document.getElementById("snap").textContent = `Snapshot ${SNAP.floor || "unknown"} • record ${SNAP.record || "unknown"} • ${DATA.bots ? DATA.bots.length : 0} roommates • research only, not live`;
+  const gateEl = document.getElementById("gate");
+  if (gateEl) {
+    const gateTag = String(REGIME_GATE.tag || "").trim();
+    const gateTone = String(REGIME_GATE.tone || "grey").toLowerCase();
+    if (!gateTag) {
+      gateEl.style.display = "none";
+    } else {
+      const tones = {
+        green: ["#0f2a1c", "#6ee7a8", "#2f6b4f"],
+        amber: ["#2e2110", "#ffb15c", "#6b4a1f"],
+        red: ["#2e1212", "#ff6b6b", "#6b2f2f"],
+        grey: ["#16202b", "#9fb4c4", "#3a4a5c"]
+      };
+      const t = tones[gateTone] || tones.grey;
+      gateEl.style.display = "block";
+      gateEl.style.backgroundColor = t[0];
+      gateEl.style.color = t[1];
+      gateEl.style.borderColor = t[2];
+      gateEl.textContent = gateTag ? `GATE · ${gateTone.toUpperCase()} — ${gateTag}` : `GATE · ${gateTone.toUpperCase()}`;
+      gateEl.title = gateTag || "regime gate status";
+    }
+  }
   updateClock(); setInterval(updateClock, 1000);
 
   /* ---------------- loop ---------------- */
