@@ -1,15 +1,15 @@
 {
- "generatedAt": "2026-12-04 16:42 ET",
+ "generatedAt": "2026-12-04 17:15 ET",
  "source": "results/forward_paper_log.csv",
  "trackingStart": "2026-12-01",
  "definitions": {
   "prospective": "firstSeenAt inside the signal's own RTH session (same ET date, >= entry bar time, <=16:00 ET)",
   "backfilled": "signal computed on sessions already loaded in the CSV when tracking began"
  },
- "totalRows": 722,
- "closedRows": 722,
+ "totalRows": 789,
+ "closedRows": 789,
  "openRows": 0,
- "backfilledRows": 636,
+ "backfilledRows": 703,
  "prospectiveRows": 86,
  "latestSignalDate": "2026-12-03",
  "byCandidate": {
@@ -147,6 +147,15 @@
    "backfilled": 6,
    "netPtsSum": 57.64,
    "wins": 3
+  },
+  "XSYM_RTY": {
+   "rows": 67,
+   "closed": 67,
+   "open": 0,
+   "prospective": 0,
+   "backfilled": 67,
+   "netPtsSum": -169.33,
+   "wins": 23
   },
   "XSYM_ES": {
    "rows": 71,
@@ -1433,59 +1442,59 @@
   },
   {
    "date": "2026-09-29",
-   "net": -373.5
+   "net": -382.5
   },
   {
    "date": "2026-09-30",
-   "net": 241.21
+   "net": 232.21
   },
   {
    "date": "2026-10-01",
-   "net": -645.28
+   "net": -666.78
   },
   {
    "date": "2026-10-05",
-   "net": -1029.87
+   "net": -1028.47
   },
   {
    "date": "2026-10-06",
-   "net": -202.18
+   "net": -211.18
   },
   {
    "date": "2026-10-07",
-   "net": -805.54
+   "net": -823.54
   },
   {
    "date": "2026-10-08",
-   "net": 234.73
+   "net": 235.53
   },
   {
    "date": "2026-10-12",
-   "net": -563.42
+   "net": -568.22
   },
   {
    "date": "2026-10-13",
-   "net": 33.5
+   "net": 30.5
   },
   {
    "date": "2026-10-14",
-   "net": 103.25
+   "net": 114.25
   },
   {
    "date": "2026-10-15",
-   "net": 223.0
+   "net": 214.0
   },
   {
    "date": "2026-10-19",
-   "net": 384.67
+   "net": 381.37
   },
   {
    "date": "2026-10-20",
-   "net": 486.02
+   "net": 497.52
   },
   {
    "date": "2026-10-21",
-   "net": -11.5
+   "net": -17.0
   },
   {
    "date": "2026-10-22",
@@ -1493,19 +1502,19 @@
   },
   {
    "date": "2026-10-26",
-   "net": -2.08
+   "net": 9.02
   },
   {
    "date": "2026-10-27",
-   "net": -157.25
+   "net": -155.25
   },
   {
    "date": "2026-10-28",
-   "net": -777.06
+   "net": -784.66
   },
   {
    "date": "2026-10-29",
-   "net": -363.96
+   "net": -366.86
   },
   {
    "date": "2026-10-30",
@@ -1513,35 +1522,35 @@
   },
   {
    "date": "2026-11-02",
-   "net": 657.75
+   "net": 666.25
   },
   {
    "date": "2026-11-03",
-   "net": -76.0
+   "net": -85.0
   },
   {
    "date": "2026-11-04",
-   "net": -570.33
+   "net": -638.48
   },
   {
    "date": "2026-11-05",
-   "net": 180.5
+   "net": 262.49
   },
   {
    "date": "2026-11-09",
-   "net": 1111.38
+   "net": 1090.01
   },
   {
    "date": "2026-11-10",
-   "net": -185.35
+   "net": -194.35
   },
   {
    "date": "2026-11-11",
-   "net": 227.89
+   "net": 251.63
   },
   {
    "date": "2026-11-12",
-   "net": 1042.5
+   "net": 995.2
   },
   {
    "date": "2026-11-13",
@@ -1557,39 +1566,39 @@
   },
   {
    "date": "2026-11-18",
-   "net": -3.0
+   "net": -18.7
   },
   {
    "date": "2026-11-19",
-   "net": 1226.75
+   "net": 1221.85
   },
   {
    "date": "2026-11-23",
-   "net": -126.5
+   "net": -122.5
   },
   {
    "date": "2026-11-24",
-   "net": -612.54
+   "net": -633.86
   },
   {
    "date": "2026-11-25",
-   "net": -3371.49
+   "net": -3349.01
   },
   {
    "date": "2026-11-30",
-   "net": 1085.25
+   "net": 1074.95
   },
   {
    "date": "2026-12-01",
-   "net": 1422.5
+   "net": 1419.2
   },
   {
    "date": "2026-12-02",
-   "net": -189.4
+   "net": -206.3
   },
   {
    "date": "2026-12-03",
-   "net": -1301.46
+   "net": -1319.46
   }
  ],
  "note": "Forward paper tracking only \u2014 delayed Yahoo NQ=F feed, frozen rules, 1-point cost model. Not live trading, not a profitability claim."
