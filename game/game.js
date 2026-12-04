@@ -1504,14 +1504,28 @@
     const suiteDone = visited.size, ensuiteDone = ensuiteVisited.size, areaDone = areaVisited.size;
     const total = roomDefs.length * 2 + AREA_ORDER.length;
     const done = suiteDone + ensuiteDone + areaDone;
-    let next = "penthouse complete";
-    if (suiteDone < roomDefs.length) next = roomDefs.find(r => !visited.has(r.id)).name;
-    else if (ensuiteDone < roomDefs.length) next = `ensuite — ${roomDefs.find(r => !ensuiteVisited.has(r.id)).name}`;
-    else {
+    let next = "penthouse complete", target = null;
+    if (suiteDone < roomDefs.length) {
+      const r = roomDefs.find(r => !visited.has(r.id));
+      next = r.name;
+      target = { x: r.doorX, z: r.doorZ + (r.row === "n" ? 1 : -1), y: UPPER_Y, color: r.accent };
+    } else if (ensuiteDone < roomDefs.length) {
+      const r = roomDefs.find(r => !ensuiteVisited.has(r.id));
+      next = `ensuite — ${r.name}`;
+      target = { x: r.ensuite.x, z: r.ensuite.z, y: UPPER_Y, color: r.accent };
+    } else {
       const area = AREA_ORDER.find(k => !areaVisited.has(k));
-      if (area) next = AREA_LABELS[area];
+      if (area) {
+        next = AREA_LABELS[area];
+        target = { ...AREA_TARGETS[area], y: 0, color: "#67c7ff" };
+      }
     }
     document.getElementById("checklist").textContent = `Tour ${done}/${total} • suites ${suiteDone}/${roomDefs.length} • ensuite ${ensuiteDone}/${roomDefs.length} • areas ${areaDone}/${AREA_ORDER.length} • next: ${next}`;
+    if (target) {
+      tourBeacon.visible = true;
+      tourBeacon.position.set(target.x, target.y, target.z);
+      tourMat.color.set(target.color);
+    } else tourBeacon.visible = false;
   }
   function updatePlace() {
     const y = playerY();
@@ -2011,7 +2025,7 @@
 
     for (const a of actors) updateActor(a, dt, now);
     waterTex.offset.x = (now / 9000) % 1; waterTex.offset.y = (now / 14000) % 1;
-    tickAmbientMotes(now / 1000, dt); tickSteam(now / 1000); tickPoolFloats(now / 1000);
+    tickAmbientMotes(now / 1000, dt); tickSteam(now / 1000); tickPoolFloats(now / 1000); tickPoolRipples(now / 1000); tickClouds(now / 1000, dt);
     recordSpin.rotation.y += dt * 2.4;
     const ft = now / 1000;
     denFlames.forEach((flame, i) => {
@@ -2019,6 +2033,19 @@
       flame.scale.y = fs; flame.scale.x = 1 + (1 - fs) * 0.22;
     });
     denFireLight.intensity = 0.78 + Math.sin(ft * 11) * 0.13 + Math.sin(ft * 29) * 0.06;
+    tickEmbers(ft);
+    chandFlames.forEach((flame, i) => {
+      const s = 0.86 + Math.sin(ft * 12 + i * 1.7) * 0.22 + Math.sin(ft * 31 + i * 0.9) * 0.09;
+      flame.scale.setScalar(s);
+    });
+    haloRing.material.opacity = 0.34 + Math.sin(ft * 1.8) * 0.12;
+    if (tourBeacon.visible) {
+      const pulse = 0.12 + Math.sin(ft * 3.2) * 0.07;
+      tourMat.opacity = pulse;
+      tourRingA.scale.setScalar(1 + Math.sin(ft * 2.4) * 0.18);
+      tourRingB.scale.setScalar(1 + Math.sin(ft * 2.4 + 1.1) * 0.22);
+      tourBeam.rotation.y += dt * 0.8;
+    }
     tickOS(now); tickTicker(now);
 
     nearActor = null; nearThing = null;
