@@ -275,6 +275,7 @@ details.rgrp>summary:hover{color:var(--text)}
     <div id="marketPulse"></div>
     <div id="signalCard"></div>
     <div id="firstAccount"></div>
+    <div id="gateCard"></div>
     <div id="dayShift"></div>
     <div class="card"><p class="eyebrow">Your day at a glance</p><div class="chips" id="todayStats"></div><div id="topPick"></div></div>
     <div class="card"><p class="eyebrow">Practice P&amp;L · every tracked strategy summed</p><div class="chartwrap"><svg class="pnlchart" id="pnlChart" viewBox="0 0 680 180" role="img" aria-label="Daily practice points summed across all tracked strategies"></svg></div><p class="note" id="pnlNote"></p></div>
@@ -446,8 +447,11 @@ var cls=function(s){s=String(s||'').toUpperCase();if(/ALIVE/.test(s))return'clos
 var rows=fb.rows.map(function(r){return '<div class="jrow" style="margin:6px 0"><div class="jtop"><span class="jdate" style="font-weight:700">'+esc(r.firm)+'</span><span class="jstatus '+cls(r.status)+'">'+esc(r.status)+'</span></div><div class="jmain"><span>Best size <b>'+esc(r.bestSize)+'</b></span><span>Est <b>'+esc(r.usdMo)+'</b>/mo</span><span>Pass <b>'+esc(r.daysToPass)+'</b></span></div><div class="note" style="margin-top:2px">'+esc(r.why)+'</div></div>'}).join('');
 el.innerHTML=(fb.note?'<p class="note">'+esc(fb.note)+'</p>':'')+'<div style="margin-top:6px">'+rows+'</div>'+(fb.takeaway?'<p class="note" style="margin-top:8px"><strong>'+esc(fb.takeaway)+'</strong></p>':'')+(fb.caveat?'<p class="note">'+esc(fb.caveat)+'</p>':'')}
 
-function renderRegimeGate(){var el=$('#regimeGate');if(!el)return;var g=APP&&APP.regime_gate;if(!g){el.innerHTML='';return}
-el.innerHTML='<div class="metric" style="margin:12px 0 0"><label>'+esc(g.title||'Regime gate')+(g.asOf?' · '+esc(g.asOf):'')+'</label><strong style="font-size:0.95rem;line-height:1.4">'+esc(g.headline||'')+'</strong>'+(g.detail?'<span class="note" style="display:block;margin-top:6px">'+esc(g.detail)+'</span>':'')+(g.caveat?'<span class="note" style="display:block;margin-top:4px"><em>'+esc(g.caveat)+'</em></span>':'')+(g.source?'<span class="note" style="display:block;margin-top:4px">Source: '+esc(g.source)+'</span>':'')+'</div>'}
+function renderRegimeGate(){var el=$('#regimeGate');var g=APP&&APP.regime_gate;if(!g){if(el)el.innerHTML='';var gc=$('#gateCard');if(gc)gc.innerHTML='';return}
+if(el)el.innerHTML='<div class="metric" style="margin:12px 0 0"><label>'+esc(g.title||'Regime gate')+(g.asOf?' · '+esc(g.asOf):'')+'</label><strong style="font-size:0.95rem;line-height:1.4">'+esc(g.headline||'')+'</strong>'+(g.detail?'<span class="note" style="display:block;margin-top:6px">'+esc(g.detail)+'</span>':'')+(g.caveat?'<span class="note" style="display:block;margin-top:4px"><em>'+esc(g.caveat)+'</em></span>':'')+(g.source?'<span class="note" style="display:block;margin-top:4px">Source: '+esc(g.source)+'</span>':'')+'</div>';
+var gc=$('#gateCard');if(!gc)return;
+var chips=(g.chips||[]).map(function(s){return chip(s[0],s[1])}).join('');
+gc.innerHTML='<div class="card"><p class="eyebrow">Safety gate — regime filter (research)</p><p style="margin:4px 0 8px">'+esc(g.headline||'')+'</p>'+(chips?'<div class="chips">'+chips+'</div>':'')+(g.statusTag?'<p class="note" style="margin-top:8px"><span class="badge">'+esc(g.statusTag)+'</span> <span class="note">in-sample consistency check only — awaiting clean forward test</span></p>':'')+'</div>'}
 
 function renderCampRun(){var c=(LIVE&&LIVE.campaign)||(APP&&APP.campaign),el=$('#campRun');if(!el)return;if(!c){el.innerHTML='<div class="empty">Campaign data unavailable.</div>';return}
 var done=c.batches_done,tgt=c.target_batches,pct=(tgt&&done!=null)?Math.min(100,done/tgt*100):null,ob=c.own_book&&c.own_book.oos_pts,ys=c.own_book&&c.own_book.year_sim;
