@@ -1,19 +1,29 @@
 {
- "updated": "2026-12-04T06:48:02.327010+00:00",
+ "updated": "2026-12-04T14:34:08.691675+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
    "name": "Flux",
    "title": "Market Data & Microstructure",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "@MausBot · Watchdog round (~3:45 AM ET). Data round, keep …",
+     "busy": false,
+     "updatedAt": 1796374369364
+    },
+    {
+     "title": "@MausBot · Overnight watchdog round (~2:45 AM ET; owner wa…",
+     "busy": false,
+     "updatedAt": 1796370651004
+    },
+    {
      "title": "Data round: news calendar source",
-     "busy": true,
-     "updatedAt": 1796366875170
+     "busy": false,
+     "updatedAt": 1796366907415
     },
     {
      "title": "@MausBot · Next data round for the desk. Vega's combined-s…",
@@ -59,21 +69,11 @@
      "title": "@MausBot · work",
      "busy": false,
      "updatedAt": 1796365984992
-    },
-    {
-     "title": "Rung v13/v14 batteries",
-     "busy": false,
-     "updatedAt": 1796164336425
-    },
-    {
-     "title": "Rung v13/v14 batteries",
-     "busy": false,
-     "updatedAt": 1796162952456
     }
    ],
-   "taskTotal": 18,
-   "openTasks": 1,
-   "lastUpdate": 1796366875170
+   "taskTotal": 20,
+   "openTasks": 0,
+   "lastUpdate": 1796374369364
   },
   {
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
@@ -83,6 +83,21 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "@MausBot · Watchdog round (~3:45 AM ET). Risk desk follow-…",
+     "busy": false,
+     "updatedAt": 1796374362092
+    },
+    {
+     "title": "@MausBot · Overnight watchdog round (~2:45 AM ET; owner wa…",
+     "busy": false,
+     "updatedAt": 1796370655059
+    },
+    {
+     "title": "Risk round: sync FIRMS + audit candidate",
+     "busy": false,
+     "updatedAt": 1796367439916
+    },
     {
      "title": "@MausBot · Risk-desk check for the overnight candidate sta…",
      "busy": false,
@@ -127,34 +142,34 @@
      "title": "#Lucid Risk Audit",
      "busy": false,
      "updatedAt": 1796138578680
-    },
-    {
-     "title": "@MausBot · work",
-     "busy": false,
-     "updatedAt": 1796366154144
-    },
-    {
-     "title": "New thread",
-     "busy": false,
-     "updatedAt": 1796321169834
     }
    ],
-   "taskTotal": 11,
+   "taskTotal": 14,
    "openTasks": 0,
-   "lastUpdate": 1796366154144
+   "lastUpdate": 1796374362092
   },
   {
    "id": "d32970ee-7dbc-44f7-9d5f-660fba108ebd",
    "name": "Pocket",
    "title": "Mobile (Rung): private phone app for the user's NQ signals",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "@MausBot · Watchdog round (~3:45 AM ET). App round, keep i…",
+     "busy": false,
+     "updatedAt": 1796374278198
+    },
+    {
+     "title": "@MausBot · Overnight watchdog round (~2:45 AM ET; owner wa…",
+     "busy": false,
+     "updatedAt": 1796372823672
+    },
+    {
      "title": "App round: new candidate + links",
-     "busy": true,
-     "updatedAt": 1796366881563
+     "busy": false,
+     "updatedAt": 1796366972014
     },
     {
      "title": "@MausBot · Next app round. Two lanes, keep it light: (1) S…",
@@ -200,34 +215,34 @@
      "title": "#Private NQ App",
      "busy": false,
      "updatedAt": 1796138562107
-    },
-    {
-     "title": "@MausBot · work",
-     "busy": false,
-     "updatedAt": 1796366543037
-    },
-    {
-     "title": "New thread",
-     "busy": false,
-     "updatedAt": 1796364217486
     }
    ],
-   "taskTotal": 12,
-   "openTasks": 1,
-   "lastUpdate": 1796366881563
+   "taskTotal": 14,
+   "openTasks": 0,
+   "lastUpdate": 1796374278198
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
    "name": "Pixel",
    "title": "Game (Rung): first-person office the user walks in and talks to the bots",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "@MausBot · Watchdog round (~3:45 AM ET). Game/floor-visual…",
+     "busy": false,
+     "updatedAt": 1796374300952
+    },
+    {
+     "title": "@MausBot · Overnight watchdog round (~2:45 AM ET; owner wa…",
+     "busy": false,
+     "updatedAt": 1796372769415
+    },
+    {
      "title": "Game round: light improvement",
-     "busy": true,
-     "updatedAt": 1796366881369
+     "busy": false,
+     "updatedAt": 1796366923162
     },
     {
      "title": "@MausBot · Next game round, keep it lightweight: the owner…",
@@ -270,14 +285,14 @@
      "updatedAt": 1796366441096
     },
     {
-     "title": "New thread",
+     "title": "Main",
      "busy": false,
      "updatedAt": 1796135548032
     }
    ],
-   "taskTotal": 10,
-   "openTasks": 1,
-   "lastUpdate": 1796366881369
+   "taskTotal": 12,
+   "openTasks": 0,
+   "lastUpdate": 1796374300952
   },
   {
    "id": "1ff4fdf8-01cc-426a-9d53-a3d777a8ab11",
@@ -287,6 +302,21 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "@MausBot · Watchdog round (~3:45 AM ET). Record round: Veg…",
+     "busy": false,
+     "updatedAt": 1796374247281
+    },
+    {
+     "title": "@MausBot · Overnight watchdog round (~2:45 AM ET; owner wa…",
+     "busy": false,
+     "updatedAt": 1796372685776
+    },
+    {
+     "title": "Record round: combined-stream candidate",
+     "busy": false,
+     "updatedAt": 1796367184794
+    },
     {
      "title": "@MausBot · Overnight update for the record: Vega's campaig…",
      "busy": false,
@@ -318,14 +348,14 @@
      "updatedAt": 1796052911410
     },
     {
-     "title": "New thread",
+     "title": "Main",
      "busy": false,
      "updatedAt": 1796052903323
     }
    ],
-   "taskTotal": 7,
+   "taskTotal": 10,
    "openTasks": 0,
-   "lastUpdate": 1796366288634
+   "lastUpdate": 1796374247281
   },
   {
    "id": "d7d0e73f-0aa7-446b-ad12-55d0255fe0c2",
@@ -335,6 +365,16 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "@MausBot · Watchdog round (~3:45 AM ET). Floor round, keep…",
+     "busy": false,
+     "updatedAt": 1796374175305
+    },
+    {
+     "title": "@MausBot · Overnight watchdog round (~2:45 AM ET; owner wa…",
+     "busy": false,
+     "updatedAt": 1796372698646
+    },
     {
      "title": "Floor round: sync + small fix",
      "busy": false,
@@ -366,27 +406,37 @@
      "updatedAt": 1796052910492
     },
     {
-     "title": "New thread",
+     "title": "Main",
      "busy": false,
      "updatedAt": 1796052896789
     }
    ],
-   "taskTotal": 7,
+   "taskTotal": 9,
    "openTasks": 0,
-   "lastUpdate": 1796366852298
+   "lastUpdate": 1796374175305
   },
   {
    "id": "adeca43e-299d-4d8a-9cbb-e7f1fe71e2b2",
    "name": "Halo",
    "title": "Product",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "@MausBot · Watchdog round (~3:45 AM ET). Dashboard round: …",
+     "busy": false,
+     "updatedAt": 1796377715440
+    },
+    {
+     "title": "@MausBot · Overnight watchdog round (~2:45 AM ET; owner wa…",
+     "busy": false,
+     "updatedAt": 1796372795969
+    },
+    {
      "title": "Dashboard round: combined-stream candidate",
-     "busy": true,
-     "updatedAt": 1796366881603
+     "busy": false,
+     "updatedAt": 1796367017299
     },
     {
      "title": "@MausBot · Next dashboard round: Vega's overnight campaign…",
@@ -432,21 +482,11 @@
      "title": "#Rung dashboard",
      "busy": false,
      "updatedAt": 1796054098580
-    },
-    {
-     "title": "#Rung dashboard",
-     "busy": false,
-     "updatedAt": 1796140049821
-    },
-    {
-     "title": "New thread",
-     "busy": false,
-     "updatedAt": 1796052918399
     }
    ],
-   "taskTotal": 12,
-   "openTasks": 1,
-   "lastUpdate": 1796366881603
+   "taskTotal": 14,
+   "openTasks": 0,
+   "lastUpdate": 1796377715440
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
@@ -456,6 +496,21 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "@MausBot · Watchdog round (~3:45 AM ET, final stretch befo…",
+     "busy": false,
+     "updatedAt": 1796377763538
+    },
+    {
+     "title": "@MausBot · Overnight watchdog round (~2:45 AM ET; owner wa…",
+     "busy": false,
+     "updatedAt": 1796372652389
+    },
+    {
+     "title": "@MausBot · Watchdog check: your results files (OVERNIGHT_2…",
+     "busy": false,
+     "updatedAt": 1796368989641
+    },
     {
      "title": "@MausBot · Watchdog check-in (overnight directive still ac…",
      "busy": false,
@@ -500,39 +555,44 @@
      "title": "Regime research + v18 test",
      "busy": false,
      "updatedAt": 1796225674421
-    },
-    {
-     "title": "@MausBot · work",
-     "busy": false,
-     "updatedAt": 1796366081768
-    },
-    {
-     "title": "v15 mix-and-match NQ strategy battery",
-     "busy": false,
-     "updatedAt": 1796173522619
-    },
-    {
-     "title": "Rung engine: snapshot loader + multi-strategy runner",
-     "busy": false,
-     "updatedAt": 1796143715465
     }
    ],
-   "taskTotal": 17,
+   "taskTotal": 20,
    "openTasks": 0,
-   "lastUpdate": 1796366081768
+   "lastUpdate": 1796377763538
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Rung signal watcher · Dec 4, 9:33 AM",
+     "busy": true,
+     "updatedAt": 1796394847312
+    },
+    {
+     "title": "Rung JARVIS morning setup · Dec 4, 9:00 AM",
+     "busy": false,
+     "updatedAt": 1796392946964
+    },
+    {
+     "title": "Rung overnight team watchdog · Dec 4, 3:45 AM",
+     "busy": false,
+     "updatedAt": 1796377780315
+    },
+    {
+     "title": "Rung overnight team watchdog · Dec 4, 2:45 AM",
+     "busy": false,
+     "updatedAt": 1796372830173
+    },
+    {
      "title": "Rung overnight team watchdog · Dec 4, 1:45 AM",
      "busy": false,
-     "updatedAt": 1796366852304
+     "updatedAt": 1796368993926
     },
     {
      "title": "Rung overnight team watchdog · Dec 4, 12:15 AM",
@@ -568,87 +628,26 @@
      "title": "Rung signal watcher · Dec 3, 3:38 PM",
      "busy": false,
      "updatedAt": 1796330397782
-    },
-    {
-     "title": "Rung signal watcher · Dec 3, 3:33 PM",
-     "busy": false,
-     "updatedAt": 1796330080299
-    },
-    {
-     "title": "Rung signal watcher · Dec 3, 3:28 PM",
-     "busy": false,
-     "updatedAt": 1796329790341
-    },
-    {
-     "title": "Rung signal watcher · Dec 3, 3:23 PM",
-     "busy": false,
-     "updatedAt": 1796329471541
-    },
-    {
-     "title": "Rung signal watcher · Dec 3, 3:18 PM",
-     "busy": false,
-     "updatedAt": 1796329222564
     }
    ],
-   "taskTotal": 163,
-   "openTasks": 0,
-   "lastUpdate": 1796366852304
+   "taskTotal": 167,
+   "openTasks": 1,
+   "lastUpdate": 1796394847312
   }
  ],
  "signals": {
-  "asOf": "2026-12-03",
-  "dataThrough": "2026-12-03 16:55 ET",
-  "signals": [
-   {
-    "date": "2026-12-03",
-    "side": "long",
-    "entry": 27583.75,
-    "stop": 27543.75,
-    "target": 27643.75,
-    "session": "RTH",
-    "candidate": "V17_SCRATCH8_NOFRI",
-    "member": "INSIDE_DAY_BREAK",
-    "entryBarTime": "10:55",
-    "riskPts": 40.0,
-    "sizing": "1 contract(s) at 1% risk on $100k: risk $800 ($40.0 pts), target ~$1200 (60.0 pts). Scale contracts to your account size.",
-    "dsBucket": 1,
-    "bookMember": "V17_SCRATCH8_NOFRI",
-    "bookDrops": {
-     "own_v20": false,
-     "eval_ds_ru175": false,
-     "payout_ds_ru200": false
-    },
-    "exitRule": "8-bar scratch (v17)",
-    "primary": true
-   },
-   {
-    "date": "2026-12-03",
-    "side": "long",
-    "entry": 27583.75,
-    "stop": 27543.75,
-    "target": 27643.75,
-    "session": "RTH",
-    "candidate": "E_LQ70_IDB",
-    "member": "INSIDE_DAY_BREAK",
-    "entryBarTime": "10:55",
-    "riskPts": 40.0,
-    "sizing": "1 contract(s) at 1% risk on $100k: risk $800 ($40.0 pts), target ~$1200 (60.0 pts). Scale contracts to your account size.",
-    "dsBucket": 1,
-    "bookMember": "",
-    "bookDrops": {},
-    "exitRule": null,
-    "primary": false
-   }
-  ],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-03 16:55 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. 2 setup(s) for 2026-12-03."
+  "asOf": "2026-12-04",
+  "dataThrough": "2026-12-04 09:20 ET",
+  "signals": [],
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 09:20 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 09:20 ET."
  },
  "campaign": {
   "campaign": "rung reversal engine mining",
-  "updated": "2026-12-04T01:12:00-04:00",
-  "batches_done": 304,
-  "next_batch": 305,
+  "updated": "2026-12-04T04:05:00-04:00",
+  "batches_done": 322,
+  "next_batch": 323,
   "target_batches": 250,
-  "status": "ADOPTED v20+eval_ds_ru175+payout_ds_ru200 live; overnight sweep done thru b224 (two concurrent sessions; collision at b202 recovered, b224=concurrent surgical-drops). NEW CANDIDATE pending owner: COMBINED-STREAM funded ru225 be45b nomon + 0.30*own v21 be45b - 0 blown 6 daily firms ~/mo, ds-robust 5/5, slip-robust <=1pt, gated-firm payout overlay also 0-blown with big gains (b301). Vega additions at b300-series to avoid collision. | b303: firm_sim2 hardened with verified payout constraints - combined-stream edge survives 0-blown; FN Rapid models ~worthless under real caps. | b304: LucidDaily DQ (news ban); eligible-firm ranking: mff_rapid > mff_builder > tradeify_daily > tradeify_growth.",
+  "status": "ADOPTED v20+eval_ds_ru175+payout_ds_ru200 live; overnight sweep done thru b322 (two concurrent sessions; collision at b202 recovered, b224=concurrent surgical-drops; b321/b322 corrected combined-stream verdicts). COMBINED-STREAM funded ru225 be45b nomon + 0.30*own v21 be45b - early deterministic 0-blown claim SUPERSEDED by b314-b322 (only tradeify_growth near-viable; see tail). Vega additions at b300-series to avoid collision. | b303: firm_sim2 hardened with verified payout constraints - combined-stream edge survives 0-blown; FN Rapid models ~worthless under real caps. | b304: LucidDaily DQ (news ban); eligible-firm ranking v1. | b305: iid blowup bootstrap N=2000 - tradeify_daily/growth ~0.1% blown, mff_rapid 4.3%, tradeday_qp 64% (effectively unusable). | b306: verified-spec corrections - mff_builder split .80, tradeify_growth payout-cap ladder, uprofit_day $1.5k cap + positive-day quals; corrected combined ranking approx mff_rapid $1811 > mff_builder $1464 > tradeify_daily $1403 > tradeday_qp $1045 > tradeify_growth $780 > uprofit_day $304 > fn_rapid_pro $186 > rapid_daily $157. | b307: propfirms.json audit of eligible FIRMS2 specs - most flags false (absolute vs increment buffers, payout ladders verified); real errors found: fn_rapid_pro assumed buffer, tradeday_qp split crossing. | b308: corrections applied - fn_rapid_pro keep=ACCT (+$12 funded, combined cap-bound $186), tradeday_qp exact current-profit split (no $ change on this book); ranking unchanged. | b309: corrected-spec iid bootstrap N=2000 - tradeify_daily 0.2% / tradeify_growth 0.1% blown, mff_builder 2.1%, uprofit 2.3%, fn_rapid_pro 2.5%, rapid_daily 2.2%, mff_rapid 4.8%, tradeday_qp 66% (still unusable); corrected means: mff_rapid $1815, mff_builder $1464, tradeify_daily $1403, tradeify_growth $910, tradeday_qp $1089, uprofit $287, fn $186, rapid $150. | b310: corrected-spec alpha micro-refine - a=0.32 still deterministic 0-blown on ALL eligible firms; a=0.34 blows mff_rapid/mff_builder/tradeday_qp/uprofit/fn/rapid but NOT tradeify_daily ($1492) or tradeify_growth ($786); alpha boundary is now firm-specific - Tradeify firms tolerate higher overlay deterministically, but b309 tails still govern adoption. | b311: primary-source closeout - mff_builder VERIFIED post-pay MLL $100 -> deterministic 14 blown, $/mo 1464->638 (b306-b310 ranking overstated for builder; mff_rapid $1811 > tradeify_daily $1403 now top-2). uprofit no-min + $20/mo fee verified ($304->300). tradeify dll diagnostic 0 days. Remaining: intraday sub-day trailing DD unmodeled (b312). | b312: firm_sim2 trail mode (5-min equity path, mll 2000 lock 50000) - deterministic blown where static floor showed 0: mff_rapid 1, tradeday_qp 17-20, uprofit/fn/rapid 1 each; tradeify_daily/growth still 0. Static-floor 0-blown was OPTIMISTIC on 5/8 firms. | b313: mff_builder $100 post-pay MLL uncapped trail -> 14-15 blown $556-593/mo (literal reading); FIRMS2 updated - builder effectively disqualified. Corrected top-2: mff_rapid > tradeify_daily, tails pending b314. | b314: trail-mode bootstrap N=1000 a=0.30 OVERTURNS b309 tails: mff_rapid 76.4%, mff_builder 100%, tradeday_qp 100%, rapid_daily 21.4%, fn_rapid_pro 17.3%, uprofit 13.7%, tradeify_daily 10.4%, tradeify_growth 1.1% ($911/mo). Only tradeify_growth near-viable under real intra-day trailing DD; candidate NOT adoptable on trailing firms as modeled - owner decision required. | b315: funded MLL mechanics audit - tradeify_growth best-verified (1.1% blown most trustworthy); mff_rapid lock $50,100 stricter than assumed; 4 firms trail-type UNVERIFIED - b314 blown% are central estimates, none verified more lenient. | b316/317: Scale rulebook mechanics applied - firm_sim2 eod_peak mode (EOD ratchet + real-time equity breach, lock 50100) for Tradeify/FN; intraday trail kept TradeDay/MFF/UProfit; det identical to b312 for intraday firms; corrected bootstrap a=0.30: tradeify_growth 1.3% blown ~962/mo (only near-viable, best-verified mechanics), tradeify_daily 16.1%, rapid_daily 18.8%, fn_rapid_pro 11.0%, uprofit 13.7%, mff_rapid 81.3%, tradeday_qp 100%, mff_builder 100%. EOD-ratchet not uniformly lenient. Owner decision pending. | b318: tradeify_growth alpha sweep flat (0.9-1.5% blown, ~950/mo all alphas) - no margin bought by lowering alpha. b319: DLL 1250 day-pause modeled - NET NEGATIVE small (same-seed boot 3.6%/2.4% vs 1.5%/1.2%; pause locks in losses on would-be recovery days; 1/278 days touched). b320: wick-mark upper bound NO material effect on growth (blown within noise; med gap 6usd/p90 93usd per sample). Growth remains only near-viable firm; owner decision pending. | b321: uprofit_day VERIFIED mechanics = EOD trail (eod_peak) + HARD 1100usd DLL breach -> det 2 blown/323usd, boot 67.3 pct blown (was 13.7 unverified) - effectively disqualified; tradeday_qp lock 50000 start VERIFIED (spec already correct, still ~100 pct blown). b322: tradeify_growth DLL-pause penalty seed-stable across 5 seeds - ~2-3.5 pct blown with pause vs ~0.2-1.3 pct without; honest growth range ~2-3.5 pct blown / ~950-960usd per mo.",
   "stop_rule": "stop when a stretch of batches produces no adoptions or a true blocker",
   "own_book": {
    "id": "v16",
@@ -697,7 +696,10 @@
    "concurrent session running b225+ toward 250 - coordinate numbering",
    "batch201 anomaly: NOV17 funded member ablation identical rows (drop keys wrong for ECFG book)",
    "alpha boundary 0.30-0.34 knife-edge - a=0.30 chosen for margin",
-   "combined-stream gated-firm overlay needs consistency-rule verification vs propfirms.json"
+   "mff_builder corrected ranking: deterministic 14 blown under verified $100 post-payout MLL - effectively disqualified pending owner decision",
+   "mff_builder disqualified under verified $100 post-pay MLL - remove from eligible rankings pending owner",
+   "owner decision: combined-stream candidate fails trail-mode tails on most firms; only tradeify_growth near-viable ~2-3.5% blown with DLL pause (~950-960usd/mo)",
+   "per-firm rulebook PDFs for unverified trail types (tradeify_daily Select, uprofit_day, fn/rapid locks, tradeday_qp lock)"
   ],
   "closed_veins": [
    "ORB sleeve (3x DD fail)",
