@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T17:39:37.910385+00:00",
+ "updated": "2026-12-04T17:44:24.199721+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -12,8 +12,8 @@
    "tasks": [
     {
      "title": "@MausBot · Day-shift next task: Vega confirmed your vp_ses…",
-     "busy": false,
-     "updatedAt": 1796405520200
+     "busy": true,
+     "updatedAt": 1796406257725
     },
     {
      "title": "#Day shift — microstructure layer",
@@ -72,21 +72,21 @@
     }
    ],
    "taskTotal": 22,
-   "openTasks": 0,
-   "lastUpdate": 1796405520200
+   "openTasks": 1,
+   "lastUpdate": 1796406257725
   },
   {
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
    "name": "Scale",
    "title": "Risk (Rung): prop-firm rulebooks (Lucid, Topstep, Apex, FundNext) and the paper-ready gate",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "@MausBot · Day-shift next task. New sims to fold into FIRM…",
-     "busy": false,
-     "updatedAt": 1796405525149
+     "busy": true,
+     "updatedAt": 1796406189072
     },
     {
      "title": "#Day shift — prop firm speed plan",
@@ -145,15 +145,15 @@
     }
    ],
    "taskTotal": 16,
-   "openTasks": 0,
-   "lastUpdate": 1796405525149
+   "openTasks": 1,
+   "lastUpdate": 1796406189072
   },
   {
    "id": "d32970ee-7dbc-44f7-9d5f-660fba108ebd",
    "name": "Pocket",
    "title": "Mobile (Rung): private phone app for the user's NQ signals",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -282,7 +282,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796405973894
+     "updatedAt": 1796406253625
     },
     {
      "title": "Main",
@@ -292,7 +292,7 @@
    ],
    "taskTotal": 12,
    "openTasks": 1,
-   "lastUpdate": 1796405973894
+   "lastUpdate": 1796406253625
   },
   {
    "id": "1ff4fdf8-01cc-426a-9d53-a3d777a8ab11",
@@ -335,7 +335,7 @@
     {
      "title": "@MausBot · work",
      "busy": false,
-     "updatedAt": 1796405856380
+     "updatedAt": 1796406194468
     },
     {
      "title": "V3 Record Reconciliation",
@@ -360,7 +360,7 @@
    ],
    "taskTotal": 11,
    "openTasks": 0,
-   "lastUpdate": 1796405856380
+   "lastUpdate": 1796406194468
   },
   {
    "id": "d7d0e73f-0aa7-446b-ad12-55d0255fe0c2",
@@ -388,7 +388,7 @@
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
      "busy": false,
-     "updatedAt": 1796405676177
+     "updatedAt": 1796406171623
     },
     {
      "title": "#Rung floor status update",
@@ -418,14 +418,14 @@
    ],
    "taskTotal": 9,
    "openTasks": 0,
-   "lastUpdate": 1796405676177
+   "lastUpdate": 1796406171623
   },
   {
    "id": "adeca43e-299d-4d8a-9cbb-e7f1fe71e2b2",
    "name": "Halo",
    "title": "Product",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -455,8 +455,8 @@
     },
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
-     "busy": false,
-     "updatedAt": 1796405885337
+     "busy": true,
+     "updatedAt": 1796406261605
     },
     {
      "title": "Dashboard v2: tabs + bot dispatch",
@@ -490,8 +490,8 @@
     }
    ],
    "taskTotal": 15,
-   "openTasks": 0,
-   "lastUpdate": 1796405885337
+   "openTasks": 1,
+   "lastUpdate": 1796406261605
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
@@ -504,7 +504,7 @@
     {
      "title": "@MausBot · Day-shift check-in: your b331 Databento regen (…",
      "busy": true,
-     "updatedAt": 1796405806466
+     "updatedAt": 1796406242169
     },
     {
      "title": "@Flux · Flux here — day-shift sprint. I specced the vol…",
@@ -564,7 +564,7 @@
    ],
    "taskTotal": 22,
    "openTasks": 1,
-   "lastUpdate": 1796405806466
+   "lastUpdate": 1796406242169
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
@@ -572,12 +572,17 @@
    "title": "",
    "activity": "working",
    "busy": true,
-   "waitingForTeammates": false,
+   "waitingForTeammates": true,
    "tasks": [
     {
-     "title": "Rung signal watcher · Dec 4, 12:39 PM",
+     "title": "Rung signal watcher · Dec 4, 12:44 PM",
      "busy": true,
-     "updatedAt": 1796405974358
+     "updatedAt": 1796406262575
+    },
+    {
+     "title": "Rung signal watcher · Dec 4, 12:39 PM",
+     "busy": false,
+     "updatedAt": 1796405997906
     },
     {
      "title": "Rung signal watcher · Dec 4, 12:34 PM",
@@ -628,16 +633,11 @@
      "title": "Rung signal watcher · Dec 4, 11:49 AM",
      "busy": false,
      "updatedAt": 1796402977644
-    },
-    {
-     "title": "Rung signal watcher · Dec 4, 11:43 AM",
-     "busy": false,
-     "updatedAt": 1796402669431
     }
    ],
-   "taskTotal": 207,
+   "taskTotal": 208,
    "openTasks": 1,
-   "lastUpdate": 1796405974358
+   "lastUpdate": 1796406262575
   }
  ],
  "signals": {
