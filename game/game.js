@@ -16,6 +16,15 @@
   const SIG = SIGNALS.primary || {};
   const FORWARD = DATA.forward || {};
   const OVERNIGHT = COMPANY.overnight || {};
+  const FLOOR = window.FLOOR_STATUS || {};
+  const FLOOR_BOTS = FLOOR.bots || [];
+  if (FLOOR.updated) SNAP.floor = FLOOR.updated;
+  function crewCounts() {
+    const c = { working: 0, available: 0, waiting: 0, offline: 0 };
+    const list = FLOOR_BOTS.length ? FLOOR_BOTS : (DATA.bots || []);
+    list.forEach(b => { c[b.state] = (c[b.state] || 0) + 1; });
+    return c;
+  }
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -684,8 +693,9 @@
     g.fillText(zoneName(player.x, player.z, playerY()).toUpperCase(), 26, 178);
     g.fillStyle = "#5f7f95"; g.font = "600 15px system-ui";
     g.fillText("CREW", 26, 216);
+    const cc = crewCounts();
     g.fillStyle = "#7ef0c0"; g.font = "700 22px system-ui";
-    g.fillText(`${DATA.bots.length}/${DATA.bots.length} ONLINE`, 26, 236);
+    g.fillText(`${cc.working} WORKING • ${cc.available} AVAIL • ${cc.waiting} WAIT${cc.offline ? ` • ${cc.offline} OFF` : ""}`, 26, 236);
     // Sweep line + mini waveform.
     const t = performance.now() / 1000;
     const sx = 26 + ((t * 90) % (w - 60));
