@@ -1,6 +1,6 @@
 {
  "title": "First account — buy checklist",
- "source": "rung/FIRST_ACCOUNT.md (risk desk, 2026-12-04, corrected by Till; b336 risk update)",
+ "source": "rung/FIRST_ACCOUNT.md (risk desk, updated 2026-12-04 ~12:03 ET — incl. month-1 reality + batch 336 eval news deltas)",
  "buy": "LucidTrading → LucidDaily Evaluation → 50K",
  "picks": [
   [
@@ -23,9 +23,10 @@
  "run": [
   "Trade at half size (0.5x the simulated book) — full size was ~51% blown on the funded drawdown; half size ~1% blown funded-only, ~4% if the own-book overlay also runs on the account",
   "News-flat must be ON from day one — LucidDaily bans trading ±1 min around big US news (8:30 and 14:00 ET); on funded it is a hard breach that kills the account; costs ~2% of profit",
-  "Eval risk per trade: $250 aggressive (~92% pass with the news overlay on, ~13-14 trading days) or $225 safer (~97% pass, ~19 days). Do NOT use $275 — with the news overlay it drops to ~89% pass, below the ~90% line (batch 336)."
+  "Eval risk per trade: $250 aggressive (~92% pass with the news overlay on, ~13–14 trading days / ~3 weeks) or $225 safer (~97% pass, ~19 days). Do NOT use $275 — with the news overlay it drops to ~89% pass, below the ~90% line (batch 336)"
  ],
- "money": "Eval ~$95 with the 50% add-on and code VAULT (30% off; ~$122 without). Reset ~$95 if blown. Expected ~$100–200 total to a funded account (~1.1 attempts at aggressive size). Simulated net at half size: ~$560/month funded book alone, up to ~$850/month with the own-book overlay. Daily payout requests, no consistency rule, $500 minimum, keep 90%.",
+ "money": "Eval ~$95 with the 50% add-on and code VAULT (30% off; ~$122 without). Reset ~$95 if blown. Expected ~$100–200 total to a funded account (~1.1 attempts at aggressive size). Simulated net at half size once payouts flow: ~$550/month funded book alone, up to ~$850–900/month with the own-book overlay (after the ~2% news cost). Daily payout requests, no consistency rule, $500 minimum, keep 90% — but payouts don't start right away.",
+ "month1": "Month-1 reality: weeks 1–3 you are in the eval, not getting paid — expected spend to a pass ~$100–190 (92% pass chance per attempt at $250 risk; ~1 in 11 attempts blows and costs a ~$95 reset; median pass ≈ 3 weeks). Weeks 3–4 the funded account starts, and the first ~$2,100 of profit is a locked cushion you cannot withdraw — the first payout needs ~$2,600 total profit above the starting balance. Month-1 cash: likely −$95 to −$285, payout $0. First payout realistic timing: ~10–16 weeks after funding (combined book ~2.5 months, funded book alone ~3.7 months in sims). Then it turns monthly-ish: ~$550/month funded-only, ~$850–900/month combined, requestable daily once eligible. Plain version: month 1 is spend-only — the payout engine starts around month 3–4. The 3-week goal gets you funded; it does not get you paid yet.",
  "ifBlown": "Eval blown → reset or fresh eval ~$95 (~24% chance of one blown eval in three tries at $250 risk). Funded blown → the account is done; do not add money to save it (~1% of paths at half size funded-only, ~4% with the overlay). Never raise size to chase losses.",
  "fallbacks": "MFF Rapid 50K at half size — equal simulated risk and payout speed, automation allowed with conditions. Tradeify Growth 50K at ~0.3x — safest verified funded path, slower payouts. Avoid: Topstep (only safe at quarter size), Option-4 bundle, full-size books, Apex/TPT/E8 (automation banned).",
  "caveat": "In-sample research estimates, not promises. Nothing here is adopted or proven live — owner decision required."
