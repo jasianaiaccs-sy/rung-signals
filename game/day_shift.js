@@ -1,29 +1,68 @@
 window.RUNG_DAY_SHIFT = {
-    "generated":  "2026-12-04T11:24:25-05:00",
+    "generated":  "2026-12-04T11:55:03-05:00",
     "date":  "2026-12-04",
     "latest":  {
-                   "id":  334,
-                   "title":  "LucidPro + LucidFlex funded (EOD trail)",
-                   "date":  "2026-12-04 11:14 ET",
-                   "file":  "results/BATCH334_20261204.md",
-                   "modified":  "2026-12-04T11:14:42-05:00",
-                   "spec":  "RULES_mine_batch334.md",
+                   "id":  337,
+                   "title":  "ON-VA gate on eval book",
+                   "date":  "2026-12-04 11:50 ET",
+                   "file":  "results/BATCH337_20261204.md",
+                   "modified":  "2026-12-04T11:50:11-05:00",
+                   "spec":  "RULES_mine_batch337.md",
                    "focus":  [
-                                 "lucid_pro_eod",
-                                 "lucid_flex_eod"
+                                 "Gateable subset â€” base vs G_IN vs G_OUT",
+                                 "Open-location buckets (gateable trades, $)",
+                                 "Per-member ($sum base vs G_IN, gateable)"
                              ]
                },
     "batches":  [
                     {
-                        "id":  334,
-                        "title":  "LucidPro + LucidFlex funded (EOD trail)",
-                        "date":  "2026-12-04 11:14 ET",
-                        "file":  "results/BATCH334_20261204.md",
-                        "modified":  "2026-12-04T11:14:42-05:00",
-                        "spec":  "RULES_mine_batch334.md",
+                        "id":  337,
+                        "title":  "ON-VA gate on eval book",
+                        "date":  "2026-12-04 11:50 ET",
+                        "file":  "results/BATCH337_20261204.md",
+                        "modified":  "2026-12-04T11:50:11-05:00",
+                        "spec":  "RULES_mine_batch337.md",
                         "focus":  [
-                                      "lucid_pro_eod",
-                                      "lucid_flex_eod"
+                                      "Gateable subset â€” base vs G_IN vs G_OUT",
+                                      "Open-location buckets (gateable trades, $)",
+                                      "Per-member ($sum base vs G_IN, gateable)"
+                                  ]
+                    },
+                    {
+                        "id":  336,
+                        "title":  "overnight value-area respect",
+                        "date":  "2026-12-04 11:43 ET",
+                        "file":  "results/BATCH336_20261204.md",
+                        "modified":  "2026-12-04T11:43:38-05:00",
+                        "spec":  "RULES_mine_batch336.md",
+                        "focus":  [
+                                      "Descriptives",
+                                      "FADE (reclaim â†’ POC)",
+                                      "FOLLOW (acceptance continuation)",
+                                      "Per-year sums (fade_f / follow_o)"
+                                  ]
+                    },
+                    {
+                        "id":  335,
+                        "title":  "regime-gate intersections",
+                        "date":  "2026-12-04",
+                        "file":  "results/BATCH335_20261204.md",
+                        "modified":  "2026-12-04T11:26:29-05:00",
+                        "spec":  "",
+                        "focus":  [
+                                      "funded_surgCons (n=5063)",
+                                      "eval_surg4noSWP9 (n=3198)"
+                                  ]
+                    },
+                    {
+                        "id":  334,
+                        "title":  "lucid_daily firm econ, Databento funded stream",
+                        "date":  "",
+                        "file":  "results/BATCH334_20261204.md",
+                        "modified":  "2026-12-04T11:27:25-05:00",
+                        "spec":  "",
+                        "focus":  [
+                                      "scale"
                                   ]
                     },
                     {
@@ -78,47 +117,10 @@ window.RUNG_DAY_SHIFT = {
                                       "funded-surgCons-NF",
                                       "combined-a0.30-NF"
                                   ]
-                    },
-                    {
-                        "id":  326,
-                        "title":  "lucid_daily news-flat x DD variants",
-                        "date":  "2026-12-04 09:07 ET",
-                        "file":  "results/BATCH326_20261204.md",
-                        "modified":  "2026-12-04T09:07:22-05:00",
-                        "spec":  "RULES_mine_batch326.md",
-                        "focus":  [
-                                      "EVAL consistency (surg4noSWP9 news-flat, ru225 be45b)"
-                                  ]
-                    },
-                    {
-                        "id":  325,
-                        "title":  "news-flat overlay",
-                        "date":  "2026-12-04 09:06 ET",
-                        "file":  "results/BATCH325_20261204.md",
-                        "modified":  "2026-12-04T09:06:57-05:00",
-                        "spec":  "RULES_mine_batch325.md",
-                        "focus":  [
-                                      "COMBINED a=0.30 (funded FULL + own v21)"
-                                  ]
-                    },
-                    {
-                        "id":  324,
-                        "title":  "firm-rescue alpha + DLL pause",
-                        "date":  "2026-12-04 08:55 ET",
-                        "file":  "results/BATCH324_20261204.md",
-                        "modified":  "2026-12-04T08:56:26-05:00",
-                        "spec":  "RULES_mine_batch324.md",
-                        "focus":  [
-                                      "tradeify_daily (dll=1000.0)",
-                                      "fn_rapid_pro (dll=None)",
-                                      "rapid_daily (dll=1000.0)",
-                                      "mff_rapid (dll=None)",
-                                      "uprofit_day (dll=1100.0)"
-                                  ]
                     }
                 ],
-    "batchCount":  187,
-    "latestBatchId":  334,
+    "batchCount":  190,
+    "latestBatchId":  337,
     "campaign":  {
                      "updated":  "2026-12-04T04:05:00-04:00",
                      "batchesDone":  322,
@@ -129,7 +131,7 @@ window.RUNG_DAY_SHIFT = {
                  },
     "sprint":  {
                    "file":  "results/SPRINT_20261204.md",
-                   "updated":  "~11:30 ET",
+                   "updated":  "~11:55 ET",
                    "board":  [
                                  {
                                      "item":  "Databento bulk pull (NQ/ES/YM/RTY 1m)",
@@ -140,14 +142,14 @@ window.RUNG_DAY_SHIFT = {
                                  {
                                      "item":  "Engine rebuild on Databento 1m",
                                      "who":  "Vega",
-                                     "result":  "DONE ~11:09 â€” b331 ran the 9-member universe + canonical books on NQ 1m 2010â†’2026 (8,004 trades). RESULT: edge is REGIME-BOUND â€” positive only 2015/2020/2022â†’2026, negative 2010-14 \u0026 2016-19 \u0026 2021; eval MC pass 26.4% over full history (vs 99.1% on the 2.4y window). Phase-2 queued: regime-gate test, per-session coverage, firm bootstrap on db streams",
-                                     "status":  "DONE (regime caveat)"
+                                     "result":  "DONE ~11:09 â€” b331 ran the 9-member universe + canonical books on NQ 1m 2010â†’2026 (8,004 trades). RESULT: edge is REGIME-BOUND â€” positive only 2015/2020/2022â†’2026, negative 2010-14 \u0026 2016-19 \u0026 2021; eval MC pass 26.4% over full history (vs 99.1% on the 2.4y window). Phase-2 LANDED: splits (b332-DB) + gate intersections (b335, G5 candidate) + ON-VA tests (b336-337, gate rejected) + playbook replay (gate works, flickery) + regime-gate proposal doc. IN FLIGHT: Flux pre-market filter table for gate fitting",
+                                     "status":  "DONE â€” gate candidate G5 awaiting forward validation"
                                  },
                                  {
                                      "item":  "Per-session strategy coverage (every session Ã— strategy)",
                                      "who":  "Vega",
-                                     "result":  "FIRST SPLITS LANDED ~11:18 (file reused b332 number â€” see flags): edge concentrates in RTH/New York hours (+$15-19k) while LONDON entries lose in all 3 books (-$10 to -$27k); best in choppy/high-range/high-vol regimes, worst in trend/low-range/low-vol. Descriptive only â€” no gate fitted yet. b335 window-split verdict RUNNING",
-                                     "status":  "PARTIALâ†’RUNNING"
+                                     "result":  "SPLITS LANDED: edge = RTH/New York hours only (London loses in all books) + choppy/high-range/high-vol regimes. G5 filter (RTH + hi-range + hi-vol) = funded +$26.8k 13/17yrs in-sample; ON-VA gate tested and REJECTED (b337). Full per-session matrix still pending",
+                                     "status":  "PARTIAL â€” gate fitting next"
                                  },
                                  {
                                      "item":  "Firm configs: fastest eval pass \u003e90%",
@@ -172,10 +174,10 @@ window.RUNG_DAY_SHIFT = {
     "today":  {
                   "signals":  0,
                   "asOf":  "2026-12-04",
-                  "dataThrough":  "2026-12-04 11:10 ET",
-                  "note":  "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 11:10 ET. B5 signals are intraday events â€” this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 11:10 ET.",
+                  "dataThrough":  "2026-12-04 11:40 ET",
+                  "note":  "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 11:40 ET. B5 signals are intraday events â€” this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 11:40 ET.",
                   "sessionDate":  "2026-12-04",
-                  "marketThrough":  "2026-12-04 11:10 ET",
+                  "marketThrough":  "2026-12-04 11:40 ET",
                   "practiceRows":  586,
                   "practiceClosed":  418,
                   "journalRows":  586,
