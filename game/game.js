@@ -501,6 +501,14 @@
   box(den, 1.3, 0.8, 0.08, dark, -0.8, 1.6, -1.75);
   plane(den, 1.15, 0.68, new THREE.MeshStandardMaterial({ color: "#140f04", emissive: new THREE.Color("#f2c14e"), emissiveIntensity: 0.9, roughness: 0.3 }), -0.8, 1.6, -1.71, { rotY: Math.PI });
   box(den, 0.8, 0.03, 0.3, dark, -0.6, 1.08, -0.95, { rotY: 0.2 });
+  const deck = new THREE.Group(); deck.position.set(0.85, 1.06, -1.2); den.add(deck);
+  cyl(deck, 0.34, 0.36, 0.05, dark, 0, 0.025, 0, 24, { shadow: false });
+  cyl(deck, 0.29, 0.29, 0.02, steel, 0, 0.055, 0, 28, { shadow: false });
+  const recordSpin = new THREE.Group(); recordSpin.position.set(0, 0.07, 0); deck.add(recordSpin);
+  const denRecord = cyl(recordSpin, 0.26, 0.26, 0.014, mat("#0a0a0c", 0.35, 0.55), 0, 0, 0, 36, { shadow: false });
+  cyl(recordSpin, 0.05, 0.05, 0.016, basic("#ff9f68", 0.9), 0, 0.004, 0, 16, { shadow: false });
+  cyl(deck, 0.008, 0.008, 0.22, steel, 0.3, 0.12, -0.18, 8, { rotZ: Math.PI / 2.6, shadow: false });
+  box(deck, 0.16, 0.012, 0.05, dark, 0.22, 0.19, -0.28, { rotY: 0.5, shadow: false });
   chairAt(den, 0, -2.1, Math.PI, "#241d10");
   addCollider("penthouse", -20.2, -15.8, 18.0, 19.4);
   const denBed = new THREE.Group(); denBed.position.set(-20.6, 0, 13.6); denBed.rotation.y = Math.PI / 2; scene.add(denBed);
@@ -537,6 +545,19 @@
   plane(scene, 3.4, 2.1, new THREE.MeshStandardMaterial({ map: denArt, roughness: 0.75 }), -17.5, 4.6, 12.12, { rotY: 0 });
   box(scene, 3.55, 2.25, 0.07, brass, -17.5, 4.6, 12.16, { shadow: false });
   const denLight = new THREE.PointLight("#ffd98a", 0.9, 12, 2); denLight.position.set(-17, 11.8, 16); scene.add(denLight);
+  // Fireplace on the den's north wall.
+  const fire = new THREE.Group(); fire.position.set(-15.2, 0, 12.35); scene.add(fire);
+  box(fire, 1.7, 1.35, 0.55, mat("#3a2a22", 0.85, 0.05), 0, 0.68, 0);
+  box(fire, 1.35, 0.8, 0.42, mat("#140b08", 0.9, 0.05), 0, 0.48, 0.12);
+  box(fire, 1.85, 0.14, 0.68, marbleMat, 0, 1.42, 0.04, { shadow: false });
+  [-0.72, 0.72].forEach(x => cyl(fire, 0.07, 0.07, 0.62, mat("#241812", 0.9, 0.02), x, 0.31, 0.28, 10, { rotZ: Math.PI / 2, shadow: false }));
+  const denFlames = [];
+  [[-0.18, 0, "#ff7a2e", 0.34], [0.02, 0.05, "#ffb347", 0.42], [0.2, -0.04, "#ff5a1f", 0.3]].forEach(([fx, fz, fc, fs], i) => {
+    const flame = new THREE.Mesh(new THREE.ConeGeometry(fs * 0.42, fs, 8), new THREE.MeshBasicMaterial({ color: fc, transparent: true, opacity: 0.82 }));
+    flame.position.set(fx, 0.52 + i * 0.08, fz); flame.rotation.z = (i - 1) * 0.12; fire.add(flame); denFlames.push(flame);
+  });
+  const denFireLight = new THREE.PointLight("#ff8a3c", 0.85, 9, 2); denFireLight.position.set(-15.2, 1.0, 13.0); scene.add(denFireLight);
+  addCollider("penthouse", -16.15, -14.25, 12.0, 12.72);
 
   /* ---------------- great room: dashboard wall ---------------- */
   const dashTex = textTexture(1024, 512, [
@@ -1476,6 +1497,8 @@
       if (Math.hypot(player.x - 33, player.z + 2) < 2.6) return { type: "view" };
       if (Math.hypot(player.x - 12.1, player.z - 17.3) < 3.4) return { type: "bath" };
       if (Math.hypot(player.x - 17, player.z - 18) < 3.2) return { type: "laundry" };
+      if (Math.hypot(player.x + 15.2, player.z - 13.15) < 2.1) return { type: "fire" };
+      if (Math.hypot(player.x + 18.85, player.z - 18.2) < 2.2) return { type: "records" };
       if (Math.hypot(player.x + 20, player.z - 4) < 3.0) return { type: "powder" };
     } else {
       for (const r of roomDefs) {
@@ -1495,6 +1518,8 @@
     else if (nearThing.type === "view") toast("Miami at dusk — recorded scene, not a live feed");
     else if (nearThing.type === "bath") toast("Full bath — tub, vanity, the works. Suite standard.");
     else if (nearThing.type === "laundry") toast("Laundry — wash, dry, fold. Penthouse logistics.");
+    else if (nearThing.type === "fire") toast("Fireplace — local ambiance only, no real heat.");
+    else if (nearThing.type === "records") toast("Record deck — side A is research only, not live.");
     else if (nearThing.type === "powder") toast("Powder room — for guests, kept ready");
     else if (nearThing.type === "suite") openSuiteConsole(nearThing.room);
     else if (nearThing.type === "ensuite") toast(`Ensuite — ${nearThing.room.name}'s private bath`);
@@ -1919,6 +1944,13 @@
     for (const a of actors) updateActor(a, dt, now);
     waterTex.offset.x = (now / 9000) % 1; waterTex.offset.y = (now / 14000) % 1;
     tickAmbientMotes(now / 1000, dt); tickSteam(now / 1000); tickPoolFloats(now / 1000);
+    recordSpin.rotation.y += dt * 2.4;
+    const ft = now / 1000;
+    denFlames.forEach((flame, i) => {
+      const fs = 0.86 + Math.sin(ft * 9 + i * 2.1) * 0.16 + Math.sin(ft * 23 + i * 1.3) * 0.07;
+      flame.scale.y = fs; flame.scale.x = 1 + (1 - fs) * 0.22;
+    });
+    denFireLight.intensity = 0.78 + Math.sin(ft * 11) * 0.13 + Math.sin(ft * 29) * 0.06;
     tickOS(now); tickTicker(now);
 
     nearActor = null; nearThing = null;
@@ -1934,6 +1966,8 @@
         else if (it.type === "view") nearEl.textContent = "E — the view";
         else if (it.type === "bath") nearEl.textContent = "E — the bathroom";
         else if (it.type === "laundry") nearEl.textContent = "E — the laundry";
+        else if (it.type === "fire") nearEl.textContent = "E — the fireplace";
+        else if (it.type === "records") nearEl.textContent = "E — the record deck";
         else if (it.type === "powder") nearEl.textContent = "E — the powder room";
         else if (it.type === "suite") nearEl.textContent = `E — ${it.room.name} console`;
         else if (it.type === "ensuite") nearEl.textContent = `E — ${it.room.name} ensuite`;
