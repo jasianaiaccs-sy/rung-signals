@@ -15,21 +15,30 @@
    "~$2,616/mo"
   ],
   [
-   "Wipe risk at 0.5x on $10k",
-   "~0%"
+   "Months positive",
+   "88.5% (23 of 26)"
   ],
   [
-   "Minimum capital",
-   "$5k at half size / $10k full size"
+   "Min capital for $500/mo",
+   "~$686"
+  ],
+  [
+   "Min capital for $1,000/mo",
+   "~$1,373"
+  ],
+  [
+   "Min capital for $2,000/mo",
+   "~$2,745"
   ]
  ],
  "lines": [
   "No eval, no drawdown rules, no payout caps — every loss is real, every dollar is yours.",
-  "Simulated on the own book (v21-minus-NR8, be45b) news-flat, 136 trading days — THIN evidence, treat as early research not proof.",
-  "Worst simulated month at 0.5x: about -$380. Worst losing streak: 4 days.",
-  "At full size the wipe risk jumps (29% on $5k, 0.5% on $10k) — half size on $10k is the verified-safe setting."
+  "Simulated on the own book (v21-minus-NR8, be45b) news-flat, 136 trading days / ~26 months — THIN evidence, treat as early research not proof.",
+  "Monthly at full size: average $2,616, median $2,151, worst month -$760, best $7,922. Never two losing months in a row.",
+  "Capital ladder is a risk bound, not safety: at ~$686 you can target ~$500/mo with under 5% wipe risk; $10k at half size is the verified-safe setting (~0% wipe).",
+  "Newest test adding the safety gate skips bad months and cuts income to ~$1,043/mo at half size — still being compared."
  ],
- "note": "Source: results/OWNCAP_20261204.md (Scale, 2026-12-04). det = chronological path; boot = resampled days.",
- "caveat": "136 days is thin evidence — same regime-bound caveat as everything else: the edge only showed up post-2020. In-sample research, not proven live.",
- "asOf": "2026-12-04 ~12:30 ET"
+ "note": "Sources: results/OWNCAP_20261204.md + OWNCAP2_20261204.md + OWNCAP_GATE_20261204.md (Scale, 2026-12-04). det = chronological path; boot = resampled days.",
+ "caveat": "26 months is thin evidence — same regime-bound caveat as everything else: the edge only showed up post-2020. In-sample research, not proven live.",
+ "asOf": "2026-12-04 ~12:50 ET"
 }
