@@ -665,7 +665,7 @@
     cells.forEach((b, i) => {
       const cx = 24 + (i % cols) * cw, cy = 76 + Math.floor(i / cols) * ch;
       const st = smap[b.id] || {};
-      const assignment = st.assignment || b.doing || "no assignment logged";
+      const assignment = st.assignment || b.floorDoing || b.doing || "no assignment logged";
       const lastResult = st.lastResult || b.result || "no results yet";
       g.fillStyle = b.colour || "#67c7ff"; g.font = "800 21px system-ui";
       g.fillText(b.name, cx, cy);
@@ -682,9 +682,12 @@
     });
   };
   rosterScr.redraw();
-  fetch("bot_status.json").then(r => (r && r.ok) ? r.json() : null).then(j => {
-    if (j && Array.isArray(j.bots) && j.bots.length) { CREW_STATUS = j; rosterScr.redraw(); }
-  }).catch(() => {});
+  function refreshCrewStatus() {
+    fetch("bot_status.json", { cache: "no-store" }).then(r => (r && r.ok) ? r.json() : null).then(j => {
+      if (j && Array.isArray(j.bots) && j.bots.length) { CREW_STATUS = j; rosterScr.redraw(); }
+    }).catch(() => {});
+  }
+  if (/^https?:$/.test(location.protocol)) { refreshCrewStatus(); setInterval(refreshCrewStatus, 60000); }
   const dashG = new THREE.Group(); dashG.position.set(0, 0, -7.8); scene.add(dashG);
   box(dashG, 16.4, 5.6, 0.18, dark, 0, 3.6, -0.1);
   plane(dashG, 15.6, 4.4, new THREE.MeshBasicMaterial({ map: dashTex }), 0, 3.6, 0.02);
@@ -1135,7 +1138,7 @@
       g.fillStyle = "#5f7f95"; g.font = "600 15px system-ui";
       g.fillText("ASSIGNMENT", 26, 138);
       g.fillStyle = "#cfeaff"; g.font = "500 19px system-ui";
-      wrapLines(g, String(botData && botData.doing || "No results yet."), 26, 160, w - 52, 24, 3);
+      wrapLines(g, String(botData && (botData.floorDoing || botData.doing) || "No results yet."), 26, 160, w - 52, 24, 3);
       for (let i = 0; i < 6; i++) {
         const bh = 18 + ((i * 37 + r.accent.length * 11) % 46);
         g.fillStyle = i === 2 ? "#ffffff" : r.accent;
@@ -1476,7 +1479,7 @@
     const pick = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 2.7, 10), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
     pick.position.y = 1.35; pick.userData.actor = null; root.add(pick);
     const actor = {
-      data: bot, room, root, rig, head, core, reactor, bulb, ringMat, label,
+      data: bot, room: isChief ? { name: "Owner's den" } : room, root, rig, head, core, reactor, bulb, ringMat, label,
       bubble, bubbleEl: bubble ? bubble.element : null,
       home, area: home.area, mode: isChief ? "penthouse" : "room",
       waypoints: [], task: false, taskUntil: 0, taskStart: 0, taskDur: 0, taskStage: 0, taskPing: 0, bubbleUntil: 0,
@@ -1801,7 +1804,7 @@
     document.documentElement.style.setProperty("--accent", a.data.colour);
     document.getElementById("cName").textContent = a.data.name;
     document.getElementById("cRole").textContent = `${a.data.role} · ${a.data.state} · ${a.room ? a.room.name : "Owner suite"}`;
-    document.getElementById("doing").textContent = a.data.doing || "No results yet.";
+    document.getElementById("doing").textContent = a.data.floorDoing || a.data.doing || "No results yet.";
     document.getElementById("stats").innerHTML = companyStatsHtml();
     document.getElementById("cardfoot").textContent = `Snapshot: floor ${SNAP.floor || "unknown"}; record ${SNAP.record || "unknown"}. Sources: ${SNAP.sources || "floor/status.js, RECORD.md, results/"}.`;
     replyEl.style.display = "none"; document.getElementById("askInput").value = "";
@@ -1818,14 +1821,14 @@
   function cardCommand(kind) {
     if (!cardActor) return;
     if (kind === "clear") { replyEl.style.display = "none"; return; }
-    if (kind === "status") { showReply(`${cardActor.data.name} — ${cardActor.data.state}. ${cardActor.data.doing || "No results yet."}`); return; }
+    if (kind === "status") { showReply(`${cardActor.data.name} — ${cardActor.data.state}. ${cardActor.data.floorDoing || cardActor.data.doing || "No results yet."}`); return; }
     if (kind === "result") { showReply(cardActor.data.result || "No results yet."); return; }
     if (kind === "task") { assignTask(cardActor); showReply(`Task assigned to ${cardActor.data.name} — watch the bubble for progress and result. Visual only.`); return; }
   }
   function localReply(a, text) {
     const q = String(text || "").toLowerCase();
     if (!q.trim()) return "Type a request, or use the shortcut buttons.";
-    if (q.includes("status") || q.includes("doing") || q.includes("working")) return `${a.data.name}: ${a.data.doing || "No results yet."}`;
+    if (q.includes("status") || q.includes("doing") || q.includes("working")) return `${a.data.name}: ${a.data.floorDoing || a.data.doing || "No results yet."}`;
     if (q.includes("overnight") || q.includes("candidate") || q.includes("pending") || q.includes("funnel") || q.includes("stack")) return `Overnight wire ${OVERNIGHT.asOf || "unknown"}: ${OVERNIGHT.batches || "no batches"} — ${OVERNIGHT.statusLabel || "pending owner decision"}. ${OVERNIGHT.funnel ? OVERNIGHT.funnel.value : ""} ${OVERNIGHT.summary || ""}`;
     if (q.includes("result") || q.includes("batch") || q.includes("v16") || q.includes("v20") || q.includes("record") || q.includes("campaign")) return a.data.result || "No results yet.";
     if (q.includes("signal") || q.includes("market") || q.includes("nq")) return `Wall snapshot: signal ${String(SIG.side || "—").toUpperCase()} @ ${SIG.entry != null ? SIG.entry.toLocaleString() : "—"} (${SIG.entryBarTime || "—"} ${SIG.session || ""}); market flags ${MF.onExp ? "onExp" : "—"}/${MF.atrLo ? "atrLo" : "—"}/${MF.rngCon ? "rngCon" : "—"}. Data through ${SIGNALS.dataThrough || MARKET.dataThrough || "unknown"}.`;
