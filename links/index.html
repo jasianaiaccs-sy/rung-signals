@@ -94,10 +94,11 @@
   var el=document.getElementById('statusNote');if(!el)return;
   try{
     var base='../data/';
-    var [rec,ver,dash]=await Promise.all([
+    var [rec,ver,dash,floor]=await Promise.all([
       fetch(base+'record.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
       fetch(base+'version.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
-      fetch('../dashboard/status.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})
+      fetch('../dashboard/status.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
+      fetch('../floor/status.js',{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).catch(function(){return null})
     ]);
     var bits=[];
     if(rec&&rec.candidates){
@@ -107,6 +108,7 @@
     }
     if(ver&&ver.v)bits.push('App version <b>'+escH(ver.v)+'</b>');
     if(dash&&dash.updated){var age=Math.max(0,Math.round((Date.now()-new Date(dash.updated).getTime())/3600000));bits.push('Dashboard snapshot: <b>'+age+'h old</b>')}
+    if(floor){var fm=floor.match(/updated:\s*"([^"]+)"/);if(fm)bits.push('Floor roster checked <b>'+escH(fm[1])+'</b>')}
     bits.push('Signal watcher runs every ~5 min during the NY session; alerts go to phone (ntfy) and email on new signals.');
     if(bits.length)el.innerHTML=bits.join('<br>');
   }catch(e){/* keep fallback text */}
