@@ -55,8 +55,8 @@ window.FLOOR_STATUS = {
       id: "mausbot",
       name: "MausBot",
       role: "Chief",
-      state: "working",
-      doing: "Main",
+      state: "waiting",
+      doing: "Rung signal watcher · Dec 4, 12:54 PM · waiting on teammates",
       colour: "#f2c14e",
       seat: [0.0, 11.5]
     },
@@ -73,8 +73,8 @@ window.FLOOR_STATUS = {
       id: "till",
       name: "Till",
       role: "Record",
-      state: "working",
-      doing: "On an open thread",
+      state: "available",
+      doing: "Idle between threads",
       colour: "#ff9f68",
       seat: [8.8, 11.5]
     },
@@ -100,8 +100,8 @@ window.FLOOR_STATUS = {
       id: "pixel",
       name: "Pixel",
       role: "Game",
-      state: "available",
-      doing: "Idle between threads",
+      state: "working",
+      doing: "On an open thread",
       colour: "#ff9de2",
       seat: [2.2, 5.8]
     },
@@ -109,7 +109,7 @@ window.FLOOR_STATUS = {
       id: "yard",
       name: "Yard",
       role: "Floor",
-      state: "available",
+      state: "working",
       doing: "From MausBot · Owner directive while Vega runs batches: make e…",
       colour: "#7ef0c0",
       seat: [6.6, 5.8]
