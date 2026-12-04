@@ -697,8 +697,8 @@
     const gateToday = /regime|gate/i.test([latestBatch.title || "", ...((DAY_SHIFT.batches || []).slice(0, 4).map(b => b.title || ""))].join(" ")) ||
       DAY_SPRINT.some(s => /regime|gate/i.test(`${s.item || ""} ${s.result || ""}`));
     g.fillStyle = "#5f7f95"; g.font = "600 14px system-ui";
-    const pre = `${asOf}assignments + latest research • `;
-    const post = " • snapshot, not live";
+    const pre = `${asOf}crew updates • `;
+    const post = gateToday ? " • regime/gate • not paper-ready • snapshot" : " • snapshot, not live";
     g.fillText(pre, 24, 50);
     const preW = g.measureText(pre).width;
     g.fillStyle = gateToday ? "#ffd9a0" : "#9fe8ff";
