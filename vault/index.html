@@ -183,7 +183,7 @@ function renderItems(){
   const q=(($('#fSearch')||{}).value||'').toLowerCase();
   const list=ITEMS.map((it,i)=>({it,i})).filter(x=>!q||((x.it.label||'')+' '+(x.it.value||'')+' '+(x.it.note||'')).toLowerCase().includes(q));
   if(!list.length){el.innerHTML='<div class="sub" style="margin:0">No matches.</div>';return}
-  el.innerHTML=list.map(x=>{const it=x.it,i=x.i;return '<div class="item"><div class="t"><span>'+esc(it.label||'Untitled')+'</span><button class="danger small" data-del="'+i+'">Delete</button></div>'+(it.value?'<div class="v">'+esc(it.value)+'</div>':'')+(it.note?'<div class="n">'+esc(it.note)+'</div>':'')+'<div class="ops"><button class="ghost small" data-copy="'+i+'">Copy value</button></div></div>'}).join('');
+  el.innerHTML=list.map(x=>{const it=x.it,i=x.i;return '<div class="item"><div class="t"><span>'+esc(it.label||'Untitled')+'</span><button class="danger small" data-del="'+i+'">Delete</button></div>'+(it.value?'<div class="v">'+esc(it.value)+'</div>':'')+(it.note?'<div class="n">'+esc(it.note)+'</div>':'')+(it.at?'<div class="n">added '+esc(new Date(it.at).toLocaleDateString('en-US',{month:'short',day:'numeric'}))+'</div>':'')+'<div class="ops"><button class="ghost small" data-copy="'+i+'">Copy value</button></div></div>'}).join('');
 }
 const _fs=$('#fSearch');if(_fs)_fs.addEventListener('input',()=>{renderItems();renderDefaults()});
 $('#itemList').addEventListener('click',async e=>{
