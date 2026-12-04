@@ -218,6 +218,7 @@
 
   var CFG = window.FLOOR_STATUS || { bots: [] };
   var BOTS = CFG.bots || [];
+  var overnightInfo = CFG.overnight || null;
 
   var STATE = {
     working:   { label: "Working",   colour: "#6ee7a8" },
@@ -553,8 +554,14 @@
     g.font = "600 44px 'Consolas', 'Courier New', monospace";
     var nw = 0;
     BOTS.forEach(function (b) { if (b.state === "working") nw++; });
+    var ocMsg = "";
+    if (overnightInfo && overnightInfo.headline) {
+      ocMsg = "OVERNIGHT " + (overnightInfo.batches || "") + " · " +
+        overnightInfo.headline +
+        (overnightInfo.pending ? " · PENDING OWNER" : "") + "  //  ";
+    }
     var msg = "RUNG RESEARCH FLOOR  //  " + nw + " OF " + BOTS.length + " WORKING  //  " +
-      "NQ BACKTEST DESK  //  PROSPECTIVE LOG ONLY  //  NO LIVE P&L  //  ";
+      ocMsg + "NQ BACKTEST DESK  //  PROSPECTIVE LOG ONLY  //  NO LIVE P&L  //  ";
     var tw = g.measureText(msg).width;
     var x = -(offset % tw);
     var d = new Date();
@@ -568,6 +575,7 @@
       x += tw * 1.24;
     }
     tickerTex.needsUpdate = true;
+    return msg;
   }
 
   (function ceilingLights() {
@@ -1961,6 +1969,7 @@
     });
     if (cfg.updated) document.getElementById("updated").textContent = cfg.updated;
     if (cfg.note != null) document.getElementById("note").textContent = cfg.note;
+    overnightInfo = cfg.overnight || null;
     updateCounts();
     document.getElementById("snap").textContent = "Live · auto-refresh";
   }
@@ -2055,7 +2064,9 @@
   /* expose a small handle for debugging and for anyone editing the scene */
   window.RUNG_FLOOR = {
     scene: scene, actors: actors, camera: camera, renderer: renderer,
-    applyStatus: applyStatus, pollStatus: pollStatus
+    applyStatus: applyStatus, pollStatus: pollStatus,
+    drawTicker: drawTicker,
+    overnight: function () { return overnightInfo; }
   };
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
