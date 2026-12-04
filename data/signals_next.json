@@ -1,0 +1,5 @@
+{
+ "asOf": "2026-12-04",
+ "signals": [],
+ "note": "Optional next-signal feed. Empty placeholder so the app does not log a 404; the signal engine writes real entries here when a next-session setup exists."
+}
