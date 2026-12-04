@@ -1,15 +1,20 @@
 {
- "updated": "2026-12-04T06:38:26.796939+00:00",
+ "updated": "2026-12-04T06:48:02.327010+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
    "name": "Flux",
    "title": "Market Data & Microstructure",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Data round: news calendar source",
+     "busy": true,
+     "updatedAt": 1796366875170
+    },
     {
      "title": "@MausBot · Next data round for the desk. Vega's combined-s…",
      "busy": false,
@@ -64,16 +69,11 @@
      "title": "Rung v13/v14 batteries",
      "busy": false,
      "updatedAt": 1796162952456
-    },
-    {
-     "title": "Rung v13/v14 batteries",
-     "busy": false,
-     "updatedAt": 1796162923267
     }
    ],
-   "taskTotal": 17,
-   "openTasks": 0,
-   "lastUpdate": 1796365984992
+   "taskTotal": 18,
+   "openTasks": 1,
+   "lastUpdate": 1796366875170
   },
   {
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
@@ -152,6 +152,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "App round: new candidate + links",
+     "busy": true,
+     "updatedAt": 1796366881563
+    },
+    {
      "title": "@MausBot · Next app round. Two lanes, keep it light: (1) S…",
      "busy": false,
      "updatedAt": 1796364544017
@@ -198,8 +203,8 @@
     },
     {
      "title": "@MausBot · work",
-     "busy": true,
-     "updatedAt": 1796366264803
+     "busy": false,
+     "updatedAt": 1796366543037
     },
     {
      "title": "New thread",
@@ -207,9 +212,9 @@
      "updatedAt": 1796364217486
     }
    ],
-   "taskTotal": 11,
+   "taskTotal": 12,
    "openTasks": 1,
-   "lastUpdate": 1796366264803
+   "lastUpdate": 1796366881563
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
@@ -219,6 +224,11 @@
    "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Game round: light improvement",
+     "busy": true,
+     "updatedAt": 1796366881369
+    },
     {
      "title": "@MausBot · Next game round, keep it lightweight: the owner…",
      "busy": false,
@@ -256,8 +266,8 @@
     },
     {
      "title": "@MausBot · work",
-     "busy": true,
-     "updatedAt": 1796366299964
+     "busy": false,
+     "updatedAt": 1796366441096
     },
     {
      "title": "New thread",
@@ -265,9 +275,9 @@
      "updatedAt": 1796135548032
     }
    ],
-   "taskTotal": 9,
+   "taskTotal": 10,
    "openTasks": 1,
-   "lastUpdate": 1796366299964
+   "lastUpdate": 1796366881369
   },
   {
    "id": "1ff4fdf8-01cc-426a-9d53-a3d777a8ab11",
@@ -326,6 +336,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Floor round: sync + small fix",
+     "busy": false,
+     "updatedAt": 1796366852298
+    },
+    {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
      "busy": false,
      "updatedAt": 1796366227904
@@ -356,9 +371,9 @@
      "updatedAt": 1796052896789
     }
    ],
-   "taskTotal": 6,
+   "taskTotal": 7,
    "openTasks": 0,
-   "lastUpdate": 1796366227904
+   "lastUpdate": 1796366852298
   },
   {
    "id": "adeca43e-299d-4d8a-9cbb-e7f1fe71e2b2",
@@ -369,14 +384,19 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Dashboard round: combined-stream candidate",
+     "busy": true,
+     "updatedAt": 1796366881603
+    },
+    {
      "title": "@MausBot · Next dashboard round: Vega's overnight campaign…",
      "busy": false,
      "updatedAt": 1796364865440
     },
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
-     "busy": true,
-     "updatedAt": 1796366306150
+     "busy": false,
+     "updatedAt": 1796366481594
     },
     {
      "title": "Dashboard v2: tabs + bot dispatch",
@@ -424,9 +444,9 @@
      "updatedAt": 1796052918399
     }
    ],
-   "taskTotal": 11,
+   "taskTotal": 12,
    "openTasks": 1,
-   "lastUpdate": 1796366306150
+   "lastUpdate": 1796366881603
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
@@ -507,8 +527,13 @@
    "title": "",
    "activity": "idle",
    "busy": false,
-   "waitingForTeammates": true,
+   "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Rung overnight team watchdog · Dec 4, 1:45 AM",
+     "busy": false,
+     "updatedAt": 1796366852304
+    },
     {
      "title": "Rung overnight team watchdog · Dec 4, 12:15 AM",
      "busy": false,
@@ -563,16 +588,11 @@
      "title": "Rung signal watcher · Dec 3, 3:18 PM",
      "busy": false,
      "updatedAt": 1796329222564
-    },
-    {
-     "title": "Rung signal watcher · Dec 3, 3:13 PM",
-     "busy": false,
-     "updatedAt": 1796328881711
     }
    ],
-   "taskTotal": 162,
+   "taskTotal": 163,
    "openTasks": 0,
-   "lastUpdate": 1796365856624
+   "lastUpdate": 1796366852304
   }
  ],
  "signals": {
