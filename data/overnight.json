@@ -1,13 +1,13 @@
 {
  "asOf": "2026-12-04",
- "batches": "156-302 (latest batch 302)",
+ "batches": "156-303 (latest batch 303)",
  "statusLabel": "IN-SAMPLE · PENDING OWNER DECISION — not adopted, not proven live",
- "summary": "Overnight research run through batch 302. Every candidate below is a simulation on the design window (through Oct 2026), re-checked on split tests. The untouched holdout stays sealed until about Dec 11-12. Source: results/OVERNIGHT_20261203.md (Vega's running log).",
+ "summary": "Overnight research run through batch 303. Every candidate below is a simulation on the design window (through Oct 2026), re-checked on split tests. The untouched holdout stays sealed until about Dec 11-12. Source: results/OVERNIGHT_20261203.md (Vega's running log).",
  "pending": [
   {
    "name": "Combined-stream overlay (NEW)",
-   "stats": "~$1,811/mo net · 0 blown on all 6 daily firms · ds-robust 5/5 · slip-robust to +1pt",
-   "note": "Funded ru225 be45b nomon + 30% of own v21 be45b day P&L on ONE funded account (b219-222). +$682/mo vs funded-only. Caveats: fractional-size approximation, own-book selection bias, firm automation rules for summed contracts unverified. Aggressive variant alpha=1.0: ~$3,490/mo but ~33% blowup chance per ~2yr window — owner's risk call."
+   "stats": "~$1,811/mo net vs ~$1,129 funded-only (+$682) · 0 blown on all 6 daily firms · ds-robust 5/5 · slip-robust to +1pt · lifecycle2 funnel ~$1,880/mo",
+   "note": "Funded ru225 be45b nomon + 30% of own v21 be45b day P&L on ONE funded account (b219-222). Also helps gated firms: tradeify_growth $529->$1,159/mo, mff_builder $595->$1,181/mo at a=0.30, consistency gates did not break (b301). Multi-account stacking scales $ but multiplies blowup exposure — not risk-free (b302). b303 re-ran the sim with the real payout rules modeled (Tradeify $1,250/request cap + contract scaling, FN Rapid tiers, Apex 5-day gap, Lucid $8k review flag): combined-stream still 0-blown, ~$1,403/mo on Tradeify daily vs $824 funded-only, ~$1,811/mo on LucidDaily/MFF — still optimistic, more rules unmodeled. Caveats: fractional-size approximation, own-book selection bias, firm automation rules for summed contracts unverified."
   },
   {
    "name": "Eval book upgrade",
@@ -68,9 +68,10 @@
  ],
  "funnel": {
   "label": "Funnel estimate — deterministic path is OPTIMISTIC; bootstrap is the honest range",
-  "value": "~$1,811/mo combined-stream (pending) · ~$1,136/mo funded-only mean",
-  "detail": "Funded-only bootstrap N=500 day-resamples: FULL->FULL $1,136/mo @2.2% blown vs NOV17->NOV17 $1,006/mo @0.0%. Combined-stream a0.30: ~$1,811/mo deterministic, 0 blown on all 6 daily firms in firm_sim, ds-robust — but fractional-size approximation and unverified margin/automation rules. Aggressive alpha=1.0: ~$3,490/mo at ~33% blowup odds."
+  "value": "~$1,880/mo lifecycle2 approx (combined-stream pending) · ~$1,136/mo funded-only mean",
+  "detail": "Funded-only bootstrap N=500 day-resamples: FULL->FULL $1,136/mo @2.2% blown vs NOV17->NOV17 $1,006/mo @0.0%. Combined-stream a0.30: ~$1,811/mo deterministic, lifecycle2 approx ~$1,880/mo, 0 blown on all 6 daily firms in firm_sim, ds-robust — but fractional-size approximation and unverified margin/automation rules. Gated-firm variant: ~$609/mo funded-only."
  },
+ "riskFootnote": "Aggressive variant alpha=1.0 (full own-v21 overlay, not the 30% one): ~$3,490/mo mean but ~33% blowup probability per ~2yr window on daily firms (b217) — EV-positive, a different risk profile, owner's call. Stacking multiple accounts multiplies both payouts and blowup exposure (b302) — not risk-free.",
  "negatives": [
   "Day caps (stop after a set number of trades or dollars) slow the eval down — they strangle profit days. Caps stay only on the consistency-firm payout book.",
   "Mondays add about 1 trade/week but break payout consistency — Monday-skip stays ON for payout books and OFF for eval and funded-frequency books.",
@@ -87,7 +88,8 @@
   "Combined-stream alpha-scaling approximates fractional contracts (intraday drawdown shape ignored) and sums contract counts — margin headroom and each member's firm automation policy are unverified.",
   "firm_sim and lifecycle funnel disagree on NOV17 vs FULL — trust the bootstrap range, not either single number.",
   "Trailing-floor sim never binds in-sample — real trailing-MLL firms are stricter.",
+  "Payout $/mo figures are optimistic (Scale's caveat): sims do not model Tradeify's $1,250/request payout cap, contract scaling, hold-time rules, or LucidDaily's $8k review/news ban. b303 added the first four to the sim — combined-stream still 0-blown but Tradeify daily drops to ~$1,403/mo — and more real rules remain unmodeled.",
   "be30b/be45b and every candidate above are pending: owner confirmation is needed before books.json or rules change."
  ],
- "source": "results/OVERNIGHT_20261203.md (running log through batch 222)"
+ "source": "results/OVERNIGHT_20261203.md + results/BATCH303_20261204.md (through batch 303)"
 }
