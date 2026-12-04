@@ -14,6 +14,7 @@ canvas{display:block}
 #clock{font-size:21px;font-variant-numeric:tabular-nums;font-weight:700;margin-top:2px}
 #place{color:#d9f3ff;font-size:13px;margin-top:2px}
 #snap{margin-top:7px;color:var(--muted);font-size:11px;max-width:330px}
+#gate{display:none;margin-top:7px;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.03em;border:1px solid #37617f88;max-width:330px;line-height:1.25}
 #objective{margin-top:8px;color:#bfe9ff;font-size:12px}
 #checklist{margin-top:7px;color:#8fe0ff;font-size:11px;min-height:14px}
 body.photo #hud,body.photo #truth,body.photo #help,body.photo #near,body.photo #toasts,body.photo #cross{display:none!important}
@@ -78,7 +79,7 @@ kbd{font:inherit;background:#122232;border:1px solid #34516a;border-radius:5px;p
 </style>
 </head>
 <body>
-<div id="hud" class="panel"><div id="brand">RUNG · MIAMI PENTHOUSE</div><div id="clock">--:--</div><div id="place">Great room</div><div id="snap">Loading recorded snapshots…</div><div id="objective">Objective: climb the grand stair, visit all eight suites (each with its own ensuite), and find the den, bath, laundry, powder room and terrace.</div><div id="checklist"></div></div>
+<div id="hud" class="panel"><div id="brand">RUNG · MIAMI PENTHOUSE</div><div id="clock">--:--</div><div id="place">Great room</div><div id="snap">Loading recorded snapshots…</div><div id="gate"></div><div id="objective">Objective: climb the grand stair, visit all eight suites (each with its own ensuite), and find the den, bath, laundry, powder room and terrace.</div><div id="checklist"></div></div>
 <div id="truth" class="panel">Recorded snapshot only — not live. Numbers come from RECORD.md, results/, floor/status.js, and office/bot_status.json. Bot replies and intercom are local game text, not real messages.</div>
 <div id="help" class="panel"><kbd>WASD</kbd>/<kbd>↑←↓→</kbd> move (W = where you look) · <kbd>Shift</kbd> run · mouse/drag look · <kbd>E</kbd> interact · <kbd>1–8</kbd> suites · <kbd>F</kbd> fullscreen · <kbd>P</kbd> photo mode · <kbd>Esc</kbd> release</div>
 <div id="cross"><i></i><i></i><i></i><i></i><i class="dot"></i></div><div id="near"></div><div id="vig"></div>
@@ -93,6 +94,7 @@ kbd{font:inherit;background:#122232;border:1px solid #34516a;border-radius:5px;p
 <script src="../floor/status.js"></script>
 <script src="bot_status.js"></script>
 <script src="day_shift.js"></script>
+<script src="regime_gate.js"></script>
 <script src="data.js"></script>
 <script src="game.js"></script>
 </body>
