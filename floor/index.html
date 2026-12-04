@@ -168,7 +168,7 @@
   <h1>RUNG<span> · </span>FLOOR</h1>
   <div class="meta">
     <div><b id="clock">--:--</b> local · <span id="headcount">0</span> on the floor · <span id="workingcount" style="color:var(--work)">0 working</span></div>
-    <div>Status read from <b>status.js</b> · <span id="updated">—</span><span class="snap">Snapshot · not live</span></div>
+    <div>Status read from <b>status.js</b> · <span id="updated">—</span><span class="snap" id="snap">Snapshot · not live</span></div>
     <div id="note"></div>
   </div>
 </div>
@@ -798,6 +798,87 @@
     return tex;
   }
 
+  /* speech bubble: a rounded tag with a tail, drawn above the name label
+     whenever a bot's task line changes */
+  function bubbleTexture(text, colour) {
+    var dpr = 2, padX = 34, lineH = 44, maxLines = 2, maxW = 470;
+    var meas = document.createElement("canvas").getContext("2d");
+    meas.font = "600 32px 'Segoe UI', Arial, sans-serif";
+    var words = String(text || "").split(/\s+/).filter(Boolean);
+    var lines = [], cur = "";
+    words.forEach(function (w) {
+      var t = cur ? cur + " " + w : w;
+      if (cur && meas.measureText(t).width > maxW) { lines.push(cur); cur = w; }
+      else cur = t;
+    });
+    if (cur) lines.push(cur);
+    if (lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+      var last = lines[maxLines - 1];
+      while (last.length > 1 && meas.measureText(last + "…").width > maxW) {
+        last = last.slice(0, -1);
+      }
+      lines[maxLines - 1] = last.replace(/[\s,;:]+$/, "") + "…";
+    }
+    if (!lines.length) lines = [""];
+
+    var rectH = padX * 0.9 + lines.length * lineH;
+    var tailH = 30;
+    var W = maxW + padX * 2, H = rectH + tailH;
+    var c = document.createElement("canvas");
+    c.width = W * dpr; c.height = H * dpr;
+    var g = c.getContext("2d");
+    g.scale(dpr, dpr);
+
+    var r = 24, by = 4, bh = rectH;
+    g.beginPath();
+    g.moveTo(r, by);
+    g.arcTo(W - r, by, W - r, by + bh, r);
+    g.arcTo(W - r, by + bh, r, by + bh, r);
+    g.arcTo(r, by + bh, r, by, r);
+    g.arcTo(r, by, W - r, by, r);
+    g.closePath();
+    g.fillStyle = "rgba(8,13,22,0.93)";
+    g.fill();
+    g.strokeStyle = colour;
+    g.globalAlpha = 0.65;
+    g.lineWidth = 3;
+    g.stroke();
+    g.globalAlpha = 1;
+
+    /* tail */
+    var cx = W / 2;
+    g.beginPath();
+    g.moveTo(cx - 20, by + bh - 8);
+    g.lineTo(cx + 20, by + bh - 8);
+    g.lineTo(cx, by + bh + tailH - 6);
+    g.closePath();
+    g.fillStyle = "rgba(8,13,22,0.93)";
+    g.fill();
+    g.strokeStyle = colour;
+    g.globalAlpha = 0.65;
+    g.lineWidth = 3;
+    g.beginPath();
+    g.moveTo(cx - 20, by + bh - 8); g.lineTo(cx, by + bh + tailH - 6);
+    g.moveTo(cx + 20, by + bh - 8); g.lineTo(cx, by + bh + tailH - 6);
+    g.stroke();
+    g.globalAlpha = 1;
+
+    g.fillStyle = "#eef4ff";
+    g.font = "600 32px 'Segoe UI', Arial, sans-serif";
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    var ty = by + bh / 2 - (lines.length - 1) * lineH / 2;
+    lines.forEach(function (ln, i) {
+      g.fillText(ln, cx, ty + i * lineH);
+    });
+
+    var tex = new THREE.CanvasTexture(c);
+    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    if ("encoding" in tex) tex.encoding = THREE.sRGBEncoding;
+    return tex;
+  }
+
   /* ------------------------------------------------------------------ *
    * characters
    * ------------------------------------------------------------------ */
@@ -1195,6 +1276,15 @@
     zzz.visible = false;
     root.add(zzz);
 
+    /* speech bubble, shown for a few seconds when the bot's task changes */
+    var bubbleMat = new THREE.SpriteMaterial({
+      transparent: true, depthTest: false, depthWrite: false, opacity: 0
+    });
+    var bubble = new THREE.Sprite(bubbleMat);
+    bubble.renderOrder = 23;
+    bubble.visible = false;
+    root.add(bubble);
+
     /* thin leader line, shown only when the label is nudged to avoid overlap */
     var leadGeo = new THREE.BufferGeometry();
     leadGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(6), 3));
@@ -1221,7 +1311,8 @@
       baseColour: new THREE.Color(st.colour),
       lead: lead,
       sprite: sprite, t: Math.random() * 20, phase: Math.random() * Math.PI * 2,
-      sel: 0, wave: 0
+      sel: 0, wave: 0, hop: 0, bubbleT: 0,
+      bubble: bubble, bubbleMat: bubbleMat, bubbleTex: null
     });
     return root;
   }
@@ -1500,7 +1591,11 @@
     var placed = [];
     for (i = 0; i < list.length; i++) {
       var it = list[i];
-      if (!it.vis) { it.a.sprite.visible = false; continue; }
+      if (!it.vis) {
+        it.a.sprite.visible = false;
+        it.a.bubble.visible = false;
+        continue;
+      }
       it.a.sprite.visible = true;
 
       var wp = (2 * tanF * it.d) / vh;       /* world metres per screen pixel */
@@ -1523,6 +1618,8 @@
       if (chosen) placed.push(chosen.r);
       var ny = 3.05 + (chosen ? chosen.off : 0) * wp;
       it.a.sprite.position.y = ny;
+      it.a.bubble.position.y = ny + 1.05;
+      it.a.bubble.visible = it.a.bubbleT > 0;
 
       var lead = it.a.lead;
       if (Math.abs(ny - 3.05) > 0.12) {
@@ -1671,6 +1768,22 @@
         a.head.rotation.y = Math.sin(bt * 2.5) * 0.35;
       }
 
+      /* excited little hops when a bot dives into work */
+      if (a.hop > 0) {
+        a.hop -= dt;
+        var hopK = Math.max(0, a.hop);
+        a.rig.position.y += Math.sin(hopK * Math.PI * 3) * 0.20 * hopK;
+      }
+
+      /* speech bubble fades in fast and out gently over its 7s life */
+      if (a.bubbleT > 0) {
+        a.bubbleT -= dt;
+        a.bubbleMat.opacity =
+          Math.min(1, (7 - a.bubbleT) * 6) * Math.min(1, a.bubbleT / 0.7) * 0.96;
+      } else if (a.bubbleMat.opacity > 0) {
+        a.bubbleMat.opacity = 0;
+      }
+
       /* sleeping bot: a "Zzz" drifts up and fades, then repeats */
       if (state === "offline") {
         a.zzz.visible = true;
@@ -1736,6 +1849,13 @@
   /* ------------------------------------------------------------------ *
    * chrome: chips, clock, note
    * ------------------------------------------------------------------ */
+  var chipEls = {};
+  function updateCounts() {
+    document.getElementById("headcount").textContent = String(BOTS.length);
+    var nWorking = BOTS.filter(function (b) { return b.state === "working"; }).length;
+    document.getElementById("workingcount").textContent = nWorking + " working";
+  }
+
   (function buildChips() {
     var box = document.getElementById("people");
     BOTS.forEach(function (b) {
@@ -1750,14 +1870,109 @@
         '<span class="rl">' + esc(String(b.role || "").toUpperCase()) + ' · ' +
         esc(st.label) + '</span></span>';
       el.onclick = function () { select(b); focusBot(b); };
+      chipEls[b.id] = el;
       box.appendChild(el);
     });
-    document.getElementById("headcount").textContent = String(BOTS.length);
-    var nWorking = BOTS.filter(function (b) { return b.state === "working"; }).length;
-    document.getElementById("workingcount").textContent = nWorking + " working";
+    updateCounts();
     document.getElementById("updated").textContent = CFG.updated || "—";
     document.getElementById("note").textContent = CFG.note || "";
   })();
+
+  /* ------------------------------------------------------------------ *
+   * live status: re-read status.js every minute and react to changes.
+   * A plain <script> tag is used because it also works from file://,
+   * where fetch() is blocked.
+   * ------------------------------------------------------------------ */
+  function refreshPanel(bot) {
+    if (!selected || selected.id !== bot.id) return;
+    var st = stateOf(bot);
+    document.getElementById("pRole").textContent = bot.role || "";
+    document.getElementById("pName").textContent = bot.name;
+    var badge = document.getElementById("pBadge");
+    badge.style.color = st.colour;
+    badge.querySelector("span").textContent = st.label;
+    document.getElementById("pDoing").textContent = bot.doing || "—";
+  }
+
+  function showBubble(a, bot) {
+    var txt = String(bot.doing || "").trim() || stateOf(bot).label;
+    if (a.bubbleTex) a.bubbleTex.dispose();
+    a.bubbleTex = bubbleTexture(txt, bot.colour);
+    a.bubble.material.map = a.bubbleTex;
+    a.bubble.material.needsUpdate = true;
+    var k = 3.1;
+    a.bubble.scale.set(k, k * a.bubbleTex.image.height / a.bubbleTex.image.width, 1);
+    a.bubbleT = 7;
+  }
+
+  function applyStatus(cfg) {
+    if (!cfg || !cfg.bots) return;
+    BOTS.forEach(function (bot) {
+      var nb = null;
+      for (var i = 0; i < cfg.bots.length; i++) {
+        if (cfg.bots[i].id === bot.id) { nb = cfg.bots[i]; break; }
+      }
+      if (!nb) return;
+      var stateChanged = nb.state !== bot.state;
+      var doingChanged = (nb.doing || "") !== (bot.doing || "");
+      var nameChanged = nb.name !== bot.name;
+      var roleChanged = (nb.role || "") !== (bot.role || "");
+      if (!stateChanged && !doingChanged && !nameChanged && !roleChanged) return;
+
+      bot.state = nb.state;
+      bot.doing = nb.doing;
+      bot.name = nb.name;
+      bot.role = nb.role;
+
+      for (var j = 0; j < actors.length; j++) {
+        if (actors[j].cfg.id !== bot.id) continue;
+        var a = actors[j];
+        var oldMap = a.sprite.material.map;
+        a.sprite.material.map = labelTexture(bot);
+        a.sprite.material.needsUpdate = true;
+        if (oldMap) oldMap.dispose();
+        if (doingChanged || stateChanged) showBubble(a, bot);
+        if (stateChanged) {
+          if (nb.state === "available") a.wave = 1.4;
+          else if (nb.state === "working") a.hop = 1;
+          else if (nb.state === "waiting") a.wave = 0.7;
+        }
+      }
+
+      var el = chipEls[bot.id];
+      if (el) {
+        var st = stateOf(bot);
+        el.style.color = st.colour;
+        el.querySelector(".nm").textContent = bot.name;
+        el.querySelector(".rl").textContent =
+          String(bot.role || "").toUpperCase() + " · " + st.label.toUpperCase();
+      }
+      refreshPanel(bot);
+    });
+    if (cfg.updated) document.getElementById("updated").textContent = cfg.updated;
+    if (cfg.note != null) document.getElementById("note").textContent = cfg.note;
+    updateCounts();
+    document.getElementById("snap").textContent = "Live · auto-refresh";
+  }
+
+  var pollSrc = "status.js?live=";
+  function pollStatus() {
+    var s = document.createElement("script");
+    var settled = false;
+    function done() {
+      if (settled) return;
+      settled = true;
+      if (s.parentNode) s.parentNode.removeChild(s);
+    }
+    s.onload = function () { done(); applyStatus(window.FLOOR_STATUS); };
+    s.onerror = function () {
+      done();
+      if (pollSrc !== "status.js") pollSrc = "status.js"; /* file:// fallback */
+    };
+    s.src = pollSrc === "status.js" ? "status.js" : pollSrc + Date.now();
+    document.head.appendChild(s);
+  }
+  setInterval(pollStatus, 60000);
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -1828,7 +2043,10 @@
   });
 
   /* expose a small handle for debugging and for anyone editing the scene */
-  window.RUNG_FLOOR = { scene: scene, actors: actors, camera: camera, renderer: renderer };
+  window.RUNG_FLOOR = {
+    scene: scene, actors: actors, camera: camera, renderer: renderer,
+    applyStatus: applyStatus, pollStatus: pollStatus
+  };
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
