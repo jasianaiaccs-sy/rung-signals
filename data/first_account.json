@@ -1,0 +1,20 @@
+{
+ "title": "First account — buy checklist",
+ "source": "rung/FIRST_ACCOUNT.md (risk desk, 2026-12-04)",
+ "buy": "LucidTrading → LucidDaily Evaluation → 50K",
+ "picks": [
+  ["Daily Loss Limit (DLL)", "ON ($1,200) — soft pause, never hit in sims"],
+  ["Drawdown in Eval", "EOD — matches the sims; intraday saves only ~$20"],
+  ["Consistency", "50% add-on — pass in as few as 2 days"],
+  ["Option 4 / EOD funded bundle", "NO — ~2.75x price for the same simulated safety"]
+ ],
+ "run": [
+  "Trade at half size (0.5x the simulated book) — full size was ~51% blown on the funded drawdown; half size ~4% or less",
+  "News-flat must be ON before funding — LucidDaily bans trading ±1 min around big US news (8:30 and 14:00 ET); costs ~2% of profit",
+  "Eval risk per trade: $275 aggressive (~91–94% pass, ~13–14 days) or $225 safer (~97% pass, ~19 days)"
+ ],
+ "money": "Eval ~$85 with code VAULT (30% off; ~$122 without) + small consistency add-on → ~$90–180 expected to funded. Simulated net at half size: ~$560–850/month, daily payouts, keep 90%.",
+ "ifBlown": "Eval blown → reset ~$85 or fresh eval (~24% chance of one blown eval in three tries at $275 risk). Funded blown → account is done; do not add money to save it. Never raise size to chase losses.",
+ "fallbacks": "MFF Rapid 50K at half size (equal risk, faster payouts) · Tradeify Growth 50K at ~0.3x (safest verified funded path, slower payouts). Avoid: Topstep (only safe at quarter size), Option-4 bundle, full-size books, Apex/TPT/E8 (automation banned).",
+ "caveat": "In-sample research estimates, not promises. Nothing here is adopted or proven live — owner decision required."
+}
