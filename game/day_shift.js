@@ -1,18 +1,48 @@
 window.RUNG_DAY_SHIFT = {
-    "generated":  "2026-12-04T12:26:42-05:00",
+    "generated":  "2026-12-04T12:30:50-05:00",
     "date":  "2026-12-04",
     "latest":  {
-                   "id":  338,
-                   "title":  "ON-VA open-location sizing tilt",
-                   "date":  "2026-12-04 12:09 ET",
-                   "file":  "results/BATCH338_20261204.md",
-                   "modified":  "2026-12-04T12:09:38-05:00",
-                   "spec":  "RULES_mine_batch338.md",
+                   "id":  341,
+                   "title":  "V17 cut study on G5 funded",
+                   "date":  "2026-12-04 12:28 ET",
+                   "file":  "results/BATCH341_20261204.md",
+                   "modified":  "2026-12-04T12:28:25-05:00",
+                   "spec":  "",
                    "focus":  [
-                                 "Verdict (Vega)"
+                                 "G5_all",
+                                 "G5_noV17",
+                                 "G5_noV17_LONDRV",
+                                 "year"
                              ]
                },
     "batches":  [
+                    {
+                        "id":  341,
+                        "title":  "V17 cut study on G5 funded",
+                        "date":  "2026-12-04 12:28 ET",
+                        "file":  "results/BATCH341_20261204.md",
+                        "modified":  "2026-12-04T12:28:25-05:00",
+                        "spec":  "",
+                        "focus":  [
+                                      "G5_all",
+                                      "G5_noV17",
+                                      "G5_noV17_LONDRV",
+                                      "year"
+                                  ]
+                    },
+                    {
+                        "id":  339,
+                        "title":  "S1 Asia coil → London break → RTH continuation",
+                        "date":  "2026-12-04 12:27 ET",
+                        "file":  "results/BATCH339_20261204.md",
+                        "modified":  "2026-12-04T12:27:20-05:00",
+                        "spec":  "RULES_mine_batch339.md",
+                        "focus":  [
+                                      "Overall",
+                                      "Per-year",
+                                      "Skip reasons"
+                                  ]
+                    },
                     {
                         "id":  338,
                         "title":  "ON-VA open-location sizing tilt",
@@ -86,37 +116,10 @@ window.RUNG_DAY_SHIFT = {
                                       "xfa_con",
                                       "mff_rapid_eod"
                                   ]
-                    },
-                    {
-                        "id":  332,
-                        "title":  "regime + session splits on Databento books",
-                        "date":  "2026-12-04",
-                        "file":  "results/BATCH332_20261204.md",
-                        "modified":  "2026-12-04T11:18:43-05:00",
-                        "spec":  "",
-                        "focus":  [
-                                      "eval_surg4noSWP9 (n=3198)",
-                                      "funded_surgCons (n=5063)",
-                                      "payout_ru200 (n=4055)"
-                                  ]
-                    },
-                    {
-                        "id":  331,
-                        "title":  "Databento NQ long-history campaign books",
-                        "date":  "2026-12-04 11:15 ET",
-                        "file":  "results/BATCH331_20261204.md",
-                        "modified":  "2026-12-04T11:15:10-05:00",
-                        "spec":  "",
-                        "focus":  [
-                                      "Per-member (points, full span)",
-                                      "eval_surg4noSWP9",
-                                      "funded_surgCons",
-                                      "payout_ru200"
-                                  ]
                     }
                 ],
-    "batchCount":  191,
-    "latestBatchId":  338,
+    "batchCount":  193,
+    "latestBatchId":  341,
     "campaign":  {
                      "updated":  "2026-12-04T04:05:00-04:00",
                      "batchesDone":  322,
@@ -138,7 +141,7 @@ window.RUNG_DAY_SHIFT = {
                                  {
                                      "item":  "Engine rebuild on Databento 1m",
                                      "who":  "Vega",
-                                     "result":  "DONE ~11:09 â€” b331 ran the 9-member universe + canonical books on NQ 1m 2010â†’2026 (8,004 trades). RESULT: edge is REGIME-BOUND â€” positive only 2015/2020/2022â†’2026, negative 2010-14 \u0026 2016-19 \u0026 2021; eval MC pass 26.4% over full history (vs 99.1% on the 2.4y window). Phase-2 LANDED: splits + gate intersections (G5) + ON-VA tests + sizing tilt (b338-ONVA) + playbook replay + variants + proposal. b338G5 pseudo-OOS DONE ~12:01: G5 positive in BOTH halves (funded +$7.0k/+$19.8k; eval +$6.6k/+$13.5k) but gated lucid_daily 0.5x still 69% boot blown â€” consistency evidence only, NOT paper-ready. b339 pre-open G5 DONE ~12:15: prior-day proxies weaker, loses both-halves proof (funded +$1.7k but pre-half still -$6.3k). IN FLIGHT: ES/YM/RTY transfer test, V17 cut study, gated-stream firm bootstrap (Scale), ES/YM/RTY 2010 backfill pull (Flux, $10.74 approved)",
+                                     "result":  "DONE ~11:09 â€” b331 ran the 9-member universe + canonical books on NQ 1m 2010â†’2026 (8,004 trades). RESULT: edge is REGIME-BOUND â€” positive only 2015/2020/2022â†’2026, negative 2010-14 \u0026 2016-19 \u0026 2021; eval MC pass 26.4% over full history (vs 99.1% on the 2.4y window). Phase-2 LANDED: splits + gate intersections (G5) + ON-VA tests + sizing tilt (b338-ONVA) + playbook replay + variants + proposal. b338G5 pseudo-OOS DONE ~12:01: G5 positive in BOTH halves (funded +$7.0k/+$19.8k; eval +$6.6k/+$13.5k) but gated lucid_daily 0.5x still 69% boot blown â€” consistency evidence only, NOT paper-ready. b339 pre-open G5 DONE ~12:15: prior-day proxies weaker, loses both-halves proof (funded +$1.7k but pre-half still -$6.3k). IN FLIGHT: ES/YM/RTY transfer test, V17 cut study, Scale gated-stream bootstrap DONE (b339-GFUND: gate fails funded - ungated 0.5x combined is the real path), ES/YM/RTY 2010 backfill pull (Flux, $10.74 approved)",
                                      "status":  "DONE â€” gate holds as consistency check; firm econ still fails"
                                  },
                                  {
@@ -170,10 +173,10 @@ window.RUNG_DAY_SHIFT = {
     "today":  {
                   "signals":  0,
                   "asOf":  "2026-12-04",
-                  "dataThrough":  "2026-12-04 12:10 ET",
-                  "note":  "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 12:10 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 12:10 ET.",
+                  "dataThrough":  "2026-12-04 12:15 ET",
+                  "note":  "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 12:15 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 12:15 ET.",
                   "sessionDate":  "2026-12-04",
-                  "marketThrough":  "2026-12-04 12:10 ET",
+                  "marketThrough":  "2026-12-04 12:15 ET",
                   "practiceRows":  586,
                   "practiceClosed":  418,
                   "journalRows":  586,
