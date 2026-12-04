@@ -158,6 +158,38 @@
     if ("encoding" in t) t.encoding = THREE.sRGBEncoding;
     return t;
   }
+  function hudScreen(w, h) {
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    const ctx = c.getContext("2d");
+    const tex = new THREE.CanvasTexture(c);
+    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    if ("encoding" in tex) tex.encoding = THREE.sRGBEncoding;
+    return { canvas: c, ctx, tex, redraw() { this.draw(this.ctx, w, h); this.tex.needsUpdate = true; }, draw: null };
+  }
+  function hudChrome(g, w, h, accent) {
+    g.fillStyle = "#020b13"; g.fillRect(0, 0, w, h);
+    g.strokeStyle = "rgba(103,199,255,.13)"; g.lineWidth = 1;
+    for (let x = 0; x < w; x += 32) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+    for (let y = 0; y < h; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+    g.strokeStyle = accent; g.lineWidth = 4;
+    [[16, 16, 1, 1], [w - 16, 16, -1, 1], [16, h - 16, 1, -1], [w - 16, h - 16, -1, -1]].forEach(([x, y, sx, sy]) => {
+      g.beginPath(); g.moveTo(x + 20 * sx, y); g.lineTo(x, y); g.lineTo(x, y + 20 * sy); g.stroke();
+    });
+    g.fillStyle = accent; g.fillRect(0, 0, w, 5);
+    g.fillStyle = "rgba(0,0,0,.16)";
+    for (let y = 0; y < h; y += 4) g.fillRect(0, y, w, 1);
+  }
+  function wrapLines(g, text, x, y, maxW, lh, maxLines) {
+    const words = String(text).split(" "); let line = "", yy = y, n = 0;
+    for (const wd of words) {
+      const test = line ? line + " " + wd : wd;
+      if (line && g.measureText(test).width > maxW) {
+        g.fillText(line, x, yy); yy += lh; line = wd;
+        if (++n >= maxLines) return;
+      } else line = test;
+    }
+    if (line && n < maxLines) g.fillText(line, x, yy);
+  }
   function textTexture(w, h, lines, opts = {}) {
     return canvasTexture(w, h, (g) => {
       g.fillStyle = opts.bg || "#071019"; g.fillRect(0, 0, w, h);
@@ -538,6 +570,51 @@
   ], { bg: "#140f04", color: "#ffe9c8", grid: false });
   plane(scene, 2.2, 0.55, new THREE.MeshBasicMaterial({ map: signTex }), -17.25, 3.6, -7.72);
 
+  // Animated "PENTHOUSE OS" HUD panel on the north wall.
+  const osScr = hudScreen(512, 320);
+  osScr.draw = (g, w, h) => {
+    hudChrome(g, w, h, "#67c7ff");
+    const now = new Date();
+    g.textAlign = "left"; g.textBaseline = "top";
+    g.fillStyle = "#9fe8ff"; g.font = "700 20px system-ui";
+    g.fillText("PENTHOUSE OS", 26, 20);
+    g.fillStyle = "#5f7f95"; g.font = "600 14px system-ui";
+    g.fillText("LOCAL UI — NOT LIVE", 26, 46);
+    g.fillStyle = "#eaf7ff"; g.font = "800 40px system-ui";
+    g.fillText(now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }), 26, 66);
+    g.fillStyle = "#cfeaff"; g.font = "600 19px system-ui";
+    g.fillText(now.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" }).toUpperCase(), 26, 116);
+    g.fillStyle = "#5f7f95"; g.font = "600 15px system-ui";
+    g.fillText("ZONE", 26, 158);
+    g.fillStyle = "#67c7ff"; g.font = "700 22px system-ui";
+    g.fillText(zoneName(player.x, player.z, playerY()).toUpperCase(), 26, 178);
+    g.fillStyle = "#5f7f95"; g.font = "600 15px system-ui";
+    g.fillText("CREW", 26, 216);
+    g.fillStyle = "#7ef0c0"; g.font = "700 22px system-ui";
+    g.fillText(`${DATA.bots.length}/${DATA.bots.length} ONLINE`, 26, 236);
+    // Sweep line + mini waveform.
+    const t = performance.now() / 1000;
+    const sx = 26 + ((t * 90) % (w - 60));
+    const grad = g.createLinearGradient(sx - 26, 0, sx + 26, 0);
+    grad.addColorStop(0, "rgba(103,199,255,0)"); grad.addColorStop(0.5, "rgba(103,199,255,.35)"); grad.addColorStop(1, "rgba(103,199,255,0)");
+    g.fillStyle = grad; g.fillRect(sx - 26, 20, 52, h - 40);
+    g.strokeStyle = "rgba(126,240,192,.5)"; g.lineWidth = 2; g.beginPath();
+    for (let x = 0; x < w - 52; x += 8) {
+      const y = h - 40 + Math.sin(x * 0.09 + t * 2.4) * 7 + Math.sin(x * 0.031 - t * 1.3) * 5;
+      x === 0 ? g.moveTo(26 + x, y) : g.lineTo(26 + x, y);
+    }
+    g.stroke();
+    g.fillStyle = "#67c7ff"; g.font = "700 14px system-ui";
+    g.fillText("SYS NOMINAL", w - 120, 22);
+  };
+  let osLast = 0;
+  function tickOS(now) {
+    if (now - osLast < 700) return;
+    osLast = now; osScr.redraw();
+  }
+  const osMesh = plane(scene, 3.4, 2.1, new THREE.MeshBasicMaterial({ map: osScr.tex }), -11.3, 3.6, -7.8);
+  box(scene, 3.52, 2.22, 0.07, dark, -11.3, 3.6, -7.85, { shadow: false });
+
   /* ---------------- great room: lounge, dining, kitchen, bar ---------------- */
   // Lounge.
   plane(scene, 6.4, 4.6, rugMat, 3, 0.035, 10, { rotX: -Math.PI / 2 });
@@ -616,6 +693,8 @@
   plantPod(scene, -20.6, -5.5); plantPod(scene, 20.8, -4.5); plantPod(scene, -20.8, 9.5);
   const chand = new THREE.Group(); chand.position.set(0, 0, 2); scene.add(chand);
   cyl(chand, 0.9, 0.9, 0.08, brass, 0, 12.5, 0, 24, { shadow: false });
+  const haloRing = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.035, 10, 72), new THREE.MeshBasicMaterial({ color: "#67c7ff", transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending, depthWrite: false }));
+  haloRing.position.y = 12.45; haloRing.rotation.x = Math.PI / 2; chand.add(haloRing);
   cyl(chand, 0.05, 0.05, 1.9, steel, 0, 13.45, 0, 8, { shadow: false });
   for (let i = 0; i < 8; i++) {
     const a = i / 8 * Math.PI * 2;
@@ -860,6 +939,37 @@
     cyl(U8, 0.02, 0.03, 1.4, steel, lampX, 1.05, lampZ, 8, { shadow: false });
     cyl(U8, 0.26, 0.4, 0.34, linenMat, lampX, 1.85, lampZ, 16, { shadow: false });
     addCircleCollider("penthouse", lampX, lampZ, 0.35);
+    // JARVIS-style status screen on the outer wall above the desk.
+    const botData = (DATA.bots || []).find(b => b.room === r.id);
+    const scr = hudScreen(512, 288);
+    scr.draw = (g, w, h) => {
+      hudChrome(g, w, h, r.accent);
+      g.textAlign = "left"; g.textBaseline = "top";
+      g.fillStyle = "#9fe8ff"; g.font = "700 20px system-ui";
+      g.fillText("RUNG // SUITE CONSOLE", 26, 20);
+      g.fillStyle = "#eaf7ff"; g.font = "800 46px system-ui";
+      g.fillText(botData ? botData.name : r.name, 26, 46);
+      g.fillStyle = r.accent; g.font = "600 20px system-ui";
+      g.fillText(`${String(botData && botData.role || "suite").toUpperCase()} • ${String(botData && botData.state || "offline").toUpperCase()}`, 26, 102);
+      g.fillStyle = "#5f7f95"; g.font = "600 15px system-ui";
+      g.fillText("ASSIGNMENT", 26, 138);
+      g.fillStyle = "#cfeaff"; g.font = "500 19px system-ui";
+      wrapLines(g, String(botData && botData.doing || "No results yet."), 26, 160, w - 52, 24, 3);
+      for (let i = 0; i < 6; i++) {
+        const bh = 18 + ((i * 37 + r.accent.length * 11) % 46);
+        g.fillStyle = i === 2 ? "#ffffff" : r.accent;
+        g.globalAlpha = i === 2 ? 0.9 : 0.4 + (i % 3) * 0.2;
+        g.fillRect(w - 120 + i * 18, h - 46 - bh, 12, bh);
+      }
+      g.globalAlpha = 1;
+      g.fillStyle = r.accent; g.font = "700 15px system-ui";
+      g.fillText("● SNAPSHOT ONLY — NOT LIVE", 26, h - 32);
+    };
+    scr.redraw();
+    const scrZ = north ? r.z1 - 0.28 : r.z2 - 0.32;
+    const scrRot = north ? 0 : Math.PI;
+    plane(U8, 2.3, 1.29, new THREE.MeshBasicMaterial({ map: scr.tex }), deskX, 2.55, scrZ, { rotY: scrRot });
+    box(U8, 2.42, 1.41, 0.07, dark, deskX, 2.55, north ? scrZ - 0.06 : scrZ + 0.06, { shadow: false });
     // Accent board on the inside of the door wall.
     const boardTex = textTexture(512, 220, [
       { text: r.name, size: 36, y: 24, align: "center", x: 256 },
@@ -1012,6 +1122,8 @@
     body.position.y = 1.14; body.castShadow = true; rig.add(body);
     const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.1), new THREE.MeshStandardMaterial({ color: "#081019", emissive: new THREE.Color(bot.colour), emissiveIntensity: 1.2, roughness: 0.25, metalness: 0.5 }));
     core.position.set(0, 1.24, 0.39); core.rotation.x = Math.PI / 4; rig.add(core);
+    const reactor = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.02, 10, 36), new THREE.MeshBasicMaterial({ color: new THREE.Color(bot.colour) }));
+    reactor.position.set(0, 1.24, 0.4); reactor.rotation.x = Math.PI / 2.4; rig.add(reactor);
     // Legs, shoes, and shoes.
     [-0.18, 0.18].forEach(x => {
       const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.12, 0.62, 12), pantsMat);
@@ -1056,7 +1168,7 @@
     const pick = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 2.7, 10), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
     pick.position.y = 1.35; pick.userData.actor = null; root.add(pick);
     const actor = {
-      data: bot, room, root, rig, head, core, bulb, ringMat, label,
+      data: bot, room, root, rig, head, core, reactor, bulb, ringMat, label,
       bubble, bubbleEl: bubble ? bubble.element : null,
       home, area: home.area, mode: isChief ? "penthouse" : "room",
       waypoints: [], task: false, taskUntil: 0, taskStart: 0, taskDur: 0, taskStage: 0, taskPing: 0, bubbleUntil: 0,
@@ -1402,6 +1514,7 @@
     a.head.rotation.x = Math.sin(t * 0.4) * 0.05;
     a.ringMat.opacity = 0.45 + Math.sin(t * 2.4) * 0.25;
     a.core.material.emissiveIntensity = a.task ? 2.2 : (working ? 1.5 : 0.8);
+    if (a.reactor) { a.reactor.rotation.y += dt * 1.6; a.reactor.scale.setScalar(1 + Math.sin(t * 3) * 0.07); }
     if (a.bubbleEl && a.bubbleUntil && now > a.bubbleUntil) { a.bubbleEl.style.display = "none"; a.bubbleUntil = 0; }
     if (a.pendingSay && now >= a.pendingSay.at) { say(a, a.pendingSay.text, a.pendingSay.ms || 3200); a.pendingSay = null; }
 
@@ -1618,6 +1731,7 @@
 
     for (const a of actors) updateActor(a, dt, now);
     waterTex.offset.x = (now / 9000) % 1; waterTex.offset.y = (now / 14000) % 1;
+    tickOS(now);
 
     nearActor = null; nearThing = null;
     if ((locked || touchActive) && !cardOpen && !intercomOpen) {
