@@ -22,7 +22,7 @@
  */
 
 window.FLOOR_STATUS = {
-  updated: "2026-12-04 01:33 Eastern",
+  updated: "2026-12-04 01:39 Eastern",
   snapshot: true,
   room: "Rung",
   overnight: {"asOf": "2026-12-04", "batches": "156-303 (latest batch 303)", "headline": "FINAL BEST FUNNEL — eval -> funded (b250 capstone) - eval surg4-noSWP9 -> funded surgCons", "stats": "$1,293.88/mo · first pass 11.1 wk · 0 blown (deterministic single path…", "pending": true, "campaign": "complete", "cap": 250, "done": 304},
@@ -41,8 +41,8 @@ window.FLOOR_STATUS = {
       id: "vega",
       name: "Vega",
       role: "Research",
-      state: "working",
-      doing: "On an open thread",
+      state: "available",
+      doing: "Idle between threads",
       colour: "#67c7ff",
       seat: [-4.4, 11.5]
     },
@@ -59,7 +59,7 @@ window.FLOOR_STATUS = {
       id: "halo",
       name: "Halo",
       role: "Product",
-      state: "available",
+      state: "working",
       doing: "From MausBot · Owner directive while Vega runs batches: make e…",
       colour: "#b48cff",
       seat: [4.4, 11.5]
@@ -77,8 +77,8 @@ window.FLOOR_STATUS = {
       id: "scale",
       name: "Scale",
       role: "Risk",
-      state: "working",
-      doing: "On an open thread",
+      state: "available",
+      doing: "Idle between threads",
       colour: "#ff7d8a",
       seat: [-6.6, 5.8]
     },
@@ -86,8 +86,8 @@ window.FLOOR_STATUS = {
       id: "pocket",
       name: "Pocket",
       role: "Mobile",
-      state: "available",
-      doing: "Idle between threads",
+      state: "working",
+      doing: "On an open thread",
       colour: "#b6e26b",
       seat: [-2.2, 5.8]
     },
@@ -95,8 +95,8 @@ window.FLOOR_STATUS = {
       id: "pixel",
       name: "Pixel",
       role: "Game",
-      state: "available",
-      doing: "Idle between threads",
+      state: "working",
+      doing: "On an open thread",
       colour: "#ff9de2",
       seat: [2.2, 5.8]
     },
@@ -104,12 +104,12 @@ window.FLOOR_STATUS = {
       id: "yard",
       name: "Yard",
       role: "Floor",
-      state: "working",
+      state: "available",
       doing: "From MausBot · Owner directive while Vega runs batches: make e…",
       colour: "#7ef0c0",
       seat: [6.6, 5.8]
     },
   ],
 
-  note: "Snapshot, not live. Checked 2026-12-04 01:33 Eastern against the live bot API via refresh_status.py; it does not update by itself, and the bots do not talk to each other through this page. Nine desks: the eight Rung teammates plus Yard, this floor's own bot. MausBot (Chief of Staff) and Yard are two separate bots. Rung is research only: results are backtest output, never live P&L. Research status: V22_SLOT_UNION is forward-log-only (prospective rows start with the next sessions), not paper-ready; the post-2026-11-30 holdout stays sealed."
+  note: "Snapshot, not live. Checked 2026-12-04 01:39 Eastern against the live bot API via refresh_status.py; it does not update by itself, and the bots do not talk to each other through this page. Nine desks: the eight Rung teammates plus Yard, this floor's own bot. MausBot (Chief of Staff) and Yard are two separate bots. Rung is research only: results are backtest output, never live P&L. Research status: V22_SLOT_UNION is forward-log-only (prospective rows start with the next sessions), not paper-ready; the post-2026-11-30 holdout stays sealed."
 };
