@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T10:49:36-05:00",
+ "generated": "2026-12-04T11:04:23-05:00",
  "date": "2026-12-04",
  "latest": {
   "id": 333,
@@ -122,7 +122,7 @@
  },
  "sprint": {
   "file": "results/SPRINT_20261204.md",
-  "updated": "~10:35 ET",
+  "updated": "~11:05 ET",
   "board": [
    {
     "item": "Databento bulk pull (NQ/ES/YM/RTY 1m)",
@@ -133,26 +133,26 @@
    {
     "item": "Engine rebuild on Databento 1m",
     "who": "Vega",
-    "result": "Not started",
-    "status": "PENDING"
+    "result": "IN PROGRESS — b331 first run crashed 10:47 (KeyError 'pnl' in member_stats); fix needed",
+    "status": "RUNNING"
    },
    {
     "item": "Per-session strategy coverage (every session × strategy)",
     "who": "Vega",
-    "result": "Not started",
-    "status": "PENDING"
+    "result": "vp_session table BUILT by Flux (20,940 rows, 2010→2026, verified); strategy re-run pending",
+    "status": "PARTIAL"
    },
    {
     "item": "Firm configs: fastest eval pass >90%",
     "who": "Scale",
-    "result": "DONE: FIRMS.md \"Speed-optimized eval configs\" + FIRMS_CADENCE round-9; aggressive eval band ru250-275 = 91-94% pass / 13-14 days; payout-speed ranking published; flagged sims LANDED as b332 — lucid 0.5x viable (~$560-853/mo), mff_rapid 0.5x revived",
+    "result": "DONE: FIRMS.md \"Speed-optimized eval configs\" + FIRMS_CADENCE round-9; aggressive eval band ru250-275 = 91-94% pass / 13-14 days; payout-speed ranking published; flagged sims LANDED as b332 — lucid 0.5x viable (~$560-853/mo), mff_rapid 0.5x revived; b333 = Topstep XFA + MFF EOD trail",
     "status": "DONE"
    },
    {
     "item": "Volume/orderflow proxies (no tick data bought)",
     "who": "Flux",
-    "result": "FLUX_DATA_SOURCES_20261203.md delivered",
-    "status": "PARTIAL"
+    "result": "DONE: FLUX_DATA_SOURCES_20261203.md + vp_session table built & verified (data/vp_session_nq.parquet)",
+    "status": "DONE"
    },
    {
     "item": "App/dashboard updates",
@@ -165,10 +165,10 @@
  "today": {
   "signals": 0,
   "asOf": "2026-12-04",
-  "dataThrough": "2026-12-04 10:35 ET",
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 10:35 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 10:35 ET.",
+  "dataThrough": "2026-12-04 10:50 ET",
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 10:50 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 10:50 ET.",
   "sessionDate": "2026-12-04",
-  "marketThrough": "2026-12-04 10:35 ET",
+  "marketThrough": "2026-12-04 10:50 ET",
   "practiceRows": 586,
   "practiceClosed": 418,
   "journalRows": 586,
