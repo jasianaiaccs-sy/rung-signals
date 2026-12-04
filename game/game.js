@@ -2258,6 +2258,18 @@
   function updateClock() {
     const d = new Date();
     document.getElementById("clock").textContent = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    const shiftEl = document.getElementById("shift");
+    if (shiftEl) {
+      let etDate = "";
+      try { etDate = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(d); }
+      catch (e) { etDate = d.toISOString().slice(0, 10); }
+      const board = (((DAY_SHIFT.sprint || {}).board) || []);
+      if (DAY_SHIFT.date && DAY_SHIFT.date === etDate && board.length) {
+        shiftEl.style.display = "block";
+        shiftEl.textContent = `DAY SHIFT — sprint board live • ${board.length} lines • research only`;
+        shiftEl.title = `day_shift ${DAY_SHIFT.date} • ${board.length} sprint lines`;
+      } else shiftEl.style.display = "none";
+    }
   }
   document.getElementById("snap").textContent = `Snapshot ${SNAP.floor || "unknown"} • record ${SNAP.record || "unknown"} • ${DATA.bots ? DATA.bots.length : 0} roommates • research only, not live`;
   const gateEl = document.getElementById("gate");
