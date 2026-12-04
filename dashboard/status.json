@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T17:17:33.989018+00:00",
+ "updated": "2026-12-04T17:19:20.280568+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -335,7 +335,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796404651710
+     "updatedAt": 1796404754046
     },
     {
      "title": "V3 Record Reconciliation",
@@ -360,14 +360,14 @@
    ],
    "taskTotal": 11,
    "openTasks": 1,
-   "lastUpdate": 1796404651710
+   "lastUpdate": 1796404754046
   },
   {
    "id": "d7d0e73f-0aa7-446b-ad12-55d0255fe0c2",
    "name": "Yard",
    "title": "Floor",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -387,8 +387,8 @@
     },
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
-     "busy": false,
-     "updatedAt": 1796404624651
+     "busy": true,
+     "updatedAt": 1796404734795
     },
     {
      "title": "#Rung floor status update",
@@ -417,8 +417,8 @@
     }
    ],
    "taskTotal": 9,
-   "openTasks": 0,
-   "lastUpdate": 1796404624651
+   "openTasks": 1,
+   "lastUpdate": 1796404734795
   },
   {
    "id": "adeca43e-299d-4d8a-9cbb-e7f1fe71e2b2",
@@ -456,7 +456,7 @@
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
      "busy": true,
-     "updatedAt": 1796404649764
+     "updatedAt": 1796404677192
     },
     {
      "title": "Dashboard v2: tabs + bot dispatch",
@@ -491,7 +491,7 @@
    ],
    "taskTotal": 15,
    "openTasks": 1,
-   "lastUpdate": 1796404649764
+   "lastUpdate": 1796404677192
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
@@ -575,9 +575,14 @@
    "waitingForTeammates": true,
    "tasks": [
     {
-     "title": "Rung signal watcher · Dec 4, 12:14 PM",
+     "title": "Rung signal watcher · Dec 4, 12:19 PM",
      "busy": true,
-     "updatedAt": 1796404651523
+     "updatedAt": 1796404756328
+    },
+    {
+     "title": "Rung signal watcher · Dec 4, 12:14 PM",
+     "busy": false,
+     "updatedAt": 1796404670923
     },
     {
      "title": "Rung signal watcher · Dec 4, 12:09 PM",
@@ -628,23 +633,18 @@
      "title": "Rung signal watcher · Dec 4, 11:23 AM",
      "busy": false,
      "updatedAt": 1796401490665
-    },
-    {
-     "title": "Rung signal watcher · Dec 4, 11:18 AM",
-     "busy": false,
-     "updatedAt": 1796401185619
     }
    ],
-   "taskTotal": 202,
+   "taskTotal": 203,
    "openTasks": 1,
-   "lastUpdate": 1796404651523
+   "lastUpdate": 1796404756328
   }
  ],
  "signals": {
   "asOf": "2026-12-04",
-  "dataThrough": "2026-12-04 12:00 ET",
+  "dataThrough": "2026-12-04 12:05 ET",
   "signals": [],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 12:00 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 12:00 ET."
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 12:05 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 12:05 ET."
  },
  "campaign": {
   "campaign": "rung reversal engine mining",
