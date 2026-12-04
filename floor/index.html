@@ -277,6 +277,8 @@
   }
   renderScoreboard();
 
+  var gateMode = !!(dayShiftInfo && dayShiftInfo.gate);
+
   var STATE = {
     working:   { label: "Working",   colour: "#6ee7a8" },
     available: { label: "Available", colour: "#67c7ff" },
@@ -1386,6 +1388,7 @@
       sCtx: sCtx, sTex: sTex, zzz: zzz, zMat: zMat,
       ringMat: ringMat, haloMat: haloMat, bodyMat: bodyMat, bulbMat: bulbMat,
       edgeMat: edgeMat, screenLight: screenLight, beamMat: beamMat,
+      screenBase: screenLight.color.getHex(),
       baseColour: new THREE.Color(st.colour),
       lead: lead,
       sprite: sprite, t: Math.random() * 20, phase: Math.random() * Math.PI * 2,
@@ -1838,6 +1841,16 @@
         a.scan.position.y = 1.44;
       }
 
+      /* gate-test research mode: Vega's screen glows amber while a gate batch leads */
+      var isGateBot = gateMode && a.cfg.name === "Vega";
+      if (isGateBot !== !!a.gateTint) {
+        a.gateTint = isGateBot;
+        a.screenLight.color.setHex(isGateBot ? 0xffb15c : a.screenBase);
+      }
+      if (a.gateTint) {
+        a.screenLight.intensity = Math.max(a.screenLight.intensity, 0.5 + Math.sin(bt * 2.4) * 0.15);
+      }
+
       /* rings breathe, and lift when hovered/selected */
       var pulse;
       if (state === "waiting") pulse = 0.55 + 0.35 * Math.sin(bt * 3.4 + a.phase);
@@ -2077,6 +2090,7 @@
     if (cfg.dayShift !== undefined) dayShiftInfo = cfg.dayShift;
     if (cfg.firstAccount !== undefined) firstAccountInfo = cfg.firstAccount;
     if (cfg.scoreboard !== undefined) scoreboardInfo = cfg.scoreboard;
+    gateMode = !!(dayShiftInfo && dayShiftInfo.gate);
     renderLatest();
     renderFirstAccount();
     renderScoreboard();
@@ -2180,7 +2194,8 @@
     overnight: function () { return overnightInfo; },
     dayShift: function () { return dayShiftInfo; },
     firstAccount: function () { return firstAccountInfo; },
-    scoreboard: function () { return scoreboardInfo; }
+    scoreboard: function () { return scoreboardInfo; },
+    gateMode: function () { return gateMode; }
   };
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
