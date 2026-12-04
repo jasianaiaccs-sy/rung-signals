@@ -69,7 +69,7 @@
   <div id="vaultUI" class="hidden">
     <div class="lockbar">
       <div class="sub" style="margin:0">Unlocked on this device — contents are decrypted only in this tab's memory.</div>
-      <button class="ghost small" id="lockBtn">Lock</button>
+      <div style="display:flex;gap:10px;align-items:center"><label style="margin:0;font-size:12px;color:var(--dim);display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="autoLock" checked> Auto-lock when away</label><button class="ghost small" id="lockBtn">Lock</button></div>
     </div>
 
     <div class="card">
@@ -248,8 +248,12 @@ $('#addBtn').addEventListener('click',async()=>{
 
 $('#lockBtn').addEventListener('click',()=>{
   KEY=null;ITEMS=[];
-  hide('#vaultUI');show('#gateCard');show('#hasVault');$('#pw').value='';
+  doLock();
 });
+function doLock(){KEY=null;ITEMS=[];hide('#vaultUI');show('#gateCard');show('#hasVault');const pw=$('#pw');if(pw)pw.value='';err('#gateErr','')}
+let _hidAt=0;
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){_hidAt=Date.now()}else{const al=$('#autoLock');if(al&&al.checked&&_hidAt&&Date.now()-_hidAt>600000)doLock();_hidAt=0}});
+const _al=$('#autoLock');if(_al){try{_al.checked=localStorage.getItem('rung_vault_autolock')!=='0'}catch(e){}_al.addEventListener('change',()=>{try{localStorage.setItem('rung_vault_autolock',_al.checked?'1':'0')}catch(e){}})}
 window.addEventListener('pagehide',()=>{/* key lives only in memory; ciphertext stays in localStorage */});
 
 $('#expBtn').addEventListener('click',async()=>{
