@@ -1809,7 +1809,7 @@
     document.getElementById("cardfoot").textContent = `Snapshot: floor ${SNAP.floor || "unknown"}; record ${SNAP.record || "unknown"}. Sources: ${SNAP.sources || "floor/status.js, RECORD.md, results/"}.`;
     replyEl.style.display = "none"; document.getElementById("askInput").value = "";
     cmdsEl.innerHTML = "";
-    [["Status", "status", "primary"], ["Latest result", "result"], ["Assign task", "task"], ["Clear", "clear"]].forEach(([label, kind, cls]) => {
+    [["Status", "status", "primary"], ["Latest result", "result"], ["Assign task", "task"], ["Help", "help"], ["Clear", "clear"]].forEach(([label, kind, cls]) => {
       const b = document.createElement("button"); b.className = "cmd" + (cls ? " " + cls : ""); b.textContent = label;
       b.onclick = () => cardCommand(kind); cmdsEl.appendChild(b);
     });
@@ -1824,10 +1824,12 @@
     if (kind === "status") { showReply(`${cardActor.data.name} — ${cardActor.data.state}. ${cardActor.data.floorDoing || cardActor.data.doing || "No results yet."}`); return; }
     if (kind === "result") { showReply(cardActor.data.result || "No results yet."); return; }
     if (kind === "task") { assignTask(cardActor); showReply(`Task assigned to ${cardActor.data.name} — watch the bubble for progress and result. Visual only.`); return; }
+    if (kind === "help") { showReply(`${cardActor.data.name}: ask about status, latest result, overnight wire, signals, risk, app, floor, or say hello.`); return; }
   }
   function localReply(a, text) {
     const q = String(text || "").toLowerCase();
     if (!q.trim()) return "Type a request, or use the shortcut buttons.";
+    if (q.includes("help") || q.includes("command") || q.includes("what can")) return `${a.data.name}: try "status", "latest result", "overnight", "signals", "risk", "app", or say hello.`;
     if (q.includes("status") || q.includes("doing") || q.includes("working")) return `${a.data.name}: ${a.data.floorDoing || a.data.doing || "No results yet."}`;
     if (q.includes("overnight") || q.includes("candidate") || q.includes("pending") || q.includes("funnel") || q.includes("stack")) return `Overnight wire ${OVERNIGHT.asOf || "unknown"}: ${OVERNIGHT.batches || "no batches"} — ${OVERNIGHT.statusLabel || "pending owner decision"}. ${OVERNIGHT.funnel ? OVERNIGHT.funnel.value : ""} ${OVERNIGHT.summary || ""}`;
     if (q.includes("result") || q.includes("batch") || q.includes("v16") || q.includes("v20") || q.includes("record") || q.includes("campaign")) return a.data.result || "No results yet.";
