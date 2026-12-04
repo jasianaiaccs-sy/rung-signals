@@ -50,8 +50,12 @@
   function liveBatch() {
     const ds = FLOOR.dayShift || {};
     const dl = DAY_SHIFT.latest || {};
-    if (ds.batch) return { id: ds.batch, label: String(ds.title || ""), at: String(ds.at || "") };
-    if (dl.id) return { id: dl.id, label: String(dl.title || ""), at: String(dl.date || "") };
+    const dlPlain = String(dl.plain || "");
+    if (ds.batch) {
+      const same = Number(ds.batch) === Number(dl.id);
+      return { id: ds.batch, label: (same && dlPlain) ? dlPlain : String(ds.title || ""), at: String(ds.at || "") };
+    }
+    if (dl.id) return { id: dl.id, label: dlPlain || String(dl.title || ""), at: String(dl.date || "") };
     const c = COMPANY.latestBatch || {};
     if (c.id) return { id: c.id, label: String(c.result || ""), at: String(c.date || "") };
     return null;
@@ -738,7 +742,7 @@
     g.fillText("CREW BOARD", 24, 14);
     const asOf = (crewStatus() || {}).asOf ? `as of ${(crewStatus() || {}).asOf} • ` : "";
     const latestBatch = DAY_SHIFT.latest || {};
-    const todayLabel = latestBatch.id ? `today b${latestBatch.id} ${clipText(latestBatch.title || "", 54)}` : "today batch pending";
+    const todayLabel = latestBatch.id ? `today b${latestBatch.id} ${clipText(latestBatch.plain || latestBatch.title || "", 54)}` : "today batch pending";
     const gateToday = /regime|gate/i.test([latestBatch.title || "", ...((DAY_SHIFT.batches || []).slice(0, 4).map(b => b.title || ""))].join(" ")) ||
       DAY_SPRINT.some(s => /regime|gate/i.test(`${s.item || ""} ${s.result || ""}`));
     g.fillStyle = "#5f7f95"; g.font = "600 14px system-ui";
@@ -807,6 +811,7 @@
     () => `market ${MARKET.sessionDate || MARKET.asOf || "—"}: ${MF.onExp ? "onExp" : "—"}/${MF.atrLo ? "atrLo" : "—"}/${MF.rngCon ? "rngCon" : "—"}`,
     () => `forward ${FORWARD.prospectiveRows || "—"} prospective • latest ${FORWARD.latestSignalDate || "—"}`,
     () => { const lb = liveBatch(); return lb ? `batch b${lb.id}: ${clipText(lb.label, 92)}` : "batch —: no result"; },
+    () => { const lv = SIGNALS.live || {}; return `live flags: vixSkip ${lv.vixSkip ? "SKIP" : "off"} (VIX ${lv.vixPrevClose != null ? lv.vixPrevClose : "—"}) • trailGate ${lv.trailGate ? "ON" : "arming"} • memberWatch ${lv.memberWatch || "—"}`; },
     () => `overnight ${OVERNIGHT.batches || "—"}: ${OVERNIGHT.funnel ? OVERNIGHT.funnel.value : (OVERNIGHT.statusLabel || "pending owner decision")}`
   ];
   let tickerIndex = 0, tickerLast = performance.now();
@@ -1430,15 +1435,15 @@
   const skinTones = ["#f2c9a0", "#d9a066", "#b97a4e", "#8d5a3b"];
   const hairColors = ["#241a12", "#4a2f1d", "#6e4a2a", "#8a8f98", "#c9a15a"];
   const CHAT_LINES = {
-    flux: ["Gate-v2 spec is on Vega's desk — sizing tilts only, no on/off gates.", "Wide-Asia edge is post-2022 only — the pre-2022 placebo stayed negative.", "Who finished the cold brew?", "Ocean light in here is unreal."],
-    vega: ["COMBO_GE won both books — eval +$22.0k, funded +$17.6k. In-sample.", "YM cross-symbol leg is running; RTY is next.", "Hold-out seal is still closed.", "Saved you the window seat."],
-    mausbot: ["Desk is watching the forward paper log.", "COMBO_GE decision goes to the owner.", "Copy — snapshot only, not live traffic.", "Anyone seen the good pen?"],
-    halo: ["Needs-call card is live — five owner decisions.", "Recommended-config block shipped: ru250 aggressive, ru225 safer.", "Movie night? I found the good snacks.", "Product notes are in the snapshot."],
-    scale: ["Funded grid says wide-Asia tilt only — G_OUT loses funded-side.", "Own book runs ungated — the gate protects funded accounts.", "ru250 is the eval speed ceiling: 93.8% pass, 3.0wk median.", "Pass the salt, please."],
-    pocket: ["App v.32 is live — own-book deep numbers on the page.", "Phone layout is in the snapshot.", "Copy — not a live build.", "Beach walk after this?"],
-    pixel: ["Crew board reads the day-shift feed now.", "Bubbles repeat what the status snapshot says.", "Copy — local build only.", "I made the penthouse cozier."],
-    yard: ["status.js refreshed this afternoon — latest batch is on the floor.", "MARKET OPEN badge shipped today.", "Copy — eight suites, nine of us.", "Trash night is Thursday."],
-    till: ["b340 S1b fade is DEAD — logged, do not retry.", "Ledger is current through the afternoon rounds.", "Copy — hold-out sealed.", "I labeled the good towels."]
+    flux: ["Union books fire ~28 trades a week across NQ/ES/YM — real diversification.", "My b360 verify came back exact — day-level identical.", "Who finished the cold brew?", "Ocean light in here is unreal."],
+    vega: ["Union book deployed: NQ + YM + ES−SWP12 — +$46.9k all-era.", "RTY clears the bar but it's the weakest cell — desk call pending.", "Hold-out seal is still closed.", "Saved you the window seat."],
+    mausbot: ["Union book is the deployed shape now.", "Weekend sprint continues — RTY economics verdict pending.", "Copy — snapshot only, not live traffic.", "Anyone seen the good pen?"],
+    halo: ["Batch titles read like plain English now — check the wall.", "Needs-call card still has owner decisions.", "Movie night? I found the good snacks.", "Product notes are in the snapshot."],
+    scale: ["Desk pick: ~$831/mo at ~2% blown, ~12wk to first payout.", "Union is funded-neutral — its win is own-capital sizing.", "RTY cell economics is on my desk.", "Pass the salt, please."],
+    pocket: ["App renders the plain batch names now.", "Per-topic dropdowns are in the details panel.", "Copy — not a live build.", "Beach walk after this?"],
+    pixel: ["Office board shows the union-book picture.", "Ticker now carries the three live flags.", "Copy — local build only.", "I made the penthouse cozier."],
+    yard: ["status.js refreshed this afternoon — batch 360 on the floor.", "MARKET OPEN badge still live.", "Copy — eight suites, nine of us.", "Trash night is Thursday."],
+    till: ["Every batch has a plain one-liner now — jargon stays in More-info.", "Mojibake sweep done — zero damaged text in the ledgers.", "Copy — hold-out sealed.", "I labeled the good towels."]
   };
   function chatLine(a) {
     const pool = (CHAT_LINES[a.data.id] || ["Copy — snapshot only.", "Keeping the record straight.", "Nothing live from this desk."]).concat(liveChatLines(a.data));
@@ -1466,9 +1471,10 @@
   ];
   const MUTTER_LINES = [
     "Still on it — snapshot numbers only.", "v20 is the adopted book — sim only.",
-    "Hold-out seal is still closed.", "The b255 regime retest found no stable-toxic gates.",
+    "Hold-out seal is still closed.", "The union book is the deployed shape — sim only.",
+    "Three symbols on the forward log now — NQ, YM, ES.",
     "Coffee break soon — promise.", "Numbers first, stories second.",
-    "The wall dashboard never lies.", "Quiet morning on the desk.", "Good light in here today."
+    "The wall dashboard never lies.", "Quiet evening on the desk.", "Good light in here today."
   ];
   const GREET_LINES = [
     "Hey — welcome to the penthouse.", "Make yourself at home.", "Need anything? I'm on snapshot duty.",
