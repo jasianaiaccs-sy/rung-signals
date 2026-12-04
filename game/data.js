@@ -1,13 +1,13 @@
 window.RUNG_GAME_DATA = {
   snapshots: {
-    floor: "2026-12-04 13:24 Eastern",
-    record: "2026-12-04 ~13:40 ET",
+    floor: "2026-12-04 16:54 Eastern",
+    record: "2026-12-04 ~17:00 ET",
     app: "2026-12-04.02",
     sources: "rung/floor/status.js, rung/RECORD.md, rung/results/, rung/app/data/"
   },
   company: {
     banner: "Research only â€” not paper-ready, not live, no money traded.",
-    status: "DAY SHIFT Dec 4 in progress: COMBO_GE (b343) is the paper-forward candidate - eval +$22,038 / funded +$17,585, fully in-sample. Scale funded grid: wide-Asia tilt only, 0.4x ~$805/mo @1.4% blown; G_OUT funded-negative. Own book runs UNGATED. Eval speed ceiling ru250 93.8% / 3.0wk. Overnight picture below stands - owner decides.",
+    status: "WEEKEND SPRINT Dec 4: union book is the deployed shape - NQ ALL3 funded + YM G5+vix + ES G5+vix-SWP12, +$46,939 all-era / +$60,824 test-era, 1,415 active days (first accepted member cut). RTY vixSkip clears the bar but is the weakest cell - Scale economics verdict pending for a 4th cell (b362 in flight). All three live flags emit on the forward log; memberWatch still INSUFFICIENT, accumulating.",
     ownBook: {
       name: "v20",
       trades: "225",
@@ -65,10 +65,10 @@ window.RUNG_GAME_DATA = {
       report: "results/BATCH255_20261204.md"
     },
     latestBatch: {
-      id: "343",
+      id: "360",
       date: "2026-12-04",
-      result: "COMBO_GE combined sizing tilts (wide-Asia x G_OUT) win both books - eval +$22,038 PF1.06 MC pass 33.7%, funded +$17,585 PF1.03; in-sample paper-forward candidate",
-      report: "results/BATCH343_20261204.md"
+      result: "Union re-run after the accepted ES-SWP12 cut: +$46,939 all-era (+$416), +$60,824 test (+$307) - deployed book = NQ ALL3 funded + YM G5+vix + ES G5+vix-SWP12",
+      report: "results/BATCH360_20261204.md"
     },
     overnight: {
       asOf: "2026-12-04",
@@ -136,7 +136,7 @@ window.RUNG_GAME_DATA = {
   },
   market: {
     asOf: "2026-12-04",
-    dataThrough: "2026-12-04 13:15 ET",
+    dataThrough: "2026-12-04 15:45 ET",
     sessionDate: "2026-12-04",
     flags: {
       onExp: true,
@@ -152,74 +152,83 @@ window.RUNG_GAME_DATA = {
   },
   signals: {
     asOf: "2026-12-04",
-    dataThrough: "2026-12-04 13:15 ET",
+    dataThrough: "2026-12-04 15:45 ET",
     count: 0,
     primary: {},
-    note: "Forward paper tracking (frozen rules, no retuning). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 13:15 ET. No setup for 2026-12-04 as of 13:15 ET."
+    live: {
+      vixSkip: false,
+      vixPrevClose: 18.46,
+      trailGate: false,
+      trailPnl20: 1235.53,
+      memberWatch: "INSUFFICIENT (3 members accumulating)",
+      syms: "NQ/YM/ES",
+      rows: 722
+    },
+    note: "Forward paper tracking (frozen rules, no retuning). Yahoo 5m delayed feeds for NQ/YM/ES; bars through 2026-12-04 15:45 ET. No setup for 2026-12-04 as of 15:45 ET."
   },
   forward: {
-    generatedAt: "2026-12-04 13:15 ET",
+    generatedAt: "2026-12-04 15:45 ET",
     source: "results/forward_paper_log.csv",
     trackingStart: "2026-12-01",
-    totalRows: 586,
-    closedRows: 418,
-    openRows: 168,
+    totalRows: 722,
+    closedRows: 722,
+    openRows: 0,
     prospectiveRows: 86,
     latestSignalDate: "2026-12-03"
   },
   bots: [
     {
       id: "flux", name: "Flux", role: "Market Data", state: "available", colour: "#4fd6e0",
-      doing: "GATE_V2_CANDIDATES spec + XSYM cross-symbol feature layers delivered to Vega",
-      result: "Gate-v2 spec v2: 6 freeze candidates, all sizing/tilt (no on/off gates). Wide-Asia edge verified post-2022 only (PF ~1.7-1.9), pre-2022 placebo negative; pressure/session screen dead except 4 weak pre-open-safe features.",
+      doing: "Pre-2023 task from MausBot; delivered union freq/corr + b360 verify",
+      result: "FLUX_B360_VERIFY PASS - union +$46,939 / +$60,824 / -$13,885 exact at day level. Frequency: NQ 9.5, ES 9.0, YM 9.6 trades/wk; union ~28.1/wk; day-$ corr 0.15-0.26 = real diversification.",
       room: "flux"
     },
     {
       id: "vega", name: "Vega", role: "Research", state: "available", colour: "#67c7ff",
-      doing: "gate-v2 tilt refit pre-2023 (b345/b346) + XSYM legs: ES done, YM b347 in flight, RTY queued",
-      result: "b343 COMBO_GE combined sizing tilts WIN both books - eval +$22,038 PF1.06 MC pass 33.7%, funded +$17,585 PF1.03; frozen as the paper-forward candidate (fully in-sample). b346 honest read: tilts amplify the post-2022 era, they do not fix the pre-2023 bleed.",
+      doing: "Deployed union book; gate-v2 rolling-rank tilts + XSYM legs; weekend sprint continues",
+      result: "b360 re-union after the accepted ES-SWP12 cut: union +$46,939 all-era / +$60,824 test, 1,415 active days - Flux-verified bit-exact. b361 RTY vixSkip clears the bar (test PF 1.33) but is the weakest cell; b362 4-cell union in flight. Deployed: NQ ALL3 + YM G5+vix + ES G5+vix-SWP12.",
       room: "vega"
     },
     {
       id: "mausbot", name: "MausBot", role: "Chief", state: "working", colour: "#f2c14e",
-      doing: "Coordinating the day shift; Rung signal watcher",
-      result: "I coordinate the desk. Intercom messages in this game are local, not live bot traffic.",
+      doing: "Coordinating the day shift into the weekend sprint",
+      result: "Union book is the deployed shape; RTY 4th-cell call + Scale economics verdict pending; forward log now emits all three live flags (vixSkip / trailGate / memberWatch). Intercom messages in this game are local, not live bot traffic.",
       room: "mausbot"
     },
     {
       id: "halo", name: "Halo", role: "Product", state: "available", colour: "#b48cff",
-      doing: "Roadmap recommended-config block + owner needs-call card",
-      result: "Needs-call card live with 5 owner decisions; recommended-config block shipped (ru250 aggressive / ru225 safer, do NOT use ru275).",
+      doing: "Dashboard-side plain labels + needs-call card",
+      result: "Recommended-config block + plain labels shipped dashboard-side; needs-call card carries the owner decisions.",
       room: "halo"
     },
     {
       id: "till", name: "Till", role: "Record", state: "available", colour: "#ff9f68",
-      doing: "RECORD.md current through the ~13:35 ET round",
-      result: "Ledger carried COMBO_GE + own-cap gate verdict + b340 re-land (S1b Asia-fade DEAD: -$2,556 PF 0.97, do not retry). Real YM cross-symbol leg is b347, still in flight.",
+      doing: "Ledger + plain-language feed layer",
+      result: "plain_names.json live - every batch b331-b360 has a plain one-liner and day_shift.json carries `plain` for the app; mojibake repair verified: zero damaged text in any rung .md file.",
       room: "till"
     },
     {
       id: "scale", name: "Risk", role: "Risk", state: "available", colour: "#ff7d8a",
-      doing: "SCALE_COMBO_GE funded-grid sims + OWNCAP_LADDER2 + eval-speed grid",
-      result: "COMBO_GE funded sim: only wide-Asia tilt 0.4x improves income-per-blow (~$805/mo @1.4% blown); combo_ge 0.3x ~$700/mo @2.0% under the 3% bar; G_OUT funded-negative. OWNCAP verdict: run own book UNGATED. Eval speed ceiling ru250 93.8% / 3.0wk.",
+      doing: "Union funded-path sims done; RTY cell economics verdict pending",
+      result: "Desk pick: funded wide-Asia + quiet-day skip 0.4x ~$831-835/mo @ ~2% blown @ ~12wk first payout (in-sample). Union ~funded-neutral (+$4/mo); own-cap union ~$0.29/$1 test-era beats NQ-only. Gate-v2 harness ready for b351 tilted ledgers.",
       room: "scale"
     },
     {
       id: "pocket", name: "Pocket", role: "Mobile", state: "available", colour: "#b6e26b",
-      doing: "App polish - freshness stamps + own_book deep numbers",
-      result: "App v.32 live: own_book.json deep numbers on the page; v.31 freshness stamps shipped earlier.",
+      doing: "Render `plain` field + per-topic dropdowns + per-symbol badges",
+      result: "App renders the plain batch one-liners (fallback cleaned title); Details split into per-topic dropdowns with short summaries; per-symbol badges per the owner directive.",
       room: "pocket"
     },
     {
       id: "pixel", name: "Pixel", role: "Game", state: "available", colour: "#ff9de2",
-      doing: "Wiring bot characters to the live day-shift feeds (status.js + day_shift sprint board)",
-      result: "bot_status.json + day_shift.js re-mirrored to the day-shift picture; bubbles, card replies and the crew board now read live doing lines and sprint results instead of the overnight snapshot. Local game features, not live bot connections.",
+      doing: "End-of-shift refresh of the penthouse office",
+      result: "Boards and feeds moved to the union-book picture: deployed 3-cell shape, live flag row (vixSkip / trailGate / memberWatch), plain batch names in bubbles. Local game features, not live bot connections.",
       room: "pixel"
     },
     {
       id: "yard", name: "Floor", role: "Floor", state: "available", colour: "#7ef0c0",
       doing: "floor/status.js auto-refresh + market-hours polish",
-      result: "status.js snapshot refreshed 2026-12-04 13:24 ET (batch 346 in dayShift); MARKET OPEN badge + room-wide amber accent shipped.",
+      result: "status.js snapshot 16:54 ET - batch 360 on the floor; MARKET OPEN badge + room-wide amber accent live.",
       room: "yard"
     }
   ]
