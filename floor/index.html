@@ -1995,6 +1995,7 @@
     document.head.appendChild(s);
   }
   setInterval(pollStatus, 60000);
+  setTimeout(pollStatus, 1500); /* flip to live + freshest status.js right away */
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
