@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T19:19:28.483754+00:00",
+ "updated": "2026-12-04T19:24:36.125883+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -13,7 +13,7 @@
     {
      "title": "@MausBot · Next day-shift task for you, Flux — the pre-202…",
      "busy": false,
-     "updatedAt": 1796411117431
+     "updatedAt": 1796412122059
     },
     {
      "title": "@MausBot · Day-shift next task: Vega confirmed your vp_ses…",
@@ -73,7 +73,7 @@
    ],
    "taskTotal": 23,
    "openTasks": 0,
-   "lastUpdate": 1796411117431
+   "lastUpdate": 1796412122059
   },
   {
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
@@ -305,7 +305,7 @@
     {
      "title": "@MausBot · Till — fresh results landed since your last rec…",
      "busy": false,
-     "updatedAt": 1796411270104
+     "updatedAt": 1796412105033
     },
     {
      "title": "#Day shift — record keeper",
@@ -365,7 +365,7 @@
    ],
    "taskTotal": 12,
    "openTasks": 0,
-   "lastUpdate": 1796411270104
+   "lastUpdate": 1796412105033
   },
   {
    "id": "d7d0e73f-0aa7-446b-ad12-55d0255fe0c2",
@@ -509,7 +509,7 @@
     {
      "title": "@MausBot · Vega — two things for your queue:",
      "busy": true,
-     "updatedAt": 1796411940939
+     "updatedAt": 1796412266292
     },
     {
      "title": "@MausBot · Day-shift check-in: your b331 Databento regen (…",
@@ -569,7 +569,7 @@
    ],
    "taskTotal": 23,
    "openTasks": 1,
-   "lastUpdate": 1796411940939
+   "lastUpdate": 1796412266292
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
@@ -580,9 +580,14 @@
    "waitingForTeammates": false,
    "tasks": [
     {
-     "title": "Rung signal watcher · Dec 4, 2:19 PM",
+     "title": "Rung signal watcher · Dec 4, 2:24 PM",
      "busy": true,
-     "updatedAt": 1796411965473
+     "updatedAt": 1796412273083
+    },
+    {
+     "title": "Rung signal watcher · Dec 4, 2:19 PM",
+     "busy": false,
+     "updatedAt": 1796411984665
     },
     {
      "title": "Rung signal watcher · Dec 4, 2:14 PM",
@@ -633,27 +638,22 @@
      "title": "Rung signal watcher · Dec 4, 1:28 PM",
      "busy": false,
      "updatedAt": 1796408993922
-    },
-    {
-     "title": "Rung day shift sprint · Dec 4, 1:25 PM",
-     "busy": false,
-     "updatedAt": 1796411965873
     }
    ],
-   "taskTotal": 231,
+   "taskTotal": 232,
    "openTasks": 1,
-   "lastUpdate": 1796411965873
+   "lastUpdate": 1796412273083
   }
  ],
  "signals": {
   "asOf": "2026-12-04",
-  "dataThrough": "2026-12-04 14:05 ET",
+  "dataThrough": "2026-12-04 14:10 ET",
   "vixSkip": false,
   "vixPrevClose": 18.46,
   "trailGate": false,
   "trailPnl20": 1235.53,
   "signals": [],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 14:05 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 14:05 ET. vixSkip=False (prior VIX close 18.46 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts — warming up, needs 20 logged book-days to arm)."
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 14:10 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 14:10 ET. vixSkip=False (prior VIX close 18.46 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts — warming up, needs 20 logged book-days to arm)."
  },
  "campaign": {
   "campaign": "rung reversal engine mining",
