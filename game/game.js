@@ -320,6 +320,30 @@
       leaf.rotation.z = Math.sin(j) * 0.55; leaf.rotation.x = Math.cos(j) * 0.55; palm.add(leaf);
     }
   }
+  // Slow dusk clouds drifting over the skyline.
+  const cloudTex = canvasTexture(256, 128, (g, w, h) => {
+    for (let i = 0; i < 7; i++) {
+      const cx = 45 + i * 26 + (i % 2) * 9, cy = 52 + ((i * 17) % 26), r = 22 + ((i * 13) % 18);
+      const gr = g.createRadialGradient(cx, cy, 0, cx, cy, r * 1.7);
+      gr.addColorStop(0, "rgba(255,205,190,.72)"); gr.addColorStop(0.55, "rgba(214,140,170,.34)"); gr.addColorStop(1, "rgba(214,140,170,0)");
+      g.fillStyle = gr; g.beginPath(); g.ellipse(cx, cy, r * 1.7, r * 0.62, 0, 0, Math.PI * 2); g.fill();
+    }
+  });
+  const clouds = [];
+  for (let i = 0; i < 7; i++) {
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: cloudTex, transparent: true, opacity: 0.16 + Math.random() * 0.14, depthWrite: false }));
+    s.material.fog = false;
+    s.position.set(-150 + Math.random() * 300, 44 + Math.random() * 34, -125 + Math.random() * 250);
+    const cw = 36 + Math.random() * 46; s.scale.set(cw, cw * 0.42, 1);
+    scene.add(s); clouds.push({ sprite: s, speed: 0.7 + Math.random() * 1.3 });
+  }
+  function tickClouds(t, dt) {
+    for (const c of clouds) {
+      c.sprite.position.x += c.speed * dt;
+      if (c.sprite.position.x > 155) c.sprite.position.x = -155;
+      c.sprite.material.opacity = 0.14 + Math.sin(t * 0.18 + c.sprite.position.z) * 0.05;
+    }
+  }
 
   /* ---------------- shared prop helpers ---------------- */
   function neon(parent, x, y, z, w, d, color, horizontal = true) {
@@ -557,6 +581,27 @@
     flame.position.set(fx, 0.52 + i * 0.08, fz); flame.rotation.z = (i - 1) * 0.12; fire.add(flame); denFlames.push(flame);
   });
   const denFireLight = new THREE.PointLight("#ff8a3c", 0.85, 9, 2); denFireLight.position.set(-15.2, 1.0, 13.0); scene.add(denFireLight);
+  // Embers lift out of the fireplace and fade before they reach the mantel.
+  const emberCount = 18, emberPos = new Float32Array(emberCount * 3), emberSeed = new Float32Array(emberCount);
+  for (let i = 0; i < emberCount; i++) {
+    emberSeed[i] = Math.random();
+    emberPos[i * 3] = (Math.random() - 0.5) * 0.36;
+    emberPos[i * 3 + 1] = 0.55 + emberSeed[i] * 0.9;
+    emberPos[i * 3 + 2] = 0.08 + Math.random() * 0.18;
+  }
+  const emberGeo = new THREE.BufferGeometry();
+  emberGeo.setAttribute("position", new THREE.BufferAttribute(emberPos, 3));
+  const fireEmbers = new THREE.Points(emberGeo, new THREE.PointsMaterial({ color: "#ffcf7a", size: 0.045, transparent: true, opacity: 0.82, depthWrite: false, blending: THREE.AdditiveBlending }));
+  fire.add(fireEmbers);
+  function tickEmbers(t) {
+    const p = fireEmbers.geometry.attributes.position;
+    for (let i = 0; i < emberCount; i++) {
+      const s = emberSeed[i], life = (s + t * 0.32) % 1;
+      p.setXYZ(i, Math.sin(t * 2.1 + s * 20) * 0.12 * (0.35 + life), 0.55 + life * 1.25, 0.12 + Math.cos(t * 1.6 + s * 15) * 0.07);
+    }
+    p.needsUpdate = true;
+    fireEmbers.material.opacity = 0.55 + Math.sin(t * 3.1) * 0.18;
+  }
   addCollider("penthouse", -16.15, -14.25, 12.0, 12.72);
 
   /* ---------------- great room: dashboard wall ---------------- */
@@ -750,11 +795,12 @@
   const haloRing = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.035, 10, 72), new THREE.MeshBasicMaterial({ color: "#67c7ff", transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending, depthWrite: false }));
   haloRing.position.y = 12.45; haloRing.rotation.x = Math.PI / 2; chand.add(haloRing);
   cyl(chand, 0.05, 0.05, 1.9, steel, 0, 13.45, 0, 8, { shadow: false });
+  const chandFlames = [];
   for (let i = 0; i < 8; i++) {
     const a = i / 8 * Math.PI * 2;
     cyl(chand, 0.04, 0.05, 0.5, basic("#ffd9a0", 0.95), Math.sin(a) * 0.9, 12.2, Math.cos(a) * 0.9, 8, { shadow: false });
     const flame = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), new THREE.MeshBasicMaterial({ color: "#ffca7a" }));
-    flame.position.set(Math.sin(a) * 0.9, 12.52, Math.cos(a) * 0.9); chand.add(flame);
+    flame.position.set(Math.sin(a) * 0.9, 12.52, Math.cos(a) * 0.9); chand.add(flame); chandFlames.push(flame);
   }
   cyl(scene, 1.15, 1.15, 0.09, brass, 0, CEIL_Y - 0.07, 2, 28, { shadow: false });
   cyl(scene, 0.8, 0.8, 0.05, brass, 0, CEIL_Y - 0.13, 2, 24, { shadow: false });
@@ -1153,6 +1199,21 @@
       f.mesh.rotation.z = Math.sin(t * 0.6 + f.phase) * 0.08;
     }
   }
+  // Pool ripples keep the terrace water feeling alive.
+  const poolRipples = [];
+  [[26.6, -10.5], [29.2, -3.5], [31.1, 5.8], [27.9, 9.4]].forEach(([rx, rz], i) => {
+    const rm = new THREE.MeshBasicMaterial({ color: "#bfe8ff", transparent: true, opacity: 0, depthWrite: false });
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.34, 0.48, 36), rm);
+    ring.rotation.x = -Math.PI / 2; ring.position.set(rx, -0.045, rz); scene.add(ring);
+    poolRipples.push({ mesh: ring, mat: rm, phase: i * 0.37 });
+  });
+  function tickPoolRipples(t) {
+    for (const r of poolRipples) {
+      const p = (t * 0.22 + r.phase) % 1;
+      r.mesh.scale.setScalar(0.7 + p * 2.6);
+      r.mat.opacity = 0.32 * (1 - p);
+    }
+  }
 
   /* ---------------- actors ---------------- */
   const actors = [];
@@ -1413,6 +1474,13 @@
   const AREA_KEYS = { "Owner's den": "den", "Bathroom": "bath", "Laundry": "laundry", "Powder room": "powder", "Terrace": "terrace" };
   const AREA_LABELS = { den: "den", bath: "bath", laundry: "laundry", powder: "powder room", terrace: "terrace" };
   const AREA_ORDER = ["den", "bath", "laundry", "powder", "terrace"];
+  const AREA_TARGETS = { den: { x: -17.5, z: 16 }, bath: { x: 12.1, z: 17.3 }, laundry: { x: 17, z: 17.9 }, powder: { x: -20, z: 4 }, terrace: { x: 28, z: -2 } };
+  // Beacon marks the next checklist stop; it is visual only and never blocks movement.
+  const tourBeacon = new THREE.Group(); tourBeacon.visible = false; scene.add(tourBeacon);
+  const tourMat = new THREE.MeshBasicMaterial({ color: "#67c7ff", transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+  const tourBeam = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.3, 3.4, 12, 1, true), tourMat); tourBeam.position.y = 1.7; tourBeacon.add(tourBeam);
+  const tourRingA = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.76, 40), tourMat); tourRingA.rotation.x = -Math.PI / 2; tourRingA.position.y = 0.06; tourBeacon.add(tourRingA);
+  const tourRingB = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.4, 32), tourMat); tourRingB.rotation.x = -Math.PI / 2; tourRingB.position.y = 0.08; tourBeacon.add(tourRingB);
   let allSuitesToasted = false, allEnsuitesToasted = false, allTourToasted = false;
   function zoneName(x, z, y) {
     if (y > 4) {
