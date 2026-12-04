@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T22:09:34.132151+00:00",
+ "updated": "2026-12-04T22:15:40.195057+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -13,7 +13,7 @@
     {
      "title": "@MausBot · Next day-shift task for you, Flux — the pre-202…",
      "busy": true,
-     "updatedAt": 1796422027868
+     "updatedAt": 1796422539613
     },
     {
      "title": "@MausBot · Day-shift next task: Vega confirmed your vp_ses…",
@@ -73,7 +73,7 @@
    ],
    "taskTotal": 23,
    "openTasks": 1,
-   "lastUpdate": 1796422027868
+   "lastUpdate": 1796422539613
   },
   {
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
@@ -298,14 +298,14 @@
    "id": "1ff4fdf8-01cc-426a-9d53-a3d777a8ab11",
    "name": "Till",
    "title": "Record",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "@MausBot · Till — fresh results landed since your last rec…",
-     "busy": false,
-     "updatedAt": 1796421953757
+     "busy": true,
+     "updatedAt": 1796422539317
     },
     {
      "title": "#Day shift — record keeper",
@@ -364,8 +364,8 @@
     }
    ],
    "taskTotal": 12,
-   "openTasks": 0,
-   "lastUpdate": 1796422135530
+   "openTasks": 1,
+   "lastUpdate": 1796422539317
   },
   {
    "id": "d7d0e73f-0aa7-446b-ad12-55d0255fe0c2",
@@ -429,8 +429,8 @@
    "id": "adeca43e-299d-4d8a-9cbb-e7f1fe71e2b2",
    "name": "Halo",
    "title": "Product",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -460,8 +460,8 @@
     },
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
-     "busy": true,
-     "updatedAt": 1796422173001
+     "busy": false,
+     "updatedAt": 1796422247525
     },
     {
      "title": "Dashboard v2: tabs + bot dispatch",
@@ -495,21 +495,21 @@
     }
    ],
    "taskTotal": 15,
-   "openTasks": 1,
-   "lastUpdate": 1796422173001
+   "openTasks": 0,
+   "lastUpdate": 1796422247525
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "@MausBot · Vega — two things for your queue:",
-     "busy": false,
-     "updatedAt": 1796422054966
+     "busy": true,
+     "updatedAt": 1796422539592
     },
     {
      "title": "@MausBot · Day-shift check-in: your b331 Databento regen (…",
@@ -568,15 +568,15 @@
     }
    ],
    "taskTotal": 23,
-   "openTasks": 0,
-   "lastUpdate": 1796422054966
+   "openTasks": 1,
+   "lastUpdate": 1796422539592
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": true,
    "tasks": [
     {
