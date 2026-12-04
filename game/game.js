@@ -10,6 +10,11 @@
   const COMPANY = DATA.company || {};
   const OWN = COMPANY.ownBook || {};
   const SNAP = DATA.snapshots || {};
+  const MARKET = DATA.market || {};
+  const MF = MARKET.flags || {};
+  const SIGNALS = DATA.signals || {};
+  const SIG = SIGNALS.primary || {};
+  const FORWARD = DATA.forward || {};
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -510,8 +515,8 @@
   const recTex = textTexture(512, 300, [
     { text: "RECORD.md", size: 38, y: 25 },
     { text: "campaign complete", size: 26, color: "#ffd9bd", y: 95 },
-    { text: "v16 own book: 241 trades", size: 25, color: "#ffe9d4", y: 150 },
-    { text: "+27.29 pts • PF 2.98 • DD 186", size: 25, color: "#ffd9bd", y: 200 },
+    { text: `${OWN.name || "own book"} own book: ${OWN.trades || "—"} trades`, size: 25, color: "#ffe9d4", y: 150 },
+    { text: `+${OWN.avgPts || "—"} pts • PF ${OWN.profitFactor || "—"} • DD ${OWN.maxDrawdownPts || "—"}`, size: 25, color: "#ffd9bd", y: 200 },
     { text: "research only • not live", size: 22, color: "#ffc9a8", y: 262 }
   ], { bg: "#1d130c", color: "#fff0df" });
   wallBoard(scene, -19.5, 2.6, 12.06, 2.6, 1.5, recTex, 0);
@@ -535,15 +540,18 @@
 
   /* ---------------- great room: dashboard wall ---------------- */
   const dashTex = textTexture(1024, 512, [
-    { text: "RUNG WALL", size: 40, y: 26, x: 30 },
-    { text: `snapshot ${SNAP.floor || "?"} • record ${SNAP.record || "?"} • NOT LIVE`, size: 24, color: "#8fd8ff", y: 78, x: 30 },
-    { text: `OWN BOOK ${OWN.name || "v16"}: ${OWN.trades || "—"} trades • ${OWN.tradesPerWeek || "—"}/wk • ${OWN.winRate || "—"}% WR`, size: 27, y: 140, x: 30 },
-    { text: `+${OWN.avgPts || "—"} pts • PF ${OWN.profitFactor || "—"} • DD ${OWN.maxDrawdownPts || "—"} pts • MNQ +$${(OWN.mnqPnl || 0).toLocaleString()}`, size: 26, y: 192, x: 30 },
-    { text: `EVAL ${COMPANY.evalBook ? COMPANY.evalBook.name : "—"}: ${COMPANY.evalBook ? COMPANY.evalBook.note : "no result"}`, size: 24, color: "#b8ffe4", y: 252, x: 30 },
-    { text: `PAYOUT ${COMPANY.payoutBook ? COMPANY.payoutBook.name : "—"}: ${COMPANY.payoutBook ? COMPANY.payoutBook.tradesPerWeek : "—"}/wk • ${COMPANY.payoutBook ? COMPANY.payoutBook.winRate : "—"}% WR • PF ${COMPANY.payoutBook ? COMPANY.payoutBook.profitFactor : "—"}`, size: 24, color: "#ffd9a0", y: 300, x: 30 },
-    { text: `LATEST BATCH ${COMPANY.latestBatch ? COMPANY.latestBatch.id : "—"}: ${COMPANY.latestBatch ? COMPANY.latestBatch.result : "no result"}`, size: 24, color: "#ffb0b8", y: 352, x: 30 },
-    { text: COMPANY.banner || "Research only", size: 22, color: "#8fa9bb", y: 440, x: 30 },
-    { text: "signals • bots • market — recorded snapshot only", size: 20, color: "#5f7f95", y: 478, x: 30 }
+    { text: "RUNG WALL", size: 38, y: 24, x: 30 },
+    { text: `snapshot floor ${SNAP.floor || "?"} • record ${SNAP.record || "?"} • app ${SNAP.app || SNAP.record || "?"} • NOT LIVE`, size: 20, color: "#8fd8ff", y: 68, x: 30 },
+    { text: `OWN BOOK ${OWN.name || "—"}: ${OWN.trades || "—"} trades • ${OWN.tradesPerWeek || "—"}/wk • ${OWN.winRate || "—"}% WR`, size: 25, y: 102, x: 30 },
+    { text: `+${OWN.avgPts || "—"} pts • PF ${OWN.profitFactor || "—"} • DD ${OWN.maxDrawdownPts || "—"} pts / ${OWN.maxDrawdownUsd || "—"} • MNQ ${OWN.mnqPnl || "—"}`, size: 22, y: 142, x: 30 },
+    { text: `EVAL ${COMPANY.evalBook ? COMPANY.evalBook.name : "—"}: ${COMPANY.evalBook ? COMPANY.evalBook.note : "no result"}`, size: 21, color: "#b8ffe4", y: 180, x: 30 },
+    { text: `PAYOUT ${COMPANY.payoutBook ? COMPANY.payoutBook.name : "—"}: ${COMPANY.payoutBook ? COMPANY.payoutBook.tradesPerWeek : "—"}/wk • PF ${COMPANY.payoutBook ? COMPANY.payoutBook.profitFactor : "—"} • ${COMPANY.payoutBook ? COMPANY.payoutBook.pass40 : "—"}`, size: 21, color: "#ffd9a0", y: 216, x: 30 },
+    { text: `SIGNAL ${String(SIG.side || "—").toUpperCase()} @ ${SIG.entry != null ? SIG.entry.toLocaleString() : "—"} • stop ${SIG.stop != null ? SIG.stop.toLocaleString() : "—"} • target ${SIG.target != null ? SIG.target.toLocaleString() : "—"} • ${SIG.entryBarTime || "—"} ${SIG.session || ""}`, size: 21, color: "#d7ffe9", y: 254, x: 30 },
+    { text: `MARKET ${MARKET.sessionDate || MARKET.asOf || "—"}: ${MF.onExp ? "onExp" : "—"}/${MF.atrLo ? "atrLo" : "—"}/${MF.rngCon ? "rngCon" : "—"} • ON ${MF.overnightRangeVsMedian || "—"}x • ATR ${MF.atrVsMedian || "—"}x • news ${MF.newsAM || MF.newsPM ? "yes" : "no"}`, size: 20, color: "#bfe8ff", y: 292, x: 30 },
+    { text: `BATCH ${COMPANY.latestBatch ? COMPANY.latestBatch.id : "—"}: ${COMPANY.latestBatch ? COMPANY.latestBatch.result : "no result"}`, size: 20, color: "#ffb0b8", y: 330, x: 30 },
+    { text: `CAMPAIGN ${COMPANY.campaign ? COMPANY.campaign.id : "—"} COMPLETE • FORWARD ${FORWARD.prospectiveRows || "—"} prospective rows • ${FORWARD.latestSignalDate || "—"}`, size: 20, color: "#ffe1a8", y: 368, x: 30 },
+    { text: COMPANY.banner || "Research only", size: 18, color: "#8fa9bb", y: 440, x: 30 },
+    { text: "signals • bots • market — recorded snapshot only", size: 18, color: "#5f7f95", y: 478, x: 30 }
   ], { bg: "#06101c", color: "#eaf7ff", grid: true });
   const rosterTex = textTexture(512, 512, (DATA.bots || []).slice(0, 9).flatMap((b, i) => [
     { text: `${b.name} — ${b.role}`, size: 26, y: 30 + i * 52, color: b.colour },
@@ -556,7 +564,8 @@
   plane(dashG, 11.8, 3.0, new THREE.MeshBasicMaterial({ map: rosterTex }), -9.6, 3.1, 0.0);
   box(dashG, 12.4, 3.4, 0.16, dark, 9.6, 3.1, -0.05);
   const tickerTex = textTexture(1024, 80, [
-    { text: `v16 ${OWN.winRate || "—"}% WR • PF ${OWN.profitFactor || "—"} • ${OWN.tradesPerWeek || "—"} trades/wk   |   payout ${COMPANY.payoutBook ? COMPANY.payoutBook.pass40 : "—"} @40% best-day   |   ${COMPANY.banner || "research only"}`, size: 26, y: 24, align: "center", x: 512 }
+    { text: `${OWN.name || "own book"} ${OWN.winRate || "—"}% WR • PF ${(OWN.profitFactor || "—").split(" ")[0]} • ${OWN.tradesPerWeek || "—"}/wk | signal ${String(SIG.side || "—").toUpperCase()} @ ${SIG.entry != null ? SIG.entry.toLocaleString() : "—"}`, size: 20, y: 10, align: "center", x: 512 },
+    { text: `payout ${COMPANY.payoutBook ? COMPANY.payoutBook.pass40 : "—"} @40% | research only`, size: 20, y: 42, align: "center", x: 512 }
   ], { bg: "#0a1420", color: "#ffd9a0", grid: false });
   plane(dashG, 15.6, 1.0, new THREE.MeshBasicMaterial({ map: tickerTex }), 0, 0.8, 0.02);
   neon(dashG, 0, 6.55, 0.1, 15.8, 0.04, "#67c7ff", true).castShadow = false;
@@ -1026,6 +1035,80 @@
   const terrLight = new THREE.PointLight("#ffca7a", 0.9, 20, 2); terrLight.position.set(28, 5, -2); scene.add(terrLight);
 
 
+  /* ---------------- ambient life: dust, steam, pool floats ---------------- */
+  const ambientMotes = [];
+  function makeMotes(count, cx, cy, cz, sx, sy, sz, color, size, opacity, speed) {
+    const pos = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      pos[i * 3] = (Math.random() - 0.5) * sx;
+      pos[i * 3 + 1] = (Math.random() - 0.5) * sy;
+      pos[i * 3 + 2] = (Math.random() - 0.5) * sz;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color, size, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending }));
+    pts.position.set(cx, cy, cz);
+    scene.add(pts);
+    ambientMotes.push({ points: pts, cy, phase: Math.random() * Math.PI * 2, speed, baseOpacity: opacity, bobSpeed: 0.25 + Math.random() * 0.35 });
+    return pts;
+  }
+  makeMotes(150, 0, 5.4, 6, 40, 9.5, 22, "#9fd8ff", 0.032, 0.30, 0.006);
+  makeMotes(90, 5, 12.2, -21, 30, 5, 12, "#67c7ff", 0.028, 0.24, -0.005);
+  makeMotes(70, 28.5, 2.2, -2, 10, 4, 24, "#ffd9a0", 0.042, 0.26, 0.004);
+  function tickAmbientMotes(t, dt) {
+    for (const m of ambientMotes) {
+      m.points.rotation.y += dt * m.speed;
+      m.points.position.y = m.cy + Math.sin(t * m.bobSpeed + m.phase) * 0.18;
+      m.points.material.opacity = m.baseOpacity * (0.72 + Math.sin(t * 0.7 + m.phase) * 0.28);
+    }
+  }
+
+  // Espresso machine on the kitchen counter with rising steam.
+  const coffee = new THREE.Group(); coffee.position.set(-8.6, 0, 19.05); scene.add(coffee);
+  box(coffee, 0.64, 0.72, 0.58, mat("#141d28", 0.38, 0.62), 0, 1.30, 0);
+  box(coffee, 0.58, 0.34, 0.05, steel, 0, 1.18, -0.29, { shadow: false });
+  box(coffee, 0.42, 0.08, 0.34, dark, 0, 1.02, -0.12);
+  cyl(coffee, 0.07, 0.06, 0.12, linenMat, 0, 1.12, -0.12, 12, { shadow: false });
+  neon(coffee, 0, 1.62, -0.30, 0.5, 0.035, "#ff9f68", false).castShadow = false;
+  addCircleCollider("penthouse", -8.6, 18.65, 0.48);
+  const steamCount = 22;
+  const steamPos = new Float32Array(steamCount * 3);
+  const steamSeed = new Float32Array(steamCount);
+  for (let i = 0; i < steamCount; i++) {
+    steamSeed[i] = Math.random();
+    steamPos[i * 3] = (Math.random() - 0.5) * 0.22;
+    steamPos[i * 3 + 1] = steamSeed[i] * 1.35;
+    steamPos[i * 3 + 2] = (Math.random() - 0.5) * 0.22;
+  }
+  const steamGeo = new THREE.BufferGeometry();
+  steamGeo.setAttribute("position", new THREE.BufferAttribute(steamPos, 3));
+  const steam = new THREE.Points(steamGeo, new THREE.PointsMaterial({ color: "#e8fbff", size: 0.055, transparent: true, opacity: 0.34, depthWrite: false }));
+  steam.position.set(-8.6, 1.72, 18.86);
+  scene.add(steam);
+  function tickSteam(t) {
+    const p = steam.geometry.attributes.position;
+    for (let i = 0; i < steamCount; i++) {
+      const s = steamSeed[i];
+      p.setXYZ(i, Math.sin(t * 1.7 + s * 20) * 0.09, ((s + t * 0.22) % 1) * 1.35, Math.cos(t * 1.3 + s * 17) * 0.09);
+    }
+    p.needsUpdate = true;
+    steam.material.opacity = 0.26 + Math.sin(t * 2.1) * 0.08;
+  }
+
+  // Pool floats for the lived-in terrace.
+  const poolFloats = [];
+  [[27.2, -8, "#ff9de2"], [30.8, 4, "#67c7ff"], [28.6, 9, "#7ef0c0"]].forEach(([fx, fz, fc], i) => {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.55 + (i % 2) * 0.12, 0.16, 10, 24), mat(fc, 0.65, 0.05, fc, 0.12));
+    ring.rotation.x = Math.PI / 2; ring.position.set(fx, -0.02, fz); scene.add(ring);
+    poolFloats.push({ mesh: ring, phase: i * 1.7 });
+  });
+  function tickPoolFloats(t) {
+    for (const f of poolFloats) {
+      f.mesh.position.y = -0.02 + Math.sin(t * f.phase * 0.35) * 0.035;
+      f.mesh.rotation.z = Math.sin(t * 0.6 + f.phase) * 0.08;
+    }
+  }
+
   /* ---------------- actors ---------------- */
   const actors = [];
   const pickMeshes = [];
@@ -1048,21 +1131,21 @@
   }
   // Roommate conversations: lines alternate between the two speakers.
   const CONVOS = [
-    ["Did everyone see the v16 numbers on the wall?", "Copy — 241 trades, PF 2.98. Still stands.", "Good. Research keeps cooking anyway."],
+    ["Did everyone see the v20 numbers on the wall?", "Copy — 229 trades, PF 3.47 scored. Sim only.", "Good. Research keeps cooking anyway."],
     ["I'm making coffee — anyone want in?", "I'll take one. Oat milk if they've got it.", "Coming — save me the good beans."],
     ["The new ensuite pods are actually nice.", "Agreed — suite standard just went up.", "First world problems: which suite has the best view?"],
     ["Movie night on the terrace?", "Only if someone brings the good snacks.", "I'm in — I'll handle the playlist."],
     ["Dashboard still shows the old battery.", "Halo's on the v22 pass — give it time.", "Copy — snapshot only, not live."],
     ["Who left the terrace umbrella out?", "Not me — probably an afternoon walk.", "Remind me to grab it before dinner."],
-    ["Batch 77 says no adoption — v16 stands.", "Heard. The record stays honest.", "That's the job — keep the numbers straight."],
+    ["Batch 156 says the BE stops look clean.", "Heard. The record stays honest.", "That's the job — keep the numbers straight."],
     ["The laundry room is finally finished.", "Wash, dry, fold — penthouse logistics.", "Finally — my gym kit thanks you."],
     ["Anyone try the powder room yet?", "It's ready for guests. Very Miami.", "Scope's clean — impress the neighbors."],
     ["This grand stair view never gets old.", "Worth the climb every time.", "The suites got bigger too — anyone notice?"]
   ];
   const MUTTER_LINES = [
-    "Still on it — snapshot numbers only.", "Screens are up; the record stays straight.",
-    "Coffee break soon — promise.", "Saving the window seat for later.",
-    "Numbers first, stories second.", "Almost through this pass.",
+    "Still on it — snapshot numbers only.", "v20 is the adopted book — sim only.",
+    "Hold-out seal is still closed.", "Batch 156 logged the BE-stop check.",
+    "Coffee break soon — promise.", "Numbers first, stories second.",
     "The wall dashboard never lies.", "Quiet morning on the desk.", "Good light in here today."
   ];
   const GREET_LINES = [
@@ -1155,6 +1238,44 @@
       if (side === 1) g.userData.isArmR = true; else g.userData.isArmL = true;
       if (side === -1) rig.userData.armL = g; else rig.userData.armR = g;
     });
+    // Roommate accessories: each bot gets a small signature piece.
+    const accentMat = new THREE.MeshStandardMaterial({ color: bot.colour, roughness: 0.48, metalness: 0.32, emissive: new THREE.Color(bot.colour), emissiveIntensity: 0.22 });
+    if (bot.id === "flux") {
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.29, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.45), accentMat);
+      cap.position.set(0, 0.16, -0.035); cap.scale.set(1.02, 0.78, 1.02); head.add(cap);
+      box(head, 0.34, 0.035, 0.2, accentMat, 0, 0.14, 0.31, { shadow: false });
+    } else if (bot.id === "vega") {
+      [-0.105, 0.105].forEach(x => box(head, 0.13, 0.09, 0.025, glassMat(bot.colour, 0.55), x, 0.085, 0.31, { shadow: false }));
+      box(head, 0.07, 0.025, 0.025, brass, 0, 0.085, 0.315, { shadow: false });
+    } else if (bot.id === "mausbot") {
+      const chain = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.028, 8, 24), brass);
+      chain.position.set(0, 1.5, 0.18); chain.rotation.x = 1.15; rig.add(chain);
+      box(rig, 0.13, 0.18, 0.045, brass, 0, 1.34, 0.3, { shadow: false });
+      const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.055), new THREE.MeshStandardMaterial({ color: "#081019", emissive: new THREE.Color("#67c7ff"), emissiveIntensity: 1.4 }));
+      gem.position.set(0, 1.34, 0.34); rig.add(gem);
+    } else if (bot.id === "halo") {
+      box(head, 0.7, 0.05, 0.055, accentMat, 0, 0.29, -0.02, { shadow: false });
+      [-1, 1].forEach(side => cyl(head, 0.075, 0.075, 0.09, accentMat, side * 0.345, 0, 0.01, 12, { rotZ: Math.PI / 2, shadow: false }));
+    } else if (bot.id === "till") {
+      box(rig, 0.18, 0.09, 0.05, accentMat, -0.09, 1.58, 0.27, { rotZ: 0.55, shadow: false });
+      box(rig, 0.18, 0.09, 0.05, accentMat, 0.09, 1.58, 0.27, { rotZ: -0.55, shadow: false });
+      box(rig, 0.07, 0.07, 0.05, brass, 0, 1.58, 0.29, { shadow: false });
+    } else if (bot.id === "scale") {
+      box(rig, 0.13, 0.58, 0.035, accentMat, 0, 1.22, 0.3, { shadow: false });
+      box(rig, 0.09, 0.09, 0.05, brass, 0, 1.54, 0.3, { shadow: false });
+    } else if (bot.id === "pocket" && rig.userData.armR) {
+      const phone = new THREE.Group(); phone.position.set(0, -0.78, 0.07); rig.userData.armR.add(phone);
+      box(phone, 0.17, 0.29, 0.035, dark, 0, 0, 0, { shadow: false });
+      plane(phone, 0.13, 0.23, new THREE.MeshStandardMaterial({ color: "#061019", emissive: new THREE.Color("#b6e26b"), emissiveIntensity: 0.9, roughness: 0.2 }), 0, 0.01, -0.021, { rotY: Math.PI });
+    } else if (bot.id === "pixel") {
+      box(head, 0.44, 0.19, 0.17, dark, 0, 0.09, 0.27, { shadow: false });
+      box(head, 0.5, 0.045, 0.055, dark, 0, 0.16, -0.04, { shadow: false });
+      [-0.105, 0.105].forEach(x => plane(head, 0.09, 0.07, glassMat("#ff9de2", 0.7), x, 0.09, 0.365, { shadow: false }));
+    } else if (bot.id === "yard") {
+      const hat = new THREE.Mesh(new THREE.SphereGeometry(0.35, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.44), accentMat);
+      hat.position.set(0, 0.1, -0.02); hat.scale.set(1.03, 0.72, 1.03); head.add(hat);
+      cyl(head, 0.39, 0.39, 0.045, accentMat, 0, 0.07, 0, 22, { shadow: false });
+    }
     const ringMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(stateColors[bot.state] || "#67c7ff"), transparent: true, opacity: 0.8, side: THREE.DoubleSide });
     const ring = new THREE.Mesh(new THREE.RingGeometry(0.62, 0.72, 48), ringMat); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.03; root.add(ring);
     const halo = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.02, 40), new THREE.MeshBasicMaterial({ color: new THREE.Color(bot.colour), transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending, depthWrite: false })); halo.position.y = 0.015; root.add(halo);
@@ -1327,7 +1448,7 @@
     else if (nearThing.type === "powder") toast("Powder room — for guests, kept ready");
   }
   function openWall() {
-    cardActor = { data: { name: "Rung Wall", role: "Penthouse dashboard", state: "available", colour: "#67c7ff", doing: "Signals, bot status and market numbers — a recorded snapshot, not live.", result: `Own book ${OWN.name || "v16"}: ${OWN.trades || "—"} trades, ${OWN.winRate || "—"}% WR, +${OWN.avgPts || "—"} pts, PF ${OWN.profitFactor || "—"}.` }, room: null, inspected: true };
+    cardActor = { data: { name: "Rung Wall", role: "Penthouse dashboard", state: "available", colour: "#67c7ff", doing: "Signals, bot status and market numbers — a recorded snapshot, not live.", result: `Own book ${OWN.name || "—"}: ${OWN.trades || "—"} trades, ${OWN.winRate || "—"}% WR, +${OWN.avgPts || "—"} pts, PF ${OWN.profitFactor || "—"}. Signal ${String(SIG.side || "—").toUpperCase()} @ ${SIG.entry != null ? SIG.entry.toLocaleString() : "—"}.` }, room: null, inspected: true };
     cardOpen = true; card.style.display = "block";
     if (locked) { try { document.exitPointerLock(); } catch (e) {} }
     document.documentElement.style.setProperty("--accent", "#67c7ff");
@@ -1335,7 +1456,9 @@
     document.getElementById("cRole").textContent = "Penthouse dashboard · snapshot only";
     document.getElementById("doing").textContent = "Signals, bot status and market numbers — a recorded snapshot, not live.";
     document.getElementById("stats").innerHTML = companyStatsHtml() +
-      `<div class="stat"><b>${COMPANY.payoutBook ? COMPANY.payoutBook.pass40 : "—"}</b><span>payout book @40% rule</span></div>
+      `<div class="stat"><b>${SIG.side ? String(SIG.side).toUpperCase() : "—"} @ ${SIG.entry != null ? SIG.entry.toLocaleString() : "—"}</b><span>latest signal ${SIG.entryBarTime || ""} ${SIG.session || ""}</span></div>
+       <div class="stat"><b>${MF.onExp ? "onExp" : "—"}/${MF.atrLo ? "atrLo" : "—"}/${MF.rngCon ? "rngCon" : "—"}</b><span>market flags ${MARKET.sessionDate || ""}</span></div>
+       <div class="stat"><b>${COMPANY.payoutBook ? COMPANY.payoutBook.pass40 : "—"}</b><span>payout book @40% rule</span></div>
        <div class="stat"><b>${COMPANY.evalBook ? COMPANY.evalBook.name : "—"}</b><span>eval book</span></div>`;
     document.getElementById("cardfoot").textContent = `Snapshot: floor ${SNAP.floor || "unknown"}; record ${SNAP.record || "unknown"}. Sources: ${SNAP.sources || "floor/status.js, RECORD.md, results/"}.`;
     replyEl.style.display = "none"; document.getElementById("askInput").value = "";
@@ -1351,12 +1474,12 @@
   let cardActor = null;
   function showReply(text) { replyEl.style.display = "block"; replyEl.textContent = text; }
   function companyStatsHtml() {
-    return `<div class="stat"><b>${OWN.tradesPerWeek || "—"}/wk</b><span>v16 trades/week</span></div>
-      <div class="stat"><b>${OWN.winRate || "—"}%</b><span>v16 win rate</span></div>
+    return `<div class="stat"><b>${OWN.tradesPerWeek || "—"}/wk</b><span>${OWN.name || "own book"} trades/week</span></div>
+      <div class="stat"><b>${OWN.winRate || "—"}%</b><span>${OWN.name || "own book"} win rate</span></div>
       <div class="stat"><b>+${OWN.avgPts || "—"}</b><span>pts/trade after cost</span></div>
       <div class="stat"><b>PF ${OWN.profitFactor || "—"}</b><span>profit factor</span></div>
-      <div class="stat"><b>${OWN.trades || "—"}</b><span>year-sim trades</span></div>
-      <div class="stat"><b>DD ${OWN.maxDrawdownPts || "—"} pts</b><span>worst drop, points</span></div>`;
+      <div class="stat"><b>${OWN.trades || "—"}</b><span>sim trades</span></div>
+      <div class="stat"><b>DD ${OWN.maxDrawdownPts || "—"} pts / ${OWN.maxDrawdownUsd || "—"}</b><span>worst drop</span></div>`;
   }
   function openCard(a) {
     cardActor = a; cardOpen = true; card.style.display = "block";
@@ -1389,9 +1512,10 @@
     const q = String(text || "").toLowerCase();
     if (!q.trim()) return "Type a request, or use the shortcut buttons.";
     if (q.includes("status") || q.includes("doing") || q.includes("working")) return `${a.data.name}: ${a.data.doing || "No results yet."}`;
-    if (q.includes("result") || q.includes("batch") || q.includes("v16") || q.includes("record") || q.includes("campaign")) return a.data.result || "No results yet.";
-    if (q.includes("risk") || q.includes("lucid") || q.includes("payout") || q.includes("eval")) return `Scale desk snapshot: Lucid Monte Carlo found no ready size; payout book v8pay_dc550c5@$300 is ${COMPANY.payoutBook ? COMPANY.payoutBook.pass40 : "—"} at the 40% best-day rule in simulation. Research only.`;
-    if (q.includes("app") || q.includes("phone") || q.includes("mobile")) return "Pocket snapshot: phone app shell in app/ last updated 14:40 on Dec 2.";
+    if (q.includes("result") || q.includes("batch") || q.includes("v16") || q.includes("v20") || q.includes("record") || q.includes("campaign")) return a.data.result || "No results yet.";
+    if (q.includes("signal") || q.includes("market") || q.includes("nq")) return `Wall snapshot: signal ${String(SIG.side || "—").toUpperCase()} @ ${SIG.entry != null ? SIG.entry.toLocaleString() : "—"} (${SIG.entryBarTime || "—"} ${SIG.session || ""}); market flags ${MF.onExp ? "onExp" : "—"}/${MF.atrLo ? "atrLo" : "—"}/${MF.rngCon ? "rngCon" : "—"}. Data through ${SIGNALS.dataThrough || MARKET.dataThrough || "unknown"}.`;
+    if (q.includes("risk") || q.includes("lucid") || q.includes("payout") || q.includes("eval")) return `Scale desk snapshot: no risk-desk PASS yet; eval ${COMPANY.evalBook ? COMPANY.evalBook.name : "—"} is ${COMPANY.evalBook ? COMPANY.evalBook.pass : "—"} simulated pass, payout ${COMPANY.payoutBook ? COMPANY.payoutBook.name : "—"} is ${COMPANY.payoutBook ? COMPANY.payoutBook.pass40 : "—"} at the 40% best-day rule in simulation. Research only.`;
+    if (q.includes("app") || q.includes("phone") || q.includes("mobile")) return "Pocket snapshot: app data is stamped 2026-12-03; signals.json has 2 setups for 2026-12-03 and market.json is through 16:55 ET.";
     if (q.includes("game") || q.includes("pixel") || q.includes("floor_game")) return "Pixel snapshot: this local game was upgraded 2026-12-03; replies here are not live bot traffic.";
     if (q.includes("floor") || q.includes("yard") || q.includes("status.js")) return "Yard snapshot: floor/status.js was updated 17:56 on Dec 2 and is a hand-edited snapshot, not live.";
     if (q.includes("hello") || q.includes("hi") || q.includes("hey")) return `${a.data.name}: home in the penthouse snapshot. Ask for status or latest result.`;
@@ -1731,6 +1855,7 @@
 
     for (const a of actors) updateActor(a, dt, now);
     waterTex.offset.x = (now / 9000) % 1; waterTex.offset.y = (now / 14000) % 1;
+    tickAmbientMotes(now / 1000, dt); tickSteam(now / 1000); tickPoolFloats(now / 1000);
     tickOS(now);
 
     nearActor = null; nearThing = null;
