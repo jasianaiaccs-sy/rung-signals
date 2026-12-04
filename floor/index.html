@@ -1383,7 +1383,7 @@
     rig.scale.setScalar(shade);
 
     actors.push({
-      cfg: bot, root: root, rig: rig, head: head,
+      cfg: bot, root: root, rig: rig, head: head, idx: actors.length,
       armL: armL, armR: armR, screenMat: screenMat, scan: scan,
       sCtx: sCtx, sTex: sTex, zzz: zzz, zMat: zMat,
       ringMat: ringMat, haloMat: haloMat, bodyMat: bodyMat, bulbMat: bulbMat,
@@ -1422,6 +1422,17 @@
         ? "rgba(140,160,190,0.22)"
         : "rgba(150,195,240,0.55)";
       g.fillText(doing.length > 26 ? doing.slice(0, 25) + "…" : doing, 6, 10);
+    }
+
+    /* latest research findings cycle in each screen's top-right corner */
+    var rec = dayShiftInfo && dayShiftInfo.recent;
+    if (rec && rec.length && st !== "offline") {
+      var pick = rec[(a.idx + Math.floor(a.t / 6)) % rec.length];
+      g.font = "6px 'Consolas', monospace";
+      g.textAlign = "right";
+      g.fillStyle = "rgba(255,210,122,0.55)";
+      g.fillText("b" + pick.id + " " + pick.title, W - 6, 10);
+      g.textAlign = "left";
     }
 
     var col = a.cfg.colour;
