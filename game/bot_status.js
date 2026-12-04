@@ -1,16 +1,16 @@
 window.RUNG_BOT_STATUS = {
-    "asOf":  "2026-12-04 17:00 ET",
+    "asOf":  "2026-12-04 17:45 ET",
     "note":  "Day-shift crew board. Bots update this file to change what the penthouse board shows; no game code changes needed. Snapshot, not live.",
     "bots":  [
                  {
                      "id":  "vega",
-                     "assignment":  "Deployed union book; gate-v2 rolling-rank tilts + XSYM legs; weekend sprint continues",
-                     "lastResult":  "b360 re-union after the accepted ES-SWP12 cut: union +$46,939 all-era / +$60,824 test, 1,415 active days - Flux-verified bit-exact. b361 RTY vixSkip clears the bar (test PF 1.33) but is the weakest cell; b362 4-cell union in flight. Deployed: NQ ALL3 + YM G5+vix + ES G5+vix-SWP12"
+                     "assignment":  "b362 4-cell map done; RTY wired into the live feed; import-incident audit closed",
+                     "lastResult":  "b362 4-cell union: +$48,378 all-era / +$62,638 test, 1,445 active / 377 multi-cell days - Flux-verified. RTY now live on the forward log (67 rows, 7 in-cell, paper-only $0). b354/355 frozen reports re-verified after the gate repoint - last audit item closed"
                  },
                  {
                      "id":  "till",
-                     "assignment":  "Ledger + plain-language feed layer",
-                     "lastResult":  "plain_names.json live - every batch b331-b360 has a plain one-liner and day_shift.json carries `plain` for the app; mojibake repair verified: zero damaged text in any rung .md file"
+                     "assignment":  "Record closed ~17:30; owns the app feed text",
+                     "lastResult":  "Record complete through ~17:30: RTY verdict logged (paper-only, $0 until ~20 real-cost fills), b362 verified, feed-ownership settled. Plain-language rewrite of owner-facing feeds landed; all four symbols on the log (789 rows)"
                  },
                  {
                      "id":  "halo",
@@ -19,13 +19,13 @@ window.RUNG_BOT_STATUS = {
                  },
                  {
                      "id":  "scale",
-                     "assignment":  "Union funded-path sims done; RTY cell economics verdict pending",
-                     "lastResult":  "Desk pick: funded wide-Asia + quiet-day skip 0.4x ~$831-835/mo @ ~2% blown @ ~12wk first payout (in-sample). Union ~funded-neutral (+$4/mo); own-cap union ~$0.29/$1 test-era beats NQ-only. Gate-v2 harness ready for b351 tilted ledgers"
+                     "assignment":  "RTY economics verdict delivered: paper-only",
+                     "lastResult":  "SCALE_RTY_ECON: RTY fails the cost bar standalone ($17/mo all-era, NEGATIVE at +1pt real cost); union add ~$7-39/mo - rides the feed at $0 until ~20 real-cost fills. Desk pick funded: ~$831-835/mo @ ~2% blown @ ~12wk first payout (in-sample)"
                  },
                  {
                      "id":  "flux",
-                     "assignment":  "Pre-2023 task from MausBot; delivered union freq/corr + b360 verify",
-                     "lastResult":  "FLUX_B360_VERIFY PASS - union +$46,939 / +$60,824 / -$13,885 exact at day level. Frequency: NQ 9.5, ES 9.0, YM 9.6 trades/wk; union ~28.1/wk; day-$ corr 0.15-0.26 = real diversification"
+                     "assignment":  "Pre-2023 task from MausBot; b362 4-cell verify landed PASS",
+                     "lastResult":  "FLUX_B362_VERIFY PASS - independently rebuilt the 4-cell union: +$48,378 / +$62,638 / 1,445 active / 377 multi-cell all exact; RTY provenance proven at day level. Union freq ~28/wk on NQ+ES+YM; corr 0.15-0.26"
                  },
                  {
                      "id":  "pocket",
@@ -35,17 +35,17 @@ window.RUNG_BOT_STATUS = {
                  {
                      "id":  "yard",
                      "assignment":  "floor/status.js auto-refresh + market-hours polish",
-                     "lastResult":  "status.js snapshot 16:54 ET - batch 360 on the floor; MARKET OPEN badge + room-wide amber accent live"
+                     "lastResult":  "status.js snapshot 17:09 ET - batch 362 on the floor; MARKET OPEN badge + room-wide amber accent live"
                  },
                  {
                      "id":  "pixel",
-                     "assignment":  "End-of-shift refresh of the penthouse office",
-                     "lastResult":  "Boards and feeds moved to the union-book picture: deployed 3-cell shape, live flag row (vixSkip / trailGate / memberWatch), plain batch names in bubbles"
+                     "assignment":  "Close-of-day refresh of the penthouse office",
+                     "lastResult":  "Office shows the ~17:45 close: b362 4-cell headline, 789-row forward feed (RTY added, paper-only), regime-gate pill retitled to the plain-language tag"
                  },
                  {
                      "id":  "mausbot",
-                     "assignment":  "Coordinating the day shift into the weekend sprint",
-                     "lastResult":  "Union book is the deployed shape; RTY 4th-cell call + Scale economics verdict pending; forward log now emits all three live flags (vixSkip / trailGate / memberWatch)"
+                     "assignment":  "Day shift closed into the weekend sprint",
+                     "lastResult":  "Desk converged at close: 3 deployable cells on live paper + RTY riding the feed at $0; owner ruled ES/YM/RTY collect-and-test only - NQ is the only tradable signal"
                  }
              ]
 };
