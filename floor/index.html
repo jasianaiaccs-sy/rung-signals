@@ -167,7 +167,7 @@
   <div class="kicker">Rung research floor</div>
   <h1>RUNG<span> · </span>FLOOR</h1>
   <div class="meta">
-    <div><b id="clock">--:--</b> local · <span id="headcount">0</span> on the floor</div>
+    <div><b id="clock">--:--</b> local · <span id="headcount">0</span> on the floor · <span id="workingcount" style="color:var(--work)">0 working</span></div>
     <div>Status read from <b>status.js</b> · <span id="updated">—</span><span class="snap">Snapshot · not live</span></div>
     <div id="note"></div>
   </div>
@@ -190,7 +190,8 @@
 <div id="help" class="glass">
   <div><kbd>drag</kbd> look around &nbsp; <kbd>wheel</kbd> zoom</div>
   <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move &nbsp; <kbd>1</kbd>–<kbd>9</kbd> people</div>
-  <div><kbd>R</kbd> reset view &nbsp; <kbd>esc</kbd> release</div>
+  <div><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> look &nbsp; <kbd>C</kbd> camera spots</div>
+  <div><kbd>R</kbd> reset view &nbsp; <kbd>M</kbd> sound &nbsp; <kbd>esc</kbd> release</div>
 </div>
 
 <div id="fallback">
@@ -266,7 +267,8 @@
   /* ------------------------------------------------------------------ *
    * lights
    * ------------------------------------------------------------------ */
-  scene.add(new THREE.AmbientLight(0x8ea8cc, 0.28));
+  var ambient = new THREE.AmbientLight(0x8ea8cc, 0.28);
+  scene.add(ambient);
   var hemi = new THREE.HemisphereLight(0x9dc0ff, 0x0a1220, 0.55);
   hemi.position.set(0, 30, 0);
   scene.add(hemi);
@@ -291,6 +293,27 @@
   var rimWarm = new THREE.PointLight(0xff9d5c, 0.5, 45, 2);
   rimWarm.position.set(17, 6, 2);
   scene.add(rimWarm);
+
+  /* the room follows the real clock: bright desk-lamp day, moody night */
+  var nightAmt = 0;
+  var _dayCol = new THREE.Color(0xfff2dd), _nightCol = new THREE.Color(0x9db4e8);
+  var _fogDay = new THREE.Color(0x0a1420), _fogNight = new THREE.Color(0x050a12);
+  function updateAmbience() {
+    var d = new Date();
+    var h = d.getHours() + d.getMinutes() / 60;
+    var s = Math.sin(Math.PI * (h - 6) / 12);       /* 1 at noon, <=0 at night */
+    s = Math.max(0, Math.min(1, s));
+    var smooth = s * s * (3 - 2 * s);
+    nightAmt = 1 - smooth;
+    hemi.intensity = 0.24 + 0.42 * smooth;
+    ambient.intensity = 0.20 + 0.10 * smooth;
+    key.intensity = 0.42 + 0.58 * smooth;
+    key.color.copy(_nightCol).lerp(_dayCol, smooth);
+    scene.fog.color.copy(_fogNight).lerp(_fogDay, smooth);
+    rimBlue.intensity = 1.0 - 0.45 * smooth;
+    rimWarm.intensity = 0.75 - 0.3 * smooth;
+  }
+  updateAmbience();
 
   /* ------------------------------------------------------------------ *
    * floor
@@ -455,6 +478,244 @@
       g.add(t);
     }
     scene.add(g);
+    emblemGroup = g;
+  })();
+
+  /* ------------------------------------------------------------------ *
+   * ambient room life: skyline windows, scrolling wall ticker,
+   * ceiling light bars, plants, desk clutter
+   * ------------------------------------------------------------------ */
+  var tickerTex = null, tickerCanvas = null, tickerX = 0;
+  var ceilingMats = [];
+  var emblemGroup; /* assigned inside the emblem block above */
+
+  (function sideWalls() {
+    /* dusk windows on both side walls */
+    var W = 512, H = 256;
+    var c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    var g = c.getContext("2d");
+    var lg = g.createLinearGradient(0, 0, 0, H);
+    lg.addColorStop(0, "#0a1420");
+    lg.addColorStop(1, "#04080f");
+    g.fillStyle = lg; g.fillRect(0, 0, W, H);
+    /* distant skyline */
+    g.fillStyle = "rgba(10,22,36,0.9)";
+    var bx = 0;
+    while (bx < W) {
+      var bw = 18 + Math.random() * 46;
+      var bh = 40 + Math.random() * 110;
+      g.fillRect(bx, H - bh, bw, bh);
+      bx += bw + 4 + Math.random() * 14;
+    }
+    /* lit windows */
+    for (var i = 0; i < 130; i++) {
+      var warm = Math.random() < 0.55;
+      g.fillStyle = warm ? "rgba(255,196,120,0.75)" : "rgba(120,190,255,0.6)";
+      g.fillRect(Math.random() * W, H - 20 - Math.random() * 120, 3, 4);
+    }
+    var tex = new THREE.CanvasTexture(c);
+    if ("encoding" in tex) tex.encoding = THREE.sRGBEncoding;
+    [-1, 1].forEach(function (side) {
+      var wall = new THREE.Mesh(
+        new THREE.PlaneGeometry(78, 15),
+        new THREE.MeshStandardMaterial({ map: tex, roughness: 1, metalness: 0 })
+      );
+      wall.position.set(side * 34.5, 7.2, 2);
+      wall.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2;
+      scene.add(wall);
+    });
+  })();
+
+  (function ticker() {
+    /* live-feeling data strip on the back wall */
+    tickerCanvas = document.createElement("canvas");
+    tickerCanvas.width = 2048; tickerCanvas.height = 160;
+    tickerTex = new THREE.CanvasTexture(tickerCanvas);
+    if ("encoding" in tickerTex) tickerTex.encoding = THREE.sRGBEncoding;
+    var mesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(30, 2.35),
+      new THREE.MeshBasicMaterial({ map: tickerTex, transparent: true, opacity: 0.92 })
+    );
+    mesh.position.set(0, 4.6, -14.86);
+    scene.add(mesh);
+    drawTicker(0);
+  })();
+
+  function drawTicker(offset) {
+    var g = tickerCanvas.getContext("2d");
+    var W = tickerCanvas.width, H = tickerCanvas.height;
+    g.fillStyle = "rgba(4,9,16,0.88)";
+    g.fillRect(0, 0, W, H);
+    g.strokeStyle = "rgba(120,180,255,0.30)";
+    g.lineWidth = 4;
+    g.strokeRect(4, 4, W - 8, H - 8);
+    g.font = "600 44px 'Consolas', 'Courier New', monospace";
+    var nw = 0;
+    BOTS.forEach(function (b) { if (b.state === "working") nw++; });
+    var msg = "RUNG RESEARCH FLOOR  //  " + nw + " OF " + BOTS.length + " WORKING  //  " +
+      "NQ BACKTEST DESK  //  PROSPECTIVE LOG ONLY  //  NO LIVE P&L  //  ";
+    var tw = g.measureText(msg).width;
+    var x = -(offset % tw);
+    var d = new Date();
+    var clock = String(d.getHours()).padStart(2, "0") + ":" +
+      String(d.getMinutes()).padStart(2, "0") + ":" + String(d.getSeconds()).padStart(2, "0");
+    while (x < W) {
+      g.fillStyle = "rgba(140,205,255,0.85)";
+      g.fillText(msg, x, 66);
+      g.fillStyle = "rgba(110,231,168,0.9)";
+      g.fillText(clock + " ET", x + tw * 0.62, 66);
+      x += tw * 1.24;
+    }
+    tickerTex.needsUpdate = true;
+  }
+
+  (function ceilingLights() {
+    /* a warm bar over every desk, gently breathing */
+    BOTS.forEach(function (b) {
+      var m = new THREE.MeshBasicMaterial({
+        color: new THREE.Color(b.colour), transparent: true, opacity: 0.20
+      });
+      var bar = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.07, 0.5), m);
+      bar.position.set(b.seat[0], 5.7, b.seat[1] + 1.0);
+      scene.add(bar);
+      ceilingMats.push({ mat: m, phase: Math.random() * Math.PI * 2 });
+      /* dark ceiling canopy so the room reads from high angles */
+    });
+    var canopy = new THREE.Mesh(
+      new THREE.PlaneGeometry(76, 62),
+      new THREE.MeshStandardMaterial({ color: 0x0a1018, roughness: 0.95, metalness: 0.05 })
+    );
+    canopy.rotation.x = Math.PI / 2;
+    canopy.position.set(0, 11.4, 2);
+    scene.add(canopy);
+  })();
+
+  (function plants() {
+    var potMat = new THREE.MeshStandardMaterial({ color: 0x3a2c22, roughness: 0.9 });
+    var leafMat = new THREE.MeshStandardMaterial({ color: 0x2e7d4f, roughness: 0.8 });
+    [[-32, -12], [32, -12], [-32, 30], [32, 30]].forEach(function (p, i) {
+      var g = new THREE.Group();
+      g.position.set(p[0], 0, p[1]);
+      var pot = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.42, 0.7, 14), potMat);
+      pot.position.y = 0.35; pot.castShadow = true;
+      g.add(pot);
+      for (var j = 0; j < 4; j++) {
+        var leaf = new THREE.Mesh(new THREE.SphereGeometry(0.42 - j * 0.05, 12, 10), leafMat);
+        leaf.position.set((j % 2 - 0.5) * 0.4, 0.95 + j * 0.32, ((j + 1) % 2 - 0.5) * 0.3);
+        leaf.scale.y = 1.35;
+        leaf.castShadow = true;
+        g.add(leaf);
+      }
+      g.rotation.y = i * 1.3;
+      scene.add(g);
+    });
+  })();
+
+  /* rain streaks on the skyline windows */
+  var rainTex = null, rainCanvas = null, rainCtx = null;
+  var rainDrops = [];
+  (function rain() {
+    rainCanvas = document.createElement("canvas");
+    rainCanvas.width = 256; rainCanvas.height = 256;
+    rainCtx = rainCanvas.getContext("2d");
+    for (var i = 0; i < 90; i++) {
+      rainDrops.push({ x: Math.random() * 256, y: Math.random() * 256,
+        s: 90 + Math.random() * 160, l: 5 + Math.random() * 9 });
+    }
+    rainTex = new THREE.CanvasTexture(rainCanvas);
+    [-1, 1].forEach(function (side) {
+      var m = new THREE.Mesh(
+        new THREE.PlaneGeometry(78, 15),
+        new THREE.MeshBasicMaterial({ map: rainTex, transparent: true,
+          depthWrite: false, opacity: 0.8 })
+      );
+      m.position.set(side * 34.38, 7.2, 2);
+      m.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2;
+      scene.add(m);
+    });
+  })();
+
+  function drawRain(dt) {
+    var g = rainCtx, W = 256, H = 256;
+    g.clearRect(0, 0, W, H);
+    g.strokeStyle = "rgba(165,205,255,0.5)";
+    g.lineWidth = 1;
+    g.beginPath();
+    for (var i = 0; i < rainDrops.length; i++) {
+      var d = rainDrops[i];
+      d.y += d.s * dt;
+      if (d.y > H + 12) { d.y = -12; d.x = Math.random() * W; }
+      g.moveTo(d.x, d.y);
+      g.lineTo(d.x - 1.5, d.y + d.l);
+    }
+    g.stroke();
+    rainTex.needsUpdate = true;
+  }
+
+  /* slow pulse ring expanding from the floor emblem */
+  var pulseRingMat = new THREE.MeshBasicMaterial({
+    color: 0x4f8fdd, transparent: true, opacity: 0,
+    blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+  });
+  var pulseRing = new THREE.Mesh(new THREE.RingGeometry(0.94, 1.0, 72), pulseRingMat);
+  pulseRing.rotation.x = -Math.PI / 2;
+  pulseRing.position.set(0, 0.03, 1.0);
+  scene.add(pulseRing);
+
+  /* stars and a moon that fade in with the night */
+  var starMat = null, moonMat = null, moonSprite = null;
+  (function nightSky() {
+    var n = 420, pos = new Float32Array(n * 3);
+    for (var i = 0; i < n; i++) {
+      var th = Math.random() * Math.PI * 2;
+      var ph = Math.random() * Math.PI * 0.42 + 0.06;
+      var r = 150;
+      pos[i * 3] = r * Math.sin(ph) * Math.cos(th);
+      pos[i * 3 + 1] = r * Math.cos(ph) + 4;
+      pos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th);
+    }
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    starMat = new THREE.PointsMaterial({
+      color: 0xcfe0ff, size: 1.1, sizeAttenuation: false,
+      transparent: true, opacity: 0, depthWrite: false, fog: false
+    });
+    scene.add(new THREE.Points(geo, starMat));
+
+    var c = document.createElement("canvas");
+    c.width = c.height = 128;
+    var g = c.getContext("2d");
+    var rg = g.createRadialGradient(64, 64, 8, 64, 64, 62);
+    rg.addColorStop(0, "rgba(235,242,255,1)");
+    rg.addColorStop(0.55, "rgba(210,225,255,0.85)");
+    rg.addColorStop(1, "rgba(190,210,255,0)");
+    g.fillStyle = rg; g.fillRect(0, 0, 128, 128);
+    moonMat = new THREE.SpriteMaterial({
+      map: new THREE.CanvasTexture(c), transparent: true, opacity: 0,
+      depthWrite: false, fog: false
+    });
+    moonSprite = new THREE.Sprite(moonMat);
+    moonSprite.scale.set(11, 11, 1);
+    moonSprite.position.set(-58, 52, -95);
+    scene.add(moonSprite);
+  })();
+
+  /* shared "Zzz" sprite texture for offline bots */
+  var zzzTex = null;
+  (function zzzTexture() {
+    var c = document.createElement("canvas");
+    c.width = c.height = 128;
+    var g = c.getContext("2d");
+    g.font = "700 44px 'Segoe UI', Arial, sans-serif";
+    g.fillStyle = "rgba(190,210,235,0.95)";
+    g.fillText("Z", 18, 56);
+    g.font = "700 32px 'Segoe UI', Arial, sans-serif";
+    g.fillText("z", 62, 84);
+    g.font = "700 24px 'Segoe UI', Arial, sans-serif";
+    g.fillText("z", 88, 104);
+    zzzTex = new THREE.CanvasTexture(c);
+    if ("encoding" in zzzTex) zzzTex.encoding = THREE.sRGBEncoding;
   })();
 
   /* floating dust */
@@ -529,7 +790,7 @@
 
     g.fillStyle = bot.colour;
     g.font = "600 24px 'Segoe UI', Arial, sans-serif";
-    g.fillText(String(bot.role || "").toUpperCase(), 63, 108);
+    g.fillText(String(bot.role || "").toUpperCase() + "  ·  " + stateOf(bot).label.toUpperCase(), 63, 108);
 
     var tex = new THREE.CanvasTexture(c);
     tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -564,7 +825,103 @@
     return h;
   }
 
-  function buildActor(bot) {    var st = stateOf(bot);
+  /* one little signature object per bot, so each desk reads at a glance */
+  var spinners = [];
+  function accessory(bot, head, rig, darkMat) {
+    var col = new THREE.Color(bot.colour);
+    var glow = new THREE.MeshStandardMaterial({
+      color: 0x0b1220, roughness: 0.3, metalness: 0.4,
+      emissive: col, emissiveIntensity: 0.7
+    });
+    var gold = new THREE.MeshStandardMaterial({
+      color: 0xd8b34a, roughness: 0.35, metalness: 0.75,
+      emissive: 0x664d10, emissiveIntensity: 0.35
+    });
+    var g;
+
+    switch (bot.id) {
+      case "mausbot": /* chief: a small crown */
+        g = new THREE.Group();
+        var band = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.33, 0.12, 12), gold);
+        band.position.y = 0.36; g.add(band);
+        for (var i = 0; i < 5; i++) {
+          var a = (i / 5) * Math.PI * 2;
+          var spike = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.14, 6), gold);
+          spike.position.set(Math.sin(a) * 0.27, 0.47, Math.cos(a) * 0.27);
+          g.add(spike);
+        }
+        head.add(g);
+        break;
+
+      case "halo": /* angel ring above the antenna */
+        g = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.028, 10, 40), glow);
+        g.position.y = 0.52;
+        g.rotation.x = Math.PI / 2;
+        head.add(g);
+        spinners.push(g);
+        break;
+
+      case "pixel": /* game headphones */
+        g = new THREE.Group();
+        var bandM = new THREE.Mesh(new THREE.TorusGeometry(0.37, 0.032, 8, 22, Math.PI), darkMat);
+        bandM.position.y = 0.16; bandM.rotation.z = 0; g.add(bandM);
+        [-1, 1].forEach(function (s) {
+          var cup = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.06, 12), glow);
+          cup.rotation.z = Math.PI / 2;
+          cup.position.set(s * 0.36, 0.02, 0);
+          g.add(cup);
+        });
+        head.add(g);
+        break;
+
+      case "pocket": /* phone in hand, screen lit */
+        g = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.24, 0.025), glow);
+        g.position.set(0.28, 1.00, 0.52);
+        g.rotation.set(-0.2, -0.25, 0.12);
+        rig.add(g);
+        break;
+
+      case "till": /* round glasses on the face */
+        g = new THREE.Group();
+        [-0.105, 0.105].forEach(function (x) {
+          var rim = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.012, 8, 20), gold);
+          rim.position.set(x, 0.06, 0.35);
+          g.add(rim);
+        });
+        var bridge = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.014, 0.014), gold);
+        bridge.position.set(0, 0.065, 0.35); g.add(bridge);
+        head.add(g);
+        break;
+
+      case "vega": /* research star, orbiting the antenna tip */
+        g = new THREE.Mesh(new THREE.OctahedronGeometry(0.085), glow);
+        g.position.y = 0.80;
+        head.add(g);
+        spinners.push(g);
+        break;
+
+      case "flux": /* data wave badge on the chest */
+        g = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 12), glow);
+        g.scale.set(1.5, 0.5, 0.7);
+        g.position.set(0, 1.28, 0.46);
+        rig.add(g);
+        break;
+
+      case "scale": /* risk shield on the chest */
+        g = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.24, 0.34, 4, 1), gold);
+        g.position.set(0, 1.30, 0.46);
+        g.rotation.y = Math.PI / 4;
+        g.scale.z = 0.45;
+        rig.add(g);
+        break;
+
+      case "yard": /* the floor bot's signature: a tiny desk succulent (added to the desk below) */
+        break;
+    }
+  }
+
+  function buildActor(bot) {
+    var st = stateOf(bot);
     var root = new THREE.Group();
     root.position.set(bot.seat[0], 0, bot.seat[1]);
     /* desks face the front of the room unless the data gives an angle */
@@ -655,6 +1012,8 @@
     }
     var armL = arm(-1), armR = arm(1);
 
+    accessory(bot, head, rig, darkMat);
+
     /* status ring */
     var ringMat = new THREE.MeshBasicMaterial({
       color: new THREE.Color(st.colour), transparent: true, opacity: 0.75
@@ -671,6 +1030,16 @@
     var halo = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.02, 48), haloMat);
     halo.position.y = 0.008;
     root.add(halo);
+
+    /* soft column of light so each bot reads from across the room */
+    var beamMat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(st.colour), transparent: true, opacity: 0,
+      blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+    });
+    var beam = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.42, 0.85, 3.6, 18, 1, true), beamMat);
+    beam.position.y = 1.85;
+    root.add(beam);
 
     /* ---- desk ---- */
     var desk = new THREE.Group();
@@ -710,12 +1079,13 @@
     bezel.castShadow = true;
     mon.add(bezel);
 
-    var screenMat = new THREE.MeshStandardMaterial({
-      color: 0x05090f,
-      emissive: new THREE.Color(bot.colour),
-      emissiveIntensity: bot.state === "working" ? 1.05 : 0.22,
-      roughness: 0.3
-    });
+    /* each monitor runs its own little animated display */
+    var sCanvas = document.createElement("canvas");
+    sCanvas.width = 168; sCanvas.height = 104;
+    var sCtx = sCanvas.getContext("2d");
+    var sTex = new THREE.CanvasTexture(sCanvas);
+    if ("encoding" in sTex) sTex.encoding = THREE.sRGBEncoding;
+    var screenMat = new THREE.MeshBasicMaterial({ map: sTex });
     var screen = new THREE.Mesh(new THREE.PlaneGeometry(0.88, 0.52), screenMat);
     screen.position.set(0, 1.44, -0.032);
     screen.rotation.y = Math.PI;
@@ -765,6 +1135,29 @@
     mug.castShadow = true;
     desk.add(mug);
 
+    /* a small stack of notes/books on the left of the desk */
+    [0x8a3030, 0x2c4a7c].forEach(function (col, bi) {
+      var bk = new THREE.Mesh(
+        new THREE.BoxGeometry(0.36 - bi * 0.04, 0.045, 0.27 - bi * 0.03),
+        new THREE.MeshStandardMaterial({ color: col, roughness: 0.85 })
+      );
+      bk.position.set(-0.66, 1.045 + bi * 0.047, 0.34);
+      bk.rotation.y = bi ? -0.22 : 0.16;
+      bk.castShadow = true;
+      desk.add(bk);
+    });
+
+    /* Yard's desk gets a tiny succulent */
+    if (bot.id === "yard") {
+      var pot = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.055, 0.09, 10), darkMat);
+      pot.position.set(0.72, 1.10, 0.28); pot.castShadow = true;
+      desk.add(pot);
+      var bush = new THREE.Mesh(new THREE.SphereGeometry(0.095, 10, 8),
+        new THREE.MeshStandardMaterial({ color: 0x35a866, roughness: 0.8 }));
+      bush.position.set(0.72, 1.22, 0.28); bush.scale.y = 1.3; bush.castShadow = true;
+      desk.add(bush);
+    }
+
     /* chair behind */
     var chair = new THREE.Group();
     chair.position.set(0, 0, -0.92);
@@ -791,6 +1184,17 @@
     sprite.renderOrder = 20;
     root.add(sprite);
 
+    /* floating "Zzz" shown only while the bot is offline */
+    var zMat = new THREE.SpriteMaterial({
+      map: zzzTex, transparent: true, depthTest: false, depthWrite: false,
+      opacity: 0
+    });
+    var zzz = new THREE.Sprite(zMat);
+    zzz.scale.set(0.85, 0.85, 1);
+    zzz.renderOrder = 21;
+    zzz.visible = false;
+    root.add(zzz);
+
     /* thin leader line, shown only when the label is nudged to avoid overlap */
     var leadGeo = new THREE.BufferGeometry();
     leadGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(6), 3));
@@ -811,17 +1215,88 @@
     actors.push({
       cfg: bot, root: root, rig: rig, head: head,
       armL: armL, armR: armR, screenMat: screenMat, scan: scan,
+      sCtx: sCtx, sTex: sTex, zzz: zzz, zMat: zMat,
       ringMat: ringMat, haloMat: haloMat, bodyMat: bodyMat, bulbMat: bulbMat,
-      edgeMat: edgeMat, screenLight: screenLight,
+      edgeMat: edgeMat, screenLight: screenLight, beamMat: beamMat,
       baseColour: new THREE.Color(st.colour),
       lead: lead,
       sprite: sprite, t: Math.random() * 20, phase: Math.random() * Math.PI * 2,
-      sel: 0
+      sel: 0, wave: 0
     });
     return root;
   }
 
   BOTS.forEach(buildActor);
+
+  /* one monitor repaints per frame, round-robin, so all nine stay alive */
+  var screenTurn = 0;
+  function paintScreen(a) {
+    var g = a.sCtx, W = 168, H = 104;
+    var st = a.cfg.state;
+    g.fillStyle = "#04070d";
+    g.fillRect(0, 0, W, H);
+    g.strokeStyle = "rgba(110,160,220,0.07)";
+    g.lineWidth = 1;
+    var x, y;
+    for (x = 0; x < W; x += 14) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+    for (y = 0; y < H; y += 13) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+
+    var col = a.cfg.colour;
+    if (st === "offline") {
+      g.fillStyle = "rgba(130,150,180,0.06)";
+      for (var i = 0; i < 40; i++) g.fillRect(Math.random() * W, Math.random() * H, 2, 2);
+    } else if (st === "waiting") {
+      g.fillStyle = "rgba(255,177,92,0.85)";
+      for (var d = 0; d < 3; d++) {
+        g.beginPath(); g.arc(W / 2 - 22 + d * 22, H / 2 - 4, 5, 0, Math.PI * 2); g.fill();
+      }
+      g.font = "9px 'Consolas', monospace";
+      g.fillStyle = "rgba(255,177,92,0.4)";
+      g.fillText("WAITING ON OTHERS", 8, H - 8);
+    } else {
+      var on = st === "working";
+      g.globalAlpha = on ? 0.9 : 0.45;
+      if (on) {
+        /* scrolling code lines */
+        g.fillStyle = col;
+        for (var r = 0; r < 6; r++) {
+          g.fillRect(8, 10 + r * 13, 30 + Math.random() * 110, 5);
+        }
+        /* rising chart trace */
+        g.strokeStyle = "rgba(110,231,168,0.9)";
+        g.lineWidth = 2;
+        g.beginPath();
+        for (x = 8; x < W - 8; x += 6) {
+          y = H - 22 - ((x - 8) / (W - 16)) * 36 + Math.sin(x * 0.18 + a.t * 2.2) * 6;
+          if (x === 8) g.moveTo(x, y); else g.lineTo(x, y);
+        }
+        g.stroke();
+      } else {
+        /* calm idle wave */
+        g.strokeStyle = col;
+        g.lineWidth = 2;
+        g.beginPath();
+        for (x = 8; x < W - 8; x += 5) {
+          y = H / 2 + Math.sin(x * 0.11 + a.t * 1.1) * 14;
+          if (x === 8) g.moveTo(x, y); else g.lineTo(x, y);
+        }
+        g.stroke();
+        g.font = "9px 'Consolas', monospace";
+        g.fillStyle = col;
+        g.globalAlpha = 0.5;
+        g.fillText("IDLE", 8, H - 8);
+      }
+      g.globalAlpha = 1;
+    }
+    /* status colour frame */
+    var stc = { working: "#6ee7a8", available: "#67c7ff", waiting: "#ffb15c", offline: "#6b7889" }[st] || "#67c7ff";
+    g.strokeStyle = stc;
+    g.globalAlpha = st === "offline" ? 0.15 : 0.5;
+    g.lineWidth = 2;
+    g.strokeRect(1, 1, W - 2, H - 2);
+    g.globalAlpha = 1;
+    a.sTex.needsUpdate = true;
+  }
 
   /* ------------------------------------------------------------------ *
    * camera rig
@@ -836,6 +1311,15 @@
     target: HOME.target.clone()
   };
 
+  /* named camera spots, cycled with C */
+  var PRESETS = [
+    { theta: 0.0, phi: 1.12, radius: 19.0, target: [0, 2.1, 8.2] },   /* wide */
+    { theta: 0.6, phi: 0.62, radius: 12.5, target: [0, 1.5, 10.5] },  /* low desk level */
+    { theta: 0.0, phi: 0.30, radius: 30.0, target: [0, 0.5, 3.0] },   /* top down */
+    { theta: 1.45, phi: 1.02, radius: 17.0, target: [0, 2.0, 6.0] }   /* side angle */
+  ];
+  var camPreset = -1;
+
   function applyCamera() {
     var sp = Math.sin(cur.phi), cp = Math.cos(cur.phi);
     camera.position.set(
@@ -843,6 +1327,10 @@
       cur.target.y + cur.radius * cp,
       cur.target.z + cur.radius * sp * Math.cos(cur.theta)
     );
+    /* faint handheld breathing so the room never feels frozen */
+    var bt2 = performance.now() / 1000;
+    camera.position.x += Math.sin(bt2 * 0.45) * 0.035;
+    camera.position.y += Math.sin(bt2 * 0.31 + 1.7) * 0.025;
     camera.lookAt(cur.target);
   }
   applyCamera();
@@ -858,6 +1346,7 @@
   var hovering = null;
 
   canvas.addEventListener("pointerdown", function (e) {
+    lastInteract = performance.now();
     dragging = true; dragMoved = 0;
     lastX = e.clientX; lastY = e.clientY; downAt = performance.now();
     try { canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId); } catch (err) { /* synthetic or stale pointer */ }
@@ -887,6 +1376,7 @@
   canvas.addEventListener("pointerleave", function () { dragging = false; });
 
   canvas.addEventListener("wheel", function (e) {
+    lastInteract = performance.now();
     e.preventDefault();
     goal.radius = clamp(goal.radius * (1 + Math.sign(e.deltaY) * 0.09), 7.5, 46);
   }, { passive: false });
@@ -912,6 +1402,7 @@
     goal.radius = backRow ? 11.0 : 10.5;
     goal.phi = backRow ? 0.86 : 1.24;
     goal.theta = 0; /* desks face the front, so look from the front */
+    camPreset = -1;
   }
 
   function select(bot) {
@@ -934,6 +1425,9 @@
     document.getElementById("pFocus").onclick = function () { focusBot(bot); };
     panel.classList.add("on");
     markChips(bot.id);
+    for (var i = 0; i < actors.length; i++) {
+      if (actors[i].cfg.id === bot.id) actors[i].wave = 1.4;
+    }
   }
 
   function markChips(id) {
@@ -947,6 +1441,13 @@
   window.addEventListener("keydown", function (e) {
     if (e.key === "Escape") { select(null); return; }
     if (e.key === "r" || e.key === "R") { resetView(); return; }
+    if (e.key === "c" || e.key === "C") {
+      camPreset = (camPreset + 1) % PRESETS.length;
+      var p = PRESETS[camPreset];
+      goal.theta = p.theta; goal.phi = p.phi; goal.radius = p.radius;
+      goal.target.set(p.target[0], p.target[1], p.target[2]);
+      return;
+    }
     var n = parseInt(e.key, 10);
     if (n >= 1 && n <= BOTS.length) { select(BOTS[n - 1]); focusBot(BOTS[n - 1]); }
   });
@@ -954,16 +1455,24 @@
   function resetView() {
     goal.theta = HOME.theta; goal.phi = HOME.phi; goal.radius = HOME.radius;
     goal.target.copy(HOME.target);
+    camPreset = -1;
     select(null);
   }
 
   var keys = {};
   window.addEventListener("keydown", function (e) {
+    lastInteract = performance.now();
     if (["w", "a", "s", "d", "W", "A", "S", "D"].indexOf(e.key) >= 0) keys[e.key.toLowerCase()] = true;
+    if (e.key === "ArrowLeft") goal.theta += 0.22;
+    if (e.key === "ArrowRight") goal.theta -= 0.22;
+    if (e.key === "ArrowUp") goal.phi = clamp(goal.phi - 0.08, 0.36, 1.42);
+    if (e.key === "ArrowDown") goal.phi = clamp(goal.phi + 0.08, 0.36, 1.42);
   });
   window.addEventListener("keyup", function (e) { keys[e.key.toLowerCase()] = false; });
 
   var last = performance.now();
+  var tickerScroll = 0;
+  var lastInteract = performance.now();
   var clockEl = document.getElementById("clock");
 
   /* keep labels legible: nudge a label up in world space when it would sit
@@ -1078,6 +1587,8 @@
       var state = a.cfg.state;
       var isHover = hovering && hovering.id === a.cfg.id;
       var isSel = selected && selected.id === a.cfg.id;
+      /* while one bot's card is open, the rest of the floor dims back */
+      var dimmed = !!(selected && selected.id !== a.cfg.id);
       a.sel += ((isSel || isHover ? 1 : 0) - a.sel) * Math.min(1, dt * 8);
 
       if (state === "working") {
@@ -1138,13 +1649,37 @@
       else if (state === "offline") pulse = 0.16;
       else pulse = 0.42 + 0.15 * Math.sin(bt * 1.2 + a.phase);
 
-      a.ringMat.opacity = Math.min(1, pulse + a.sel * 0.35);
-      a.haloMat.opacity = 0.08 + a.sel * 0.10 + (state === "working" ? 0.03 : 0);
+      var dimK = dimmed ? 0.55 : 1;
+      a.ringMat.opacity = Math.min(1, pulse + a.sel * 0.35) * dimK;
+      a.haloMat.opacity = (0.08 + a.sel * 0.10 + (state === "working" ? 0.03 : 0)) * dimK;
+      var beamTarget = state === "offline" ? 0
+        : state === "working" ? 0.10
+        : state === "waiting" ? 0.06 + 0.03 * Math.sin(bt * 3.4)
+        : 0.045;
+      if (dimmed) beamTarget *= 0.35;
+      a.beamMat.opacity += (beamTarget - a.beamMat.opacity) * Math.min(1, dt * 4);
       var s = 1 + a.sel * 0.06;
       a.root.scale.setScalar(s);
 
-      a.sprite.material.opacity = (state === "offline" ? 0.55 : 0.92) + a.sel * 0.08;
+      a.sprite.material.opacity = ((state === "offline" ? 0.55 : 0.92) + a.sel * 0.08) * dimK;
       a.bulbMat.color.copy(isSel ? WHITE : a.baseColour);
+
+      /* the bot waves hello when you open its card */
+      if (a.wave > 0) {
+        a.wave -= dt;
+        a.armR.rotation.x = -2.3 + Math.sin(bt * 9) * 0.25;
+        a.head.rotation.y = Math.sin(bt * 2.5) * 0.35;
+      }
+
+      /* sleeping bot: a "Zzz" drifts up and fades, then repeats */
+      if (state === "offline") {
+        a.zzz.visible = true;
+        var frac = (bt * 0.22 + a.phase) % 1;
+        a.zzz.position.set(0.35, 2.55 + frac * 1.3, 0);
+        a.zMat.opacity = (1 - frac) * 0.75;
+      } else {
+        a.zzz.visible = false;
+      }
     }
 
     layoutLabels();
@@ -1158,6 +1693,40 @@
         p.setX(j, p.getX(j) + Math.sin(t * 0.3 + j) * dt * 0.05);
       }
       p.needsUpdate = true;
+    }
+
+    /* one screen repaints per frame; rain and the emblem pulse run on wall time */
+    if (actors.length) {
+      paintScreen(actors[screenTurn]);
+      screenTurn = (screenTurn + 1) % actors.length;
+    }
+    drawRain(dt);
+    starMat.opacity = nightAmt * 0.85;
+    moonMat.opacity = nightAmt * 0.9;
+    var pr = (t % 7) / 7;
+    pulseRing.scale.setScalar(1 + pr * 14);
+    pulseRingMat.opacity = 0.28 * (1 - pr);
+
+    /* ambient motion: emblem spin, accessory twinkle, light bars, ticker */
+    if (emblemGroup) emblemGroup.rotation.y = t * 0.045;
+    for (var s = 0; s < spinners.length; s++) {
+      spinners[s].rotation.y = t * (s % 2 ? -1.5 : 1.2);
+      spinners[s].position.y += Math.sin(t * 1.7 + s * 2.1) * dt * 0.05;
+    }
+    for (var c = 0; c < ceilingMats.length; c++) {
+      ceilingMats[c].mat.opacity =
+        (0.14 + 0.06 * nightAmt) + 0.07 * Math.sin(t * 1.25 + ceilingMats[c].phase);
+    }
+    tickerScroll += dt;
+    if (tickerScroll > 0.12) {
+      tickerScroll = 0;
+      tickerX += 5;
+      if (tickerTex) drawTicker(tickerX);
+    }
+
+    /* idle cinematic drift: after 15s untouched, the camera slowly orbits */
+    if (now - lastInteract > 15000 && !dragging) {
+      goal.theta += dt * 0.055;
     }
 
     renderer.render(scene, camera);
@@ -1184,6 +1753,8 @@
       box.appendChild(el);
     });
     document.getElementById("headcount").textContent = String(BOTS.length);
+    var nWorking = BOTS.filter(function (b) { return b.state === "working"; }).length;
+    document.getElementById("workingcount").textContent = nWorking + " working";
     document.getElementById("updated").textContent = CFG.updated || "—";
     document.getElementById("note").textContent = CFG.note || "";
   })();
@@ -1200,7 +1771,8 @@
       String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
   }
   tickClock();
-  setInterval(tickClock, 1000);
+  updateAmbience();
+  setInterval(function () { tickClock(); updateAmbience(); }, 1000);
 
   /* ------------------------------------------------------------------ *
    * resize
@@ -1210,6 +1782,49 @@
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  });
+
+  /* faint room tone: starts on the first click, M toggles it */
+  var audioCtx = null, muteGain = null, audioOn = true;
+  function startAudio() {
+    if (audioCtx) { if (audioCtx.state === "suspended") audioCtx.resume(); return; }
+    try {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      var len = audioCtx.sampleRate * 2;
+      var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      var d = buf.getChannelData(0), last = 0;
+      for (var i = 0; i < len; i++) {
+        var w = Math.random() * 2 - 1;
+        last = (last + 0.02 * w) / 1.02;
+        d[i] = last * 3.5;
+      }
+      var src = audioCtx.createBufferSource();
+      src.buffer = buf; src.loop = true;
+      var filt = audioCtx.createBiquadFilter();
+      filt.type = "lowpass"; filt.frequency.value = 320;
+      var padGain = audioCtx.createGain();
+      padGain.gain.value = 0.05;
+      muteGain = audioCtx.createGain();
+      muteGain.gain.value = 1;
+      src.connect(filt); filt.connect(padGain); padGain.connect(muteGain);
+      muteGain.connect(audioCtx.destination);
+      src.start();
+      var lfo = audioCtx.createOscillator();
+      lfo.frequency.value = 0.07;
+      var lfoAmt = audioCtx.createGain();
+      lfoAmt.gain.value = 0.018;
+      lfo.connect(lfoAmt); lfoAmt.connect(padGain.gain); lfo.start();
+    } catch (e) { audioCtx = null; }
+  }
+  function toggleAudio() {
+    audioOn = !audioOn;
+    if (muteGain && audioCtx) {
+      muteGain.gain.setTargetAtTime(audioOn ? 1 : 0, audioCtx.currentTime, 0.3);
+    }
+  }
+  canvas.addEventListener("pointerdown", startAudio, { once: false });
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "m" || e.key === "M") toggleAudio();
   });
 
   /* expose a small handle for debugging and for anyone editing the scene */
