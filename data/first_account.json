@@ -1,6 +1,6 @@
 {
  "title": "First account — buy checklist",
- "source": "rung/FIRST_ACCOUNT.md (risk desk, corrected 2026-12-04 ~11:09 ET)",
+ "source": "rung/FIRST_ACCOUNT.md (risk desk, 2026-12-04, corrected by Till; b336 risk update)",
  "buy": "LucidTrading → LucidDaily Evaluation → 50K",
  "picks": [
   [
@@ -23,10 +23,10 @@
  "run": [
   "Trade at half size (0.5x the simulated book) — full size was ~51% blown on the funded drawdown; half size ~1% blown funded-only, ~4% if the own-book overlay also runs on the account",
   "News-flat must be ON from day one — LucidDaily bans trading ±1 min around big US news (8:30 and 14:00 ET); on funded it is a hard breach that kills the account; costs ~2% of profit",
-  "Eval risk per trade: $275 aggressive (~91–94% pass, ~13–14 trading days) or $225 safer (~97% pass, ~19 days)"
+  "Eval risk per trade: $250 aggressive (~92% pass with the news overlay on, ~13-14 trading days) or $225 safer (~97% pass, ~19 days). Do NOT use $275 — with the news overlay it drops to ~89% pass, below the ~90% line (batch 336)."
  ],
  "money": "Eval ~$95 with the 50% add-on and code VAULT (30% off; ~$122 without). Reset ~$95 if blown. Expected ~$100–200 total to a funded account (~1.1 attempts at aggressive size). Simulated net at half size: ~$560/month funded book alone, up to ~$850/month with the own-book overlay. Daily payout requests, no consistency rule, $500 minimum, keep 90%.",
- "ifBlown": "Eval blown → reset or fresh eval ~$95 (~24% chance of one blown eval in three tries at $275 risk). Funded blown → the account is done; do not add money to save it (~1% of paths at half size funded-only, ~4% with the overlay). Never raise size to chase losses.",
+ "ifBlown": "Eval blown → reset or fresh eval ~$95 (~24% chance of one blown eval in three tries at $250 risk). Funded blown → the account is done; do not add money to save it (~1% of paths at half size funded-only, ~4% with the overlay). Never raise size to chase losses.",
  "fallbacks": "MFF Rapid 50K at half size — equal simulated risk and payout speed, automation allowed with conditions. Tradeify Growth 50K at ~0.3x — safest verified funded path, slower payouts. Avoid: Topstep (only safe at quarter size), Option-4 bundle, full-size books, Apex/TPT/E8 (automation banned).",
  "caveat": "In-sample research estimates, not promises. Nothing here is adopted or proven live — owner decision required."
 }
