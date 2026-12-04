@@ -2,19 +2,19 @@
  "asOf": "2026-12-04",
  "batches": "156-303 (latest batch 303)",
  "statusLabel": "IN-SAMPLE · PENDING OWNER DECISION — not adopted, not proven live",
- "summary": "Overnight research run through batch 303. Surgical (member,weekday) drops produced a new best funnel and funded book; a combined-stream overlay on one funded account is the biggest $/mo candidate. All in-sample on the design window, ds-grid verified; two engine bugs were found and fixed overnight (earlier NOV17 numbers corrected). Holdout sealed until about Dec 11-12. Source: results/OVERNIGHT_20261203.md (Vega's running log).",
+ "summary": "Overnight research run through batch 304 — campaign capstone landed at b250 with a final stack. Surgical (member,weekday) drops produced the new best funnel and funded book; a combined-stream overlay on one funded account is the biggest $/mo candidate. All in-sample on the design window, ds-grid verified; two engine bugs were found and fixed overnight. Holdout sealed until about Dec 11-12. Source: results/OVERNIGHT_20261203.md (Vega's running log).",
  "stack": [
   {
-   "phase": "★ NEW BEST FUNNEL — eval → funded",
-   "book": "eval surg4-noSWP9 → funded surgV17x",
-   "stats": "$1,226.68/mo · first pass 11.0 wk · 0 blown (deterministic single path — optimistic)",
-   "note": "surg4-noSWP9 = ECFG ru225 monskip + be45b minus SWP9 member and 4 toxic cells (ARB-Thu, V17-Wed, V22-Tue, NEWSSP5-Tue): 99.1% pass / 4.0 wk, 2.70 trades/wk, ds-robust 9/9 all cells ≥98.9%. surgV17x = funded book minus 5 toxic member-weekday cells: bootstrap 0.6% blown, $2.27/mo mean on Tradeify daily — dominates NOV17 and FULL on both axes. Caveat: cells selected on same data (selection bias); owner sign-off required. Fastest first pass alt: →NOV17 = $1,017/mo at 11.0 wk."
+   "phase": "★ FINAL BEST FUNNEL — eval → funded (b250 capstone)",
+   "book": "eval surg4-noSWP9 → funded surgCons",
+   "stats": "$1,293.88/mo · first pass 11.1 wk · 0 blown (deterministic single path — optimistic)",
+   "note": "surg4-noSWP9 = ECFG ru225 monskip + be45b minus SWP9 member and 4 toxic cells (ARB-Thu, V17-Wed, V22-Tue, NEWSSP5-Tue): 99.1% pass / 4.0 wk, 2.70 trades/wk, ds-robust 9/9 all cells ≥98.9%. surgCons = funded FULL minus only the 3 cells that were bad in BOTH sample halves {(V17,Mon),(ARB,Thu),(NEWSSP5,Tue)} — preferred over surgV17x because b245 showed V17-Wed/V22-Tue flipped profitable in H2 (regime-fit, not stable toxicity). Caveat: cells selected on same data (selection bias); owner sign-off required."
   },
   {
    "phase": "★ BIGGEST $/MO — combined stream on ONE funded account",
    "book": "COMBINED-STREAM-ru225-a0.30: funded ru225 be45b (Mon-skip off) + 30% of own v21 be45b day P&L",
    "stats": "~$1,811/mo net (vs ~$1,129 funded-only, +$682) · 0 blown on all 6 daily firms · ds-robust 5/5 · slip-robust ≤ +1 pt",
-   "note": "Also lifts consistency-gated firms (Tradeify Growth $529→$1,159/mo, 0 blown). Caveats: alpha-scaling approximates fractional contracts; own-book member selection bias; firm sim still optimistic (static floor, no consistency model); verify each member's firm automation policy. Aggressive alt a=1.0 ≈ $3,490/mo but ~33% blowup per ~2yr path — owner's risk call. Stacking N accounts multiplies both."
+   "note": "b304 eligibility re-rank: LucidDaily DISQUALIFIED (funded news ban); Apex PA, TPT Pro, E8 Zero/Signature banned by automation rules. Eligible 0-blown ranking: mff_rapid $1,811, mff_builder $1,647, tradeify_daily $1,403, tradeify_growth $1,327, tradeday_qp $1,045. Also lifts consistency-gated firms (Tradeify Growth $529→$1,159/mo). Caveats: fractional-size approximation, own-book selection bias, automation policy unverified. Aggressive alt a=1.0 ≈ $3,490/mo but ~33% blowup — owner's risk call."
   },
   {
    "phase": "1 · Eval — get funded (surgical variants)",
@@ -23,10 +23,10 @@
    "note": "Prior valid candidates: minus SWP9 = 97.9%/4.4wk 9/9; minus V17+SWP9 = 99.3%/5.2wk. Adopted ru175 be45b: 97.7%/4.6. Surgical cells picked on same data — selection bias."
   },
   {
-   "phase": "2 · Funded — daily-payout firms",
-   "book": "surgV17x (ECFG ru225 monskip-OFF + be45b minus 5 toxic cells) — beats NOV17 and FULL",
-   "stats": "4.19 trades/wk · ~2.27 payouts/mo Tradeify · bootstrap blown 0.6% (lucid 0.7%) · ds-grid 9/9",
-   "note": "NOV17 variant still valid: ~2.28/mo, 0.5% blown. Under hardened payout-cap sim, Tradeify stays the best daily firm; FundedNext Rapid models near-worthless (~$150-190/mo, max 5 payouts)."
+   "phase": "2 · Funded — daily-payout firms (PREFERRED: surgCons)",
+   "book": "surgCons = FULL minus stable-toxic cells {(V17,Mon),(ARB,Thu),(NEWSSP5,Tue)}",
+   "stats": "4.45 trades/wk · ~2.25 payouts/mo Tradeify · bootstrap blown 0.7% (lucid 0.7%) · ds-grid 9/9",
+   "note": "511 trades, exp +15.52, PF 1.93. surgV17x (adds V17-Wed+V22-Tue drops) = higher in-sample exp, 0.6%/2.27 — less defensible after regime-fit check. NOV17 = simple member-drop fallback (~2.28/mo, 0.5% blown). Under hardened payout-cap sim, Tradeify stays the best daily firm; FundedNext Rapid models near-worthless."
   },
   {
    "phase": "3 · Funded — consistency-gated firms",
