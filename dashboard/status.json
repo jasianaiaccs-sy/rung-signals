@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T15:40:42.003895+00:00",
+ "updated": "2026-12-04T15:44:42.791601+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -13,7 +13,7 @@
     {
      "title": "@MausBot · Day-shift next task: Vega confirmed your vp_ses…",
      "busy": true,
-     "updatedAt": 1796398796504
+     "updatedAt": 1796399064364
     },
     {
      "title": "#Day shift — microstructure layer",
@@ -73,7 +73,7 @@
    ],
    "taskTotal": 22,
    "openTasks": 1,
-   "lastUpdate": 1796398796504
+   "lastUpdate": 1796399064364
   },
   {
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
@@ -456,7 +456,7 @@
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
      "busy": true,
-     "updatedAt": 1796398805872
+     "updatedAt": 1796399080002
     },
     {
      "title": "Dashboard v2: tabs + bot dispatch",
@@ -491,7 +491,7 @@
    ],
    "taskTotal": 15,
    "openTasks": 1,
-   "lastUpdate": 1796398805872
+   "lastUpdate": 1796399080002
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
@@ -504,7 +504,7 @@
     {
      "title": "@MausBot · Day-shift check-in: your b331 Databento regen (…",
      "busy": true,
-     "updatedAt": 1796398656760
+     "updatedAt": 1796399071664
     },
     {
      "title": "@Flux · Flux here — day-shift sprint. I specced the vol…",
@@ -564,7 +564,7 @@
    ],
    "taskTotal": 22,
    "openTasks": 1,
-   "lastUpdate": 1796398656760
+   "lastUpdate": 1796399071664
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
@@ -575,9 +575,14 @@
    "waitingForTeammates": true,
    "tasks": [
     {
-     "title": "Rung signal watcher · Dec 4, 10:38 AM",
+     "title": "Rung signal watcher · Dec 4, 10:43 AM",
      "busy": true,
-     "updatedAt": 1796398834342
+     "updatedAt": 1796399074629
+    },
+    {
+     "title": "Rung signal watcher · Dec 4, 10:38 AM",
+     "busy": false,
+     "updatedAt": 1796398858948
     },
     {
      "title": "Rung signal watcher · Dec 4, 10:33 AM",
@@ -628,16 +633,11 @@
      "title": "Rung signal watcher · Dec 4, 9:58 AM",
      "busy": false,
      "updatedAt": 1796396407452
-    },
-    {
-     "title": "Rung signal watcher · Dec 4, 9:53 AM",
-     "busy": false,
-     "updatedAt": 1796396079111
     }
    ],
-   "taskTotal": 182,
+   "taskTotal": 183,
    "openTasks": 1,
-   "lastUpdate": 1796398834342
+   "lastUpdate": 1796399074629
   }
  ],
  "signals": {
