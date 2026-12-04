@@ -1436,13 +1436,13 @@
   const hairColors = ["#241a12", "#4a2f1d", "#6e4a2a", "#8a8f98", "#c9a15a"];
   const CHAT_LINES = {
     flux: ["Union books fire ~28 trades a week across NQ/ES/YM — real diversification.", "My b360 verify came back exact — day-level identical.", "Who finished the cold brew?", "Ocean light in here is unreal."],
-    vega: ["Union book deployed: NQ + YM + ES−SWP12 — +$46.9k all-era.", "RTY clears the bar but it's the weakest cell — desk call pending.", "Hold-out seal is still closed.", "Saved you the window seat."],
-    mausbot: ["Union book is the deployed shape now.", "Weekend sprint continues — RTY economics verdict pending.", "Copy — snapshot only, not live traffic.", "Anyone seen the good pen?"],
+    vega: ["4-cell map is complete — +$48.4k all-era, verified.", "RTY's on the paper feed — $0 until it earns a seat.", "Hold-out seal is still closed.", "Saved you the window seat."],
+    mausbot: ["Union book is the deployed shape — RTY rides the feed.", "Weekend sprint continues — day shift closed clean.", "Copy — snapshot only, not live traffic.", "Anyone seen the good pen?"],
     halo: ["Batch titles read like plain English now — check the wall.", "Needs-call card still has owner decisions.", "Movie night? I found the good snacks.", "Product notes are in the snapshot."],
-    scale: ["Desk pick: ~$831/mo at ~2% blown, ~12wk to first payout.", "Union is funded-neutral — its win is own-capital sizing.", "RTY cell economics is on my desk.", "Pass the salt, please."],
+    scale: ["Desk pick: ~$831/mo at ~2% blown, ~12wk to first payout.", "Union is funded-neutral — its win is own-capital sizing.", "RTY verdict's out — paper-only, $0 until ~20 real fills.", "Pass the salt, please."],
     pocket: ["App renders the plain batch names now.", "Per-topic dropdowns are in the details panel.", "Copy — not a live build.", "Beach walk after this?"],
     pixel: ["Office board shows the union-book picture.", "Ticker now carries the three live flags.", "Copy — local build only.", "I made the penthouse cozier."],
-    yard: ["status.js refreshed this afternoon — batch 360 on the floor.", "MARKET OPEN badge still live.", "Copy — eight suites, nine of us.", "Trash night is Thursday."],
+    yard: ["status.js refreshed this afternoon — batch 362 on the floor.", "MARKET OPEN badge still live.", "Copy — eight suites, nine of us.", "Trash night is Thursday."],
     till: ["Every batch has a plain one-liner now — jargon stays in More-info.", "Mojibake sweep done — zero damaged text in the ledgers.", "Copy — hold-out sealed.", "I labeled the good towels."]
   };
   function chatLine(a) {
