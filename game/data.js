@@ -1,13 +1,13 @@
 window.RUNG_GAME_DATA = {
   snapshots: {
     floor: "2026-12-02 17:56 Eastern",
-    record: "2026-12-03",
-    app: "2026-12-03 17:41 ET",
+    record: "2026-12-04 early morning",
+    app: "2026-12-03.48",
     sources: "rung/floor/status.js, rung/RECORD.md, rung/results/, rung/app/data/"
   },
   company: {
     banner: "Research only — not paper-ready, not live, no money traded.",
-    status: "CAMPAIGN COMPLETE at batch 150 — NOT PAPER-READY. Books adopted 2026-12-03: own = v20, eval = EVAL-DS-ru175, payout = PAYOUT-DS-ru200.",
+    status: "CAMPAIGN RUNNING past batch 216 toward 250 — NOT PAPER-READY. Books adopted 2026-12-03: own = v20, eval = EVAL-DS-ru175, payout = PAYOUT-DS-nobd-ru200. Overnight candidate stack pending owner decision.",
     ownBook: {
       name: "v20",
       trades: "229",
@@ -39,32 +39,84 @@ window.RUNG_GAME_DATA = {
     },
     evalBook: {
       name: "EVAL-DS-ru175",
-      note: "98.9% simulated LucidPro 50K pass • ~4.0 weeks median • 1.1% breach • $175 risk/trade",
-      pass: "98.9%",
-      medianWeeks: "~4.0",
-      riskUsd: "$175"
+      note: "97.8% simulated LucidPro 50K pass • ~4.6 weeks median • 2.2% breach • $175 risk/trade",
+      pass: "97.8%",
+      medianWeeks: "~4.6",
+      riskUsd: "$175",
+      attempts: "~1.02",
+      expectancy: "+14.26 pts/trade (causal)",
+      pf: "1.81"
     },
     payoutBook: {
-      name: "PAYOUT-DS-ru200",
-      tradesPerWeek: "3.43",
+      name: "PAYOUT-DS-nobd-ru200",
+      tradesPerWeek: "3.50",
       winRate: "—",
-      avgPts: 15.76,
-      profitFactor: "1.92",
-      pass40: "100% (10 sim cycles)",
-      pass50: "100% (10 sim cycles)",
-      note: "Thin margin (+$39 best cycle); cyc_min $2,000 and monskip are mandatory. Simulation only."
+      avgPts: 11.99,
+      profitFactor: "1.66",
+      pass40: "100% p40=p50 (8-10 cycles)",
+      pass50: "100% p40=p50 (8-10 cycles)",
+      note: "Causal ds: cyc_min $2,000 and monskip mandatory; best-cycle margin ~$39; PF 1.66/DD 503 thinner than headline. Simulation only."
     },
     campaign: {
-      id: "150",
-      date: "2026-12-03",
-      result: "campaign complete; owner adopted v20, EVAL-DS-ru175 and PAYOUT-DS-ru200",
-      report: "results/CAMPAIGN_FINAL_FULL_2026-12-03.md"
+      id: "250",
+      status: "RUNNING",
+      date: "2026-12-04",
+      result: "past batch 216; adopted books wired; hold-out sealed until ~Dec 11-12",
+      report: "results/OVERNIGHT_20261203.md"
     },
     latestBatch: {
-      id: "156",
-      date: "2026-12-03",
-      result: "BE stops on adopted books: be30b keeps own_v20 PF 3.58/DD 166 and payout p40/p50 100",
-      report: "results/BATCH156_20261203.md"
+      id: "216",
+      date: "2026-12-04",
+      result: "overnight thru 216: eval ru225be45b 97.9%/4.4wk; funnel ~$1,136/mo @2.2% blown",
+      report: "results/OVERNIGHT_20261203.md"
+    },
+    overnight: {
+      asOf: "2026-12-04",
+      batches: "156-216 (61 batches, still running toward 250)",
+      statusLabel: "IN-SAMPLE · PENDING OWNER DECISION — not adopted, not proven live",
+      summary: "Overnight research run through batch 216. Every candidate below is a simulation on the design window, re-checked on split tests. The untouched holdout stays sealed until about Dec 11-12.",
+      funnel: {
+        label: "Funnel estimate — deterministic path is OPTIMISTIC; bootstrap is the honest range",
+        value: "~$1,136/mo mean · 2.2% blown (FULL->FULL) vs ~$1,006/mo · 0% (NOV17->NOV17)",
+        detail: "FULL->FULL $1,136/mo @2.2% blown vs NOV17->NOV17 $1,006/mo @0.0%; deterministic ceiling $1,164/mo, first pass ~12.4 wk; gated-firm variant about $609/mo."
+      },
+      stack: [
+        {
+          phase: "1 · Eval — get funded",
+          book: "ECFG ru225 be45b (best: minus SWP9_RNGCON_P40_R175)",
+          stats: "96.8% pass · ~4.0 wk median · 3.69 trades/wk · best variant 97.9%/4.4wk robust 9/9",
+          note: "Fastest legal eval found. Safety-max variant (minus V17+SWP9): 99.3% pass / 5.2 wk."
+        },
+        {
+          phase: "2 · Funded — daily-payout firms (Tradeify etc)",
+          book: "ECFG ru225 (Monday-skip off) + be45b — NOV17 variant strictly better on risk",
+          stats: "4.74 trades/wk · 2.10 payouts/mo on Tradeify (~$25.2k/yr) · 1.50/mo Lucid · 0 blown in sim",
+          note: "NOV17 (drops V17_SCRATCH8_NOFRI): ~2.28 payouts/mo, blown 0.5% vs 2.9% of bootstrap resamples — less payout risk, slightly slower payout cycles."
+        },
+        {
+          phase: "3 · Funded — consistency-gated firms",
+          book: "PAYOUT-DS ru200 + be30b (alt: ru175 + be30b)",
+          stats: "Best-day consistency p40=p50=100% in all 9 split tests · 1.41 payouts/mo Tradeify",
+          note: "The fallback if a daily-payout firm is not used. Alt ru175 keeps the same payout rate with better expectancy/PF."
+        },
+        {
+          phase: "Own-capital book",
+          book: "v21 candidate = v20 members minus NR8_VOLDN_DAY_P40 + be45b",
+          stats: "+33.51 pts/trade · PF 3.84 · DD 146 pts · 1.49 trades/wk",
+          note: "Robust 9/9. Caveat: the dropped member was picked on the same data (selection bias). Alt v20+be45b: +31.27 PF 3.58 DD 187."
+        },
+        {
+          phase: "Full funnel (eval → funded)",
+          book: "eval ru225 be45b → funded ru225 be45b",
+          stats: "~$1,164/mo net · first pass ~12.4 wk (deterministic single path — optimistic)",
+          note: "Day-resample bootstrap: the funded book drives both risk and most of $/mo; NOV17 funded = 0.0% blown vs FULL 2.2%."
+        }
+      ],
+      caveats: [
+        "All in-sample, causal completed-hour verified; holdout never scored.",
+        "MC noise about +-0.5% pass; bootstrap understates clustering.",
+        "be30b/be45b and every candidate are pending owner confirmation."
+      ]
     }
   },
   market: {
@@ -116,55 +168,55 @@ window.RUNG_GAME_DATA = {
   bots: [
     {
       id: "flux", name: "Flux", role: "Market Data", state: "available", colour: "#4fd6e0",
-      doing: "No new output today; last note 10:21 on Dec 1: NQ free-data audit and next-test feasibility",
-      result: "No new output today; last note Dec 1 10:21: NQ free-data audit and next-test feasibility.",
+      doing: "New data landed: CFTC COT NQ/ES, MOVE, hourly ES/NQ, macro Yahoo series with manifests",
+      result: "New data landed tonight: CFTC Commitment-of-Traders for NQ and ES (152 weekly rows), MOVE index, 2 years of hourly ES/NQ bars, macro Yahoo series — all in data/ with manifests, ready for future batches.",
       room: "flux"
     },
     {
       id: "vega", name: "Vega", role: "Research", state: "working", colour: "#67c7ff",
-      doing: "Campaign complete at batch 150; v20 adopted as own book and forward paper tracking continues on frozen rules",
-      result: "CAMPAIGN FINAL FULL 2026-12-03: own v20 +30.24 pts, PF 3.47 scored / 3.36 sim, DD 188; eval EVAL-DS-ru175 98.9% simulated pass; payout PAYOUT-DS-ru200 p40/p50 100% in 10 sim cycles. Simulated only — not proven.",
+      doing: "Campaign running past batch 216 toward 250; adopted books wired; overnight candidate stack pending owner decision",
+      result: "RECORD 2026-12-04: campaign running past batch 214/216. Adopted own v20 / EVAL-DS-ru175 / PAYOUT-DS-nobd-ru200 on causal ds; pending eval ru225be45b 97.9%/4.4wk, funded ~2.1-2.28 payouts/mo, funnel ~$1,136/mo @2.2% blown vs NOV17 ~$1,006/mo @0%. Simulation only.",
       room: "vega"
     },
     {
       id: "mausbot", name: "MausBot", role: "Chief", state: "working", colour: "#f2c14e",
-      doing: "Coordinating the Rung desk; owner adopted the new books on 2026-12-03",
+      doing: "Coordinating the overnight push; owner adopted the three books on 2026-12-03",
       result: "I coordinate the desk. Intercom messages in this game are local, not live bot traffic.",
       room: "mausbot"
     },
     {
       id: "halo", name: "Halo", role: "Product", state: "working", colour: "#b48cff",
-      doing: "Dashboard/app data is stamped 2026-12-03; version.json is 2026-12-03.39",
-      result: "App data snapshot 2026-12-03: signals through 16:55 ET, market flags recorded, forward log generated 17:41 ET.",
+      doing: "App data version 2026-12-03.48; overnight.json refreshed through batch 216",
+      result: "App data snapshot: version 2026-12-03.48; signals through 2026-12-03 16:55 ET; overnight.json asOf 2026-12-04 batches 156-216.",
       room: "halo"
     },
     {
       id: "till", name: "Till", role: "Record", state: "available", colour: "#ff9f68",
-      doing: "CAMPAIGN FINAL FULL and BATCH156 are in results/; RECORD.md carries the adopted-book status",
-      result: "RECORD.md / results/CAMPAIGN_FINAL_FULL_2026-12-03.md: campaign complete at batch 150; books adopted 2026-12-03; hold-out still sealed.",
+      doing: "RECORD.md 2026-12-04 early morning; overnight.json through batch 216; hold-out sealed until ~Dec 11-12",
+      result: "RECORD.md: campaign running past batch 214/216; adopted books causal; pending candidate stack not adopted; hold-out sealed.",
       room: "till"
     },
     {
       id: "scale", name: "Scale", role: "Risk", state: "available", colour: "#ff7d8a",
-      doing: "Risk desk has signed no PASS; eval and payout numbers remain simulated Monte Carlo/cycle results",
-      result: "No risk-desk PASS yet. EVAL-DS-ru175 is 98.9% simulated pass; PAYOUT-DS-ru200 is 100% simulated consistency pass with a thin +$39 margin.",
+      doing: "No risk-desk PASS; TPT/E8/Apex ban automation; TradeDay Quick Pay blocks Tradovate API",
+      result: "RECORD.md: automation constraint verified; payout cadence ~1.3-1.5/mo per account on daily plans; no PASS.",
       room: "scale"
     },
     {
       id: "pocket", name: "Pocket", role: "Mobile", state: "available", colour: "#b6e26b",
-      doing: "Phone app shell in app/; app data version 2026-12-03.39",
-      result: "App data snapshot 2026-12-03: signals.json has 2 setups for 2026-12-03 and market.json is stamped through 16:55 ET.",
+      doing: "App data version 2026-12-03.48; signals.json has 2 setups for 2026-12-03",
+      result: "App data snapshot 2026-12-03: signals.json has 2 setups for 2026-12-03; market.json through 16:55 ET; overnight.json through batch 216.",
       room: "pocket"
     },
     {
       id: "pixel", name: "Pixel", role: "Game", state: "available", colour: "#ff9de2",
-      doing: "First-person Miami penthouse in floor_game/ — local game build with recorded Rung snapshots",
+      doing: "First-person Miami penthouse in floor_game/ — refreshed 2026-12-04 with overnight candidate wire",
       result: "This is the local game build. Movement, rooms, dashboard data, and bot replies here are game features, not live bot connections.",
       room: "pixel"
     },
     {
       id: "yard", name: "Yard", role: "Floor", state: "working", colour: "#7ef0c0",
-      doing: "Floor room and this status file (17:56)",
+      doing: "Floor room and this status file (2026-12-02 17:56)",
       result: "Floor status file updated 17:56 on Dec 2; it is a snapshot, not live.",
       room: "yard"
     }
