@@ -139,6 +139,7 @@
 
   #latestResult { transition: color .5s ease; }
   #latestResult.flash { color: #ffd27a; }
+  #latestResult.gate { border-left: 2px solid #ffd27a; padding-left: 7px; }
 
   #note {
     margin-top: 9px; padding-top: 8px;
@@ -250,8 +251,10 @@
     el.textContent = dayShiftInfo && dayShiftInfo.batch
       ? "Latest result · batch " + dayShiftInfo.batch +
         (dayShiftInfo.title ? " — " + dayShiftInfo.title : "") +
-        (dayShiftInfo.at ? " · " + dayShiftInfo.at : "")
+        (dayShiftInfo.at ? " · " + dayShiftInfo.at : "") +
+        (dayShiftInfo.gate ? " · gate test" : "")
       : "";
+    el.classList.toggle("gate", !!(dayShiftInfo && dayShiftInfo.gate));
   }
   renderLatest();
 
