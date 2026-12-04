@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-04T06:29:57.237739+00:00",
+ "updated": "2026-12-04T06:38:26.796939+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
    "name": "Flux",
    "title": "Market Data & Microstructure",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "@MausBot · Next data round for the desk. Vega's combined-s…",
-     "busy": true,
-     "updatedAt": 1796365794439
+     "busy": false,
+     "updatedAt": 1796365849767
     },
     {
      "title": "Tradovate Friday probe plan",
@@ -52,8 +52,8 @@
     },
     {
      "title": "@MausBot · work",
-     "busy": true,
-     "updatedAt": 1796365795268
+     "busy": false,
+     "updatedAt": 1796365984992
     },
     {
      "title": "Rung v13/v14 batteries",
@@ -72,8 +72,8 @@
     }
    ],
    "taskTotal": 17,
-   "openTasks": 2,
-   "lastUpdate": 1796365795268
+   "openTasks": 0,
+   "lastUpdate": 1796365984992
   },
   {
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
@@ -131,7 +131,7 @@
     {
      "title": "@MausBot · work",
      "busy": false,
-     "updatedAt": 1796361272556
+     "updatedAt": 1796366154144
     },
     {
      "title": "New thread",
@@ -141,7 +141,7 @@
    ],
    "taskTotal": 11,
    "openTasks": 0,
-   "lastUpdate": 1796364656125
+   "lastUpdate": 1796366154144
   },
   {
    "id": "d32970ee-7dbc-44f7-9d5f-660fba108ebd",
@@ -199,7 +199,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796365779909
+     "updatedAt": 1796366264803
     },
     {
      "title": "New thread",
@@ -209,7 +209,7 @@
    ],
    "taskTotal": 11,
    "openTasks": 1,
-   "lastUpdate": 1796365779909
+   "lastUpdate": 1796366264803
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
@@ -257,7 +257,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796365757044
+     "updatedAt": 1796366299964
     },
     {
      "title": "New thread",
@@ -267,14 +267,14 @@
    ],
    "taskTotal": 9,
    "openTasks": 1,
-   "lastUpdate": 1796365757044
+   "lastUpdate": 1796366299964
   },
   {
    "id": "1ff4fdf8-01cc-426a-9d53-a3d777a8ab11",
    "name": "Till",
    "title": "Record",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -289,8 +289,8 @@
     },
     {
      "title": "@MausBot · work",
-     "busy": true,
-     "updatedAt": 1796365786371
+     "busy": false,
+     "updatedAt": 1796366288634
     },
     {
      "title": "V3 Record Reconciliation",
@@ -314,8 +314,8 @@
     }
    ],
    "taskTotal": 7,
-   "openTasks": 1,
-   "lastUpdate": 1796365786371
+   "openTasks": 0,
+   "lastUpdate": 1796366288634
   },
   {
    "id": "d7d0e73f-0aa7-446b-ad12-55d0255fe0c2",
@@ -328,7 +328,7 @@
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
      "busy": false,
-     "updatedAt": 1796365723091
+     "updatedAt": 1796366227904
     },
     {
      "title": "#Rung floor status update",
@@ -358,7 +358,7 @@
    ],
    "taskTotal": 6,
    "openTasks": 0,
-   "lastUpdate": 1796365723091
+   "lastUpdate": 1796366227904
   },
   {
    "id": "adeca43e-299d-4d8a-9cbb-e7f1fe71e2b2",
@@ -376,7 +376,7 @@
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
      "busy": true,
-     "updatedAt": 1796365796559
+     "updatedAt": 1796366306150
     },
     {
      "title": "Dashboard v2: tabs + bot dispatch",
@@ -426,7 +426,7 @@
    ],
    "taskTotal": 11,
    "openTasks": 1,
-   "lastUpdate": 1796365796559
+   "lastUpdate": 1796366306150
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
@@ -484,7 +484,7 @@
     {
      "title": "@MausBot · work",
      "busy": false,
-     "updatedAt": 1796365768760
+     "updatedAt": 1796366081768
     },
     {
      "title": "v15 mix-and-match NQ strategy battery",
@@ -499,7 +499,7 @@
    ],
    "taskTotal": 17,
    "openTasks": 0,
-   "lastUpdate": 1796365768760
+   "lastUpdate": 1796366081768
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
@@ -512,7 +512,7 @@
     {
      "title": "Rung overnight team watchdog · Dec 4, 12:15 AM",
      "busy": false,
-     "updatedAt": 1796365768331
+     "updatedAt": 1796365856624
     },
     {
      "title": "Rung NQ daily research · Dec 3, 5:30 PM",
@@ -572,7 +572,7 @@
    ],
    "taskTotal": 162,
    "openTasks": 0,
-   "lastUpdate": 1796365768331
+   "lastUpdate": 1796365856624
   }
  ],
  "signals": {
