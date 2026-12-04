@@ -1,10 +1,10 @@
 {
  "title": "Regime gate — batch 335/338/339 story",
- "asOf": "2026-12-04 ~12:35 ET",
- "source": "results/BATCH335_20261204.md + results/BATCH338G5_20261204.md + results/BATCH339-G5PRE_20261204.md + results/BATCH339-GFUND_20261204.md (Vega regime-gate intersections, pseudo-OOS, pre-open variant, funded-account sim)",
+ "asOf": "2026-12-04 ~12:45 ET",
+ "source": "results/BATCH335_20261204.md + results/BATCH338G5_20261204.md + results/BATCH339-G5PRE_20261204.md + results/BATCH339-GFUND_20261204.md + results/SCALE_FUNDGRID_20261204.md (Vega regime-gate intersections, pseudo-OOS, pre-open variant, funded-account sim, funded-path grid)",
  "headline": "The G5 gate is research-positive but it is NOT the funded answer: the pre-open variant is weaker, and on the funded-account sim the gate starves income while still blowing most resampled paths at half size.",
- "detail": "G5 = RTH-only + range_rank_20≥0.67 + rth_vol_z20>0. Pseudo-OOS split: funded book G5 made +$6,968 (2010–19) and +$19,808 (2020–26) vs ungated −$48,488 / +$40,117; eval book G5 +$6,559 / +$13,476 vs ungated −$31,536 / +$29,914. Neighbor thresholds are also positive in both halves — not a knife-edge. But thresholds were selected on the full sample, so this is consistency evidence only. Batch 339 follow-ups: (1) the pre-open variant (prior-day proxies, knowable before the open) is weaker — best gate P2 made +$7,735 on the funded book but loses the clean both-halves proof and the real G5 needs same-day data anyway; (2) on the funded-account sim (b339-GFUND) the gated stream FAILS: at 0.5x size 72.2% of resampled paths blow with only ~$55/mo det, and even 0.25x pays just ~$21/mo — the gate makes funded poorer, not safer. The honest funded path stays the UNGATED combined book at 0.5x: ~3.5% boot-blown, ~$853/mo.",
- "caveat": "In-sample-selected thresholds checked on period halves — not true out-of-sample, not adopted, not paper-ready. b339 shows the gate does not rescue the funded account; ungated combined 0.5x remains the verified funded path. No strategy rules changed. Awaiting a clean forward test.",
+ "detail": "G5 = RTH-only + range_rank_20≥0.67 + rth_vol_z20>0. Pseudo-OOS split: funded book G5 made +$6,968 (2010–19) and +$19,808 (2020–26) vs ungated −$48,488 / +$40,117; eval book G5 +$6,559 / +$13,476 vs ungated −$31,536 / +$29,914. Neighbor thresholds are also positive in both halves — not a knife-edge. But thresholds were selected on the full sample, so this is consistency evidence only. Batch 339 follow-ups: (1) the pre-open variant (prior-day proxies, knowable before the open) is weaker — best gate P2 made +$7,735 on the funded book but loses the clean both-halves proof and the real G5 needs same-day data anyway; (2) on the funded-account sim (b339-GFUND) the gated stream FAILS: at 0.5x size 72.2% of resampled paths blow with only ~$55/mo det, and even 0.25x pays just ~$21/mo — the gate makes funded poorer, not safer. The honest funded path is the UNGATED combined book — the funded-path grid (SCALE_FUNDGRID) shows plain 0.4x ~$669/mo @0.5% boot-blown, news-blackout-days 0.5x ~$681/mo @2.3%, or plain 0.5x ~$853/mo @3.5%.",
+ "caveat": "In-sample-selected thresholds checked on period halves — not true out-of-sample, not adopted, not paper-ready. b339 shows the gate does not rescue the funded account; the ungated combined book at reduced size or with news-blackout days dropped remains the verified funded path. No strategy rules changed. Awaiting a clean forward test.",
  "chips": [
   [
    "G5 both-halves check",
@@ -20,7 +20,7 @@
   ],
   [
    "Real funded path",
-   "ungated 0.5x: ~3.5% blown, ~$853/mo"
+   "0.4x ~$669/mo @0.5% · newsblack 0.5x ~$681 @2.3%"
   ]
  ],
  "statusTag": "RESEARCH-POSITIVE — NOT PAPER-READY, NOT THE FUNDED ANSWER"
