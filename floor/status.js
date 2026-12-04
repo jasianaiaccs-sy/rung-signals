@@ -22,7 +22,7 @@
  */
 
 window.FLOOR_STATUS = {
-  updated: "2026-12-04 03:39 Eastern",
+  updated: "2026-12-04 03:54 Eastern",
   snapshot: true,
   room: "Rung",
   overnight: {"asOf": "2026-12-04", "batches": "156-320 (latest batch 320)", "headline": "FINAL BEST FUNNEL — eval -> funded (b250 capstone) - eval surg4-noSWP9 -> funded surgCons", "stats": "$1,293.88/mo · first pass 11.1 wk · 0 blown (deterministic single path…", "pending": true, "campaign": "complete", "cap": 250, "done": 320},
@@ -33,7 +33,7 @@ window.FLOOR_STATUS = {
       name: "Flux",
       role: "Market Data",
       state: "available",
-      doing: "From MausBot · Overnight watchdog round (~2:45 AM ET; owner wa…",
+      doing: "From MausBot · Watchdog round (~3:45 AM ET). Data round, keep …",
       colour: "#4fd6e0",
       seat: [-8.8, 11.5]
     },
@@ -41,8 +41,8 @@ window.FLOOR_STATUS = {
       id: "vega",
       name: "Vega",
       role: "Research",
-      state: "available",
-      doing: "From MausBot · Overnight watchdog round (~2:45 AM ET; owner wa…",
+      state: "working",
+      doing: "From MausBot · Watchdog round (~3:45 AM ET, final stretch befo…",
       colour: "#67c7ff",
       seat: [-4.4, 11.5]
     },
@@ -51,7 +51,7 @@ window.FLOOR_STATUS = {
       name: "MausBot",
       role: "Chief",
       state: "available",
-      doing: "Rung overnight team watchdog · Dec 4, 2:45 AM",
+      doing: "Rung overnight team watchdog · Dec 4, 3:45 AM",
       colour: "#f2c14e",
       seat: [0.0, 11.5]
     },
@@ -59,8 +59,8 @@ window.FLOOR_STATUS = {
       id: "halo",
       name: "Halo",
       role: "Product",
-      state: "available",
-      doing: "From MausBot · Overnight watchdog round (~2:45 AM ET; owner wa…",
+      state: "working",
+      doing: "From MausBot · Watchdog round (~3:45 AM ET). Dashboard round: …",
       colour: "#b48cff",
       seat: [4.4, 11.5]
     },
@@ -69,7 +69,7 @@ window.FLOOR_STATUS = {
       name: "Till",
       role: "Record",
       state: "available",
-      doing: "From MausBot · Overnight watchdog round (~2:45 AM ET; owner wa…",
+      doing: "From MausBot · Watchdog round (~3:45 AM ET). Record round: Veg…",
       colour: "#ff9f68",
       seat: [8.8, 11.5]
     },
@@ -78,7 +78,7 @@ window.FLOOR_STATUS = {
       name: "Scale",
       role: "Risk",
       state: "available",
-      doing: "From MausBot · Overnight watchdog round (~2:45 AM ET; owner wa…",
+      doing: "From MausBot · Watchdog round (~3:45 AM ET). Risk desk follow-…",
       colour: "#ff7d8a",
       seat: [-6.6, 5.8]
     },
@@ -87,7 +87,7 @@ window.FLOOR_STATUS = {
       name: "Pocket",
       role: "Mobile",
       state: "available",
-      doing: "From MausBot · Overnight watchdog round (~2:45 AM ET; owner wa…",
+      doing: "From MausBot · Watchdog round (~3:45 AM ET). App round, keep i…",
       colour: "#b6e26b",
       seat: [-2.2, 5.8]
     },
@@ -96,7 +96,7 @@ window.FLOOR_STATUS = {
       name: "Pixel",
       role: "Game",
       state: "available",
-      doing: "From MausBot · Overnight watchdog round (~2:45 AM ET; owner wa…",
+      doing: "From MausBot · Watchdog round (~3:45 AM ET). Game/floor-visual…",
       colour: "#ff9de2",
       seat: [2.2, 5.8]
     },
@@ -105,11 +105,11 @@ window.FLOOR_STATUS = {
       name: "Yard",
       role: "Floor",
       state: "available",
-      doing: "From MausBot · Overnight watchdog round (~2:45 AM ET; owner wa…",
+      doing: "From MausBot · Watchdog round (~3:45 AM ET). Floor round, keep…",
       colour: "#7ef0c0",
       seat: [6.6, 5.8]
     },
   ],
 
-  note: "Snapshot, not live. Checked 2026-12-04 03:39 Eastern against the live bot API via refresh_status.py; it does not update by itself, and the bots do not talk to each other through this page. Nine desks: the eight Rung teammates plus Yard, this floor's own bot. MausBot (Chief of Staff) and Yard are two separate bots. Rung is research only: results are backtest output, never live P&L. Research status: V22_SLOT_UNION is forward-log-only (prospective rows start with the next sessions), not paper-ready; the post-2026-11-30 holdout stays sealed."
+  note: "Snapshot, not live. Checked 2026-12-04 03:54 Eastern against the live bot API via refresh_status.py; it does not update by itself, and the bots do not talk to each other through this page. Nine desks: the eight Rung teammates plus Yard, this floor's own bot. MausBot (Chief of Staff) and Yard are two separate bots. Rung is research only: results are backtest output, never live P&L. Research status: V22_SLOT_UNION is forward-log-only (prospective rows start with the next sessions), not paper-ready; the post-2026-11-30 holdout stays sealed."
 };
