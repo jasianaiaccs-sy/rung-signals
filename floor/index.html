@@ -177,6 +177,7 @@
     <div><b id="clock">--:--</b> local · <span id="headcount">0</span> on the floor · <span id="workingcount" style="color:var(--work)">0 working</span></div>
     <div>Status read from <b>status.js</b> · <span id="updated">—</span><span class="snap" id="snap">Snapshot · not live</span></div>
     <div id="latestResult"></div>
+    <div id="firstAccount"></div>
     <div id="note"></div>
   </div>
 </div>
@@ -228,6 +229,7 @@
   var BOTS = CFG.bots || [];
   var overnightInfo = CFG.overnight || null;
   var dayShiftInfo = CFG.dayShift || null;
+  var firstAccountInfo = CFG.firstAccount || null;
 
   var lastBatch = null;
   function renderLatest() {
@@ -246,6 +248,16 @@
       : "";
   }
   renderLatest();
+
+  function renderFirstAccount() {
+    var el = document.getElementById("firstAccount");
+    if (!el) return;
+    el.textContent = firstAccountInfo && firstAccountInfo.buy
+      ? "First account pick · " + firstAccountInfo.buy +
+        (firstAccountInfo.money ? " · " + firstAccountInfo.money : "")
+      : "";
+  }
+  renderFirstAccount();
 
   var STATE = {
     working:   { label: "Working",   colour: "#6ee7a8" },
@@ -2035,7 +2047,9 @@
     if (cfg.note != null) document.getElementById("note").textContent = cfg.note;
     overnightInfo = cfg.overnight || overnightInfo;
     if (cfg.dayShift !== undefined) dayShiftInfo = cfg.dayShift;
+    if (cfg.firstAccount !== undefined) firstAccountInfo = cfg.firstAccount;
     renderLatest();
+    renderFirstAccount();
     updateCounts();
     document.getElementById("snap").textContent = "Live · auto-refresh";
   }
@@ -2134,7 +2148,8 @@
     applyStatus: applyStatus, pollStatus: pollStatus,
     drawTicker: drawTicker,
     overnight: function () { return overnightInfo; },
-    dayShift: function () { return dayShiftInfo; }
+    dayShift: function () { return dayShiftInfo; },
+    firstAccount: function () { return firstAccountInfo; }
   };
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
