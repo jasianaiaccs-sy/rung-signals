@@ -182,6 +182,85 @@
         {"plan": "Pro Evaluation", "size": 150000, "dll": null, "trailingDD": 4500, "target": 9000, "consistency": "50% eval-only; min 2 days", "minDays": 2, "maxContracts": "unverified", "suggestedMaxRiskPerTrade": 300, "verified": false, "payout": {"verified": true, "checked": "2026-12-03", "consistency_type": "none", "consistency_value": null, "consistency_note": "NO funded consistency stated; every 14 calendar days", "min_days": null, "min_day_profit": null, "profit_goal": null, "buffer": 4600, "min_request": 1000, "max_per_request": "$100,000 per user", "max_payouts": null, "frequency": "every 14 calendar days", "split": "80/20", "source": "https://help.myfundedfutures.com/en/articles/17573707-comprehensive-look-into-redesigned-pro-plan"}, "notes": "UNVERIFIED eval params. MLL -> $150,100 static after first payout."},
         {"plan": "Flex Evaluation", "size": 50000, "dll": null, "trailingDD": 2000, "target": 3000, "consistency": "50% eval-only; min 2 days", "minDays": 2, "maxContracts": "3 mini / 30 micro", "suggestedMaxRiskPerTrade": 130, "verified": true, "payout": {"verified": true, "checked": "2026-12-03", "consistency_type": "none", "consistency_value": null, "consistency_note": "NO funded consistency; 5 winning days >=$150 each + $500 net profit between payouts", "min_days": 5, "min_day_profit": 150, "profit_goal": null, "buffer": null, "min_request": 500, "max_per_request": "up to 50% of total profits, max $2,000", "max_payouts": 5, "frequency": "every 5 winning days", "split": "80/20", "source": "https://help.myfundedfutures.com/en/articles/15072271-flex-plan-50-000-a-comprehensive-guide"}, "notes": "NEW ENTRY 2026-12-03: Flex plan added — EOD trailing MLL $2,000, optional $1,000 soft-pause DLL add-on, no eval DLL by default, 50% consistency eval-only, min 2 days, max 3 minis/30 micros. Sim-funded starts at $0 balance, no buffer; MLL -> $100 fixed after first payout."}
       ]
+    },
+    {
+      "id": "takeprofittrader",
+      "name": "Take Profit Trader",
+      "evalType": "Test evaluation (3-day min) -> PRO funded; PRO+ is the live path. Plans: Intraday, Classic, EOD (EOD adds a DLL)",
+      "checked": "2026-12-03",
+      "sources": [
+        "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15172219527581-PRO-Account-Profit-Split-Withdrawal-Rules",
+        "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171769361053-PRO-Account-Rules",
+        "https://takeprofittrader.com/blog/plans"
+      ],
+      "notes": "NEW FIRM added 2026-12-03 — best payout machinery found: PRO pays DAILY from day one, no funded consistency, no max withdrawal, no scaling. Only gate is the buffer zone (= drawdown): 50K needs $52,000 balance to start withdrawing at 80/20 (PRO+ live pays 90/10 with NO buffer). Test consistency 50% does NOT fail — it raises the target. EOD plan has a daily loss limit; Intraday/Classic do not. $50 fee on wallet withdrawals <=$250; buffer profits pay 50% if account closes within 60 trading days. Automation policy UNVERIFIED — check before signal-app use.",
+      "accounts": [
+        {"plan": "Test -> PRO (Intraday/Classic)", "size": 25000, "dll": null, "trailingDD": 1000, "target": 1500, "consistency": "50% best day in Test — non-failing, raises target; none in PRO", "minDays": 3, "maxContracts": "3 mini / 30 micro", "suggestedMaxRiskPerTrade": 70, "verified": true, "payout": {"verified": true, "checked": "2026-12-03", "consistency_type": "none", "consistency_value": null, "consistency_note": "no funded consistency rule at all", "min_days": null, "min_day_profit": null, "profit_goal": null, "buffer": 26000, "min_request": null, "max_per_request": "no maximum", "max_payouts": null, "frequency": "daily from day one once balance > buffer zone", "split": "80/20 PRO; 90/10 PRO+", "source": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15172219527581-PRO-Account-Profit-Split-Withdrawal-Rules"}, "notes": "Buffer zone $26,000 = start + $1,000 drawdown. Min request not published; wallet withdrawals <=$250 cost $50 fee."},
+        {"plan": "Test -> PRO (Intraday/Classic)", "size": 50000, "dll": null, "trailingDD": 2000, "target": 3000, "consistency": "50% best day in Test — non-failing; none in PRO", "minDays": 3, "maxContracts": "6 mini / 60 micro", "suggestedMaxRiskPerTrade": 130, "verified": true, "payout": {"verified": true, "checked": "2026-12-03", "consistency_type": "none", "consistency_value": null, "consistency_note": "no funded consistency rule", "min_days": null, "min_day_profit": null, "profit_goal": null, "buffer": 52000, "min_request": null, "max_per_request": "no maximum", "max_payouts": null, "frequency": "daily from day one once balance > buffer zone", "split": "80/20 PRO; 90/10 PRO+", "source": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15172219527581-PRO-Account-Profit-Split-Withdrawal-Rules"}, "notes": "Buffer zone $52,000. EOD plan variant adds a daily loss limit (amount UNVERIFIED)."},
+        {"plan": "Test -> PRO (Intraday/Classic)", "size": 150000, "dll": null, "trailingDD": 4500, "target": 9000, "consistency": "50% best day in Test — non-failing; none in PRO", "minDays": 3, "maxContracts": "12 mini / 120 micro", "suggestedMaxRiskPerTrade": 300, "verified": true, "payout": {"verified": true, "checked": "2026-12-03", "consistency_type": "none", "consistency_value": null, "consistency_note": "no funded consistency rule", "min_days": null, "min_day_profit": null, "profit_goal": null, "buffer": 154500, "min_request": null, "max_per_request": "no maximum", "max_payouts": null, "frequency": "daily from day one once balance > buffer zone", "split": "80/20 PRO; 90/10 PRO+", "source": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15172219527581-PRO-Account-Profit-Split-Withdrawal-Rules"}, "notes": "Buffer zone $154,500; 12-mini cap is the most generous verified. Legacy accounts (pre-2026-11-23) have different buffer zones."}
+      ]
+    },
+    {
+      "id": "uprofit",
+      "name": "UProfit — Day 2.0",
+      "evalType": "Day Soft or Day Flex evaluation -> Live Virtual funded (max 6 withdrawals then closes)",
+      "checked": "2026-12-03",
+      "sources": [
+        "https://uprofit.com/help/uprofit-flex-payout-policy-52062715698580",
+        "https://uprofit.com/help/uprofit-flex-frequently-asked-questions-52062809229460",
+        "https://www.northtape.com/prop-firms/uprofit/"
+      ],
+      "notes": "Day Flex has no daily loss limit; Day Soft adds a soft-pause DLL. Both: EOD trailing DD that goes static at start balance, 50% eval consistency (non-failing, raises requirement), no time limit. Funded Live Virtual: 40% consistency resetting per withdrawal, 3 profit days required per request, SafetyNet buffer, capped per-request amounts, max 6 withdrawals then account closes. Older DAY/ONE plans have different rules — only Day 2.0 is itemized here.",
+      "accounts": [
+        {"plan": "Day Flex Evaluation", "size": 50000, "dll": null, "trailingDD": 2000, "target": 3000, "consistency": "50% eval (non-failing); funded 40% per withdrawal", "minDays": null, "maxContracts": "3 mini / 30 micro", "suggestedMaxRiskPerTrade": 130, "verified": true, "payout": {"verified": true, "checked": "2026-12-03", "consistency_type": "percent", "consistency_value": 40, "consistency_note": "best day <=40% of accumulated profit, resets each withdrawal", "min_days": 3, "min_day_profit": null, "profit_goal": null, "buffer": 52500, "min_request": null, "max_per_request": "$1,500 gross on 50K", "max_payouts": 6, "frequency": "after 3 profit days per request", "split": "90%", "source": "https://uprofit.com/help/uprofit-flex-payout-policy-52062715698580"}, "notes": "SafetyNet $52,500 on 50K — only profit above it is withdrawable. Min request UNVERIFIED."},
+        {"plan": "Day Soft Evaluation", "size": 50000, "dll": 1100, "trailingDD": 2000, "target": 3000, "consistency": "50% eval (non-failing); funded 40% per withdrawal", "minDays": null, "maxContracts": "3 mini / 30 micro", "suggestedMaxRiskPerTrade": 110, "verified": true, "payout": {"verified": true, "checked": "2026-12-03", "consistency_type": "percent", "consistency_value": 40, "consistency_note": "resets each withdrawal", "min_days": 3, "min_day_profit": null, "profit_goal": null, "buffer": 52500, "min_request": null, "max_per_request": "$1,500 gross on 50K", "max_payouts": 6, "frequency": "after 3 profit days per request", "split": "90%", "source": "https://uprofit.com/help/uprofit-flex-payout-policy-52062715698580"}, "notes": "DLL $1,100 soft pause (eval + funded). 100K/150K sizes exist (caps $3,000/$4,500) — not itemized."}
+      ]
+    },
+    {
+      "id": "mff-signature",
+      "name": "MyFundedFutures Signature (formerly Studio)",
+      "evalType": "Signature evaluation -> Sim Funded; payouts ANYTIME, no rules",
+      "checked": "2026-12-03",
+      "sources": [
+        "https://help.myfundedfutures.com/en/articles/18543937-signature-plans-a-comprehensive-guide",
+        "https://myfundedfutures.com/plans/signature"
+      ],
+      "notes": "Simplest plan MFF offers: static MLL that never moves, no DLL, no consistency anywhere, 1-day minimum. Sim Funded payouts anytime on all net profits, no buffer/waiting/qualifying days. MICRO-ONLY contract caps — our stop-based sizing will not fit these accounts safely; treat as small-payout side accounts, not the main book.",
+      "accounts": [
+        {"plan": "Signature Evaluation", "size": 5000, "dll": null, "trailingDD": 250, "target": 500, "consistency": "none", "minDays": 1, "maxContracts": "5 micro", "suggestedMaxRiskPerTrade": 20, "verified": true, "payout": {"verified": true, "checked": "2026-12-03", "consistency_type": "none", "consistency_value": null, "consistency_note": "no consistency at any stage", "min_days": null, "min_day_profit": null, "profit_goal": null, "buffer": null, "min_request": 100, "max_per_request": "all net profits", "max_payouts": null, "frequency": "anytime once positions closed", "split": "80/20 sim; 90/10 live", "source": "https://myfundedfutures.com/plans/signature"}, "notes": "Static MLL $250 never moves. 5 micros max — book sizing does not fit."},
+        {"plan": "Signature Evaluation", "size": 10000, "dll": null, "trailingDD": 500, "target": 1000, "consistency": "none", "minDays": 1, "maxContracts": "10 micro", "suggestedMaxRiskPerTrade": 35, "verified": true, "payout": {"verified": true, "checked": "2026-12-03", "consistency_type": "none", "consistency_value": null, "consistency_note": "no consistency at any stage", "min_days": null, "min_day_profit": null, "profit_goal": null, "buffer": null, "min_request": 250, "max_per_request": "all net profits", "max_payouts": null, "frequency": "anytime once positions closed", "split": "80/20 sim; 90/10 live", "source": "https://myfundedfutures.com/plans/signature"}, "notes": "Static MLL $500. 10 micros max."},
+        {"plan": "Signature Evaluation", "size": 20000, "dll": null, "trailingDD": 1000, "target": 2000, "consistency": "none", "minDays": 1, "maxContracts": "20 micro", "suggestedMaxRiskPerTrade": 65, "verified": true, "payout": {"verified": true, "checked": "2026-12-03", "consistency_type": "none", "consistency_value": null, "consistency_note": "no consistency at any stage", "min_days": null, "min_day_profit": null, "profit_goal": null, "buffer": null, "min_request": 250, "max_per_request": "all net profits", "max_payouts": null, "frequency": "anytime once positions closed", "split": "80/20 sim; 90/10 live", "source": "https://myfundedfutures.com/plans/signature"}, "notes": "Static MLL $1,000. 20 micros max; daily sim-profit cap $10,000. Live upgrade after 5 payouts or $5K requested."}
+      ]
+    },
+    {
+      "id": "bulenox",
+      "name": "Bulenox",
+      "evalType": "Qualification eval -> Classic Master / Momentum Master / Fast Track funded routes",
+      "checked": "2026-12-03",
+      "sources": [
+        "https://propfirmaudit.com/firms/bulenox-review",
+        "https://propdesknews.com/firms/bulenox/",
+        "https://propfirmly.com/payouts/bulenox"
+      ],
+      "notes": "NEW FIRM added 2026-12-03 — evals have NO consistency and NO min days (pass in one day), choose EOD or intraday DD at purchase. Payouts are the gate: Classic Master needs 10 trading days + 40% consistency + $1,000 min + $2,600 reserve on 50K, weekly Wednesday processing; Momentum Master 5 days + 35%; Fast Track graduated 20/25/30% consistency, no min days. Figures below are third-party verified (official pages partially JS-blocked) — confirm on bulenox.com/help-center before purchase.",
+      "accounts": [
+        {"plan": "Qualification -> Classic Master", "size": 50000, "dll": null, "trailingDD": 2000, "target": null, "consistency": "none in eval; funded 40% best-day per payout", "minDays": null, "maxContracts": "unverified", "suggestedMaxRiskPerTrade": 130, "verified": false, "payout": {"verified": false, "checked": "2026-12-03", "consistency_type": "percent", "consistency_value": 40, "consistency_note": "40% consistency across Master trading history, not per-cycle reset", "min_days": 10, "min_day_profit": null, "profit_goal": null, "buffer": 52600, "min_request": 1000, "max_per_request": "$1,500 cap on payouts 1-3; then <50% of total profit", "max_payouts": null, "frequency": "every 10 trading days; Wednesday processing", "split": "100% first $10K then 90%", "source": "https://propfirmaudit.com/firms/bulenox-review"}, "notes": "UNVERIFIED eval params (target/DD per size not confirmed on official page). Reserve $2,600 above start must remain -> need $53,600 balance for $1,000 payout."},
+        {"plan": "Qualification -> Momentum Master", "size": 50000, "dll": null, "trailingDD": 2000, "target": null, "consistency": "none in eval; funded 35%", "minDays": null, "maxContracts": "unverified", "suggestedMaxRiskPerTrade": 130, "verified": false, "payout": {"verified": false, "checked": "2026-12-03", "consistency_type": "percent", "consistency_value": 35, "consistency_note": "35% consistency per reward cycle", "min_days": 5, "min_day_profit": null, "profit_goal": null, "buffer": null, "min_request": 1000, "max_per_request": "unverified", "max_payouts": null, "frequency": "any day once 5 qualifying profitable days met; same-day processing", "split": "90%", "source": "https://bulenox.com/help-center/momentum"}, "notes": "UNVERIFIED eval params and payout caps."}
+      ]
+    },
+    {
+      "id": "earn2trade",
+      "name": "Earn2Trade — Trader Career Path / Gauntlet Mini / Access",
+      "evalType": "TCP/Gaumint/Access evaluations -> LiveSim/Live funded; weekly withdrawals",
+      "checked": "2026-12-03",
+      "sources": [
+        "https://help.earn2trade.com/en/articles/5452472-what-is-the-withdrawal-policy",
+        "https://www.earn2trade.com/blog/earn2trade-rule-updates-november-2026/"
+      ],
+      "notes": "NEW FIRM added 2026-12-03 — SLOWEST cadence of any tracked firm: withdrawals processed weekly (request by 2PM CT Friday, paid Wednesday), require 5 profitable days >=$150 (50K) per withdrawal, and profits above starting balance only. No funded consistency. Eval consistency 30% (TCP/Gaumint) or 40% (Access) is non-failing. Split starts 50%, rises to 80% at withdrawal thresholds. Included for completeness — not a cadence candidate.",
+      "accounts": [
+        {"plan": "TCP Evaluation", "size": 50000, "dll": null, "trailingDD": null, "target": null, "consistency": "30% eval (non-failing); none funded", "minDays": null, "maxContracts": "unverified", "suggestedMaxRiskPerTrade": null, "verified": false, "payout": {"verified": true, "checked": "2026-12-03", "consistency_type": "none", "consistency_value": null, "consistency_note": "no funded consistency rule", "min_days": 5, "min_day_profit": 150, "profit_goal": null, "buffer": null, "min_request": 100, "max_per_request": "varies by withdrawal size tier", "max_payouts": null, "frequency": "weekly processing (Fri request -> Wed payment)", "split": "50% rising to 80% by withdrawal size", "source": "https://help.earn2trade.com/en/articles/5452472-what-is-the-withdrawal-policy"}, "notes": "UNVERIFIED eval params (target/DD/contracts not confirmed); rules changed 2026-11-02 — subscriptions before that date keep old rules."}
+      ]
     }
   ],
   "ownCapital": {
