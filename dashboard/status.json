@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T20:14:43.699646+00:00",
+ "updated": "2026-12-04T20:19:07.257435+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -509,7 +509,7 @@
     {
      "title": "@MausBot · Vega — two things for your queue:",
      "busy": true,
-     "updatedAt": 1796415282981
+     "updatedAt": 1796415544124
     },
     {
      "title": "@MausBot · Day-shift check-in: your b331 Databento regen (…",
@@ -569,7 +569,7 @@
    ],
    "taskTotal": 23,
    "openTasks": 1,
-   "lastUpdate": 1796415282981
+   "lastUpdate": 1796415544124
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
@@ -580,9 +580,14 @@
    "waitingForTeammates": false,
    "tasks": [
     {
-     "title": "Rung signal watcher · Dec 4, 3:14 PM",
+     "title": "Rung signal watcher · Dec 4, 3:19 PM",
      "busy": true,
-     "updatedAt": 1796415280692
+     "updatedAt": 1796415545473
+    },
+    {
+     "title": "Rung signal watcher · Dec 4, 3:14 PM",
+     "busy": false,
+     "updatedAt": 1796415301991
     },
     {
      "title": "Rung signal watcher · Dec 4, 3:09 PM",
@@ -633,16 +638,11 @@
      "title": "Rung signal watcher · Dec 4, 2:24 PM",
      "busy": false,
      "updatedAt": 1796412289464
-    },
-    {
-     "title": "Rung signal watcher · Dec 4, 2:19 PM",
-     "busy": false,
-     "updatedAt": 1796411984665
     }
    ],
-   "taskTotal": 242,
+   "taskTotal": 243,
    "openTasks": 1,
-   "lastUpdate": 1796415280692
+   "lastUpdate": 1796415545473
   }
  ],
  "signals": {
