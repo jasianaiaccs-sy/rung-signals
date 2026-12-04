@@ -1,8 +1,27 @@
 {
  "title": "Regime gate — batch 335/338 headline",
  "asOf": "2026-12-04 ~12:15 ET",
- "source": "results/BATCH335_20261204.md + results/BATCH338-GATE_20261204.md (Vega regime-gate intersections + pseudo-OOS)",
+ "source": "results/BATCH335_20261204.md + results/BATCH338G5_20261204.md (Vega regime-gate intersections + pseudo-OOS)",
  "headline": "The edge is regime-bound — the G5 gate held up in both halves of the sample, but it is consistency evidence, not a true holdout, and it is NOT paper-ready yet.",
  "detail": "G5 = RTH-only + range_rank_20≥0.67 + rth_vol_z20>0. Pseudo-OOS split: funded book G5 made +$6,968 (2010–19) and +$19,808 (2020–26) vs ungated −$48,488 / +$40,117; eval book G5 +$6,559 / +$13,476 vs ungated −$31,536 / +$29,914. Neighbor thresholds (rr60, rr75, half vol-z) are also positive in both halves — the result is not a knife-edge. But thresholds were selected on the full sample, so this is consistency evidence only. On lucid_daily firm econ the gated stream still shows 69.2% boot-blown at 0.5x size — far from paper-ready.",
- "caveat": "In-sample-selected thresholds checked on period halves — not true out-of-sample, not adopted, not paper-ready (69% blown at half size on the gated funded stream). No strategy rules changed. Awaiting a clean forward test."
+ "caveat": "In-sample-selected thresholds checked on period halves — not true out-of-sample, not adopted, not paper-ready (69% blown at half size on the gated funded stream). No strategy rules changed. Awaiting a clean forward test.",
+ "chips": [
+  [
+   "Gated funded book, 2010-19",
+   "+$6,968"
+  ],
+  [
+   "Gated funded book, 2020-26",
+   "+$19,808"
+  ],
+  [
+   "Blow risk at half size",
+   "69% — not ready"
+  ],
+  [
+   "Pre-open filter",
+   "in progress"
+  ]
+ ],
+ "statusTag": "PASSED FIRST TEST — NOT PAPER-READY"
 }
