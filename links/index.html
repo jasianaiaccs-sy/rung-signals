@@ -47,6 +47,10 @@
       <div><div class="t">Office game</div><div class="d">Walk the Rung penthouse — WASD move, E interact, 1–8 rooms, 9 elevator, F fullscreen</div></div>
       <div class="arrow">→</div>
     </a>
+    <a class="link" href="../floor/">
+      <div><div class="t">The floor (3D office)</div><div class="d">3D room, one desk per bot — drag to orbit, WASD move, click a person, 1–9 jump, R reset</div></div>
+      <div class="arrow">→</div>
+    </a>
     <a class="link" href="../dashboard/">
       <div><div class="t">Desktop dashboard</div><div class="d">Live mission control - snapshot from the bot status, signals and campaign, refreshed by the daily watcher. Open fullscreen with F</div></div>
       <div class="arrow">→</div>
@@ -90,9 +94,10 @@
   var el=document.getElementById('statusNote');if(!el)return;
   try{
     var base='../data/';
-    var [rec,ver]=await Promise.all([
+    var [rec,ver,dash]=await Promise.all([
       fetch(base+'record.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
-      fetch(base+'version.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})
+      fetch(base+'version.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
+      fetch('../dashboard/status.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})
     ]);
     var bits=[];
     if(rec&&rec.candidates){
@@ -101,6 +106,7 @@
       (c.secondary||[]).forEach(function(s){if(s&&s.name)bits.push(escH(s.name))});
     }
     if(ver&&ver.v)bits.push('App version <b>'+escH(ver.v)+'</b>');
+    if(dash&&dash.updated){var age=Math.max(0,Math.round((Date.now()-new Date(dash.updated).getTime())/3600000));bits.push('Dashboard snapshot: <b>'+age+'h old</b>')}
     bits.push('Signal watcher runs every ~5 min during the NY session; alerts go to phone (ntfy) and email on new signals.');
     if(bits.length)el.innerHTML=bits.join('<br>');
   }catch(e){/* keep fallback text */}
