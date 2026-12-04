@@ -65,10 +65,10 @@ window.RUNG_GAME_DATA = {
       report: "results/BATCH255_20261204.md"
     },
     latestBatch: {
-      id: "320",
+      id: "337",
       date: "2026-12-04",
-      result: "FINAL overnight numbers: tradeify_growth at a=0.30-0.32 survives every check — ~1-3.6% blown depending on DLL treatment, ~$950-960/mo mean; alpha flat, DLL pause a small cost, wick risk immaterial for this book; candidate NOT adoptable on 7 of 8 eligible firms; overnight campaign done until owner picks a direction",
-      report: "results/MORNING_SUMMARY_20261204.md"
+      result: "ON-VA gate rejected on eval book: open-inside-VA +$6.7k vs outside-VA +$9.0k on gateable subset; regime filter still under test — research only",
+      report: "results/BATCH337_20261204.md"
     },
     overnight: {
       asOf: "2026-12-04",
