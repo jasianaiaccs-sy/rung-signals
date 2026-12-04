@@ -9,6 +9,7 @@
     {
       "id": "lucid",
       "name": "Lucid Trading",
+      "_automation": "ALLOWED — Lucid's 'Other Trading Activities' help page expressly permits automated trading; verified 2026-12-03. Caveat: high-impact USD news is a hard breach in funded accounts.",
       "evalType": "LucidPro / LucidFlex / LucidDaily evaluations; LucidDirect is instant funded (no eval)",
       "checked": "2026-12-03",
       "sources": [
