@@ -1,5 +1,5 @@
 window.RUNG_BOT_STATUS = {
-    "asOf":  "2026-12-04 03:26 ET",
+    "asOf":  "2026-12-04 03:50 ET",
     "note":  "Overnight crew board. Bots update this file to change what the penthouse board shows; no game code changes needed. Snapshot, not live.",
     "bots":  [
                  {
@@ -35,12 +35,12 @@ window.RUNG_BOT_STATUS = {
                  {
                      "id":  "yard",
                      "assignment":  "Floor live-polling + ambient polish",
-                     "lastResult":  "floor/status.js snapshot refreshed 2026-12-04 01:33 ET; game reads it for crew pulse"
+                     "lastResult":  "floor/status.js snapshot refreshed 2026-12-04 03:39 ET; game reads it for crew pulse"
                  },
                  {
                      "id":  "pixel",
-                     "assignment":  "Overnight watchdog round 14 â€” office synced to the final b320 picture",
-                     "lastResult":  "data.js wall/cards + crew board now show the FINAL overnight state: campaign complete through b320, tradeify_growth only viable firm, owner decides in the morning"
+                     "assignment":  "Overnight watchdog round 15 â€” crew board resynced, game load verified",
+                     "lastResult":  "bot_status.json + bot_status.js mirror updated to 03:50 ET; all JS parses clean; game still loads from file:// and live"
                  },
                  {
                      "id":  "mausbot",
