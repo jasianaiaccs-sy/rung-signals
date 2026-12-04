@@ -1,13 +1,13 @@
 window.RUNG_GAME_DATA = {
   snapshots: {
     floor: "2026-12-04 01:33 Eastern",
-    record: "2026-12-04 ~02:50 ET",
+    record: "2026-12-04 ~03:05 ET",
     app: "2026-12-04.02",
     sources: "rung/floor/status.js, rung/RECORD.md, rung/results/, rung/app/data/"
   },
   company: {
     banner: "Research only — not paper-ready, not live, no money traded.",
-    status: "OVERNIGHT CAMPAIGN through b310 — NOT PAPER-READY. Adopted books baseline PASS: own = v20, eval = EVAL-DS-ru175, payout = PAYOUT-DS-nobd-ru200. Pending owner: COMBINED-STREAM-ru225-a0.30 candidate; corrected-spec bootstrap tails govern adoption.",
+    status: "OVERNIGHT CAMPAIGN through b315 — NOT PAPER-READY. Adopted books baseline PASS: own = v20, eval = EVAL-DS-ru175, payout = PAYOUT-DS-nobd-ru200. CORRECTION: COMBINED-STREAM-ru225-a0.30 fails under real trailing drawdown on 7 of 8 eligible firms — only tradeify_growth near-viable (~1.1% blown); Vega's per-firm mechanics re-run in flight.",
     ownBook: {
       name: "v20",
       trades: "225",
@@ -65,28 +65,28 @@ window.RUNG_GAME_DATA = {
       report: "results/BATCH255_20261204.md"
     },
     latestBatch: {
-      id: "310",
+      id: "315",
       date: "2026-12-04",
-      result: "corrected-spec payout audit thru b308; b309 iid bootstrap tails (tradeify ~0.1-0.2% blown, mff_rapid ~4.8%, tradeday_qp ~66% unusable); b310 firm-specific alpha boundary: a=0.34 blows all eligible firms except tradeify_daily/growth",
-      report: "results/BATCH310_20261204.md"
+      result: "sim-honesty correction b311-315: real payout rules + intra-day trailing drawdown overturn the tails — trail-mode bootstrap N=1000: mff_builder 100% blown, tradeday_qp 100%, mff_rapid 76.4%, rapid_daily 21.4%, fn_rapid_pro 17.3%, uprofit 13.7%, tradeify_daily 10.4%, tradeify_growth 1.1% (~$911/mo, only near-viable); MFF Builder MLL resets to $100 after first payout; b316+ per-firm mechanics re-run in flight",
+      report: "results/MORNING_SUMMARY_20261204.md"
     },
     overnight: {
       asOf: "2026-12-04",
-      batches: "156-310 surgical/capstone through BATCH255 + firm-spec audit b303-310",
+      batches: "156-315 surgical/capstone through BATCH255 + firm-spec/trail audit b303-315",
       statusLabel: "IN-SAMPLE · PENDING OWNER DECISION — not adopted, not proven live",
-      summary: "Overnight research run through capstone batch 250, regime-gate/retest batches 251-255, and the firm payout-spec audit b303-310. Every candidate below is a simulation on the design window through Oct 2026, re-checked on split tests. The untouched holdout stays sealed until about Dec 11-12.",
+      summary: "Overnight research run through capstone batch 250, regime-gate/retest batches 251-255, and the firm payout-spec + trailing-drawdown audit b303-315. Every candidate below is a simulation on the design window through Oct 2026, re-checked on split tests. The untouched holdout stays sealed until about Dec 11-12.",
       funnel: {
         label: "Funnel estimate — deterministic path is OPTIMISTIC; bootstrap is the honest range",
-        value: "surg4noSWP9->surgCons ~$1,294/mo deterministic · surgCons bootstrap ~$2.25/mo mean @0.7% blown · combined a0.30 ~$1,811/mo mff_rapid top eligible",
-        detail: "Best deterministic funnel b250: eval surg4-noSWP9 -> funded surgCons $1,293.88/mo, 15 cycles med 4.9wk, firstPass 11.1wk, 0 blown. surgCons funded bootstrap b246: tradeify 0.7% blown, $2.25/mo mean; lucid 0.7%/$1.61. Regime retest b251-255 found no stable-toxic gates; skew gate rejected. b306 corrected eligible-firm ranking puts mff_rapid first (~$1,811/mo); b309 corrected-spec bootstrap tails govern adoption; b310 alpha boundary is firm-specific. Combined-stream a0.30 remains pending owner."
+        value: "surg4noSWP9->surgCons ~$1,294/mo deterministic · surgCons bootstrap ~$2.25/mo mean @0.7% blown · combined a0.30 NOT viable except tradeify_growth ~1.1% blown ~$911/mo",
+        detail: "Best deterministic funnel b250: eval surg4-noSWP9 -> funded surgCons $1,293.88/mo, 15 cycles med 4.9wk, firstPass 11.1wk, 0 blown. surgCons funded bootstrap b246: tradeify 0.7% blown, $2.25/mo mean; lucid 0.7%/$1.61. Regime retest b251-255 found no stable-toxic gates; skew gate rejected. b311-315 corrected the sim with real payout rules and intra-day trailing drawdown: trail-mode bootstrap shows mff_builder/tradeday_qp 100% blown, mff_rapid 76.4%, and only tradeify_growth near-viable at 1.1% / ~$911/mo. Vega's per-firm mechanics re-run (b316+) is in flight; owner decision still pending."
       },
       riskFootnote: "Aggressive alpha=1.0: ~$3,490/mo mean but ~33% blowup per ~2yr window; stacking N accounts multiplies payouts and blowup exposure — not risk-free.",
       stack: [
         {
           phase: "★ Combined stream (pending owner)",
           book: "COMBINED-STREAM-ru225-a0.30 = funded ru225 be45b nomon + 30% own v21 be45b day pnl",
-          stats: "b306 corrected ranking: mff_rapid ~$1,811 > mff_builder ~$1,464 > tradeify_daily ~$1,403 > tradeday_qp ~$1,089 > tradeify_growth ~$910 > uprofit ~$287 > fn_rapid_pro ~$186 > rapid_daily ~$150 · b309 tails: tradeify ~0.1-0.2% blown, mff_rapid ~4.8%, tradeday_qp ~66% unusable · LucidDaily disqualified, apex/tpt/e8 automation-banned",
-          note: "ds-robust 5/5, slip-robust 0 blown <=+1pt; alpha-scaling approx, own-book selection bias. b310: a=0.34 blows all eligible firms except tradeify_daily/growth — alpha boundary is firm-specific; tails still govern adoption."
+          stats: "b314 trail-mode bootstrap N=1000: mff_builder 100% blown · tradeday_qp 100% · mff_rapid 76.4% · rapid_daily 21.4% · fn_rapid_pro 17.3% · uprofit 13.7% · tradeify_daily 10.4% · tradeify_growth 1.1% (~$911/mo) · LucidDaily disqualified, apex/tpt/e8 automation-banned",
+          note: "b311-315 sim-honesty correction: real payout rules (MFF Builder MLL resets to $100 after first payout; UProfit $20 first-payout fee) + intra-day trailing drawdown overturned the old static-floor tails. Only tradeify_growth stays near-viable and its mechanics are best-verified. b316+ per-firm re-run in flight; owner decision pending."
         },
         {
           phase: "1 · Eval — get funded",
@@ -128,8 +128,9 @@ window.RUNG_GAME_DATA = {
         "Yearly check: edge persists but is thinning in 2026 (eval_surg4noSWP9 2026 PF ~1.51; funded surgical 2026 PF ~1.64 DD 554).",
         "COMBINED-STREAM-ru225-a0.30 is pending owner decision; alpha-scaling approx, selection bias, firm_sim2 optimistic.",
         "b304 eligibility + Round9 automation check: LucidDaily disqualified (funded news ban); apex_pa/tpt_pro/e8_zero/e8_signature banned but not in stack; TradeDay blocked by no-API; mff_rapid ALLOWED w/ conditions (own strategies, no HFT). Still unmodeled: >10s hold, one-open-payout serialization, FN same-day block, trailing MLL, replacement lag.",
-        "b309 corrected-spec bootstrap: tradeify_daily ~0.2% / tradeify_growth ~0.1% blown, mff_rapid ~4.8%, tradeday_qp ~66% unusable — tails govern adoption, not the deterministic ranking.",
-        "b310: alpha boundary is firm-specific — a=0.34 blows every eligible firm except tradeify_daily and tradeify_growth; a=0.32 stays deterministic 0-blown on all."
+        "b309 static-floor bootstrap: tradeify_daily ~0.2% / tradeify_growth ~0.1% blown, mff_rapid ~4.8%, tradeday_qp ~66% unusable — SUPERSEDED by b314 trail-mode bootstrap (see below).",
+        "b314 trail-mode bootstrap (real intra-day trailing DD, N=1000): mff_builder 100%, tradeday_qp 100%, mff_rapid 76.4%, rapid_daily 21.4%, fn_rapid_pro 17.3%, uprofit 13.7%, tradeify_daily 10.4%, tradeify_growth 1.1% — candidate not viable on 7 of 8 eligible firms.",
+        "b315 mechanics audit: tradeify_growth's trailing rule is best-verified ('EOD trailing enforced real-time'); other firms' trail types/locks only partially verified — b314 blown% are central estimates pending the b316+ re-run."
       ]
     }
   },
@@ -188,8 +189,8 @@ window.RUNG_GAME_DATA = {
     },
     {
       id: "vega", name: "Vega", role: "Research", state: "available", colour: "#67c7ff",
-      doing: "Campaign through b310; firm-specific alpha boundary mapped; residual payout-spec checks next",
-      result: "b306-308 corrected firm payout specs; b309 bootstrap tails govern adoption (tradeday_qp ~66% unusable); b310: a=0.34 blows all eligible firms except tradeify_daily/growth. Simulation only.",
+      doing: "Campaign through b315; per-firm drawdown mechanics re-run (b316+) in flight",
+      result: "b311-315 sim-honesty correction: real payout rules + intra-day trailing DD — COMBINED-STREAM fails on 7 of 8 eligible firms; only tradeify_growth near-viable (~1.1% blown, ~$911/mo). Simulation only.",
       room: "vega"
     },
     {
@@ -200,14 +201,14 @@ window.RUNG_GAME_DATA = {
     },
     {
       id: "halo", name: "Halo", role: "Product", state: "available", colour: "#b48cff",
-      doing: "Dashboard audit round for the newest verified state (b306 ranking, b309 tails, b310 boundary)",
-      result: "App data snapshot: version 2026-12-04.02; signals through 2026-12-03 16:55 ET; overnight.json audit in progress for the b306-b310 corrected state.",
+      doing: "Dashboard audit round for the b315 corrected picture (trail-mode tails)",
+      result: "App data snapshot: version 2026-12-04.02; signals through 2026-12-03 16:55 ET; overnight.json audit in progress for the b311-315 sim-honesty correction.",
       room: "halo"
     },
     {
       id: "till", name: "Till", role: "Record", state: "available", colour: "#ff9f68",
-      doing: "RECORD.md through b304 risk-desk round; b306-310 live in campaign notes and results/",
-      result: "RECORD.md: campaign through b304 + b255 capstone; b306-310 firm-spec audit and alpha boundary are in campaign_progress.json and results/. Hold-out sealed until ~Dec 11-12.",
+      doing: "RECORD.md through b304 risk-desk round; b306-315 live in campaign notes, results/, and MORNING_SUMMARY",
+      result: "RECORD.md: campaign through b304 + b255 capstone; b306-315 sim-honesty correction is in campaign_progress.json, results/, and results/MORNING_SUMMARY_20261204.md. Hold-out sealed until ~Dec 11-12.",
       room: "till"
     },
     {
@@ -224,7 +225,7 @@ window.RUNG_GAME_DATA = {
     },
     {
       id: "pixel", name: "Pixel", role: "Game", state: "available", colour: "#ff9de2",
-      doing: "First-person Miami penthouse in floor_game/ — round-12 watchdog refreshed the crew board to b310",
+      doing: "First-person Miami penthouse in floor_game/ — round-13 watchdog synced the office to the b315 correction",
       result: "This is the local game build. Movement, rooms, dashboard data, and bot replies here are game features, not live bot connections.",
       room: "pixel"
     },
