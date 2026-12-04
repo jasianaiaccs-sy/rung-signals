@@ -665,7 +665,7 @@
     cells.forEach((b, i) => {
       const cx = 24 + (i % cols) * cw, cy = 76 + Math.floor(i / cols) * ch;
       const st = smap[b.id] || {};
-      const assignment = st.assignment || b.floorDoing || b.doing || "no assignment logged";
+      const assignment = b.floorDoing || st.assignment || b.doing || "no assignment logged";
       const lastResult = st.lastResult || b.result || "no results yet";
       g.fillStyle = b.colour || "#67c7ff"; g.font = "800 21px system-ui";
       g.fillText(b.name, cx, cy);
