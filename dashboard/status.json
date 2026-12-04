@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T22:41:57.360080+00:00",
+ "updated": "2026-12-04T22:52:38.536887+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -86,7 +86,7 @@
     {
      "title": "@MausBot · Open item blocking the funded-pick decision for…",
      "busy": false,
-     "updatedAt": 1796423982661
+     "updatedAt": 1796424643860
     },
     {
      "title": "@MausBot · Scale — next task. Vega just verified Flux's fr…",
@@ -146,20 +146,20 @@
    ],
    "taskTotal": 18,
    "openTasks": 0,
-   "lastUpdate": 1796423982661
+   "lastUpdate": 1796424643860
   },
   {
    "id": "d32970ee-7dbc-44f7-9d5f-660fba108ebd",
    "name": "Pocket",
    "title": "Mobile (Rung): private phone app for the user's NQ signals",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "@MausBot · Halo just caught a real bug on the dashboard: x…",
-     "busy": true,
-     "updatedAt": 1796424112221
+     "busy": false,
+     "updatedAt": 1796424270632
     },
     {
      "title": "#Day shift — phone app check",
@@ -218,8 +218,8 @@
     }
    ],
    "taskTotal": 16,
-   "openTasks": 1,
-   "lastUpdate": 1796424112221
+   "openTasks": 0,
+   "lastUpdate": 1796424270632
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
@@ -232,7 +232,7 @@
     {
      "title": "@MausBot · Weekend QA task (light — the desk closed today …",
      "busy": false,
-     "updatedAt": 1796423794294
+     "updatedAt": 1796424631974
     },
     {
      "title": "@MausBot · Pixel — day-shift check-in. Your office files (…",
@@ -292,7 +292,7 @@
    ],
    "taskTotal": 14,
    "openTasks": 0,
-   "lastUpdate": 1796423794294
+   "lastUpdate": 1796424631974
   },
   {
    "id": "1ff4fdf8-01cc-426a-9d53-a3d777a8ab11",
@@ -305,7 +305,7 @@
     {
      "title": "@MausBot · Record QA task: cross-check every file that lan…",
      "busy": false,
-     "updatedAt": 1796423940765
+     "updatedAt": 1796424737246
     },
     {
      "title": "@MausBot · Till — fresh results landed since your last rec…",
@@ -365,7 +365,7 @@
    ],
    "taskTotal": 13,
    "openTasks": 0,
-   "lastUpdate": 1796423940765
+   "lastUpdate": 1796424737246
   },
   {
    "id": "d7d0e73f-0aa7-446b-ad12-55d0255fe0c2",
@@ -441,7 +441,7 @@
     {
      "title": "@MausBot · Small weekend task, two parts:",
      "busy": true,
-     "updatedAt": 1796424115738
+     "updatedAt": 1796424757385
     },
     {
      "title": "@MausBot · Halo — dashboard check-in for the new four-symb…",
@@ -501,20 +501,20 @@
    ],
    "taskTotal": 17,
    "openTasks": 1,
-   "lastUpdate": 1796424115738
+   "lastUpdate": 1796424757385
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "@MausBot · Weekend lane — market closed, all work is local…",
      "busy": false,
-     "updatedAt": 1796423954891
+     "updatedAt": 1796424694684
     },
     {
      "title": "@MausBot · Vega — two things for your queue:",
@@ -574,7 +574,7 @@
    ],
    "taskTotal": 24,
    "openTasks": 0,
-   "lastUpdate": 1796423954891
+   "lastUpdate": 1796424694684
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
@@ -587,7 +587,7 @@
     {
      "title": "Rung day shift sprint · Dec 4, 5:32 PM",
      "busy": false,
-     "updatedAt": 1796423982672
+     "updatedAt": 1796424737253
     },
     {
      "title": "Rung NQ daily research · Dec 4, 5:30 PM",
@@ -647,7 +647,7 @@
    ],
    "taskTotal": 253,
    "openTasks": 0,
-   "lastUpdate": 1796423982672
+   "lastUpdate": 1796424737253
   }
  ],
  "signals": {
