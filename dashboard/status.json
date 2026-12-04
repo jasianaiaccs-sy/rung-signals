@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T15:04:19.671645+00:00",
+ "updated": "2026-12-04T15:09:14.408705+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -492,8 +492,8 @@
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -567,12 +567,17 @@
    "title": "",
    "activity": "working",
    "busy": true,
-   "waitingForTeammates": true,
+   "waitingForTeammates": false,
    "tasks": [
     {
-     "title": "Rung signal watcher · Dec 4, 10:03 AM",
+     "title": "Rung signal watcher · Dec 4, 10:08 AM",
      "busy": true,
-     "updatedAt": 1796396657175
+     "updatedAt": 1796396951950
+    },
+    {
+     "title": "Rung signal watcher · Dec 4, 10:03 AM",
+     "busy": false,
+     "updatedAt": 1796396676530
     },
     {
      "title": "Rung signal watcher · Dec 4, 9:58 AM",
@@ -623,23 +628,18 @@
      "title": "Rung overnight team watchdog · Dec 4, 1:45 AM",
      "busy": false,
      "updatedAt": 1796368993926
-    },
-    {
-     "title": "Rung overnight team watchdog · Dec 4, 12:15 AM",
-     "busy": false,
-     "updatedAt": 1796365856624
     }
    ],
-   "taskTotal": 173,
+   "taskTotal": 174,
    "openTasks": 1,
-   "lastUpdate": 1796396657175
+   "lastUpdate": 1796396951950
   }
  ],
  "signals": {
   "asOf": "2026-12-04",
-  "dataThrough": "2026-12-04 09:50 ET",
+  "dataThrough": "2026-12-04 09:55 ET",
   "signals": [],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 09:50 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 09:50 ET."
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 09:55 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 09:55 ET."
  },
  "campaign": {
   "campaign": "rung reversal engine mining",
