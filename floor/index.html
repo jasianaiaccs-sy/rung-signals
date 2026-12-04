@@ -364,8 +364,20 @@
 
   /* the room follows the real clock: bright desk-lamp day, moody night */
   var nightAmt = 0;
+  var rthAmt = 0;
   var _dayCol = new THREE.Color(0xfff2dd), _nightCol = new THREE.Color(0x9db4e8);
+  var _rthCol = new THREE.Color(0xffd2a0);
   var _fogDay = new THREE.Color(0x0a1420), _fogNight = new THREE.Color(0x050a12);
+  var _etFmt = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York", hour: "numeric", minute: "numeric",
+    hour12: false, weekday: "short"
+  });
+  function etTime() {
+    var o = {};
+    _etFmt.formatToParts(new Date()).forEach(function (p) { o[p.type] = p.value; });
+    var dow = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[o.weekday] || 0;
+    return { h: (parseInt(o.hour, 10) % 24) + (parseInt(o.minute, 10) || 0) / 60, dow: dow };
+  }
   function updateAmbience() {
     var d = new Date();
     var h = d.getHours() + d.getMinutes() / 60;
@@ -380,6 +392,15 @@
     scene.fog.color.copy(_fogNight).lerp(_fogDay, smooth);
     rimBlue.intensity = 1.0 - 0.45 * smooth;
     rimWarm.intensity = 0.75 - 0.3 * smooth;
+
+    /* warm "market hours" tint: Mon-Fri 9:30-16:00 ET, blended slowly */
+    var et = etTime();
+    var rthTarget = (et.dow >= 1 && et.dow <= 5 && et.h >= 9.5 && et.h < 16) ? 1 : 0;
+    rthAmt += (rthTarget - rthAmt) * 0.03;
+    if (rthAmt > 0.01) {
+      key.color.lerp(_rthCol, rthAmt * 0.45);
+      rimWarm.intensity += 0.35 * rthAmt;
+    }
   }
   updateAmbience();
 
@@ -2241,7 +2262,8 @@
     scoreboard: function () { return scoreboardInfo; },
     gateMode: function () { return gateMode; },
     regimeGate: function () { return regimeGateInfo; },
-    ownBook: function () { return ownBookInfo; }
+    ownBook: function () { return ownBookInfo; },
+    marketHours: function () { return { amt: rthAmt, et: etTime() }; }
   };
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
