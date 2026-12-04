@@ -22,11 +22,11 @@
  */
 
 window.FLOOR_STATUS = {
-  updated: "2026-12-04 11:39 Eastern",
+  updated: "2026-12-04 11:54 Eastern",
   snapshot: true,
   room: "Rung",
   overnight: {"asOf": "2026-12-04", "batches": "156-334 (latest batch 334)", "headline": "FINAL BEST FUNNEL — eval -> funded (b250 capstone) - eval surg4-noSWP9 -> funded surgCons", "stats": "$1,293.88/mo · first pass 11.1 wk · 0 blown (deterministic single path…", "pending": true, "campaign": "complete", "cap": 250, "done": 322},
-  dayShift: {"batch": 335, "title": "regime-gate intersections", "at": "11:26 AM"},
+  dayShift: {"batch": 336, "title": "overnight value-area respect", "at": "11:43 AM"},
   firstAccount: {"buy": "LucidTrading → LucidDaily Evaluation → 50K", "money": "Eval ~$95 with the 50% add-on and code VAULT (30% off; ~$122 without). Reset ~$95 if blown…"},
   scoreboard: {"takeaway": "Three doors are open — tradeify_growth at full size, and lucid_daily + mff_rapid at half size. Everything else is dead, capped near-worthles…"},
 
@@ -36,7 +36,7 @@ window.FLOOR_STATUS = {
       name: "Flux",
       role: "Market Data",
       state: "available",
-      doing: "Idle between threads",
+      doing: "From MausBot · Day-shift next task: Vega confirmed your vp_ses…",
       colour: "#4fd6e0",
       seat: [-8.8, 11.5]
     },
@@ -44,7 +44,7 @@ window.FLOOR_STATUS = {
       id: "vega",
       name: "Vega",
       role: "Research",
-      state: "working",
+      state: "available",
       doing: "From MausBot · Day-shift check-in: your b331 Databento regen (…",
       colour: "#67c7ff",
       seat: [-4.4, 11.5]
@@ -54,7 +54,7 @@ window.FLOOR_STATUS = {
       name: "MausBot",
       role: "Chief",
       state: "working",
-      doing: "Rung signal watcher · Dec 4, 11:38 AM",
+      doing: "Rung signal watcher · Dec 4, 11:53 AM",
       colour: "#f2c14e",
       seat: [0.0, 11.5]
     },
@@ -80,7 +80,7 @@ window.FLOOR_STATUS = {
       id: "scale",
       name: "Scale",
       role: "Risk",
-      state: "available",
+      state: "working",
       doing: "From MausBot · Day-shift next task. New sims to fold into FIRM…",
       colour: "#ff7d8a",
       seat: [-6.6, 5.8]
@@ -114,5 +114,5 @@ window.FLOOR_STATUS = {
     },
   ],
 
-  note: "Checked 2026-12-04 11:39 Eastern against the live bot API via refresh_status.py; this page re-reads status.js every 60 seconds, so an open floor picks up each scheduled refresh by itself. The bots do not talk to each other through this page. Nine desks: the eight Rung teammates plus Yard, this floor's own bot. MausBot (Chief of Staff) and Yard are two separate bots. Rung is research only: results are backtest output, never live P&L. Research status: V22_SLOT_UNION is forward-log-only (prospective rows start with the next sessions), not paper-ready; the post-2026-11-30 holdout stays sealed."
+  note: "Checked 2026-12-04 11:54 Eastern against the live bot API via refresh_status.py; this page re-reads status.js every 60 seconds, so an open floor picks up each scheduled refresh by itself. The bots do not talk to each other through this page. Nine desks: the eight Rung teammates plus Yard, this floor's own bot. MausBot (Chief of Staff) and Yard are two separate bots. Rung is research only: results are backtest output, never live P&L. Research status: V22_SLOT_UNION is forward-log-only (prospective rows start with the next sessions), not paper-ready; the post-2026-11-30 holdout stays sealed."
 };
