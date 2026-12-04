@@ -1,18 +1,33 @@
 {
- "generated": "2026-12-04T12:14:37-05:00",
+ "generated": "2026-12-04T12:17:33-05:00",
  "date": "2026-12-04",
  "latest": {
-  "id": 338,
-  "title": "ON-VA open-location sizing tilt",
-  "date": "2026-12-04 12:09 ET",
-  "file": "results/BATCH338_20261204.md",
-  "modified": "2026-12-04T12:09:38-05:00",
-  "spec": "RULES_mine_batch338.md",
+  "id": 339,
+  "title": "pre-open G5 variant",
+  "date": "2026-12-04 12:15 ET",
+  "file": "results/BATCH339_20261204.md",
+  "modified": "2026-12-04T12:15:17-05:00",
+  "spec": "",
   "focus": [
-   "Verdict (Vega)"
+   "funded",
+   "eval",
+   "year"
   ]
  },
  "batches": [
+  {
+   "id": 339,
+   "title": "pre-open G5 variant",
+   "date": "2026-12-04 12:15 ET",
+   "file": "results/BATCH339_20261204.md",
+   "modified": "2026-12-04T12:15:17-05:00",
+   "spec": "",
+   "focus": [
+    "funded",
+    "eval",
+    "year"
+   ]
+  },
   {
    "id": 338,
    "title": "ON-VA open-location sizing tilt",
@@ -99,24 +114,10 @@
     "funded_surgCons (n=5063)",
     "payout_ru200 (n=4055)"
    ]
-  },
-  {
-   "id": 331,
-   "title": "Databento NQ long-history campaign books",
-   "date": "2026-12-04 11:15 ET",
-   "file": "results/BATCH331_20261204.md",
-   "modified": "2026-12-04T11:15:10-05:00",
-   "spec": "",
-   "focus": [
-    "Per-member (points, full span)",
-    "eval_surg4noSWP9",
-    "funded_surgCons",
-    "payout_ru200"
-   ]
   }
  ],
- "batchCount": 191,
- "latestBatchId": 338,
+ "batchCount": 192,
+ "latestBatchId": 339,
  "campaign": {
   "updated": "2026-12-04T04:05:00-04:00",
   "batchesDone": 322,
