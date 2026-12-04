@@ -20,7 +20,7 @@
   ],
   [
    "First payout",
-   "~10-16 wks after funding"
+   "~14-21 wks after funding"
   ],
   [
    "Then monthly",
@@ -32,9 +32,9 @@
   "Weeks 3-4: the funded account starts — and the first ~$2,100 of profit is a locked cushion you cannot withdraw. The first payout needs ~$2,600 total profit above the starting balance.",
   "Even a fast week-3 pass leaves only days of funded trading — nowhere near the first-payout cushion.",
   "Once payouts flow: daily requests, $500 minimum, you keep 90%. ~$550/month funded book alone; combined stream per the funded-path grid: plain 0.4x ~$669/mo @0.5% boot-blown, news-blackout 0.5x ~$681/mo @2.3%, plain 0.5x ~$853/mo @3.5%.",
-  "Honest caveat (b339 + fundgrid): the ~10-16 week first-payout figure is a deterministic-path estimate — resampled paths are harsher. Vega's G5 regime gate does NOT make LucidDaily funded safe (72% of resampled paths blow at 0.5x on the gated stream, ~$55/mo). The verified funded paths are the UNGATED combined book at reduced size or with news-blackout days dropped."
+  "Honest caveat (b339 + fundgrid): the ~14-21 week first-payout figure depends on config (newsblack 0.5x ~14wk, plain 0.4x ~17wk) and is a deterministic-path estimate — resampled paths are harsher. Vega's G5 regime gate does NOT make LucidDaily funded safe (72% of resampled paths blow at 0.5x on the gated stream, ~$55/mo). The verified funded paths are the UNGATED combined book at reduced size or with news-blackout days dropped."
  ],
  "note": "Source: FIRST_ACCOUNT.md month-1 section (risk desk, 2026-12-04 ~12:24 ET) + results/SCALE_FUNDGRID_20261204.md (funded-path grid). Simulated at reduced size on LucidDaily 50K.",
  "caveat": "In-sample research estimates, not promises. The regime gate is still under validation — nothing is paper-ready yet.",
- "asOf": "2026-12-04 ~12:45 ET"
+ "asOf": "2026-12-04 ~12:55 ET"
 }
