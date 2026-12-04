@@ -8,9 +8,9 @@
    "note": "Funded ru225 be45b nomon + 30% of own v21 be45b day P&L on ONE funded account (b219-222). b304 eligibility re-rank: LucidDaily DISQUALIFIED (funded news ban); automation-banned: Apex PA, TPT Pro, E8 Zero/Signature. Eligible 0-blown ranking: mff_rapid $1,811, mff_builder $1,647, tradeify_daily $1,403, tradeify_growth $1,327, tradeday_qp $1,045. Caveats: fractional-size approximation, own-book selection bias, automation rules for summed contracts unverified. Aggressive alt a=1.0 ~$3,490/mo at ~33% blowup odds; N-account stacking multiplies both — owner's risk call."
   },
   {
-   "name": "Funded book — surgV17x (NEW BEST)",
-   "stats": "0.6% blown bootstrap · ~$2.27/mo mean Tradeify · ds-grid 9/9 · DOMINATES NOV17 and FULL",
-   "note": "surgV17x = funded FULL minus 5 toxic member-weekday cells {(V17,Mon),(V17,Wed),(ARB,Thu),(V22,Tue),(NEWSSP5,Tue)} — 480 trades, tpw 4.19, exp +16.67, PF 2.03 (b230-233). Bootstrap N=2000: Tradeify 0.6% blown vs NOV17 0.5% but higher $/mo; beats FULL (2.9%) on both axes. Caveat: cells selected on same data — selection bias; owner sign-off required."
+   "name": "Funded book — surgCons (PREFERRED, b250 final)",
+   "stats": "0.7% blown bootstrap · ~$2.25/mo mean Tradeify · ds-grid 9/9 · ~identical economics to surgV17x but only stable-toxic drops",
+   "note": "surgCons = funded FULL minus 3 stable-toxic cells {(V17,Mon),(ARB,Thu),(NEWSSP5,Tue)} — 511 trades, tpw 4.45, exp +15.52, PF 1.93, DD 554 (b245-248). Bootstrap: Tradeify 0.7% blown $/mo mean 2.25, lucid 0.7%/1.61. PREFERRED over surgV17x because b245 showed surgV17x's extra drops (V17-Wed, V22-Tue) flipped profitable in H2 — regime-fit, not stable toxicity. surgV17x kept as higher in-sample exp alt (0.6%/2.27); NOV17 = simple member-drop fallback."
   },
   {
    "name": "Eval book upgrade — surg4 minus SWP9",
@@ -25,7 +25,7 @@
   {
    "name": "Funded book — safer variant (superseded)",
    "stats": "~2.28 payouts/mo · 0.5% blown in bootstrap",
-   "note": "NOV17 (drop V17_SCRATCH8_NOFRI) — surgV17x now beats it on $/mo at ~equal risk. Kept for reference; eval->NOV17 still gives the fastest first pass (~11 wk, ~$1,017/mo)."
+   "note": "NOV17 (drop V17_SCRATCH8_NOFRI) — superseded by surgCons as funded lead; still valid. Fastest first pass comes from the eval->NOV17 funnel (~11wk, ~$1,017/mo)."
   },
   {
    "name": "Own-capital book v21",
@@ -40,8 +40,8 @@
  ],
  "funnel": {
   "label": "Funnel estimate — deterministic path is OPTIMISTIC; bootstrap is the honest range",
-  "value": "~$1,227/mo new best funnel (surg4noSWP9 → surgV17x) · ~$1,199/mo bootstrap mean @0.6% blown",
-  "detail": "New best deterministic funnel (b233): eval surg4-noSWP9 → funded surgV17x = $1,226.68/mo, 14 cycles med 4.9wk, first pass 11.0wk, 0 blown. Surgical bootstrap (b240): FULL→surgV17x mean $1,199/mo @0.6% blown — best EV+risk pair. Fastest first pass: eval→NOV17 ~11wk ~$1,017/mo. Combined-stream overlay remains the biggest $/mo pending candidate (~$1,403-1,811/mo by firm) but is a different risk structure."
+  "value": "~$1,294/mo new best funnel (surg4noSWP9 → surgCons) · deterministic, 0 blown",
+  "detail": "b250 FINAL: eval surg4-noSWP9 → funded surgCons = $1,293.88/mo, 15 cycles med 4.9wk, firstPass 11.1wk, 0 blown. surgCons drops only cells bad in BOTH sample halves — more defensible than surgV17x ($1,226.68/mo fp11.0wk, b233). Fastest first pass: eval→NOV17 ~11wk ~$1,017/mo. Combined-stream overlay remains the biggest $/mo pending candidate (~$1,403-1,811/mo by firm) but is a different risk structure."
  },
  "negatives": [
   "Day caps slow the eval down — they strangle profit days. Caps stay only on the consistency-firm payout book.",
@@ -53,12 +53,13 @@
   "Full-size own+prop stacking is concentrated risk: correlations 0.84-0.95, ~33% blowup odds. Only the 30% overlay stays at 0 blown.",
   "FundedNext Rapid models near-worthless under real payout caps (~$150-190/mo, max 5 payouts); Apex/TP/E8 banned by automation rules; LucidDaily disqualified by its funded news ban (b304).",
   "Slippage stress: eval pass 96.8% -> 94.6% at +1pt slip; funnel $1,164 -> $1,096/mo — holds, but real fills matter.",
-  "Surgical member-weekday drops are selected on the same data — every surgical candidate carries selection-bias risk until the holdout scores."
+  "Surgical member-weekday drops are selected on the same data — every surgical candidate carries selection-bias risk until the holdout scores.",
+  "Surgical drops are regime-sensitive: 2 of surgV17x's 5 dropped cells flipped profitable in the second half (b245) — surgCons keeps only stable-toxic cells; all surgical books stay same-data-selected until the holdout scores."
  ],
  "caveats": [
   "All in-sample, causal completed-hour verified; the post-2026-11-30 holdout has never been scored (needs 8 sessions).",
   "Bootstrap resamples days iid — it understates clustering, so real blowup risk is higher than stated percentages.",
-  "Surgical drops (surgV17x, surg4-noSWP9, surgP3) were picked on the same data they are scored on — selection bias; ds-robustness reduces but does not remove it.",
+  "Surgical drops (surgCons, surg4-noSWP9, surgP3) were picked on the same data they are scored on — selection bias; ds-robustness reduces but does not remove it.",
   "Combined-stream alpha-scaling approximates fractional contracts and sums contract counts — margin headroom and firm automation policy unverified.",
   "Payout $/mo figures remain optimistic: no serialization, news-blackout, or eligibility rules modeled even in the hardened sim.",
   "be30b/be45b and every candidate above are pending: owner confirmation needed before books.json or rules change."
