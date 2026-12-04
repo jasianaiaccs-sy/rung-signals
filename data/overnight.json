@@ -1,8 +1,8 @@
 {
  "asOf": "2026-12-04",
- "batches": "156-304 (latest batch 304)",
+ "batches": "156-310 (latest batch 310)",
  "statusLabel": "IN-SAMPLE · PENDING OWNER DECISION — not adopted, not proven live",
- "summary": "Overnight research run through batch 304 — campaign capstone landed at b250 with a final stack. Surgical (member,weekday) drops produced the new best funnel and funded book; a combined-stream overlay on one funded account is the biggest $/mo candidate and stays 0-blown on all 15 firms under the hardened payout-cap sim. All in-sample on the design window, ds-grid verified; two engine bugs were found and fixed overnight. Holdout sealed until about Dec 11-12. Source: results/OVERNIGHT_20261203.md (Vega's running log).",
+ "summary": "Overnight research run through batch 310 — campaign capstone landed at b250 with a final stack. Surgical (member,weekday) drops produced the new best funnel and funded book; a combined-stream overlay on one funded account is the biggest $/mo candidate and stays deterministic 0-blown on all 15 firms under the hardened payout-cap sim, but corrected-spec bootstrap tails (b309) govern adoption. All in-sample on the design window, ds-grid verified; two engine bugs were found and fixed overnight. Holdout sealed until about Dec 11-12. Source: results/OVERNIGHT_20261203.md (Vega's running log).",
  "stack": [
   {
    "phase": "★ FINAL BEST FUNNEL — eval → funded (b250 capstone)",
@@ -13,8 +13,8 @@
   {
    "phase": "★ BIGGEST $/MO — combined stream on ONE funded account",
    "book": "COMBINED-STREAM-ru225-a0.30: funded ru225 be45b (Mon-skip off) + 30% of own v21 be45b day P&L",
-   "stats": "lifecycle2 funnel ~$1,880/mo (vs $1,164 funded-only) · best firm mff_rapid ~$1,811/mo · 0 blown on all 15 firms under hardened payout-cap sim · ds-robust 5/5 · slip-robust ≤ +1 pt",
-   "note": "b303-304 eligibility re-rank (hardened firm_sim2 with verified payout caps): LucidDaily DISQUALIFIED (funded news ban); Apex PA, TPT Pro, E8 Zero/Signature banned by automation rules. Eligible 0-blown ranking: mff_rapid $1,811, mff_builder $1,647, tradeify_daily $1,403, tradeify_growth $1,327, tradeday_qp $1,045, uprofit_day $690, fn_rapid_pro $186, rapid_daily $157. FundedNext Rapid models near-worthless under real payout caps (~$150-190/mo, max 5 payouts then close). Also lifts consistency-gated firms (Tradeify Growth $529→$1,159/mo). Caveats: fractional-size approximation, own-book selection bias, static-floor sim still optimistic (no serialization/news/eligibility detail). Aggressive alt a=1.0 ≈ $3,490/mo but ~33% blowup — owner's risk call."
+   "stats": "lifecycle2 funnel ~$1,880/mo (vs $1,164 funded-only) · best firm mff_rapid ~$1,811/mo · 0 blown deterministic on all 15 firms under hardened payout-cap sim · ds-robust 5/5 · slip-robust ≤ +1 pt · bootstrap tails: mff_rapid ~4.8% blown, tradeify ~0.1-0.2%, tradeday_qp ~66% unusable",
+   "note": "b303-304 eligibility re-rank (hardened firm_sim2 with verified payout caps): LucidDaily DISQUALIFIED (funded news ban); Apex PA, TPT Pro, E8 Zero/Signature banned by automation rules. b306 corrected-spec eligible 0-blown ranking: mff_rapid $1,811, mff_builder $1,464, tradeify_daily $1,403, tradeday_qp $1,045, tradeify_growth $780, uprofit_day $304, fn_rapid_pro $186, rapid_daily $157. b309 corrected-spec iid bootstrap N=2000 tails: tradeify_daily 0.2% / tradeify_growth 0.1% blown, mff_builder 2.1%, uprofit 2.3%, fn_rapid_pro 2.5%, rapid_daily 2.2%, mff_rapid 4.8%, tradeday_qp 66% (effectively unusable) — tails govern adoption, not the deterministic 0. b310: alpha boundary is firm-specific — a=0.34 blows most eligible firms but NOT tradeify_daily ($1,492) or tradeify_growth ($786); a=0.30 kept for margin. Caveats: fractional-size approximation, own-book selection bias, static-floor sim still optimistic (no serialization/news/eligibility detail); residual unverified specs: mff_builder max_payouts/live transition, uprofit min_request floor, tradeify/tradeday soft-pause DLL + intraday trailing drawdown. Aggressive alt a=1.0 ≈ $3,490/mo but ~33% blowup — owner's risk call."
   },
   {
    "phase": "1 · Eval — get funded (surgical variants)",
