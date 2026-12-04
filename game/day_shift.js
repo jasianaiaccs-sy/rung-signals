@@ -1,18 +1,45 @@
 window.RUNG_DAY_SHIFT = {
-    "generated":  "2026-12-04T13:19:27-05:00",
+    "generated":  "2026-12-04T13:29:35-05:00",
     "date":  "2026-12-04",
     "latest":  {
-                   "id":  343,
-                   "title":  "combined sizing tilts (wide-Asia x G_OUT)",
-                   "date":  "2026-12-04 13:09 ET",
-                   "file":  "results/BATCH343_20261204.md",
-                   "modified":  "2026-12-04T13:09:39-05:00",
-                   "spec":  "RULES_mine_batch343.md",
+                   "id":  346,
+                   "title":  "gate-v2 tilt book eval, pre-2023 edges",
+                   "date":  "2026-12-04",
+                   "file":  "results/BATCH346_20261204.md",
+                   "modified":  "2026-12-04T13:23:31-05:00",
+                   "spec":  "",
                    "focus":  [
-                                 "Verdict (Vega)"
+                                 "eval (n_days=1700)",
+                                 "funded (n_days=2321)"
                              ]
                },
     "batches":  [
+                    {
+                        "id":  346,
+                        "title":  "gate-v2 tilt book eval, pre-2023 edges",
+                        "date":  "2026-12-04",
+                        "file":  "results/BATCH346_20261204.md",
+                        "modified":  "2026-12-04T13:23:31-05:00",
+                        "spec":  "",
+                        "focus":  [
+                                      "eval (n_days=1700)",
+                                      "funded (n_days=2321)"
+                                  ]
+                    },
+                    {
+                        "id":  345,
+                        "title":  "gate-v2 quintile edges, pre-2023 fit",
+                        "date":  "2026-12-04",
+                        "file":  "results/BATCH345_20261204.md",
+                        "modified":  "2026-12-04T13:22:22-05:00",
+                        "spec":  "",
+                        "focus":  [
+                                      "vp_pre_atr14_pts",
+                                      "on_vol_share_lag1",
+                                      "mac_dxy",
+                                      "mac_ust_10y30y"
+                                  ]
+                    },
                     {
                         "id":  343,
                         "title":  "combined sizing tilts (wide-Asia x G_OUT)",
@@ -52,9 +79,9 @@ window.RUNG_DAY_SHIFT = {
                     {
                         "id":  340,
                         "title":  "S1b failed Asia break → fade back inside",
-                        "date":  "2026-12-04 12:41 ET",
+                        "date":  "2026-12-04 13:24 ET",
                         "file":  "results/BATCH340_20261204.md",
-                        "modified":  "2026-12-04T12:41:19-05:00",
+                        "modified":  "2026-12-04T13:24:59-05:00",
                         "spec":  "RULES_mine_batch340.md",
                         "focus":  [
                                       "Overall",
@@ -85,36 +112,10 @@ window.RUNG_DAY_SHIFT = {
                         "focus":  [
                                       "Verdict (Vega)"
                                   ]
-                    },
-                    {
-                        "id":  337,
-                        "title":  "ON-VA gate on eval book",
-                        "date":  "2026-12-04 11:50 ET",
-                        "file":  "results/BATCH337_20261204.md",
-                        "modified":  "2026-12-04T11:50:11-05:00",
-                        "spec":  "RULES_mine_batch337.md",
-                        "focus":  [
-                                      "Gateable subset — base vs G_IN vs G_OUT",
-                                      "Open-location buckets (gateable trades, $)",
-                                      "Per-member ($sum base vs G_IN, gateable)"
-                                  ]
-                    },
-                    {
-                        "id":  336,
-                        "title":  "eval news-blackout pass delta",
-                        "date":  "2026-12-04 11:55 ET",
-                        "file":  "results/BATCH336_20261204.md",
-                        "modified":  "2026-12-04T11:55:23-05:00",
-                        "spec":  "RULES_mine_batch336.md",
-                        "focus":  [
-                                      "ru",
-                                      "ru250",
-                                      "ru275"
-                                  ]
                     }
                 ],
-    "batchCount":  196,
-    "latestBatchId":  343,
+    "batchCount":  198,
+    "latestBatchId":  346,
     "campaign":  {
                      "updated":  "2026-12-04T04:05:00-04:00",
                      "batchesDone":  322,
@@ -168,10 +169,10 @@ window.RUNG_DAY_SHIFT = {
     "today":  {
                   "signals":  0,
                   "asOf":  "2026-12-04",
-                  "dataThrough":  "2026-12-04 13:05 ET",
-                  "note":  "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 13:05 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 13:05 ET.",
+                  "dataThrough":  "2026-12-04 13:15 ET",
+                  "note":  "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 13:15 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 13:15 ET.",
                   "sessionDate":  "2026-12-04",
-                  "marketThrough":  "2026-12-04 13:05 ET",
+                  "marketThrough":  "2026-12-04 13:15 ET",
                   "practiceRows":  586,
                   "practiceClosed":  418,
                   "journalRows":  586,
