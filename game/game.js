@@ -2229,7 +2229,9 @@
       gateEl.style.color = t[1];
       gateEl.style.borderColor = t[2];
       gateEl.textContent = gateTag ? `GATE · ${gateTone.toUpperCase()} — ${gateTag}` : `GATE · ${gateTone.toUpperCase()}`;
-      gateEl.title = gateTag || "regime gate status";
+      const gateTip = [REGIME_GATE.headline, REGIME_GATE.caveat, REGIME_GATE.asOf ? `as of ${REGIME_GATE.asOf}` : ""]
+        .map(x => String(x || "").trim()).filter(Boolean).join(" — ");
+      gateEl.title = gateTip || gateTag || "regime gate status";
     }
   }
   updateClock(); setInterval(updateClock, 1000);
