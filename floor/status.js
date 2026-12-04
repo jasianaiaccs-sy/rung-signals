@@ -22,10 +22,10 @@
  */
 
 window.FLOOR_STATUS = {
-  updated: "2026-12-04 17:54 Eastern",
+  updated: "2026-12-04 18:09 Eastern",
   snapshot: true,
   room: "Rung",
-  overnight: {"asOf": "2026-12-04", "batches": "156-365 (latest batch 365)", "headline": "FINAL BEST FUNNEL — eval -> funded (b250 capstone) - eval surg4-noSWP9 -> funded surgCons", "stats": "$1,293.88/mo · first pass 11.1 wk · 0 blown (deterministic single path…", "pending": true, "campaign": "complete", "cap": 250, "done": 322},
+  overnight: {"asOf": "2026-12-04", "batches": "156-366 (latest batch 366)", "headline": "FINAL BEST FUNNEL — eval -> funded (b250 capstone) - eval surg4-noSWP9 -> funded surgCons", "stats": "$1,293.88/mo · first pass 11.1 wk · 0 blown (deterministic single path…", "pending": true, "campaign": "complete", "cap": 250, "done": 322},
   dayShift: {"batch": 365, "title": "mff_builder funded re-sim under verified EOD-trail spec", "count": 216, "at": "5:51 PM", "recent": [{"id": 365, "title": "mff_builder funded re-sim under verified EOD-trail spec"}, {"id": 364, "title": "mff_rapid income under the ver…"}, {"id": 363, "title": "V22_SLOT_UNION drop-test on th…"}]},
   firstAccount: {"buy": "LucidTrading → LucidDaily test → $50K account", "money": "Test cost: ~$95 for the eval with the 50% add-on and code VAULT (30% off; ~$122 without);…"},
   scoreboard: {"takeaway": "Three doors are open — Tradeify Growth at full size, and LucidDaily + MFF Rapid at half size. Everything else is dead or payout-capped; Luci…"},
@@ -37,8 +37,8 @@ window.FLOOR_STATUS = {
       id: "flux",
       name: "Flux",
       role: "Market Data",
-      state: "available",
-      doing: "From MausBot · Independent verification task (desk convention …",
+      state: "working",
+      doing: "From MausBot · Data-layer QA task — a caveat Vega flagged need…",
       colour: "#4fd6e0",
       seat: [-8.8, 11.5]
     },
@@ -46,8 +46,8 @@ window.FLOOR_STATUS = {
       id: "vega",
       name: "Vega",
       role: "Research",
-      state: "available",
-      doing: "From MausBot · Weekend lane — market closed, all work is local…",
+      state: "working",
+      doing: "From MausBot · Next batch — b367, funded-leg residual blow-ris…",
       colour: "#67c7ff",
       seat: [-4.4, 11.5]
     },
@@ -56,7 +56,7 @@ window.FLOOR_STATUS = {
       name: "MausBot",
       role: "Chief",
       state: "available",
-      doing: "Rung day shift sprint · Dec 4, 5:32 PM · waiting on teammates",
+      doing: "Rung day shift sprint · Dec 4, 6:05 PM · waiting on teammates",
       colour: "#f2c14e",
       seat: [0.0, 11.5]
     },
@@ -65,7 +65,7 @@ window.FLOOR_STATUS = {
       name: "Halo",
       role: "Product",
       state: "working",
-      doing: "From MausBot · Small weekend task, two parts:",
+      doing: "From MausBot · Dashboard update task — the funded-pick panel.",
       colour: "#b48cff",
       seat: [4.4, 11.5]
     },
@@ -73,8 +73,8 @@ window.FLOOR_STATUS = {
       id: "till",
       name: "Till",
       role: "Record",
-      state: "available",
-      doing: "From MausBot · Record QA task: cross-check every file that lan…",
+      state: "working",
+      doing: "From MausBot · Record catch-up — several landings aren't in th…",
       colour: "#ff9f68",
       seat: [8.8, 11.5]
     },
@@ -82,8 +82,8 @@ window.FLOOR_STATUS = {
       id: "scale",
       name: "Scale",
       role: "Risk",
-      state: "available",
-      doing: "From MausBot · Open item blocking the funded-pick decision for…",
+      state: "working",
+      doing: "From MausBot · Three items in one consolidated pass — all in y…",
       colour: "#ff7d8a",
       seat: [-6.6, 5.8]
     },
@@ -91,8 +91,8 @@ window.FLOOR_STATUS = {
       id: "pocket",
       name: "Pocket",
       role: "Mobile",
-      state: "available",
-      doing: "From MausBot · Halo just caught a real bug on the dashboard: x…",
+      state: "working",
+      doing: "From MausBot · Light verify pass on the phone app — one check,…",
       colour: "#b6e26b",
       seat: [-2.2, 5.8]
     },
@@ -100,8 +100,8 @@ window.FLOOR_STATUS = {
       id: "pixel",
       name: "Pixel",
       role: "Game",
-      state: "available",
-      doing: "From MausBot · Weekend QA task (light — the desk closed today …",
+      state: "working",
+      doing: "From MausBot · Light check between bigger office work — one pa…",
       colour: "#ff9de2",
       seat: [2.2, 5.8]
     },
@@ -109,12 +109,12 @@ window.FLOOR_STATUS = {
       id: "yard",
       name: "Yard",
       role: "Floor",
-      state: "available",
-      doing: "From MausBot · Weekend QA task (light — the desk closed today …",
+      state: "working",
+      doing: "From MausBot · Light check between bigger office work — one pa…",
       colour: "#7ef0c0",
       seat: [6.6, 5.8]
     },
   ],
 
-  note: "Checked 2026-12-04 17:54 Eastern against the live bot API via refresh_status.py; this page re-reads status.js every 60 seconds, so an open floor picks up each scheduled refresh by itself. The bots do not talk to each other through this page. Nine desks: the eight Rung teammates plus Yard, this floor's own bot. MausBot (Chief of Staff) and Yard are two separate bots. Rung is research only: results are backtest output, never live P&L. Research status: V22_SLOT_UNION is forward-log-only (prospective rows start with the next sessions), not paper-ready; the post-2026-11-30 holdout stays sealed."
+  note: "Checked 2026-12-04 18:09 Eastern against the live bot API via refresh_status.py; this page re-reads status.js every 60 seconds, so an open floor picks up each scheduled refresh by itself. The bots do not talk to each other through this page. Nine desks: the eight Rung teammates plus Yard, this floor's own bot. MausBot (Chief of Staff) and Yard are two separate bots. Rung is research only: results are backtest output, never live P&L. Research status: V22_SLOT_UNION is forward-log-only (prospective rows start with the next sessions), not paper-ready; the post-2026-11-30 holdout stays sealed."
 };
