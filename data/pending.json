@@ -1,6 +1,28 @@
 {
  "asOf": "2026-12-04",
  "batches": "through batch 341",
+ "decisions": [
+  {
+   "title": "Funded size pick",
+   "detail": "Plain 0.4x — simplest, ~$669/mo, ~0.5% blow risk, first payout ~17wk. Or newsblack 0.5x — ~$681/mo, ~2.3% risk, ~14wk, but you must skip scheduled macro days for funded signals only."
+  },
+  {
+   "title": "Eval risk per trade",
+   "detail": "$250 aggressive (~92% pass, ~3 weeks) vs $225 safer (~97%, ~19 days). $275 is ruled out (~89% pass)."
+  },
+  {
+   "title": "Own-capital amount",
+   "detail": "$5k at half size (~$1,040–1,570/mo, ~0% wipe risk) or $10k for full size (~$2,600/mo). Never full size on $5k."
+  },
+  {
+   "title": "Buy the eval?",
+   "detail": "~$95 today, ~$100–200 expected total to a funded account. Research says the plan is sound at half size — spending is your call."
+  },
+  {
+   "title": "Go-live sign-off",
+   "detail": "Forward paper tracking is running on frozen rules. A risk-desk sign-off is still needed before any real order — nothing is adopted yet."
+  }
+ ],
  "pending": [
   {
    "name": "Final stack — eval surg4-noSWP9 → funded surgCons",
