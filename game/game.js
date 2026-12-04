@@ -1979,6 +1979,17 @@
     // Floor chat before idle scheduling.
     floorChat(a, now);
 
+    // Idle bots glance toward a nearby player on the same level.
+    if (!a.task && !a.conv && (a.mode === "room" || a.mode === "floor" || a.mode === "penthouse") && Math.abs(playerY() - a.root.position.y) < 3) {
+      const pdx = player.x - a.root.position.x, pdz = player.z - a.root.position.z;
+      const pd = Math.hypot(pdx, pdz);
+      if (pd < 4.2) {
+        const rel = Math.atan2(pdx, pdz) - a.root.rotation.y;
+        const wrapped = Math.atan2(Math.sin(rel), Math.cos(rel));
+        a.head.rotation.y = Math.max(-1.05, Math.min(1.05, wrapped * 0.7)) + Math.sin(t * 0.8) * 0.02;
+      }
+    }
+
     // Greet the player when they wander up.
     if (!a.task && !a.conv && (a.mode === "room" || a.mode === "floor" || a.mode === "penthouse") && now > a.greetNext && player.area === "penthouse" && Math.abs(playerY() - a.root.position.y) < 3) {
       const gd = Math.hypot(player.x - a.root.position.x, player.z - a.root.position.z);
