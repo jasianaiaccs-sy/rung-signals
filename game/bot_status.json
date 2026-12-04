@@ -39,8 +39,8 @@
     },
     {
       "id": "pixel",
-      "assignment": "Day-shift polish — Rung Wall latest batch b338-GATE G5 pseudo-OOS + crew-board regime/gate not-paper-ready subtitle",
-      "lastResult": "Rung Wall BATCH line updated to b338-GATE G5 pseudo-OOS landed (funded +$6.9k/+$19.8k both periods, consistency only, research only); crew board subtitle flags regime/gate as not paper-ready. game.js/data.js parse clean"
+      "assignment": "Day-shift polish — HUD regime-gate pill from regime_gate.js + UTF-8 mirror fix",
+      "lastResult": "HUD regime-gate pill live from regime_gate.js (app/data/regime_gate.json) with floor/status.js fallback; publish script now emits UTF-8 day_shift/regime_gate mirrors. wall/crew board b338-GATE + regime subtitle still live"
     },
     {
       "id": "mausbot",
