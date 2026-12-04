@@ -15,6 +15,8 @@ canvas{display:block}
 #place{color:#d9f3ff;font-size:13px;margin-top:2px}
 #snap{margin-top:7px;color:var(--muted);font-size:11px;max-width:330px}
 #objective{margin-top:8px;color:#bfe9ff;font-size:12px}
+#checklist{margin-top:7px;color:#8fe0ff;font-size:11px;min-height:14px}
+body.photo #hud,body.photo #truth,body.photo #help,body.photo #near,body.photo #toasts,body.photo #cross{display:none!important}
 #truth{top:16px;right:16px;max-width:350px;padding:10px 13px;font-size:11px;color:#d7e8f2}
 #help{bottom:14px;left:50%;transform:translateX(-50%);padding:9px 14px;white-space:nowrap;font-size:12px;color:#dcebf5}
 kbd{font:inherit;background:#122232;border:1px solid #34516a;border-radius:5px;padding:1px 6px;color:#fff}
@@ -76,9 +78,9 @@ kbd{font:inherit;background:#122232;border:1px solid #34516a;border-radius:5px;p
 </style>
 </head>
 <body>
-<div id="hud" class="panel"><div id="brand">RUNG · MIAMI PENTHOUSE</div><div id="clock">--:--</div><div id="place">Great room</div><div id="snap">Loading recorded snapshots…</div><div id="objective">Objective: climb the grand stair, visit all eight suites (each with its own ensuite), and find the den, bath, laundry, powder room and terrace.</div></div>
+<div id="hud" class="panel"><div id="brand">RUNG · MIAMI PENTHOUSE</div><div id="clock">--:--</div><div id="place">Great room</div><div id="snap">Loading recorded snapshots…</div><div id="objective">Objective: climb the grand stair, visit all eight suites (each with its own ensuite), and find the den, bath, laundry, powder room and terrace.</div><div id="checklist"></div></div>
 <div id="truth" class="panel">Recorded snapshot only — not live. Numbers come from RECORD.md, results/, and floor/status.js. Bot replies and intercom are local game text, not real messages.</div>
-<div id="help" class="panel"><kbd>WASD</kbd>/<kbd>↑←↓→</kbd> move (W = where you look) · <kbd>Shift</kbd> run · mouse/drag look · <kbd>E</kbd> interact · <kbd>1–8</kbd> suites · <kbd>F</kbd> fullscreen · <kbd>Esc</kbd> release</div>
+<div id="help" class="panel"><kbd>WASD</kbd>/<kbd>↑←↓→</kbd> move (W = where you look) · <kbd>Shift</kbd> run · mouse/drag look · <kbd>E</kbd> interact · <kbd>1–8</kbd> suites · <kbd>F</kbd> fullscreen · <kbd>P</kbd> photo mode · <kbd>Esc</kbd> release</div>
 <div id="cross"><i></i><i></i><i></i><i></i><i class="dot"></i></div><div id="near"></div><div id="vig"></div>
 <div id="veil"><div id="welcome"><h1>Rung penthouse</h1><p>A first-person Miami penthouse where the Rung bots are your roommates: a great room with the dashboard wall, upgraded kitchen, bar, lounge, full bath, laundry and powder room; a grand staircase up to eight suites each with a private ensuite; MausBot’s den; and a pool terrace over the Atlantic.</p><p>Click to enter fullscreen and capture the mouse. The status text is a recorded snapshot; movement, chat bubbles, task progress, and replies are local game animation.</p><span class="start">Enter the penthouse</span></div></div>
 <section id="card" class="panel" aria-live="polite"><button id="close" aria-label="Close">×</button><h2 id="cName"></h2><div class="role" id="cRole"></div><div id="doing"></div><div id="stats"></div><div id="reply"></div><div id="cmds"></div><div id="ask"><input id="askInput" placeholder="Type a request…" autocomplete="off"><button id="askSend">Send</button></div><div id="cardfoot"></div></section>
