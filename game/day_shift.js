@@ -1,31 +1,18 @@
 window.RUNG_DAY_SHIFT = {
-    "generated":  "2026-12-04T12:24:19-05:00",
+    "generated":  "2026-12-04T12:26:42-05:00",
     "date":  "2026-12-04",
     "latest":  {
-                   "id":  339,
-                   "title":  "lucid_daily funded on G5-gated stream",
-                   "date":  "2026-12-04 12:19 ET",
-                   "file":  "results/BATCH339_20261204.md",
-                   "modified":  "2026-12-04T12:20:40-05:00",
-                   "spec":  "",
+                   "id":  338,
+                   "title":  "ON-VA open-location sizing tilt",
+                   "date":  "2026-12-04 12:09 ET",
+                   "file":  "results/BATCH338_20261204.md",
+                   "modified":  "2026-12-04T12:09:38-05:00",
+                   "spec":  "RULES_mine_batch338.md",
                    "focus":  [
-                                 "g5_nf",
-                                 "ungated_nf"
+                                 "Verdict (Vega)"
                              ]
                },
     "batches":  [
-                    {
-                        "id":  339,
-                        "title":  "lucid_daily funded on G5-gated stream",
-                        "date":  "2026-12-04 12:19 ET",
-                        "file":  "results/BATCH339_20261204.md",
-                        "modified":  "2026-12-04T12:20:40-05:00",
-                        "spec":  "",
-                        "focus":  [
-                                      "g5_nf",
-                                      "ungated_nf"
-                                  ]
-                    },
                     {
                         "id":  338,
                         "title":  "ON-VA open-location sizing tilt",
@@ -112,10 +99,24 @@ window.RUNG_DAY_SHIFT = {
                                       "funded_surgCons (n=5063)",
                                       "payout_ru200 (n=4055)"
                                   ]
+                    },
+                    {
+                        "id":  331,
+                        "title":  "Databento NQ long-history campaign books",
+                        "date":  "2026-12-04 11:15 ET",
+                        "file":  "results/BATCH331_20261204.md",
+                        "modified":  "2026-12-04T11:15:10-05:00",
+                        "spec":  "",
+                        "focus":  [
+                                      "Per-member (points, full span)",
+                                      "eval_surg4noSWP9",
+                                      "funded_surgCons",
+                                      "payout_ru200"
+                                  ]
                     }
                 ],
-    "batchCount":  192,
-    "latestBatchId":  339,
+    "batchCount":  191,
+    "latestBatchId":  338,
     "campaign":  {
                      "updated":  "2026-12-04T04:05:00-04:00",
                      "batchesDone":  322,
