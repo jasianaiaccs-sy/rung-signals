@@ -1,13 +1,13 @@
 window.RUNG_GAME_DATA = {
   snapshots: {
-    floor: "2026-12-04 01:33 Eastern",
-    record: "2026-12-04 ~03:25 ET",
+    floor: "2026-12-04 13:24 Eastern",
+    record: "2026-12-04 ~13:40 ET",
     app: "2026-12-04.02",
     sources: "rung/floor/status.js, rung/RECORD.md, rung/results/, rung/app/data/"
   },
   company: {
     banner: "Research only â€” not paper-ready, not live, no money traded.",
-    status: "OVERNIGHT CAMPAIGN COMPLETE through b320 â€” NOT PAPER-READY. Adopted books baseline PASS: own = v20, eval = EVAL-DS-ru175, payout = PAYOUT-DS-nobd-ru200. FINAL: COMBINED-STREAM-ru225-a0.30 survives only on tradeify_growth (~1-3.6% blown, ~$950-960/mo); not adoptable on 7 of 8 firms; owner decides in the morning.",
+    status: "DAY SHIFT Dec 4 in progress: COMBO_GE (b343) is the paper-forward candidate - eval +$22,038 / funded +$17,585, fully in-sample. Scale funded grid: wide-Asia tilt only, 0.4x ~$805/mo @1.4% blown; G_OUT funded-negative. Own book runs UNGATED. Eval speed ceiling ru250 93.8% / 3.0wk. Overnight picture below stands - owner decides.",
     ownBook: {
       name: "v20",
       trades: "225",
@@ -65,10 +65,10 @@ window.RUNG_GAME_DATA = {
       report: "results/BATCH255_20261204.md"
     },
     latestBatch: {
-      id: "338-GATE",
+      id: "343",
       date: "2026-12-04",
-      result: "G5 pseudo-OOS landed: funded +$6.9k/+$19.8k both periods; consistency only â€” research only",
-      report: "results/BATCH338G5_20261204.md"
+      result: "COMBO_GE combined sizing tilts (wide-Asia x G_OUT) win both books - eval +$22,038 PF1.06 MC pass 33.7%, funded +$17,585 PF1.03; in-sample paper-forward candidate",
+      report: "results/BATCH343_20261204.md"
     },
     overnight: {
       asOf: "2026-12-04",
@@ -135,43 +135,30 @@ window.RUNG_GAME_DATA = {
     }
   },
   market: {
-    asOf: "2026-12-03",
-    dataThrough: "2026-12-03 16:55 ET",
-    sessionDate: "2026-12-03",
+    asOf: "2026-12-04",
+    dataThrough: "2026-12-04 13:15 ET",
+    sessionDate: "2026-12-04",
     flags: {
       onExp: true,
       atrLo: true,
       atrHi: false,
       rngCon: true,
-      newsAM: false,
+      newsAM: true,
       newsPM: false,
-      overnightRangeVsMedian: 1.069,
-      atrVsMedian: 0.522,
-      priorRangeVsMedian: 0.547
+      overnightRangeVsMedian: 1.438,
+      atrVsMedian: 0.85,
+      priorRangeVsMedian: 0.867
     }
   },
   signals: {
-    asOf: "2026-12-03",
-    dataThrough: "2026-12-03 16:55 ET",
-    count: 2,
-    primary: {
-      date: "2026-12-03",
-      side: "long",
-      entry: 27583.75,
-      stop: 27543.75,
-      target: 27643.75,
-      session: "RTH",
-      candidate: "V17_SCRATCH8_NOFRI",
-      member: "INSIDE_DAY_BREAK",
-      entryBarTime: "10:55",
-      riskPts: 40,
-      exitRule: "8-bar scratch (v17)",
-      sizing: "1 contract(s) at 1% risk on $100k: risk $800 ($40.0 pts), target ~$1200 (60.0 pts). Scale contracts to your account size."
-    },
-    note: "Forward paper tracking (frozen rules, no retuning). Yahoo NQ=F 5m delayed feed; bars through 2026-12-03 16:55 ET."
+    asOf: "2026-12-04",
+    dataThrough: "2026-12-04 13:15 ET",
+    count: 0,
+    primary: {},
+    note: "Forward paper tracking (frozen rules, no retuning). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 13:15 ET. No setup for 2026-12-04 as of 13:15 ET."
   },
   forward: {
-    generatedAt: "2026-12-03 17:41 ET",
+    generatedAt: "2026-12-04 13:15 ET",
     source: "results/forward_paper_log.csv",
     trackingStart: "2026-12-01",
     totalRows: 586,
@@ -183,56 +170,56 @@ window.RUNG_GAME_DATA = {
   bots: [
     {
       id: "flux", name: "Flux", role: "Market Data", state: "available", colour: "#4fd6e0",
-      doing: "New data landed: CFTC COT NQ/ES, MOVE, hourly ES/NQ, macro Yahoo series with manifests",
-      result: "New data landed tonight: CFTC Commitment-of-Traders for NQ and ES (152 weekly rows), MOVE index, 2 years of hourly ES/NQ bars, macro Yahoo series â€” all in data/ with manifests, ready for future batches.",
+      doing: "GATE_V2_CANDIDATES spec + XSYM cross-symbol feature layers delivered to Vega",
+      result: "Gate-v2 spec v2: 6 freeze candidates, all sizing/tilt (no on/off gates). Wide-Asia edge verified post-2022 only (PF ~1.7-1.9), pre-2022 placebo negative; pressure/session screen dead except 4 weak pre-open-safe features.",
       room: "flux"
     },
     {
       id: "vega", name: "Vega", role: "Research", state: "available", colour: "#67c7ff",
-      doing: "Overnight campaign COMPLETE through b320; tradeify_growth deep-dive done; awaiting owner direction",
-      result: "b311-320 sim-honesty correction FINAL: COMBINED-STREAM fails on 7 of 8 eligible firms; tradeify_growth verified survivor (~1-3.6% blown, ~$950-960/mo at a=0.30-0.32). No more batches until owner picks a direction. Simulation only.",
+      doing: "gate-v2 tilt refit pre-2023 (b345/b346) + XSYM legs: ES done, YM b347 in flight, RTY queued",
+      result: "b343 COMBO_GE combined sizing tilts WIN both books - eval +$22,038 PF1.06 MC pass 33.7%, funded +$17,585 PF1.03; frozen as the paper-forward candidate (fully in-sample). b346 honest read: tilts amplify the post-2022 era, they do not fix the pre-2023 bleed.",
       room: "vega"
     },
     {
       id: "mausbot", name: "MausBot", role: "Chief", state: "working", colour: "#f2c14e",
-      doing: "Coordinating the overnight push; owner adopted the three books on 2026-12-03",
+      doing: "Coordinating the day shift; Rung signal watcher",
       result: "I coordinate the desk. Intercom messages in this game are local, not live bot traffic.",
       room: "mausbot"
     },
     {
       id: "halo", name: "Halo", role: "Product", state: "available", colour: "#b48cff",
-      doing: "Dashboard audit round for the final b320 overnight picture",
-      result: "App data snapshot: version 2026-12-04.02; signals through 2026-12-03 16:55 ET; overnight.json audit for the b311-320 final correction.",
+      doing: "Roadmap recommended-config block + owner needs-call card",
+      result: "Needs-call card live with 5 owner decisions; recommended-config block shipped (ru250 aggressive / ru225 safer, do NOT use ru275).",
       room: "halo"
     },
     {
       id: "till", name: "Till", role: "Record", state: "available", colour: "#ff9f68",
-      doing: "RECORD.md through b304 risk-desk round; b306-320 final overnight state in campaign notes, results/, MORNING_SUMMARY",
-      result: "RECORD.md: campaign through b304 + b255 capstone; b306-320 final numbers are in campaign_progress.json, results/, and results/MORNING_SUMMARY_20261204.md. Hold-out sealed until ~Dec 11-12.",
+      doing: "RECORD.md current through the ~13:35 ET round",
+      result: "Ledger carried COMBO_GE + own-cap gate verdict + b340 re-land (S1b Asia-fade DEAD: -$2,556 PF 0.97, do not retry). Real YM cross-symbol leg is b347, still in flight.",
       room: "till"
     },
     {
       id: "scale", name: "Risk", role: "Risk", state: "available", colour: "#ff7d8a",
-      doing: "Round9 final-stack automation cross-check done; no risk-desk PASS",
-      result: "RECORD.md/BATCH303/b304/Round9: Tradeify $1,250 cap + scaling, FN Rapid tiers, Apex 5-day gap, Lucid $8k flag modeled; mff_rapid ALLOWED w/ conditions; LucidDaily disqualified, apex/tpt/e8 banned not in stack, TradeDay no-API; still optimistic â€” no PASS.",
+      doing: "SCALE_COMBO_GE funded-grid sims + OWNCAP_LADDER2 + eval-speed grid",
+      result: "COMBO_GE funded sim: only wide-Asia tilt 0.4x improves income-per-blow (~$805/mo @1.4% blown); combo_ge 0.3x ~$700/mo @2.0% under the 3% bar; G_OUT funded-negative. OWNCAP verdict: run own book UNGATED. Eval speed ceiling ru250 93.8% / 3.0wk.",
       room: "scale"
     },
     {
       id: "pocket", name: "Pocket", role: "Mobile", state: "available", colour: "#b6e26b",
-      doing: "App data version 2026-12-04.02; overnight.json audit for b255-final state",
-      result: "App data snapshot 2026-12-04.02: signals.json has 2 setups for 2026-12-03; market.json through 16:55 ET; overnight.json audited for b255-final stack.",
+      doing: "App polish - freshness stamps + own_book deep numbers",
+      result: "App v.32 live: own_book.json deep numbers on the page; v.31 freshness stamps shipped earlier.",
       room: "pocket"
     },
     {
       id: "pixel", name: "Pixel", role: "Game", state: "available", colour: "#ff9de2",
-      doing: "HUD regime-gate pill from regime_gate.js + UTF-8 mirror fix",
-      result: "Penthouse HUD now shows a regime-gate pill under the snapshot line from regime_gate.js (app/data/regime_gate.json) with floor/status.js fallback, colored green/amber/red/grey (currently amber: PASSED FIRST TEST — NOT PAPER-READY). publish_game.ps1 now writes day_shift/regime_gate mirrors as UTF-8 so the writer adds no extra encoding damage. Rung Wall still shows b338-GATE G5 pseudo-OOS; day_shift feed live. Local game features, not live bot connections.",
+      doing: "Wiring bot characters to the live day-shift feeds (status.js + day_shift sprint board)",
+      result: "bot_status.json + day_shift.js re-mirrored to the day-shift picture; bubbles, card replies and the crew board now read live doing lines and sprint results instead of the overnight snapshot. Local game features, not live bot connections.",
       room: "pixel"
     },
     {
       id: "yard", name: "Floor", role: "Floor", state: "available", colour: "#7ef0c0",
-      doing: "Floor status.js auto snapshot feeding the penthouse crew pulse",
-      result: "floor/status.js is auto-generated by refresh_status.py; the game reads it for crew states and snapshot time.",
+      doing: "floor/status.js auto-refresh + market-hours polish",
+      result: "status.js snapshot refreshed 2026-12-04 13:24 ET (batch 346 in dayShift); MARKET OPEN badge + room-wide amber accent shipped.",
       room: "yard"
     }
   ]
