@@ -1,20 +1,49 @@
 window.RUNG_DAY_SHIFT = {
-    "generated":  "2026-12-04T16:48:47-05:00",
+    "generated":  "2026-12-04T17:15:40-05:00",
     "date":  "2026-12-04",
     "latest":  {
-                   "id":  360,
-                   "title":  "BATCH360_REUNION_v1",
+                   "id":  362,
+                   "title":  "BATCH362_4CELL_v1",
                    "date":  "2026-12-04",
-                   "file":  "results/BATCH360_20261204.md",
-                   "modified":  "2026-12-04T16:36:58-05:00",
+                   "file":  "results/BATCH362_20261204.md",
+                   "modified":  "2026-12-04T17:04:16-05:00",
                    "spec":  "",
                    "focus":  [
-                                 "Union after prune vs b357 baseline",
+                                 "Union vs baselines",
+                                 "Cell mix",
                                  "Verdict (Vega)"
                              ],
-                   "plain":  "Re-ran the 3-market book after dropping a loser - the improvement carried over; still beats NQ alone."
+                   "plain":  null
                },
     "batches":  [
+                    {
+                        "id":  362,
+                        "title":  "BATCH362_4CELL_v1",
+                        "date":  "2026-12-04",
+                        "file":  "results/BATCH362_20261204.md",
+                        "modified":  "2026-12-04T17:04:16-05:00",
+                        "spec":  "",
+                        "focus":  [
+                                      "Union vs baselines",
+                                      "Cell mix",
+                                      "Verdict (Vega)"
+                                  ],
+                        "plain":  null
+                    },
+                    {
+                        "id":  361,
+                        "title":  "VIXSKIP_RTY_v1: vix\u003c14 skip on the RTY book",
+                        "date":  "2026-12-04",
+                        "file":  "results/BATCH361_20261204.md",
+                        "modified":  "2026-12-04T16:59:59-05:00",
+                        "spec":  "",
+                        "focus":  [
+                                      "day-level book (RTY pts)",
+                                      "RTY G5 trades under the skip (RTY pts)",
+                                      "Verdict (Vega)"
+                                  ],
+                        "plain":  null
+                    },
                     {
                         "id":  360,
                         "title":  "BATCH360_REUNION_v1",
@@ -97,38 +126,10 @@ window.RUNG_DAY_SHIFT = {
                                       "Verdict (Vega)"
                                   ],
                         "plain":  "Tested dropping the news-spike setup - mixed: helps old-era losses, gives back some new-era gains."
-                    },
-                    {
-                        "id":  354,
-                        "title":  "DROP_LONDRV_v1",
-                        "date":  "2026-12-04",
-                        "file":  "results/BATCH354_20261204.md",
-                        "modified":  "2026-12-04T15:02:44-05:00",
-                        "spec":  "",
-                        "focus":  [
-                                      "eval book (1700 book-days / 1348 drop-days, 1163 LONDRV trades removed)",
-                                      "funded book (2321 book-days / 1941 drop-days, 1447 LONDRV trades removed)",
-                                      "Verdict (Vega)"
-                                  ],
-                        "plain":  "Tested dropping the London-drive setup - kills most of the old-regime bleed but it wins in the new era; net wash."
-                    },
-                    {
-                        "id":  353,
-                        "title":  "LOWPART_V2_XSYM: vix\u003c18 on the YM book",
-                        "date":  "2026-12-04",
-                        "file":  "results/BATCH353_20261204.md",
-                        "modified":  "2026-12-04T14:53:08-05:00",
-                        "spec":  "",
-                        "focus":  [
-                                      "day-level book (YM pts)",
-                                      "G5 trades under each skip (YM pts)",
-                                      "Verdict (Vega)"
-                                  ],
-                        "plain":  "Tested a different fear-gauge skip level on YM - evidence says keep the current level; the change would cost edge."
                     }
                 ],
-    "batchCount":  211,
-    "latestBatchId":  360,
+    "batchCount":  213,
+    "latestBatchId":  362,
     "campaign":  {
                      "updated":  "2026-12-04T04:05:00-04:00",
                      "batchesDone":  322,
@@ -186,10 +187,10 @@ window.RUNG_DAY_SHIFT = {
                   "note":  "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 15:45 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 15:45 ET. vixSkip=False (prior VIX close 18.46 \u003c 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts — warming up, needs 20 logged book-days to arm).",
                   "sessionDate":  "2026-12-04",
                   "marketThrough":  "2026-12-04 15:45 ET",
-                  "practiceRows":  722,
-                  "practiceClosed":  722,
-                  "journalRows":  722,
-                  "journalClosed":  722
+                  "practiceRows":  789,
+                  "practiceClosed":  789,
+                  "journalRows":  789,
+                  "journalClosed":  789
               },
     "pending":  {
                     "funnelLabel":  "Funnel estimate — deterministic path is OPTIMISTIC; bootstrap is the honest range",
