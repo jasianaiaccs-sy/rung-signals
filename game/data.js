@@ -225,8 +225,8 @@ window.RUNG_GAME_DATA = {
     },
     {
       id: "pixel", name: "Pixel", role: "Game", state: "available", colour: "#ff9de2",
-      doing: "First-person Miami penthouse in floor_game/ — card polish: Wave shortcut + typed wave replies, live doing text, crew board refresh",
-      result: "Card polish pass: every bot card has Wave; typing 'wave' also animates the right arm and bubble for about two seconds. Earlier fixes: actor/suite/intercom doing prefers floor/status.js live task; crew board refetches bot_status.json every 60s over http(s). Local game features, not live bot connections.",
+      doing: "First-person Miami penthouse in floor_game/ — card Wave polish + crew board latest research lines",
+      result: "Card polish pass: Wave button/typed 'wave' animates the right arm ~2.1s; crew board now prefers day_shift sprint research lines and shows today's latest batch in the header. Earlier live-doing/crew-refresh fixes still in. Local game features, not live bot connections.",
       room: "pixel"
     },
     {
