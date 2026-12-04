@@ -1482,7 +1482,7 @@
       data: bot, room: isChief ? { name: "Owner's den" } : room, root, rig, head, core, reactor, bulb, ringMat, label,
       bubble, bubbleEl: bubble ? bubble.element : null,
       home, area: home.area, mode: isChief ? "penthouse" : "room",
-      waypoints: [], task: false, taskUntil: 0, taskStart: 0, taskDur: 0, taskStage: 0, taskPing: 0, bubbleUntil: 0,
+      waypoints: [], task: false, taskUntil: 0, taskStart: 0, taskDur: 0, taskStage: 0, taskPing: 0, bubbleUntil: 0, waveUntil: 0,
       nextShift: performance.now() + 18000 + Math.random() * 42000,
       floorUntil: 0, phase: Math.random() * Math.PI * 2, rotY: home.rot,
       chatWith: null, chatUntil: 0, chatNext: performance.now() + 5000 + Math.random() * 12000,
@@ -1809,7 +1809,7 @@
     document.getElementById("cardfoot").textContent = `Snapshot: floor ${SNAP.floor || "unknown"}; record ${SNAP.record || "unknown"}. Sources: ${SNAP.sources || "floor/status.js, RECORD.md, results/"}.`;
     replyEl.style.display = "none"; document.getElementById("askInput").value = "";
     cmdsEl.innerHTML = "";
-    [["Status", "status", "primary"], ["Latest result", "result"], ["Assign task", "task"], ["Help", "help"], ["Clear", "clear"]].forEach(([label, kind, cls]) => {
+    [["Status", "status", "primary"], ["Latest result", "result"], ["Assign task", "task"], ["Wave", "wave"], ["Help", "help"], ["Clear", "clear"]].forEach(([label, kind, cls]) => {
       const b = document.createElement("button"); b.className = "cmd" + (cls ? " " + cls : ""); b.textContent = label;
       b.onclick = () => cardCommand(kind); cmdsEl.appendChild(b);
     });
@@ -1818,18 +1818,23 @@
   function markInspected(a) {
     if (!a.inspected) { a.inspected = true; toast(`${a.data.name} inspected`); updateChecklist(); }
   }
+  function waveActor(a) {
+    a.waveUntil = performance.now() + 2100;
+    say(a, "Waving hello — local animation only.", 2600);
+  }
   function cardCommand(kind) {
     if (!cardActor) return;
     if (kind === "clear") { replyEl.style.display = "none"; return; }
     if (kind === "status") { showReply(`${cardActor.data.name} — ${cardActor.data.state}. ${cardActor.data.floorDoing || cardActor.data.doing || "No results yet."}`); return; }
     if (kind === "result") { showReply(cardActor.data.result || "No results yet."); return; }
     if (kind === "task") { assignTask(cardActor); showReply(`Task assigned to ${cardActor.data.name} — watch the bubble for progress and result. Visual only.`); return; }
-    if (kind === "help") { showReply(`${cardActor.data.name}: ask about status, latest result, overnight wire, signals, risk, app, floor, where, or say hello.`); return; }
+    if (kind === "wave") { waveActor(cardActor); showReply(`${cardActor.data.name} is waving hello — local animation only.`); return; }
+    if (kind === "help") { showReply(`${cardActor.data.name}: ask about status, latest result, overnight wire, signals, risk, app, floor, where, wave, or say hello.`); return; }
   }
   function localReply(a, text) {
     const q = String(text || "").toLowerCase();
     if (!q.trim()) return "Type a request, or use the shortcut buttons.";
-    if (q.includes("help") || q.includes("command") || q.includes("what can")) return `${a.data.name}: try "status", "latest result", "overnight", "signals", "risk", "app", "where", or say hello.`;
+    if (q.includes("help") || q.includes("command") || q.includes("what can")) return `${a.data.name}: try "status", "latest result", "overnight", "signals", "risk", "app", "where", "wave", or say hello.`;
     if (q.includes("where") || q.includes("desk") || q.includes("room") || q.includes("suite")) return `${a.data.name}: ${a.room && a.room.name ? a.room.name : "the penthouse"} — ${a.data.floorDoing || a.data.doing || "No results yet."}`;
     if (q.includes("status") || q.includes("doing") || q.includes("working")) return `${a.data.name}: ${a.data.floorDoing || a.data.doing || "No results yet."}`;
     if (q.includes("overnight") || q.includes("candidate") || q.includes("pending") || q.includes("funnel") || q.includes("stack")) return `Overnight wire ${OVERNIGHT.asOf || "unknown"}: ${OVERNIGHT.batches || "no batches"} — ${OVERNIGHT.statusLabel || "pending owner decision"}. ${OVERNIGHT.funnel ? OVERNIGHT.funnel.value : ""} ${OVERNIGHT.summary || ""}`;
@@ -1839,6 +1844,7 @@
     if (q.includes("app") || q.includes("phone") || q.includes("mobile")) return `Pocket snapshot: app data is stamped ${SNAP.app || "unknown"}; signals.json has ${SIGNALS.count || "—"} setups for ${SIG.date || SIGNALS.asOf || "unknown"} and market.json is through ${MARKET.dataThrough || "unknown"}.`;
     if (q.includes("game") || q.includes("pixel") || q.includes("floor_game")) return `Pixel snapshot: this local game was refreshed ${SNAP.record || "unknown"}; replies here are not live bot traffic.`;
     if (q.includes("floor") || q.includes("yard") || q.includes("status.js")) return `Yard snapshot: floor/status.js was auto-generated ${FLOOR.updated || SNAP.floor || "recently"} by refresh_status.py — a snapshot, not live.`;
+    if (q.includes("wave")) { waveActor(a); return `${a.data.name}: waving hello — local animation only.`; }
     if (q.includes("hello") || q.includes("hi") || q.includes("hey")) return `${a.data.name}: home in the penthouse snapshot. Ask for status or latest result.`;
     return `${a.data.name}: I only have the recorded snapshot in this game — no live work or real messages from here.`;
   }
@@ -1955,7 +1961,11 @@
     const armL = a.rig.userData.armL, armR = a.rig.userData.armR;
     const working = a.task || a.mode === "floor" || (a.data.state === "working" && a.mode === "room");
     if (armL) armL.rotation.x = working ? -0.85 + Math.sin(t * 9) * 0.12 : Math.sin(t * 3.2) * 0.18;
-    if (armR) armR.rotation.x = working ? -0.72 - Math.sin(t * 8.4) * 0.12 : -Math.sin(t * 2.7) * 0.18;
+    if (armR) {
+      const waving = now < (a.waveUntil || 0);
+      armR.rotation.x = waving ? -0.55 + Math.sin(t * 8.5) * 0.16 : (working ? -0.72 - Math.sin(t * 8.4) * 0.12 : -Math.sin(t * 2.7) * 0.18);
+      armR.rotation.z = waving ? 0.82 + Math.sin(t * 10.5) * 0.34 : 0;
+    }
     a.head.rotation.y = Math.sin(t * 0.55) * 0.16;
     a.head.rotation.x = Math.sin(t * 0.4) * 0.05;
     a.ringMat.opacity = 0.45 + Math.sin(t * 2.4) * 0.25;
