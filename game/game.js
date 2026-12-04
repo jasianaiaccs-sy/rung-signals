@@ -214,15 +214,26 @@
     for (let y = 0; y < h; y += 4) g.fillRect(0, y, w, 1);
   }
   function wrapLines(g, text, x, y, maxW, lh, maxLines) {
-    const words = String(text).split(" "); let line = "", yy = y, n = 0;
+    const words = String(text).split(" ").filter(Boolean);
+    const lines = []; let line = "";
     for (const wd of words) {
       const test = line ? line + " " + wd : wd;
-      if (line && g.measureText(test).width > maxW) {
-        g.fillText(line, x, yy); yy += lh; line = wd;
-        if (++n >= maxLines) return;
-      } else line = test;
+      if (line && g.measureText(test).width > maxW) { lines.push(line); line = wd; }
+      else line = test;
     }
-    if (line && n < maxLines) g.fillText(line, x, yy);
+    if (line) lines.push(line);
+    const shown = lines.slice(0, maxLines);
+    if (lines.length > maxLines && shown.length) {
+      let last = shown[shown.length - 1];
+      while (last && g.measureText(last + "…").width > maxW) {
+        const next = last.replace(/\s+\S+$/, "");
+        if (next === last) break;
+        last = next;
+      }
+      const withEllipsis = last + "…";
+      shown[shown.length - 1] = g.measureText(withEllipsis).width <= maxW ? withEllipsis : last;
+    }
+    shown.forEach((ln, i) => g.fillText(ln, x, y + i * lh));
   }
   function textTexture(w, h, lines, opts = {}) {
     return canvasTexture(w, h, (g) => {
@@ -683,8 +694,18 @@
     const asOf = (crewStatus() || {}).asOf ? `as of ${(crewStatus() || {}).asOf} • ` : "";
     const latestBatch = DAY_SHIFT.latest || {};
     const todayLabel = latestBatch.id ? `today b${latestBatch.id} ${clipText(latestBatch.title || "", 54)}` : "today batch pending";
+    const gateToday = /regime|gate/i.test([latestBatch.title || "", ...((DAY_SHIFT.batches || []).slice(0, 4).map(b => b.title || ""))].join(" ")) ||
+      DAY_SPRINT.some(s => /regime|gate/i.test(`${s.item || ""} ${s.result || ""}`));
     g.fillStyle = "#5f7f95"; g.font = "600 14px system-ui";
-    g.fillText(`${asOf}assignments + latest research • ${todayLabel} • snapshot, not live`, 24, 50);
+    const pre = `${asOf}assignments + latest research • `;
+    const post = " • snapshot, not live";
+    g.fillText(pre, 24, 50);
+    const preW = g.measureText(pre).width;
+    g.fillStyle = gateToday ? "#ffd9a0" : "#9fe8ff";
+    g.fillText(todayLabel, 24 + preW, 50);
+    const midW = g.measureText(todayLabel).width;
+    g.fillStyle = "#5f7f95";
+    g.fillText(post, 24 + preW + midW, 50);
     const smap = crewStatusMap();
     const cells = (DATA.bots || []).slice(0, 9);
     const cols = 3, cw = (w - 48) / cols, ch = (h - 76) / 3;
@@ -693,18 +714,18 @@
       const st = smap[b.id] || {};
       const assignment = b.floorDoing || st.assignment || b.doing || "no assignment logged";
       const latestLine = dayShiftLineFor(b) || st.lastResult || b.result || "no results yet";
-      g.fillStyle = b.colour || "#67c7ff"; g.font = "800 21px system-ui";
-      g.fillText(b.name, cx, cy);
-      g.fillStyle = "#5f7f95"; g.font = "600 13px system-ui";
+      g.fillStyle = b.colour || "#67c7ff"; g.font = "800 20px system-ui";
+      g.fillText(b.name, cx, cy + 1);
+      g.fillStyle = "#5f7f95"; g.font = "600 12px system-ui";
       g.fillText(`${b.role} • ${b.state || "—"}`, cx, cy + 23);
-      g.fillStyle = "#ffd9a0"; g.font = "700 13px system-ui";
-      g.fillText("NOW", cx, cy + 42);
-      g.fillStyle = "#eaf7ff"; g.font = "600 16px system-ui";
-      wrapLines(g, assignment, cx, cy + 56, cw - 14, 18, 2);
-      g.fillStyle = "#7ef0c0"; g.font = "700 13px system-ui";
-      g.fillText("LATEST", cx, cy + 96);
-      g.fillStyle = "#9fb4c4"; g.font = "600 15px system-ui";
-      wrapLines(g, latestLine, cx, cy + 109, cw - 14, 16, 1);
+      g.fillStyle = "#ffd9a0"; g.font = "700 12px system-ui";
+      g.fillText("NOW", cx, cy + 39);
+      g.fillStyle = "#eaf7ff"; g.font = "600 15px system-ui";
+      wrapLines(g, assignment, cx, cy + 51, cw - 14, 16, 2);
+      g.fillStyle = "#7ef0c0"; g.font = "700 12px system-ui";
+      g.fillText("LATEST", cx, cy + 87);
+      g.fillStyle = "#9fb4c4"; g.font = "600 13px system-ui";
+      wrapLines(g, latestLine, cx, cy + 99, cw - 14, 14, 2);
     });
   };
   rosterScr.redraw();
