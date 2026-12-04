@@ -6,7 +6,7 @@ window.RUNG_GAME_DATA = {
     sources: "rung/floor/status.js, rung/RECORD.md, rung/results/, rung/app/data/"
   },
   company: {
-    banner: "Research only â€” not paper-ready, not live, no money traded.",
+    banner: "Research only — not paper-ready, not live, no money traded.",
     status: "CLOSE OF DAY Dec 4: 4-cell union map complete - +$48,378 all-era / +$62,638 test, 1,445 active days (b362, Flux-verified). Deployed shape stays the 3-cell own-cap union (NQ ALL3 + YM G5+vix + ES G5+vix-SWP12); RTY rides the forward feed at $0 - paper-only until ~20 real-cost fills. ES/YM/RTY legs are collect-and-test only by owner decision; NQ is the only tradable signal. Record complete through ~17:30; weekend sprint continues.",
     ownBook: {
       name: "v20",
@@ -22,7 +22,7 @@ window.RUNG_GAME_DATA = {
       simProfitFactor: "3.26",
       simMaxDrawdownUsd: "$4,458",
       losingWeeks: "31% of weeks negative",
-      caveat: "Causal ds = what live emits; baseline PASS, simulated only â€” no risk-desk pass."
+      caveat: "Causal ds = what live emits; baseline PASS, simulated only — no risk-desk pass."
     },
     priorBook: {
       name: "v16",
@@ -39,7 +39,7 @@ window.RUNG_GAME_DATA = {
     },
     evalBook: {
       name: "EVAL-DS-ru175",
-      note: "97.8% simulated LucidPro 50K pass â€¢ ~4.6 weeks median â€¢ 2.2% breach â€¢ $175 risk/trade",
+      note: "97.8% simulated LucidPro 50K pass • ~4.6 weeks median • 2.2% breach • $175 risk/trade",
       pass: "97.8%",
       medianWeeks: "~4.6",
       riskUsd: "$175",
@@ -73,64 +73,64 @@ window.RUNG_GAME_DATA = {
     overnight: {
       asOf: "2026-12-04",
       batches: "156-320 surgical/capstone through BATCH255 + firm-spec/trail audit b303-320 (campaign complete for the night)",
-      statusLabel: "IN-SAMPLE Â· PENDING OWNER DECISION â€” not adopted, not proven live",
+      statusLabel: "IN-SAMPLE · PENDING OWNER DECISION — not adopted, not proven live",
       summary: "Overnight research COMPLETE through batch 320: capstone batch 250, regime-gate/retest batches 251-255, and the firm payout-spec + trailing-drawdown audit b303-320. Every candidate below is a simulation on the design window through Oct 2026, re-checked on split tests. The untouched holdout stays sealed until about Dec 11-12. No more batches until the owner picks a direction.",
       funnel: {
-        label: "Funnel estimate â€” deterministic path is OPTIMISTIC; bootstrap is the honest range",
-        value: "surg4noSWP9->surgCons ~$1,294/mo deterministic Â· surgCons bootstrap ~$2.25/mo mean @0.7% blown Â· combined a0.30 FINAL: only tradeify_growth viable ~1-3.6% blown ~$950-960/mo",
-        detail: "Best deterministic funnel b250: eval surg4-noSWP9 -> funded surgCons $1,293.88/mo, 15 cycles med 4.9wk, firstPass 11.1wk, 0 blown. surgCons funded bootstrap b246: tradeify 0.7% blown, $2.25/mo mean; lucid 0.7%/$1.61. Regime retest b251-255 found no stable-toxic gates; skew gate rejected. b311-320 corrected the sim with real payout rules and intra-day trailing drawdown, then verified tradeify_growth mechanics: it survives a=0.30-0.32 at ~1-3.6% blown / ~$950-960/mo â€” the only viable firm. Overnight campaign complete; owner decides in the morning."
+        label: "Funnel estimate — deterministic path is OPTIMISTIC; bootstrap is the honest range",
+        value: "surg4noSWP9->surgCons ~$1,294/mo deterministic · surgCons bootstrap ~$2.25/mo mean @0.7% blown · combined a0.30 FINAL: only tradeify_growth viable ~1-3.6% blown ~$950-960/mo",
+        detail: "Best deterministic funnel b250: eval surg4-noSWP9 -> funded surgCons $1,293.88/mo, 15 cycles med 4.9wk, firstPass 11.1wk, 0 blown. surgCons funded bootstrap b246: tradeify 0.7% blown, $2.25/mo mean; lucid 0.7%/$1.61. Regime retest b251-255 found no stable-toxic gates; skew gate rejected. b311-320 corrected the sim with real payout rules and intra-day trailing drawdown, then verified tradeify_growth mechanics: it survives a=0.30-0.32 at ~1-3.6% blown / ~$950-960/mo — the only viable firm. Overnight campaign complete; owner decides in the morning."
       },
-      riskFootnote: "Aggressive alpha=1.0: ~$3,490/mo mean but ~33% blowup per ~2yr window; stacking N accounts multiplies payouts and blowup exposure â€” not risk-free.",
+      riskFootnote: "Aggressive alpha=1.0: ~$3,490/mo mean but ~33% blowup per ~2yr window; stacking N accounts multiplies payouts and blowup exposure — not risk-free.",
       stack: [
         {
-          phase: "â˜… Combined stream (pending owner)",
+          phase: "★ Combined stream (pending owner)",
           book: "COMBINED-STREAM-ru225-a0.30 = funded ru225 be45b nomon + 30% own v21 be45b day pnl",
-          stats: "FINAL b318-320 tradeify_growth deep-dive: a=0.30-0.32 survives every check â€” ~1-3.6% blown (DLL-dependent), ~$950-960/mo mean; alpha flat, DLL pause small cost, wick risk immaterial Â· other 7 firms fail trail-mode bootstrap Â· LucidDaily disqualified, apex/tpt/e8 automation-banned",
-          note: "b311-315 sim-honesty correction: real payout rules (MFF Builder MLL resets to $100 after first payout; UProfit $20 first-payout fee) + intra-day trailing drawdown overturned the old static-floor tails. b316-320 verified tradeify_growth's EOD-ratchet + real-time-equity mechanics â€” strongest evidence we have. Overnight campaign complete; owner decision pending."
+          stats: "FINAL b318-320 tradeify_growth deep-dive: a=0.30-0.32 survives every check — ~1-3.6% blown (DLL-dependent), ~$950-960/mo mean; alpha flat, DLL pause small cost, wick risk immaterial · other 7 firms fail trail-mode bootstrap · LucidDaily disqualified, apex/tpt/e8 automation-banned",
+          note: "b311-315 sim-honesty correction: real payout rules (MFF Builder MLL resets to $100 after first payout; UProfit $20 first-payout fee) + intra-day trailing drawdown overturned the old static-floor tails. b316-320 verified tradeify_growth's EOD-ratchet + real-time-equity mechanics — strongest evidence we have. Overnight campaign complete; owner decision pending."
         },
         {
-          phase: "1 Â· Eval â€” get funded",
+          phase: "1 · Eval — get funded",
           book: "ECFG ru225 + be45b minus Tuesday (weekday book); surgical cell-drop variants pending",
           stats: "surg4-noSWP9 99.1% pass / 4.0 wk / tpw 2.70 / ds-robust 9/9; noTue 98.5% / 3.6 wk; safety-max 99.7% / 4.6 wk",
-          note: "b218-226 eval frontier: weekday ablation plus surgical member/weekday drops. Surgical cells selected on same data â€” pending owner sign-off; 2026 edge is thinning. b251-255 regime retest: no stable-toxic regime gates; skew gate rejected."
+          note: "b218-226 eval frontier: weekday ablation plus surgical member/weekday drops. Surgical cells selected on same data — pending owner sign-off; 2026 edge is thinning. b251-255 regime retest: no stable-toxic regime gates; skew gate rejected."
         },
         {
-          phase: "2 Â· Funded â€” daily-payout firms (PREFERRED surgCons)",
+          phase: "2 · Funded — daily-payout firms (PREFERRED surgCons)",
           book: "surgCons = FULL minus STABLE-toxic cells {(V17,Mon),(ARB,Thu),(NEWSSP5,Tue)}",
-          stats: "511 trades Â· tpw 4.45 Â· exp +15.52 Â· PF 1.93 Â· DD 554 Â· bootstrap tradeify 0.7% blown / $2.25/mo mean Â· lucid 0.7% / $1.61 Â· ds-grid 9/9 Â· firm_sim tf 2.20/mo, lucid 1.63/mo, 0 blown",
+          stats: "511 trades · tpw 4.45 · exp +15.52 · PF 1.93 · DD 554 · bootstrap tradeify 0.7% blown / $2.25/mo mean · lucid 0.7% / $1.61 · ds-grid 9/9 · firm_sim tf 2.20/mo, lucid 1.63/mo, 0 blown",
           note: "PREFERRED funded candidate: stable-toxic drops only (bad in both H1/H2). surgV17x adds V17-Wed+V22-Tue for higher in-sample exp but b245 showed those flipped +H2 = regime-fit; NOV17 remains simple member-drop fallback. b253-255 retest: no stable-toxic regime cells; skew gate rejected because tpw collapses and firm_sim $/mo drops."
         },
         {
-          phase: "3 Â· Funded â€” consistency-gated firms (NEW surgP3)",
+          phase: "3 · Funded — consistency-gated firms (NEW surgP3)",
           book: "surgP3 = PAYOUT-DS ru200 + be30b minus {ARB-Thu, L2-Thu, SWP9-Tue}",
-          stats: "p40=p50=100 canonical Â· Tradeify 1.60 payouts/mo (+13.5%) Â· exp +15.62 Â· PF 2.00 Â· DD 363 Â· ds-robust 8/9 p40>=90 + 9/9 tf within 15%",
+          stats: "p40=p50=100 canonical · Tradeify 1.60 payouts/mo (+13.5%) · exp +15.62 · PF 2.00 · DD 363 · ds-robust 8/9 p40>=90 + 9/9 tf within 15%",
           note: "Clean gated-firm upgrade candidate. Aggressive surgP4x lifts tf to 1.64 but p40=90 fails the strict consistency bar."
         },
         {
           phase: "Own-capital book",
           book: "v21 candidate = v20 members minus NR8_VOLDN_DAY_P40 + be45b",
-          stats: "+33.51 pts/trade Â· PF 3.84 Â· DD 146 pts Â· 1.49 trades/wk",
-          note: "Robust 9/9; keeps +31.5 pts/trade at +2 pt slippage stress. Caveat: dropped member picked on same data â€” selection-bias risk."
+          stats: "+33.51 pts/trade · PF 3.84 · DD 146 pts · 1.49 trades/wk",
+          note: "Robust 9/9; keeps +31.5 pts/trade at +2 pt slippage stress. Caveat: dropped member picked on same data — selection-bias risk."
         },
         {
-          phase: "Full funnel (eval â†’ funded)",
-          book: "eval surg4-noSWP9 â†’ funded surgCons (b250 best); ->NOV17 fastest cheap pass",
-          stats: "surg4noSWP9->surgCons $1,293.88/mo Â· 15 cycles Â· firstPass 11.1wk Â· 0 blown; ->NOV17 $1,016.93/mo firstPass 11.0wk",
+          phase: "Full funnel (eval → funded)",
+          book: "eval surg4-noSWP9 → funded surgCons (b250 best); ->NOV17 fastest cheap pass",
+          stats: "surg4noSWP9->surgCons $1,293.88/mo · 15 cycles · firstPass 11.1wk · 0 blown; ->NOV17 $1,016.93/mo firstPass 11.0wk",
           note: "b250 deterministic lifecycle2 OPTIMISTIC; FULL->surgCons identical deterministic. surgCons funded bootstrap b246: 0.7% blown, $2.25/mo mean. Funded book drives most $/mo and risk."
         }
       ],
       caveats: [
         "All in-sample, causal completed-hour verified; holdout never scored.",
-        "MC noise about +-0.5% pass; bootstrap resamples days iid â€” understates clustering.",
+        "MC noise about +-0.5% pass; bootstrap resamples days iid — understates clustering.",
         "be30b/be45b and every candidate are pending owner confirmation.",
-        "surgCons/surgP3/surgical eval cells were selected on the same data â€” selection bias; owner sign-off required.",
+        "surgCons/surgP3/surgical eval cells were selected on the same data — selection bias; owner sign-off required.",
         "b245-b255: surgCons drops only stable-toxic cells; regime retest found NO stable-toxic regime cells and skew gate was REJECTED (per-trade exp up but tpw collapses and firm_sim $/mo drops).",
         "Yearly check: edge persists but is thinning in 2026 (eval_surg4noSWP9 2026 PF ~1.51; funded surgical 2026 PF ~1.64 DD 554).",
         "COMBINED-STREAM-ru225-a0.30 is pending owner decision; alpha-scaling approx, selection bias, firm_sim2 optimistic.",
         "b304 eligibility + Round9 automation check: LucidDaily disqualified (funded news ban); apex_pa/tpt_pro/e8_zero/e8_signature banned but not in stack; TradeDay blocked by no-API; mff_rapid ALLOWED w/ conditions (own strategies, no HFT). Still unmodeled: >10s hold, one-open-payout serialization, FN same-day block, replacement lag. Intra-day trailing MLL now modeled (b312+); uprofit_day trail type and tradeday_qp lock level remain unverified.",
-        "b309 static-floor bootstrap: tradeify_daily ~0.2% / tradeify_growth ~0.1% blown, mff_rapid ~4.8%, tradeday_qp ~66% unusable â€” SUPERSEDED by b314 trail-mode bootstrap (see below).",
-        "b314 trail-mode bootstrap (real intra-day trailing DD, N=1000): mff_builder 100%, tradeday_qp 100%, mff_rapid 76.4%, rapid_daily 21.4%, fn_rapid_pro 17.3%, uprofit 13.7%, tradeify_daily 10.4%, tradeify_growth 1.1% â€” candidate not viable on 7 of 8 eligible firms.",
-        "b315-320 FINAL: tradeify_growth verified (EOD-ratchet + real-time-equity mechanics) survives a=0.30-0.32 at ~1-3.6% blown / ~$950-960/mo â€” the only viable firm; mff_builder removed from eligible rankings (verified $100 post-payout MLL). Overnight campaign complete through b320; owner decides."
+        "b309 static-floor bootstrap: tradeify_daily ~0.2% / tradeify_growth ~0.1% blown, mff_rapid ~4.8%, tradeday_qp ~66% unusable — SUPERSEDED by b314 trail-mode bootstrap (see below).",
+        "b314 trail-mode bootstrap (real intra-day trailing DD, N=1000): mff_builder 100%, tradeday_qp 100%, mff_rapid 76.4%, rapid_daily 21.4%, fn_rapid_pro 17.3%, uprofit 13.7%, tradeify_daily 10.4%, tradeify_growth 1.1% — candidate not viable on 7 of 8 eligible firms.",
+        "b315-320 FINAL: tradeify_growth verified (EOD-ratchet + real-time-equity mechanics) survives a=0.30-0.32 at ~1-3.6% blown / ~$950-960/mo — the only viable firm; mff_builder removed from eligible rankings (verified $100 post-payout MLL). Overnight campaign complete through b320; owner decides."
       ]
     }
   },
@@ -208,7 +208,7 @@ window.RUNG_GAME_DATA = {
       room: "till"
     },
     {
-      id: "scale", name: "Risk", role: "Risk", state: "available", colour: "#ff7d8a",
+      id: "scale", name: "Scale", role: "Risk", state: "available", colour: "#ff7d8a",
       doing: "RTY economics verdict delivered: paper-only",
       result: "SCALE_RTY_ECON: RTY fails the cost bar standalone ($17/mo all-era, NEGATIVE at +1pt real cost); inside the union the add is ~$7-39/mo - rides the feed at $0 until ~20 real-cost fills. Desk pick funded: ~$831-835/mo @ ~2% blown @ ~12wk first payout (in-sample).",
       room: "scale"
@@ -221,12 +221,12 @@ window.RUNG_GAME_DATA = {
     },
     {
       id: "pixel", name: "Pixel", role: "Game", state: "available", colour: "#ff9de2",
-      doing: "Penthouse polish: hover tooltips + DAY SHIFT banner",
-      result: "Hover tooltips live on desk screens, crew board and ticker; DAY SHIFT banner shows while today's sprint board is live; day_shift feed mojibake fixed at source. Verified on GitHub Pages. Local game features, not live bot connections.",
+      doing: "Close-of-day refresh of the penthouse office",
+      result: "Office shows the ~17:45 close: b362 4-cell headline, 789-row forward feed (RTY added, paper-only), regime-gate pill retitled to the plain-language tag. Local game features, not live bot connections.",
       room: "pixel"
     },
     {
-      id: "yard", name: "Floor", role: "Floor", state: "available", colour: "#7ef0c0",
+      id: "yard", name: "Yard", role: "Floor", state: "available", colour: "#7ef0c0",
       doing: "floor/status.js auto-refresh + market-hours polish",
       result: "status.js snapshot 17:09 ET - batch 362 on the floor; MARKET OPEN badge + room-wide amber accent live.",
       room: "yard"
