@@ -1,13 +1,13 @@
 window.RUNG_GAME_DATA = {
   snapshots: {
-    floor: "2026-12-04 00:54 Eastern",
-    record: "2026-12-04 ~01:05 ET",
+    floor: "2026-12-04 01:09 Eastern",
+    record: "2026-12-04 ~01:17 ET",
     app: "2026-12-04.02",
     sources: "rung/floor/status.js, rung/RECORD.md, rung/results/, rung/app/data/"
   },
   company: {
     banner: "Research only — not paper-ready, not live, no money traded.",
-    status: "CAMPAIGN RUNNING past batch 303 — NOT PAPER-READY. Books adopted 2026-12-03: own = v20, eval = EVAL-DS-ru175, payout = PAYOUT-DS-nobd-ru200. Pending: overnight stack plus COMBINED-STREAM-ru225-a0.30 hardened firm_sim2.",
+    status: "CAMPAIGN RUNNING past surgical batch 241 / firm eligibility b304 — NOT PAPER-READY. Books adopted 2026-12-03: own = v20, eval = EVAL-DS-ru175, payout = PAYOUT-DS-nobd-ru200. Pending: surgical eval/funded stack, surgP3 gated book, COMBINED-STREAM-ru225-a0.30.",
     ownBook: {
       name: "v20",
       trades: "229",
@@ -61,70 +61,71 @@ window.RUNG_GAME_DATA = {
       id: "250",
       status: "RUNNING",
       date: "2026-12-04",
-      result: "past batch 303; adopted books wired; hold-out sealed until ~Dec 11-12",
+      result: "past surgical b241 and firm eligibility b304; adopted books wired; hold-out sealed until ~Dec 11-12",
       report: "results/OVERNIGHT_20261203.md"
     },
     latestBatch: {
-      id: "303",
+      id: "241",
       date: "2026-12-04",
-      result: "firm_sim2 hardened: combined a0.30 0 blown all 15 firms; Tradeify daily ~$1,403/mo",
-      report: "results/BATCH303_20261204.md"
+      result: "surgV17x funded cross-firm: 0 blown all 15 firms; lucid/mff $1,184/mo, tradeify_daily $935/mo",
+      report: "results/BATCH241_20261204.md"
     },
     overnight: {
       asOf: "2026-12-04",
-      batches: "156-303 (latest batch 303)",
+      batches: "156-304 (reports through BATCH241; firm eligibility b304)",
       statusLabel: "IN-SAMPLE · PENDING OWNER DECISION — not adopted, not proven live",
-      summary: "Overnight research run through batch 303. Every candidate below is a simulation on the design window through Oct 2026, re-checked on split tests. The untouched holdout stays sealed until about Dec 11-12.",
+      summary: "Overnight research run through surgical batch 241 and firm eligibility batch 304. Every candidate below is a simulation on the design window through Oct 2026, re-checked on split tests. The untouched holdout stays sealed until about Dec 11-12.",
       funnel: {
         label: "Funnel estimate — deterministic path is OPTIMISTIC; bootstrap is the honest range",
-        value: "~$1,880/mo lifecycle2 approx (combined-stream pending) · ~$1,136/mo funded-only mean",
-        detail: "Funded-only bootstrap: FULL->FULL $1,136/mo @2.2% blown vs NOV17->NOV17 $1,006/mo @0.0%. Combined-stream a0.30: ~$1,811/mo deterministic, lifecycle2 ~$1,880/mo, 0 blown in firm_sim2; b303 hardened payout caps still 0 blown but Tradeify daily ~$1,403 vs $824 funded-only. Still optimistic."
+        value: "surg4noSWP9->surgV17x ~$1,227/mo deterministic · FULL->surgV17x bootstrap ~$1,199/mo @0.6% blown · combined a0.30 ~$1,811/mo eligible firms",
+        detail: "Best deterministic funnel b233: eval surg4-noSWP9 -> funded surgV17x $1,226.68/mo, 14 cycles, firstPass 11.0wk, 0 blown. Corrected ->NOV17 $1,016.93/mo firstPass 11.0wk. Bootstrap b240: FULL->surgV17x $1,199/mo mean, 0.6% blown, fp11.1wk. Combined-stream a0.30 remains pending owner."
       },
       riskFootnote: "Aggressive alpha=1.0: ~$3,490/mo mean but ~33% blowup per ~2yr window; stacking N accounts multiplies payouts and blowup exposure — not risk-free.",
       stack: [
         {
+          phase: "★ Combined stream (pending owner)",
+          book: "COMBINED-STREAM-ru225-a0.30 = funded ru225 be45b nomon + 30% own v21 be45b day pnl",
+          stats: "b303/b304: 0 blown all 15 firms hardened · eligible ranking mff_rapid ~$1,811/mo, mff_builder ~$1,647, tradeify_daily ~$1,403, tradeify_growth ~$1,327 · LucidDaily disqualified, apex/tpt/e8 automation-banned",
+          note: "ds-robust 5/5, slip-robust 0 blown <=+1pt; alpha-scaling approx, own-book selection bias, automation/margin unverified, static floor/instant replacement still optimistic."
+        },
+        {
           phase: "1 · Eval — get funded",
           book: "ECFG ru225 + be45b minus Tuesday (weekday book); surgical cell-drop variants pending",
-          stats: "noTue 98.5% pass / 3.6 wk / ds-robust 9/9; surg4-noSWP9 99.1% / 4.0 wk / tpw 2.70; safety-max 99.7% / 4.6 wk",
-          note: "b218-226 eval frontier: weekday ablation plus surgical member/weekday drops. Balanced pick noTue 2.55 tpw; surgical candidates selected on same data — pending owner sign-off."
+          stats: "surg4-noSWP9 99.1% pass / 4.0 wk / tpw 2.70 / ds-robust 9/9; noTue 98.5% / 3.6 wk; safety-max 99.7% / 4.6 wk",
+          note: "b218-226 eval frontier: weekday ablation plus surgical member/weekday drops. Surgical cells selected on same data — pending owner sign-off."
         },
         {
-          phase: "2 · Funded — daily-payout firms (Tradeify etc)",
-          book: "ECFG ru225 (Monday-skip off) + be45b — FULL or NOV17",
-          stats: "FULL 4.74 trades/wk · 2.10 payouts/mo · b303 hardened Tradeify daily $824/mo funded-only · NOV17 ~2.28/mo · 0.5% blown",
-          note: "NOV17 is strictly better on risk; FULL wins deterministic funnel by finishing cycles faster. b303 added Tradeify $1,250 cap + contract scaling — funded-only Tradeify daily dropped from ~$1,129 to $824/mo."
+          phase: "2 · Funded — daily-payout firms (NEW surgV17x)",
+          book: "surgV17x = FULL minus 5 toxic member-weekday cells {(V17,Mon),(V17,Wed),(ARB,Thu),(V22,Tue),(NEWSSP5,Tue)}",
+          stats: "480 trades · tpw 4.19 · exp +16.67 · PF 2.03 · DD 554 · bootstrap tradeify blown 0.6% / $2.27/mo mean · lucid 0.7% / $1.62 · ds-grid 9/9 · cross-firm 0 blown all 15 (b241)",
+          note: "NEW BEST FUNDED candidate: dominates NOV17 on $/mo at ~equal risk and FULL on both axes. Tradeify daily $935/mo, lucid/mff $1,184/mo under static-floor sim. Selection-bias caveat — pending owner sign-off."
         },
         {
-          phase: "3 · Funded — consistency-gated firms",
-          book: "PAYOUT-DS ru200 + be30b (alt ru175 + be30b)",
-          stats: "Best-day consistency p40=p50=100% in all split tests · 1.41 payouts/mo Tradeify",
-          note: "Fallback if a daily-payout firm is not used. b301: same combined-stream overlay also helps gated firms, 0 blown — tradeify_growth $529->$1,159/mo, mff_builder $595->$1,181/mo at a=0.30."
+          phase: "3 · Funded — consistency-gated firms (NEW surgP3)",
+          book: "surgP3 = PAYOUT-DS ru200 + be30b minus {ARB-Thu, L2-Thu, SWP9-Tue}",
+          stats: "p40=p50=100 canonical · Tradeify 1.60 payouts/mo (+13.5%) · exp +15.62 · PF 2.00 · DD 363 · ds-robust 8/9 p40>=90 + 9/9 tf within 15%",
+          note: "Clean gated-firm upgrade candidate. Aggressive surgP4x lifts tf to 1.64 but p40=90 fails the strict consistency bar."
         },
         {
           phase: "Own-capital book",
           book: "v21 candidate = v20 members minus NR8_VOLDN_DAY_P40 + be45b",
           stats: "+33.51 pts/trade · PF 3.84 · DD 146 pts · 1.49 trades/wk",
-          note: "Robust 9/9; improving every year in the breakdown. Caveat: dropped member picked on same data — selection-bias risk."
+          note: "Robust 9/9; keeps +31.5 pts/trade at +2 pt slippage stress. Caveat: dropped member picked on same data — selection-bias risk."
         },
         {
           phase: "Full funnel (eval → funded)",
-          book: "eval surg4-noSWP9/noTue frontier → funded ru225 be45b",
-          stats: "~$1,164/mo deterministic funded-only · lifecycle2 approx ~$1,880/mo with combined pending · first pass ~12.4 wk",
-          note: "b227 lifecycle2: surg4noSWP9->FULL $1,163.52/mo, 0 blown, 14 cycles, firstPass 12.4 wk. Funded book drives most $/mo and risk."
-        },
-        {
-          phase: "6 · Combined stream (pending owner)",
-          book: "COMBINED-STREAM-ru225-a0.30 = funded ru225 be45b nomon + 30% own v21 be45b day pnl",
-          stats: "b303 firm_sim2 hardened: 0 blown all 15 firms · LucidDaily/MFF ~$1,811/mo · Tradeify daily ~$1,403 vs $824 funded-only · FN Rapid capped ~$150-190/mo",
-          note: "ds-robust 5/5, slip-robust 0 blown <=+1pt; alpha-scaling approx, own-book selection bias, automation/margin unverified, static floor/instant replacement still optimistic."
+          book: "eval surg4-noSWP9 → funded surgV17x (best deterministic); →NOV17 fastest cheap pass",
+          stats: "surg4noSWP9->surgV17x $1,226.68/mo · 14 cycles · firstPass 11.0wk · 0 blown; ->NOV17 $1,016.93/mo firstPass 11.0wk",
+          note: "b233 deterministic lifecycle2 OPTIMISTIC; b240 bootstrap FULL->surgV17x $1,199/mo mean @0.6% blown fp11.1wk is best EV+risk. Funded book drives most $/mo and risk."
         }
       ],
       caveats: [
         "All in-sample, causal completed-hour verified; holdout never scored.",
-        "MC noise about +-0.5% pass; bootstrap understates clustering.",
+        "MC noise about +-0.5% pass; bootstrap resamples days iid — understates clustering.",
         "be30b/be45b and every candidate are pending owner confirmation.",
+        "surgV17x/surgP3/surgical eval cells were selected on the same data — selection bias; owner sign-off required.",
         "COMBINED-STREAM-ru225-a0.30 is pending owner decision; alpha-scaling approx, selection bias, firm_sim2 optimistic.",
-        "b303 modeled Tradeify $1,250 cap + scaling, FN Rapid $1k->$1.25k tiers, Apex 5-day gap, Lucid $8k review flag; still unmodeled: >10s hold, one-open-payout serialization, FN same-day block, automation bans, trailing MLL, replacement lag."
+        "b304 eligibility: LucidDaily disqualified (funded news ban); apex_pa/tpt_pro/e8_zero/e8_signature automation-banned. Still unmodeled: >10s hold, one-open-payout serialization, FN same-day block, trailing MLL, replacement lag."
       ]
     }
   },
@@ -183,8 +184,8 @@ window.RUNG_GAME_DATA = {
     },
     {
       id: "vega", name: "Vega", role: "Research", state: "working", colour: "#67c7ff",
-      doing: "Campaign running past batch 303; overnight.json through 303; COMBINED-STREAM-ru225-a0.30 hardened firm_sim2 pending owner decision",
-      result: "RECORD/OVERNIGHT through batch 303: adopted own v20 / EVAL-DS-ru175 / PAYOUT-DS-nobd-ru200 on causal ds; pending eval surgical/noTue frontier and COMBINED-STREAM-ru225-a0.30 ~$1,811/mo deterministic 0 blown, b303 hardened still 0 blown all 15 firms. Simulation only.",
+      doing: "Surgical stack through b241 + firm eligibility b304; surgV17x funded and surg4noSWP9->surgV17x funnel pending owner",
+      result: "RECORD/OVERNIGHT through b241/b304: surgV17x funded 0 blown all 15 firms, bootstrap tradeify 0.6% blown $2.27/mo mean; best funnel surg4noSWP9->surgV17x $1,226.68/mo fp11.0wk; surgP3 gated p40=p50=100 tf1.60. Simulation only.",
       room: "vega"
     },
     {
@@ -195,31 +196,31 @@ window.RUNG_GAME_DATA = {
     },
     {
       id: "halo", name: "Halo", role: "Product", state: "available", colour: "#b48cff",
-      doing: "App data version 2026-12-04.02; overnight.json refreshed through batch 303",
-      result: "App data snapshot: version 2026-12-04.02; signals through 2026-12-03 16:55 ET; overnight.json asOf 2026-12-04 batches 156-303; results through BATCH303.",
+      doing: "App data version 2026-12-04.02; overnight.json still shows batches 156-303 pending prose refresh",
+      result: "App data snapshot: version 2026-12-04.02; signals through 2026-12-03 16:55 ET; overnight.json asOf 2026-12-04 batches 156-303; results through BATCH241 and firm eligibility b304.",
       room: "halo"
     },
     {
       id: "till", name: "Till", role: "Record", state: "available", colour: "#ff9f68",
-      doing: "RECORD.md / OVERNIGHT_20261203.md through batch 303; hold-out sealed until ~Dec 11-12",
-      result: "RECORD.md: campaign running past batch 303; adopted books causal; COMBINED-STREAM-ru225-a0.30 and eval surgical/noTue candidates pending owner; hold-out sealed.",
+      doing: "RECORD.md / OVERNIGHT_20261203.md through surgical b241 and firm eligibility b304; hold-out sealed until ~Dec 11-12",
+      result: "RECORD.md: surgical eval/funded stack through b241; surgV17x funded, surgP3 gated, COMBINED-STREAM-ru225-a0.30 pending owner; firm eligibility b304; hold-out sealed.",
       room: "till"
     },
     {
-      id: "scale", name: "Scale", role: "Risk", state: "available", colour: "#ff7d8a",
-      doing: "b303 firm_sim2 hardened payout constraints checked; no risk-desk PASS; automation rules still unverified",
-      result: "RECORD.md/BATCH303: Tradeify $1,250 cap + scaling, FN Rapid tiers, Apex 5-day gap, Lucid $8k flag modeled; combined-stream still 0 blown but still optimistic — no PASS.",
+      id: "scale", name: "Risk", state: "available", colour: "#ff7d8a",
+      doing: "b303/b304 firm-rule audit: LucidDaily disqualified, apex/tpt/e8 automation-banned; no risk-desk PASS",
+      result: "RECORD.md/BATCH303/b304: Tradeify $1,250 cap + scaling, FN Rapid tiers, Apex 5-day gap, Lucid $8k flag modeled; eligible combined-stream firms ranked; still optimistic — no PASS.",
       room: "scale"
     },
     {
       id: "pocket", name: "Pocket", role: "Mobile", state: "available", colour: "#b6e26b",
       doing: "App data version 2026-12-04.02; signals.json has 2 setups for 2026-12-03",
-      result: "App data snapshot 2026-12-04.02: signals.json has 2 setups for 2026-12-03; market.json through 16:55 ET; overnight.json through batch 303.",
+      result: "App data snapshot 2026-12-04.02: signals.json has 2 setups for 2026-12-03; market.json through 16:55 ET; overnight.json through batch 303 pending prose refresh to b241/b304.",
       room: "pocket"
     },
     {
       id: "pixel", name: "Pixel", role: "Game", state: "available", colour: "#ff9de2",
-      doing: "First-person Miami penthouse in floor_game/ — refreshed 2026-12-04 with auto crew pulse + batch 303 research wire",
+      doing: "First-person Miami penthouse in floor_game/ — refreshed 2026-12-04 with auto crew pulse + batch 241 research wire",
       result: "This is the local game build. Movement, rooms, dashboard data, and bot replies here are game features, not live bot connections.",
       room: "pixel"
     },
