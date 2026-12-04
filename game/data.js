@@ -1,41 +1,41 @@
 window.RUNG_GAME_DATA = {
   snapshots: {
-    floor: "2026-12-04 01:24 Eastern",
-    record: "2026-12-04 ~01:29 ET",
+    floor: "2026-12-04 01:33 Eastern",
+    record: "2026-12-04 ~01:38 ET",
     app: "2026-12-04.02",
     sources: "rung/floor/status.js, rung/RECORD.md, rung/results/, rung/app/data/"
   },
   company: {
     banner: "Research only — not paper-ready, not live, no money traded.",
-    status: "CAMPAIGN CAPSTONE b250/b251 — NOT PAPER-READY. Books adopted 2026-12-03: own = v20, eval = EVAL-DS-ru175, payout = PAYOUT-DS-nobd-ru200. Pending: b250-final surgical stack (surgCons funded + surg4noSWP9 eval), surgP3 gated book, COMBINED-STREAM-ru225-a0.30.",
+    status: "CAMPAIGN COMPLETE through b255 — NOT PAPER-READY. Adopted books baseline PASS: own = v20, eval = EVAL-DS-ru175, payout = PAYOUT-DS-nobd-ru200. Pending owner: b250-final surgical stack (surg4noSWP9 eval + surgCons funded), surgP3 gated book, COMBINED-STREAM-ru225-a0.30.",
     ownBook: {
       name: "v20",
-      trades: "229",
-      tradesPerWeek: "2.0",
-      winRate: "65.1",
-      avgPts: 30.24,
-      profitFactor: "3.47 scored / 3.36 sim",
+      trades: "225",
+      tradesPerWeek: "1.96",
+      winRate: "64.4",
+      avgPts: 30.40,
+      profitFactor: "3.26 causal / 3.40 containing",
       maxDrawdownPts: "188",
       maxDrawdownUsd: "$4,458",
-      mnqPnl: "+$171.4k",
-      nqPnl: "+$124.8k",
-      simProfitFactor: "3.36",
+      mnqPnl: "+$164.4k",
+      nqPnl: "+$120.8k",
+      simProfitFactor: "3.26",
       simMaxDrawdownUsd: "$4,458",
-      losingWeeks: "29% of weeks negative",
-      caveat: "Simulated only — not proven; no risk-desk pass."
+      losingWeeks: "31% of weeks negative",
+      caveat: "Causal ds = what live emits; baseline PASS, simulated only — no risk-desk pass."
     },
     priorBook: {
       name: "v16",
       trades: "241",
-      tradesPerWeek: "2.1",
+      tradesPerWeek: "2.10",
       winRate: "63.1",
-      avgPts: 27.29,
-      profitFactor: "2.98 scored / 3.05 sim",
-      maxDrawdownPts: "186",
+      avgPts: 28.66,
+      profitFactor: "2.96",
+      maxDrawdownPts: "188",
       maxDrawdownUsd: "$4,458",
       mnqPnl: "+$166.9k",
       nqPnl: "+$123.5k",
-      note: "Prior champion kept for comparison; v20 was adopted."
+      note: "Prior champion kept for comparison; baseline reference."
     },
     evalBook: {
       name: "EVAL-DS-ru175",
@@ -43,42 +43,42 @@ window.RUNG_GAME_DATA = {
       pass: "97.8%",
       medianWeeks: "~4.6",
       riskUsd: "$175",
-      attempts: "~1.02",
-      expectancy: "+14.26 pts/trade (causal)",
-      pf: "1.81"
+      attempts: "1.02",
+      expectancy: "+16.01 pts/trade (causal)",
+      pf: "1.87"
     },
     payoutBook: {
       name: "PAYOUT-DS-nobd-ru200",
       tradesPerWeek: "3.50",
-      winRate: "—",
-      avgPts: 11.99,
-      profitFactor: "1.66",
-      pass40: "100% p40=p50 (8-10 cycles)",
-      pass50: "100% p40=p50 (8-10 cycles)",
-      note: "Causal ds: cyc_min $2,000 and monskip mandatory; best-cycle margin ~$39; PF 1.66/DD 503 thinner than headline. Simulation only."
+      winRate: "52.4",
+      avgPts: 13.42,
+      profitFactor: "1.70",
+      pass40: "100% p40=p50 (8 cycles causal)",
+      pass50: "100% p40=p50 (8 cycles causal)",
+      note: "Causal ds baseline PASS: cyc_min $2,000 and monskip mandatory; 8 causal cycles p40=p50=100%, med 10.1wk; PF 1.70/DD 503 thinner than headline. Simulation only."
     },
     campaign: {
       id: "250",
-      status: "CAPSTONE",
+      status: "COMPLETE",
       date: "2026-12-04",
-      result: "b250 final funnel surg4noSWP9->surgCons $1,293.88/mo fp11.1wk 0 blown; b251 regime gates honest null; hold-out sealed until ~Dec 11-12",
-      report: "results/BATCH250_20261204.md"
+      result: "capstone b250 funnel surg4noSWP9->surgCons $1,293.88/mo fp11.1wk; b251-255 regime gates honest-null/skew rejected; baseline PASS; hold-out sealed until ~Dec 11-12",
+      report: "results/BATCH255_20261204.md"
     },
     latestBatch: {
-      id: "250",
+      id: "255",
       date: "2026-12-04",
-      result: "FINAL FUNNEL: eval surg4-noSWP9 -> funded surgCons $1,293.88/mo, 15 cycles, firstPass 11.1wk, 0 blown",
-      report: "results/BATCH250_20261204.md"
+      result: "regime retest b253-255: no stable-toxic gates; skew gate rejected (tpw collapses, $/mo drops); baseline PASS",
+      report: "results/BATCH255_20261204.md"
     },
     overnight: {
       asOf: "2026-12-04",
-      batches: "156-304 surgical/capstone through BATCH251 (firm eligibility b304)",
+      batches: "156-304 surgical/capstone through BATCH255 (firm eligibility b304)",
       statusLabel: "IN-SAMPLE · PENDING OWNER DECISION — not adopted, not proven live",
-      summary: "Overnight research run through capstone batch 250 and regime-gate batch 251. Every candidate below is a simulation on the design window through Oct 2026, re-checked on split tests. The untouched holdout stays sealed until about Dec 11-12.",
+      summary: "Overnight research run through capstone batch 250 and regime-gate/retest batches 251-255. Every candidate below is a simulation on the design window through Oct 2026, re-checked on split tests. The untouched holdout stays sealed until about Dec 11-12.",
       funnel: {
         label: "Funnel estimate — deterministic path is OPTIMISTIC; bootstrap is the honest range",
         value: "surg4noSWP9->surgCons ~$1,294/mo deterministic · surgCons bootstrap ~$2.25/mo mean @0.7% blown · combined a0.30 ~$1,811/mo eligible firms",
-        detail: "Best deterministic funnel b250: eval surg4-noSWP9 -> funded surgCons $1,293.88/mo, 15 cycles med 4.9wk, firstPass 11.1wk, 0 blown. surgCons funded bootstrap b246: tradeify 0.7% blown, $2.25/mo mean; lucid 0.7%/$1.61. Combined-stream a0.30 remains pending owner."
+        detail: "Best deterministic funnel b250: eval surg4-noSWP9 -> funded surgCons $1,293.88/mo, 15 cycles med 4.9wk, firstPass 11.1wk, 0 blown. surgCons funded bootstrap b246: tradeify 0.7% blown, $2.25/mo mean; lucid 0.7%/$1.61. Regime retest b251-255 found no stable-toxic gates; skew gate rejected. Combined-stream a0.30 remains pending owner."
       },
       riskFootnote: "Aggressive alpha=1.0: ~$3,490/mo mean but ~33% blowup per ~2yr window; stacking N accounts multiplies payouts and blowup exposure — not risk-free.",
       stack: [
@@ -92,13 +92,13 @@ window.RUNG_GAME_DATA = {
           phase: "1 · Eval — get funded",
           book: "ECFG ru225 + be45b minus Tuesday (weekday book); surgical cell-drop variants pending",
           stats: "surg4-noSWP9 99.1% pass / 4.0 wk / tpw 2.70 / ds-robust 9/9; noTue 98.5% / 3.6 wk; safety-max 99.7% / 4.6 wk",
-          note: "b218-226 eval frontier: weekday ablation plus surgical member/weekday drops. Surgical cells selected on same data — pending owner sign-off; 2026 edge is thinning."
+          note: "b218-226 eval frontier: weekday ablation plus surgical member/weekday drops. Surgical cells selected on same data — pending owner sign-off; 2026 edge is thinning. b251-255 regime retest: no stable-toxic regime gates; skew gate rejected."
         },
         {
           phase: "2 · Funded — daily-payout firms (PREFERRED surgCons)",
           book: "surgCons = FULL minus STABLE-toxic cells {(V17,Mon),(ARB,Thu),(NEWSSP5,Tue)}",
           stats: "511 trades · tpw 4.45 · exp +15.52 · PF 1.93 · DD 554 · bootstrap tradeify 0.7% blown / $2.25/mo mean · lucid 0.7% / $1.61 · ds-grid 9/9 · firm_sim tf 2.20/mo, lucid 1.63/mo, 0 blown",
-          note: "PREFERRED funded candidate: stable-toxic drops only (bad in both H1/H2). surgV17x adds V17-Wed+V22-Tue for higher in-sample exp but b245 showed those flipped +H2 = regime-fit; NOV17 remains simple member-drop fallback."
+          note: "PREFERRED funded candidate: stable-toxic drops only (bad in both H1/H2). surgV17x adds V17-Wed+V22-Tue for higher in-sample exp but b245 showed those flipped +H2 = regime-fit; NOV17 remains simple member-drop fallback. b253-255 retest: no stable-toxic regime cells; skew gate rejected because tpw collapses and firm_sim $/mo drops."
         },
         {
           phase: "3 · Funded — consistency-gated firms (NEW surgP3)",
@@ -124,10 +124,10 @@ window.RUNG_GAME_DATA = {
         "MC noise about +-0.5% pass; bootstrap resamples days iid — understates clustering.",
         "be30b/be45b and every candidate are pending owner confirmation.",
         "surgCons/surgP3/surgical eval cells were selected on the same data — selection bias; owner sign-off required.",
-        "b245: V17-Wed/V22-Tue were regime-fit (flipped +H2), so surgCons drops only stable-toxic cells; b251 regime gates found NO stable-toxic regime cells for eval_surg4noSWP9 or funded_surgCons (honest null).",
+        "b245-b255: surgCons drops only stable-toxic cells; regime retest found NO stable-toxic regime cells and skew gate was REJECTED (per-trade exp up but tpw collapses and firm_sim $/mo drops).",
         "Yearly check: edge persists but is thinning in 2026 (eval_surg4noSWP9 2026 PF ~1.51; funded surgical 2026 PF ~1.64 DD 554).",
         "COMBINED-STREAM-ru225-a0.30 is pending owner decision; alpha-scaling approx, selection bias, firm_sim2 optimistic.",
-        "b304 eligibility: LucidDaily disqualified (funded news ban); apex_pa/tpt_pro/e8_zero/e8_signature automation-banned. Still unmodeled: >10s hold, one-open-payout serialization, FN same-day block, trailing MLL, replacement lag."
+        "b304 eligibility + Round9 automation check: LucidDaily disqualified (funded news ban); apex_pa/tpt_pro/e8_zero/e8_signature banned but not in stack; TradeDay blocked by no-API; mff_rapid ALLOWED w/ conditions (own strategies, no HFT). Still unmodeled: >10s hold, one-open-payout serialization, FN same-day block, trailing MLL, replacement lag."
       ]
     }
   },
@@ -185,9 +185,9 @@ window.RUNG_GAME_DATA = {
       room: "flux"
     },
     {
-      id: "vega", name: "Vega", role: "Research", state: "working", colour: "#67c7ff",
-      doing: "b250 capstone funnel surg4noSWP9->surgCons $1,293.88/mo fp11.1wk; b251 regime gates honest null",
-      result: "RECORD/OVERNIGHT through b251: surgCons funded preferred (stable-toxic drops only, 0.7% blown $2.25/mo mean, ds 9/9); best funnel $1,293.88/mo deterministic fp11.1wk; COMBINED-STREAM-ru225-a0.30 pending owner. Simulation only.",
+      id: "vega", name: "Vega", role: "Research", state: "available", colour: "#67c7ff",
+      doing: "Campaign complete through b255; baseline PASS; surgical stack + combined-stream pending owner",
+      result: "RECORD/OVERNIGHT through b255: surg4noSWP9 eval + surgCons funded final stack; funnel $1,293.88/mo fp11.1wk deterministic; regime retest honest-null, skew gate rejected; baseline PASS. Simulation only.",
       room: "vega"
     },
     {
@@ -198,36 +198,36 @@ window.RUNG_GAME_DATA = {
     },
     {
       id: "halo", name: "Halo", role: "Product", state: "available", colour: "#b48cff",
-      doing: "App data version 2026-12-04.02; overnight.json pending b250-final prose refresh",
-      result: "App data snapshot: version 2026-12-04.02; signals through 2026-12-03 16:55 ET; overnight.json asOf 2026-12-04 still needs b250-final stack prose.",
+      doing: "App data version 2026-12-04.02; dashboard audit for b255-final state",
+      result: "App data snapshot: version 2026-12-04.02; signals through 2026-12-03 16:55 ET; overnight.json audited for b255-final stack.",
       room: "halo"
     },
     {
       id: "till", name: "Till", role: "Record", state: "available", colour: "#ff9f68",
-      doing: "RECORD.md / OVERNIGHT_20261203.md through capstone b250 + regime gates b251; hold-out sealed until ~Dec 11-12",
-      result: "RECORD.md: b250 final funnel surg4noSWP9->surgCons $1,293.88/mo; surgCons funded preferred; b251 no stable-toxic regime gates; surgical stack + COMBINED-STREAM pending owner; hold-out sealed.",
+      doing: "RECORD.md final through b255 regime retest; morning summary self-contained",
+      result: "RECORD.md: campaign complete through b255; b250 final funnel surg4noSWP9->surgCons $1,293.88/mo; b251-255 regime gates honest-null/skew rejected; baseline PASS; hold-out sealed until ~Dec 11-12.",
       room: "till"
     },
     {
       id: "scale", name: "Risk", role: "Risk", state: "available", colour: "#ff7d8a",
-      doing: "b303/b304 firm-rule audit: LucidDaily disqualified, apex/tpt/e8 automation-banned; no risk-desk PASS",
-      result: "RECORD.md/BATCH303/b304: Tradeify $1,250 cap + scaling, FN Rapid tiers, Apex 5-day gap, Lucid $8k flag modeled; eligible combined-stream firms ranked; still optimistic — no PASS.",
+      doing: "Round9 final-stack automation cross-check done; no risk-desk PASS",
+      result: "RECORD.md/BATCH303/b304/Round9: Tradeify $1,250 cap + scaling, FN Rapid tiers, Apex 5-day gap, Lucid $8k flag modeled; mff_rapid ALLOWED w/ conditions; LucidDaily disqualified, apex/tpt/e8 banned not in stack, TradeDay no-API; still optimistic — no PASS.",
       room: "scale"
     },
     {
       id: "pocket", name: "Pocket", role: "Mobile", state: "available", colour: "#b6e26b",
-      doing: "App data version 2026-12-04.02; signals.json has 2 setups for 2026-12-03",
-      result: "App data snapshot 2026-12-04.02: signals.json has 2 setups for 2026-12-03; market.json through 16:55 ET; overnight.json pending b250-final prose refresh.",
+      doing: "App data version 2026-12-04.02; overnight.json audit for b255-final state",
+      result: "App data snapshot 2026-12-04.02: signals.json has 2 setups for 2026-12-03; market.json through 16:55 ET; overnight.json audited for b255-final stack.",
       room: "pocket"
     },
     {
       id: "pixel", name: "Pixel", role: "Game", state: "available", colour: "#ff9de2",
-      doing: "First-person Miami penthouse in floor_game/ — refreshed 2026-12-04 with b250-final research wire",
+      doing: "First-person Miami penthouse in floor_game/ — round-10 audit refreshed to b255-final",
       result: "This is the local game build. Movement, rooms, dashboard data, and bot replies here are game features, not live bot connections.",
       room: "pixel"
     },
     {
-      id: "yard", name: "Yard", role: "Floor", state: "available", colour: "#7ef0c0",
+      id: "yard", name: "Floor", role: "Floor", state: "available", colour: "#7ef0c0",
       doing: "Floor status.js auto snapshot feeding the penthouse crew pulse",
       result: "floor/status.js is auto-generated by refresh_status.py; the game reads it for crew states and snapshot time.",
       room: "yard"
