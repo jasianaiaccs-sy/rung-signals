@@ -371,6 +371,13 @@
   rimWarm.position.set(17, 6, 2);
   scene.add(rimWarm);
 
+  /* gate-research ambience: a soft amber wash over the whole room while a
+     gate/regime batch leads the day shift */
+  var gateLight = new THREE.PointLight(0xffb15c, 0, 42, 2);
+  gateLight.position.set(0, 10, 9);
+  scene.add(gateLight);
+  var gateLightAmt = 0;
+
   /* the room follows the real clock: bright desk-lamp day, moody night */
   var nightAmt = 0;
   var rthAmt = 0;
@@ -2042,6 +2049,10 @@
       if (tickerTex) drawTicker(tickerX);
     }
 
+    /* whole-room amber accent while gate/regime work leads the day shift */
+    gateLightAmt += ((gateMode ? 1 : 0) - gateLightAmt) * Math.min(1, dt * 1.6);
+    gateLight.intensity = gateLightAmt * (0.55 + 0.08 * Math.sin(t * 1.7));
+
     /* idle cinematic drift: after 15s untouched, the camera slowly orbits */
     if (now - lastInteract > 15000 && !dragging) {
       goal.theta += dt * 0.055;
@@ -2277,7 +2288,8 @@
     gateMode: function () { return gateMode; },
     regimeGate: function () { return regimeGateInfo; },
     ownBook: function () { return ownBookInfo; },
-    marketHours: function () { return { amt: rthAmt, et: etTime() }; }
+    marketHours: function () { return { amt: rthAmt, et: etTime() }; },
+    gateGlow: function () { return gateLight.intensity; }
   };
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
