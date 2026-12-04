@@ -1,13 +1,13 @@
 window.RUNG_GAME_DATA = {
   snapshots: {
-    floor: "2026-12-02 17:56 Eastern",
-    record: "2026-12-04 early morning",
+    floor: "2026-12-04 00:54 Eastern",
+    record: "2026-12-04 ~01:00 ET",
     app: "2026-12-03.48",
     sources: "rung/floor/status.js, rung/RECORD.md, rung/results/, rung/app/data/"
   },
   company: {
     banner: "Research only — not paper-ready, not live, no money traded.",
-    status: "CAMPAIGN RUNNING past batch 216 toward 250 — NOT PAPER-READY. Books adopted 2026-12-03: own = v20, eval = EVAL-DS-ru175, payout = PAYOUT-DS-nobd-ru200. Overnight candidate stack pending owner decision.",
+    status: "CAMPAIGN RUNNING past batch 224 toward 250 — NOT PAPER-READY. Books adopted 2026-12-03: own = v20, eval = EVAL-DS-ru175, payout = PAYOUT-DS-nobd-ru200. Pending: overnight stack plus COMBINED-STREAM-ru225-a0.30.",
     ownBook: {
       name: "v20",
       trades: "229",
