@@ -234,7 +234,7 @@ if(note)note.innerHTML=esc(p.note||'')+' <span class="sub">Tap/hover a point for
 function jNotes(){try{return JSON.parse(localStorage.getItem('nq_jnotes')||'{}')}catch(e){return{}}}
 function jnote(id){return jNotes()[id]||''}
 function saveJNote(id,v){const n=jNotes();if(v)n[id]=v;else delete n[id];try{localStorage.setItem('nq_jnotes',JSON.stringify(n))}catch(e){}}
-function jcopyText(e){return'NQ '+String(e.side||'').toUpperCase()+' '+(e.date||'')+' '+(e.time||'')+'ET — entry '+e.entry+' · stop '+e.stop+' · target '+e.target+(e.exit!=null?' · exit '+e.exit+(e.exitReason?' ('+e.exitReason+')':''):'')+(e.netPts!=null?' · net '+(e.netPts>0?'+':'')+Number(e.netPts).toFixed(1)+' pts':'')}
+function jcopyText(e){return symOf(e)+' '+String(e.side||'').toUpperCase()+' '+(e.date||'')+' '+(e.time||'')+'ET — entry '+e.entry+' · stop '+e.stop+' · target '+e.target+(e.exit!=null?' · exit '+e.exit+(e.exitReason?' ('+e.exitReason+')':''):'')+(e.netPts!=null?' · net '+(e.netPts>0?'+':'')+Number(e.netPts).toFixed(1)+' pts':'')}
 function symOf(o){const c=String((o&&(o.sym||(o.candidate||o.id)))||'').toUpperCase();const m=c.match(/^XSYM_([A-Z]{2,3})/)||c.match(/(?:^|_)(NQ|ES|YM|RTY)$/);return m?m[1]:'NQ'}
 function isXsym(o){return symOf(o)!=='NQ'}
 function jEntryHtml(e,i){const net=e.netPts;const cls=e.status==='closed'?'closed':'open';const side=e.side==='long'?'LONG':'SHORT';const xs=isXsym(e);
