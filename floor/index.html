@@ -2002,7 +2002,7 @@
   function updateCounts() {
     document.getElementById("headcount").textContent = String(BOTS.length);
     var nWorking = BOTS.filter(function (b) { return b.state === "working"; }).length;
-    document.getElementById("workingcount").textContent = nWorking + " working";
+    document.getElementById("workingcount").textContent = nWorking + "/" + BOTS.length + " working";
   }
 
   (function buildChips() {
