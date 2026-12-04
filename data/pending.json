@@ -40,7 +40,7 @@
   "One-book stack rejected: eval pass fails ds robustness (1/9 cells). Two books stay.",
   "Weekly payouts still impossible — daily-payout firms are the cadence answer.",
   "Friday-skip NULL (no Friday trades exist); mnqC caps never bind (max 10).",
-  "Regime gates are an honest null (b251): no stable-toxic VIX/DXY/breadth/ES cells in either surgical book — no gate candidate.",
+  "Regime gates tested and rejected (b251-255): no stable-toxic regime cell on either surgical book; skew was the only correlate but gating on it collapsed trade frequency and lowered $/mo — cadence is the binding constraint.",
   "Full-size own+prop stacking is concentrated risk: correlations 0.84-0.95, ~33% blowup odds. Only the 30% overlay stays at 0 blown.",
   "FundedNext Rapid near-worthless under real payout caps; Apex/TP/E8 automation-banned; LucidDaily disqualified by funded news ban.",
   "Slippage stress: eval pass 96.8% -> 94.6% at +1pt slip — holds, but real fills matter.",
