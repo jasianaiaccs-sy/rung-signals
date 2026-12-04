@@ -30,6 +30,12 @@
   .note { font-size:13px; color:var(--dim); line-height:1.6; }
   .note code { background:#0d1420; border:1px solid var(--line); border-radius:6px; padding:1px 6px; color:var(--acc2); font-size:12px; }
   footer { margin-top:26px; font-size:12px; color:#5b6a80; text-align:center; }
+  .qlinks { display:flex; flex-wrap:wrap; gap:8px; }
+  .qlink { display:inline-block; padding:7px 14px; border:1px solid var(--line); border-radius:999px;
+           color:var(--acc2); text-decoration:none; font-size:13px; background:#0d1420;
+           transition:border-color .15s ease, transform .15s ease; }
+  .qlink:hover { border-color:var(--acc); transform:translateY(-1px); }
+  .qlink:active { transform:scale(.97); }
 </style>
 </head>
 <body>
@@ -63,6 +69,17 @@
       <div><div class="t">Owner Vault</div><div class="d">Private codes &amp; notes — set a password once, everything stays encrypted in the browser</div></div>
       <div class="arrow">→</div>
     </a>
+  </div>
+
+  <div class="card">
+    <h2>App shortcuts</h2>
+    <div class="qlinks">
+      <a class="qlink" href="../?tab=journal">Journal</a>
+      <a class="qlink" href="../?tab=roadmap">Road to payout</a>
+      <a class="qlink" href="../?tab=roster">Roster</a>
+      <a class="qlink" href="../?tab=settings">Settings</a>
+    </div>
+    <div class="note" style="margin-top:10px">Deep links into the signals app — still asks for your access code first.</div>
   </div>
 
   <div class="card">
