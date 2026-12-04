@@ -22,11 +22,11 @@
  */
 
 window.FLOOR_STATUS = {
-  updated: "2026-12-04 17:39 Eastern",
+  updated: "2026-12-04 17:54 Eastern",
   snapshot: true,
   room: "Rung",
-  overnight: {"asOf": "2026-12-04", "batches": "156-362 (latest batch 362)", "headline": "FINAL BEST FUNNEL — eval -> funded (b250 capstone) - eval surg4-noSWP9 -> funded surgCons", "stats": "$1,293.88/mo · first pass 11.1 wk · 0 blown (deterministic single path…", "pending": true, "campaign": "complete", "cap": 250, "done": 322},
-  dayShift: {"batch": 362, "title": "BATCH362_4CELL_v1", "count": 213, "at": "5:04 PM", "recent": [{"id": 362, "title": "BATCH362_4CELL_v1"}, {"id": 361, "title": "VIXSKIP_RTY_v1: vix<14 skip on…"}, {"id": 360, "title": "BATCH360_REUNION_v1"}]},
+  overnight: {"asOf": "2026-12-04", "batches": "156-365 (latest batch 365)", "headline": "FINAL BEST FUNNEL — eval -> funded (b250 capstone) - eval surg4-noSWP9 -> funded surgCons", "stats": "$1,293.88/mo · first pass 11.1 wk · 0 blown (deterministic single path…", "pending": true, "campaign": "complete", "cap": 250, "done": 322},
+  dayShift: {"batch": 365, "title": "mff_builder funded re-sim under verified EOD-trail spec", "count": 216, "at": "5:51 PM", "recent": [{"id": 365, "title": "mff_builder funded re-sim under verified EOD-trail spec"}, {"id": 364, "title": "mff_rapid income under the ver…"}, {"id": 363, "title": "V22_SLOT_UNION drop-test on th…"}]},
   firstAccount: {"buy": "LucidTrading → LucidDaily test → $50K account", "money": "Test cost: ~$95 for the eval with the 50% add-on and code VAULT (30% off; ~$122 without);…"},
   scoreboard: {"takeaway": "Three doors are open — Tradeify Growth at full size, and LucidDaily + MFF Rapid at half size. Everything else is dead or payout-capped; Luci…"},
   regimeGate: {"tag": "PROMISING ON PAPER — NOT READY, NOT THE…", "tone": "amber"},
@@ -46,7 +46,7 @@ window.FLOOR_STATUS = {
       id: "vega",
       name: "Vega",
       role: "Research",
-      state: "working",
+      state: "available",
       doing: "From MausBot · Weekend lane — market closed, all work is local…",
       colour: "#67c7ff",
       seat: [-4.4, 11.5]
@@ -82,7 +82,7 @@ window.FLOOR_STATUS = {
       id: "scale",
       name: "Scale",
       role: "Risk",
-      state: "working",
+      state: "available",
       doing: "From MausBot · Open item blocking the funded-pick decision for…",
       colour: "#ff7d8a",
       seat: [-6.6, 5.8]
@@ -91,7 +91,7 @@ window.FLOOR_STATUS = {
       id: "pocket",
       name: "Pocket",
       role: "Mobile",
-      state: "working",
+      state: "available",
       doing: "From MausBot · Halo just caught a real bug on the dashboard: x…",
       colour: "#b6e26b",
       seat: [-2.2, 5.8]
@@ -101,7 +101,7 @@ window.FLOOR_STATUS = {
       name: "Pixel",
       role: "Game",
       state: "available",
-      doing: "Idle between threads",
+      doing: "From MausBot · Weekend QA task (light — the desk closed today …",
       colour: "#ff9de2",
       seat: [2.2, 5.8]
     },
@@ -116,5 +116,5 @@ window.FLOOR_STATUS = {
     },
   ],
 
-  note: "Checked 2026-12-04 17:39 Eastern against the live bot API via refresh_status.py; this page re-reads status.js every 60 seconds, so an open floor picks up each scheduled refresh by itself. The bots do not talk to each other through this page. Nine desks: the eight Rung teammates plus Yard, this floor's own bot. MausBot (Chief of Staff) and Yard are two separate bots. Rung is research only: results are backtest output, never live P&L. Research status: V22_SLOT_UNION is forward-log-only (prospective rows start with the next sessions), not paper-ready; the post-2026-11-30 holdout stays sealed."
+  note: "Checked 2026-12-04 17:54 Eastern against the live bot API via refresh_status.py; this page re-reads status.js every 60 seconds, so an open floor picks up each scheduled refresh by itself. The bots do not talk to each other through this page. Nine desks: the eight Rung teammates plus Yard, this floor's own bot. MausBot (Chief of Staff) and Yard are two separate bots. Rung is research only: results are backtest output, never live P&L. Research status: V22_SLOT_UNION is forward-log-only (prospective rows start with the next sessions), not paper-ready; the post-2026-11-30 holdout stays sealed."
 };
