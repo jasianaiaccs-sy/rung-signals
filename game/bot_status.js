@@ -20,7 +20,7 @@ window.RUNG_BOT_STATUS = {
                  {
                      "id":  "scale",
                      "assignment":  "Round9 final-stack cross-check done; no risk-desk PASS",
-                     "lastResult":  "mff_rapid ALLOWED w/ conditions; LucidDaily disqualified, apex/tpt/e8 banned not in stack, TradeDay no-API; still optimistic â€” no PASS"
+                     "lastResult":  "mff_rapid ALLOWED w/ conditions; LucidDaily disqualified, apex/tpt/e8 banned not in stack, TradeDay no-API; still optimistic — no PASS"
                  },
                  {
                      "id":  "flux",
@@ -39,13 +39,13 @@ window.RUNG_BOT_STATUS = {
                  },
                  {
                      "id":  "pixel",
-                     "assignment":  "Overnight watchdog round 15 â€” crew board resynced, game load verified",
+                     "assignment":  "Overnight watchdog round 15 — crew board resynced, game load verified",
                      "lastResult":  "bot_status.json + bot_status.js mirror updated to 03:50 ET; all JS parses clean; game still loads from file:// and live"
                  },
                  {
                      "id":  "mausbot",
                      "assignment":  "Overnight watchdog routine; coordinating the desk",
-                     "lastResult":  "Books adopted 2026-12-03: own v20, eval EVAL-DS-ru175, payout PAYOUT-DS-nobd-ru200; baseline PASS; overnight campaign complete through b320 â€” owner decides direction"
+                     "lastResult":  "Books adopted 2026-12-03: own v20, eval EVAL-DS-ru175, payout PAYOUT-DS-nobd-ru200; baseline PASS; overnight campaign complete through b320 — owner decides direction"
                  }
              ]
 };
