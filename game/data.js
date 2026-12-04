@@ -225,8 +225,8 @@ window.RUNG_GAME_DATA = {
     },
     {
       id: "pixel", name: "Pixel", role: "Game", state: "available", colour: "#ff9de2",
-      doing: "First-person Miami penthouse in floor_game/ — card Wave polish + crew board latest research lines",
-      result: "Card polish pass: Wave button/typed 'wave' animates the right arm ~2.1s; crew board now prefers day_shift sprint research lines and shows today's latest batch in the header. Earlier live-doing/crew-refresh fixes still in. Local game features, not live bot connections.",
+      doing: "First-person Miami penthouse in floor_game/ — crew board readability + regime-gate highlight polish",
+      result: "Crew board pass: LATEST research lines now wrap to two readable lines with ellipsis; today's batch label highlights gold when regime/gate batches are in today's stack; shared wrapLines now marks truncation. Wave button and day_shift feed still live. Local game features, not live bot connections.",
       room: "pixel"
     },
     {
