@@ -1,20 +1,35 @@
 window.RUNG_DAY_SHIFT = {
-    "generated":  "2026-12-04T11:59:58-05:00",
+    "generated":  "2026-12-04T12:05:51-05:00",
     "date":  "2026-12-04",
     "latest":  {
-                   "id":  337,
-                   "title":  "ON-VA gate on eval book",
-                   "date":  "2026-12-04 11:50 ET",
-                   "file":  "results/BATCH337_20261204.md",
-                   "modified":  "2026-12-04T11:50:11-05:00",
-                   "spec":  "RULES_mine_batch337.md",
+                   "id":  338,
+                   "title":  "ON-VA open-location sizing tilt",
+                   "date":  "2026-12-04 12:03 ET",
+                   "file":  "results/BATCH338_20261204.md",
+                   "modified":  "2026-12-04T12:03:02-05:00",
+                   "spec":  "RULES_mine_batch338.md",
                    "focus":  [
-                                 "Gateable subset â€” base vs G_IN vs G_OUT",
-                                 "Open-location buckets (gateable trades, $)",
-                                 "Per-member ($sum base vs G_IN, gateable)"
+                                 "V0_base",
+                                 "V1_half_inside",
+                                 "V2_skip_inside",
+                                 "V3_double_out"
                              ]
                },
     "batches":  [
+                    {
+                        "id":  338,
+                        "title":  "ON-VA open-location sizing tilt",
+                        "date":  "2026-12-04 12:03 ET",
+                        "file":  "results/BATCH338_20261204.md",
+                        "modified":  "2026-12-04T12:03:02-05:00",
+                        "spec":  "RULES_mine_batch338.md",
+                        "focus":  [
+                                      "V0_base",
+                                      "V1_half_inside",
+                                      "V2_skip_inside",
+                                      "V3_double_out"
+                                  ]
+                    },
                     {
                         "id":  337,
                         "title":  "ON-VA gate on eval book",
@@ -104,22 +119,10 @@ window.RUNG_DAY_SHIFT = {
                                       "funded_surgCons",
                                       "payout_ru200"
                                   ]
-                    },
-                    {
-                        "id":  327,
-                        "title":  "lucid_daily size frontier (EOD trail)",
-                        "date":  "2026-12-04 09:09 ET",
-                        "file":  "results/BATCH327_20261204.md",
-                        "modified":  "2026-12-04T09:09:25-05:00",
-                        "spec":  "RULES_mine_batch327.md",
-                        "focus":  [
-                                      "funded-surgCons-NF",
-                                      "combined-a0.30-NF"
-                                  ]
                     }
                 ],
-    "batchCount":  190,
-    "latestBatchId":  337,
+    "batchCount":  191,
+    "latestBatchId":  338,
     "campaign":  {
                      "updated":  "2026-12-04T04:05:00-04:00",
                      "batchesDone":  322,
@@ -130,7 +133,7 @@ window.RUNG_DAY_SHIFT = {
                  },
     "sprint":  {
                    "file":  "results/SPRINT_20261204.md",
-                   "updated":  "~11:55 ET",
+                   "updated":  "~12:10 ET",
                    "board":  [
                                  {
                                      "item":  "Databento bulk pull (NQ/ES/YM/RTY 1m)",
@@ -141,31 +144,31 @@ window.RUNG_DAY_SHIFT = {
                                  {
                                      "item":  "Engine rebuild on Databento 1m",
                                      "who":  "Vega",
-                                     "result":  "DONE ~11:09 â€” b331 ran the 9-member universe + canonical books on NQ 1m 2010â†’2026 (8,004 trades). RESULT: edge is REGIME-BOUND â€” positive only 2015/2020/2022â†’2026, negative 2010-14 \u0026 2016-19 \u0026 2021; eval MC pass 26.4% over full history (vs 99.1% on the 2.4y window). Phase-2 LANDED: splits (b332-DB) + gate intersections (b335, G5 candidate) + ON-VA tests (b336-337, gate rejected) + playbook replay (gate works, flickery) + regime-gate proposal doc. IN FLIGHT: Flux pre-market filter table for gate fitting",
-                                     "status":  "DONE â€” gate candidate G5 awaiting forward validation"
+                                     "result":  "DONE ~11:09 â€” b331 ran the 9-member universe + canonical books on NQ 1m 2010â†’2026 (8,004 trades). RESULT: edge is REGIME-BOUND â€” positive only 2015/2020/2022â†’2026, negative 2010-14 \u0026 2016-19 \u0026 2021; eval MC pass 26.4% over full history (vs 99.1% on the 2.4y window). Phase-2 LANDED: splits + gate intersections (G5) + ON-VA tests (rejected) + playbook replay + 3 gate variants + regime-gate proposal. IN FLIGHT: pseudo-OOS gate verdict (unnumbered so far â€” b338 turned out to be the ON-VA sizing tilt)",
+                                     "status":  "DONE â€” pseudo-OOS is the top-priority verdict"
                                  },
                                  {
                                      "item":  "Per-session strategy coverage (every session Ã— strategy)",
-                                     "who":  "Vega",
-                                     "result":  "SPLITS LANDED: edge = RTH/New York hours only (London loses in all books) + choppy/high-range/high-vol regimes. G5 filter (RTH + hi-range + hi-vol) = funded +$26.8k 13/17yrs in-sample; ON-VA gate tested and REJECTED (b337). Full per-session matrix still pending",
-                                     "status":  "PARTIAL â€” gate fitting next"
+                                     "who":  "Vega/Flux",
+                                     "result":  "SPLITS LANDED: edge = RTH/New York hours only + choppy/high-range/high-vol regimes. G5 filter = funded +$26.8k 13/17yrs in-sample; ON-VA gate REJECTED (b337) but b338 sizing tilt flips book positive in-sample (V3 double-outside-VA +$7.3k vs -$1.6k). Flux delivered premarket_filter for ALL 4 symbols (nq/es/ym/rty, leakage-safe) + ASIA/POST scan. Full per-session matrix pending",
+                                     "status":  "PARTIAL â€” gate fitting on premarket tables next"
                                  },
                                  {
                                      "item":  "Firm configs: fastest eval pass \u003e90%",
                                      "who":  "Scale",
-                                     "result":  "DONE: FIRMS.md \"Speed-optimized eval configs\" + FIRMS_CADENCE round-9; aggressive eval band ru250-275 = 91-94% pass / 13-14 days; payout-speed ranking published; flagged sims LANDED as b332 â€” lucid 0.5x viable (~$560-853/mo), mff_rapid 0.5x revived; b333 = Topstep XFA + MFF EOD trail; b334 = LucidPro/Flex funded EOD â€” safest paths on board (â‰¤0.9% combined blown) but ~5-payout cap",
-                                     "status":  "DONE â€” scoreboard fully resolved"
+                                     "result":  "DONE: FIRMS.md \"Speed-optimized eval configs\"; aggressive eval band ru250-275 = 91-94% pass / 13-14 days â€” UPDATED by b336-NEWS: news-flat costs ~1.8pts pass so ru275 falls to 89.4% (below bar); new aggressive setting = ru250 (~92%). b334 = LucidPro/Flex safest-but-capped. IN FLIGHT: owner-facing month-1 reality projection for FIRST_ACCOUNT.md",
+                                     "status":  "DONE â€” scoreboard resolved; month-1 projection building"
                                  },
                                  {
                                      "item":  "Volume/orderflow proxies (no tick data bought)",
                                      "who":  "Flux",
-                                     "result":  "DONE: FLUX_DATA_SOURCES_20261203.md + vp_session table built \u0026 verified (data/vp_session_nq.parquet, 20,940 rows) + session_returns_daily/baseline + daily regime Ã—4 symbols + index_divergence + macro_event_days/macro_events.parquet (11:21) + vp_session handoff doc for Vega (bin sensitivity, column map) â€” DATA STACK COMPLETE",
-                                     "status":  "DONE"
+                                     "result":  "DONE + EXTENDED: vp_session (20,940) + session_returns + regime Ã—4 + index_divergence + macro_event_days + DATA_QA passed + premarket_filter_nq.parquet (4,171Ã—100 leakage-safe, the gate-fitting input) + ASIA/POST scan + vp_session handoff â€” DATA STACK COMPLETE, ES/YM/RTY premarket tables next",
+                                     "status":  "DONE â€” cross-symbol extension running"
                                  },
                                  {
                                      "item":  "App/dashboard updates",
-                                     "who":  "Halo/Pocket",
-                                     "result":  "Working",
+                                     "who":  "Halo/Pocket/Yard",
+                                     "result":  "regime_gate.json card LIVE (b335 headline + honest in-sample caveat); first_account.json updated to $250 aggressive / $225 safer with \"do NOT use $275\" (b336-NEWS propagated); Pocket app v.23; Yard mobile HUD fix",
                                      "status":  "LIVE"
                                  }
                              ]
@@ -173,10 +176,10 @@ window.RUNG_DAY_SHIFT = {
     "today":  {
                   "signals":  0,
                   "asOf":  "2026-12-04",
-                  "dataThrough":  "2026-12-04 11:45 ET",
-                  "note":  "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 11:45 ET. B5 signals are intraday events â€” this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 11:45 ET.",
+                  "dataThrough":  "2026-12-04 11:50 ET",
+                  "note":  "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 11:50 ET. B5 signals are intraday events â€” this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 11:50 ET.",
                   "sessionDate":  "2026-12-04",
-                  "marketThrough":  "2026-12-04 11:45 ET",
+                  "marketThrough":  "2026-12-04 11:50 ET",
                   "practiceRows":  586,
                   "practiceClosed":  418,
                   "journalRows":  586,
