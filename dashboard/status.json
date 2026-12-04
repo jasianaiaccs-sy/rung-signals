@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T17:24:19.080504+00:00",
+ "updated": "2026-12-04T17:26:42.380391+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -152,8 +152,8 @@
    "id": "d32970ee-7dbc-44f7-9d5f-660fba108ebd",
    "name": "Pocket",
    "title": "Mobile (Rung): private phone app for the user's NQ signals",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -282,7 +282,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796405041165
+     "updatedAt": 1796405170543
     },
     {
      "title": "Main",
@@ -292,14 +292,14 @@
    ],
    "taskTotal": 12,
    "openTasks": 1,
-   "lastUpdate": 1796405041165
+   "lastUpdate": 1796405170543
   },
   {
    "id": "1ff4fdf8-01cc-426a-9d53-a3d777a8ab11",
    "name": "Till",
    "title": "Record",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -334,8 +334,8 @@
     },
     {
      "title": "@MausBot · work",
-     "busy": false,
-     "updatedAt": 1796404894928
+     "busy": true,
+     "updatedAt": 1796405192547
     },
     {
      "title": "V3 Record Reconciliation",
@@ -359,15 +359,15 @@
     }
    ],
    "taskTotal": 11,
-   "openTasks": 0,
-   "lastUpdate": 1796404894928
+   "openTasks": 1,
+   "lastUpdate": 1796405192547
   },
   {
    "id": "d7d0e73f-0aa7-446b-ad12-55d0255fe0c2",
    "name": "Yard",
    "title": "Floor",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -387,8 +387,8 @@
     },
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
-     "busy": false,
-     "updatedAt": 1796404821878
+     "busy": true,
+     "updatedAt": 1796405177379
     },
     {
      "title": "#Rung floor status update",
@@ -417,15 +417,15 @@
     }
    ],
    "taskTotal": 9,
-   "openTasks": 0,
-   "lastUpdate": 1796404821878
+   "openTasks": 1,
+   "lastUpdate": 1796405177379
   },
   {
    "id": "adeca43e-299d-4d8a-9cbb-e7f1fe71e2b2",
    "name": "Halo",
    "title": "Product",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -455,8 +455,8 @@
     },
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
-     "busy": false,
-     "updatedAt": 1796404927155
+     "busy": true,
+     "updatedAt": 1796405200063
     },
     {
      "title": "Dashboard v2: tabs + bot dispatch",
@@ -490,8 +490,8 @@
     }
    ],
    "taskTotal": 15,
-   "openTasks": 0,
-   "lastUpdate": 1796404927155
+   "openTasks": 1,
+   "lastUpdate": 1796405200063
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
@@ -504,7 +504,7 @@
     {
      "title": "@MausBot · Day-shift check-in: your b331 Databento regen (…",
      "busy": true,
-     "updatedAt": 1796404852782
+     "updatedAt": 1796405141890
     },
     {
      "title": "@Flux · Flux here — day-shift sprint. I specced the vol…",
@@ -564,20 +564,20 @@
    ],
    "taskTotal": 22,
    "openTasks": 1,
-   "lastUpdate": 1796404852782
+   "lastUpdate": 1796405141890
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": true,
    "tasks": [
     {
      "title": "Rung signal watcher · Dec 4, 12:24 PM",
-     "busy": true,
-     "updatedAt": 1796405054848
+     "busy": false,
+     "updatedAt": 1796405079432
     },
     {
      "title": "Rung signal watcher · Dec 4, 12:19 PM",
@@ -636,8 +636,8 @@
     }
    ],
    "taskTotal": 204,
-   "openTasks": 1,
-   "lastUpdate": 1796405054848
+   "openTasks": 0,
+   "lastUpdate": 1796405079432
   }
  ],
  "signals": {
