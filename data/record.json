@@ -1,1 +1,109 @@
-{"source":"rung/RECORD.md; results/CAMPAIGN_FINAL_FULL_2026-12-03.md (campaign complete, batches 1-150, 2026-12-03); results/v20_path_trades.csv; v20 year-sim recomputed from path trades at 1% risk (same sizing as YEAR_SIM_V16)","status":"CAMPAIGN RUNNING - past batch 206 at ~00:35 ET 2026-12-04, target 250 - NOT PAPER-READY. Owner adopted the three books on 2026-12-03: own = v20, eval = EVAL-DS-ru175, payout = PAYOUT-DS-nobd-ru200, all on causal (completed-hour) ds-drop data - the numbers live would actually see. A breakeven-stop upgrade (be30b/be45b) improves all three books in simulation; overnight batches 156-191 produced a full pending candidate stack (faster eval ru225be45b, funded freq book ~2.1 payouts/mo on Tradeify daily, own-book v21 candidate, funnel sim ~$1,164/mo optimistic) - all awaiting owner decision, live books unchanged. Everything is still backtest/simulated: the post-2026-11-30 hold-out has never been scored (only 2 complete sessions so far, needs 8), there are no forward or paper fills, and the risk desk has signed no PASS. No profitability claim.","sample":"About two years of NQ 5-minute bars (2024-07-25 to 2026-10-05, 115 weeks), 1-point round-trip cost, Fridays excluded, MNQ dollars at 1% risk per trade. About 1,000 setup variants across 150+ research batches (campaign extended to 250). Backtest and simulation only; no money traded.","gate":"Design: expectancy after costs > 0, profit factor > 1, at least 15 trades (200-trade floor for adopted cuts). Untouched hold-out: at least 8 trades and positive expectancy. A signed risk-desk PASS is also required. No book has passed the hold-out or the risk desk.","nextStep":"Books adopted 2026-12-03: own = v20 (v16 + ds-drop filter), eval = EVAL-DS-ru175, payout = PAYOUT-DS-nobd-ru200 (cyc_min $2,000, monskip mandatory). Open owner decision: the overnight candidate stack (batches 156-191) - faster eval ru225be45b (96.8% pass, ~3.8wk), funded freq book ~2.1 payouts/mo on Tradeify daily (ds-robust 9/9, optimistic), payout book +be30b (p40=p50=100 all cells), own-book v21 candidate (+33.51/PF3.84/DD146, selection-bias caveat), funnel ~$1,164/mo single-path optimistic - all pending owner, live books unchanged. Payout cadence reality (Scale, verified 2026-12-03): ~1.3-1.5 payouts/mo per account on daily-payout plans; 3-4/mo needs 2-3 stacked accounts; weekly-payout plans are impossible at this pace. Forward paper tracking continues on the frozen signal rules, real fills/slippage checks come next, then the sealed hold-out (earliest ~2026-12-11 if every session completes) and risk-desk sign-off.","candidates":{"primary":{"id":"v20","name":"Own-capital book v20","role":"Own-capital book - the adopted champion. v16 plus the ds-drop filter: skip trades that fade a move already stretched more than 1.5 ATR from its 20-bar mean. Not scored against prop-firm eval rules: that path uses the separate EVAL-DS book.","rule":"v16 rules plus ds-drop cell filter. London-early and New York sessions on higher-volatility days; Fridays excluded. One-point round-trip cost.","stats":{"trades":"229 (115-week sim)","tradesPerWeek":"2.0","winRate":"65.1%","expectancy":"+30.24 pts/trade","profitFactor":"3.47 scored / 3.36 sim","maxDrawdown":"188 pts / $4,458"},"label":"SIMULATED - NOT PROVEN","caveat":"Year sim at 1% risk on $100k (recomputed from path trades): MNQ +$171.4k, NQ +$124.8k, PF 3.36, worst drop $4,458, longest losing run 5, 29% of weeks negative - all in-sample. The recent 60-day window was stronger (+38.9 exp vs +31.5 full). ds-drop cells were validated by H1->H2 transfer, but cell selection still carries in-sample bias. Sealed hold-out never scored; no risk-desk pass."},"secondary":[{"id":"eval_ds_ru175","name":"Eval book - EVAL-DS @ $175 risk","role":"Prop-firm evaluation book: ds-drop filtered entries, Mondays skipped, $175 risk per trade, scored against a LucidPro 50K eval model. Research recommended ru175 (98.9% headline / 97.8% causal pass) over ru200 (98.6%).","rule":"ds-drop filtered entries, no Monday trades, $175 risk per trade. LucidPro 50K model: $1,200 daily loss, $2,000 max loss, $3,000 target.","stats":{"expectancy":"+14.26 pts/trade (causal)","simPass":"97.8%","medWeeks":"~4.6","attempts":"~1.02"},"label":"SIMULATED EVAL PASS - NOT PROVEN","caveat":"Monte Carlo (day bootstrap, 3,000 runs) on causal ds - what live actually trades: 97.8% simulated pass, 2.2% breach, ~4.6 weeks median to target, ~1.02 attempts (headline containing-hour read was 98.9%/4.0wk). Still simulation - no real eval has run this, and firm rulebooks change."},{"id":"payout_ds_ru200","name":"Payout book - PAYOUT-DS @ $200 risk","role":"Funded-account book: ds-drop filter, Mondays skipped, $200 risk per trade, built for the 40% best-day consistency rule. cyc_min $2,000 and monskip are mandatory - dropping either collapses the pass rate.","rule":"ds-drop filtered entries, no Mondays, $200 risk per trade. Payout cycles close at $2,000 profit; a cycle passes if the best day stays under the consistency limit.","stats":{"trades":"8-10 sim cycles","tradesPerWeek":"3.50","expectancy":"+11.99 pts/trade (causal)","profitFactor":"1.66","maxDrawdown":"503 pts","payoutPass":"p40=p50=100%","medCycWks":"10.1"},"label":"100% SIMULATED CONSISTENCY PASS - NOT PROVEN","caveat":"Causal-ds verification: 8-10 simulated cycles still pass p40=p50=100% at ~10.1 weeks median, but PF 1.66/DD 503 is thinner than the +15.76/PF 1.92 headline (old anchor passed 73%). Honest caveat: the best-cycle margin is only about +$39 over the consistency bar - thin. Trades/week is capped ~3.4 at this pass rate. Simulation only - no funded account has run this."},{"id":"v16","name":"Own-capital book v16 (prior champion)","role":"The previous own-capital champion, kept for comparison after v20 was adopted. Not scored against prop-firm eval rules.","rule":"v15 minus RTH trades with VWAP-stretch above +40 points at entry. London-early and New York sessions on higher-volatility days; Fridays excluded. One-point round-trip cost.","stats":{"trades":"241 (115-week sim)","tradesPerWeek":"2.1","winRate":"63.2% scored / 63.1% sim","expectancy":"+27.29 pts/trade (scored)","profitFactor":"2.98 scored / 3.05 sim","maxDrawdown":"186 pts / $4,458"},"label":"SIMULATED - NOT PROVEN","caveat":"Year sim at 1% risk: MNQ +$166.9k, NQ +$123.5k. v20 beats it on expectancy (+30.24 vs +27.29) and profit factor (3.47 vs 2.98) with the same drawdown - that is why v20 was adopted. In-sample only."}]},"rows":[{"strategy":"Own-capital book v20 (adopted)","trades":"229 (115-week sim)","expectancy":"+30.24 pts/trade","profitFactor":"3.47 / 3.36 sim","verdict":"Simulated only - not proven; no risk-desk pass"},{"strategy":"Own-capital book v16 (prior)","trades":"241 (115-week sim)","expectancy":"+27.29 pts/trade","profitFactor":"2.98-3.05","verdict":"Superseded by v20 - simulated only"},{"strategy":"Eval book EVAL-DS-ru175 (adopted)","trades":"sim MC, 3,000 runs","expectancy":"+14.26 pts/trade causal","profitFactor":"1.81","verdict":"97.8% causal simulated LucidPro 50K pass - not proven"},{"strategy":"Payout book PAYOUT-DS-nobd-ru200 (adopted)","trades":"8-10 sim cycles","expectancy":"+11.99 pts/trade causal","profitFactor":"1.66","verdict":"100% simulated consistency pass - thin margin, not proven"}],"sizing":{"account":"$100,000 own-capital year sim","method":"The year sim risks 1% per trade ($1,000) on a $100k account and sizes by stop distance: contracts = floor($1,000 / (stop points x $20 per NQ point)). Fees, slippage, gaps and daily-loss headroom are not fully modeled - the sim uses a 1-point round-trip cost.","example":"A 15-point stop risks $300 on one NQ contract, or $30 on one MNQ. A 50-point stop risks $1,000 on one NQ. At MNQ scale the v20 sim made +$171.4k; at NQ scale +$124.8k over 115 weeks - in-sample only. The eval and payout books use fixed $175/$200 risk per trade in their sims."}}
+﻿{
+    "source":  "rung/RECORD.md; results/CAMPAIGN_FINAL_FULL_2026-12-03.md (campaign complete, batches 1-150, 2026-12-03); results/v20_path_trades.csv; v20 year-sim recomputed from path trades at 1% risk (same sizing as YEAR_SIM_V16)",
+    "status":  "CAMPAIGN RUNNING - past batch 302 at ~00:56 ET 2026-12-04, target 250 - NOT PAPER-READY. Owner adopted the three books on 2026-12-03: own = v20, eval = EVAL-DS-ru175, payout = PAYOUT-DS-nobd-ru200, all on causal (completed-hour) ds-drop data - the numbers live would actually see. A breakeven-stop upgrade (be30b/be45b) improves all three books in simulation; overnight batches 156-302 produced a full pending candidate stack (faster eval ru225be45b, funded freq book ~2.1 payouts/mo on Tradeify daily, own-book v21 candidate, funnel sim ~$1,164/mo optimistic) - all awaiting owner decision, live books unchanged. Everything is still backtest/simulated: the post-2026-11-30 hold-out has never been scored (only 2 complete sessions so far, needs 8), there are no forward or paper fills, and the risk desk has signed no PASS. No profitability claim.",
+    "sample":  "About two years of NQ 5-minute bars (2024-07-25 to 2026-10-05, 115 weeks), 1-point round-trip cost, Fridays excluded, MNQ dollars at 1% risk per trade. About 1,000 setup variants across 150+ research batches (campaign extended to 250). Backtest and simulation only; no money traded.",
+    "gate":  "Design: expectancy after costs \u003e 0, profit factor \u003e 1, at least 15 trades (200-trade floor for adopted cuts). Untouched hold-out: at least 8 trades and positive expectancy. A signed risk-desk PASS is also required. No book has passed the hold-out or the risk desk.",
+    "nextStep":  "Books adopted 2026-12-03: own = v20 (v16 + ds-drop filter), eval = EVAL-DS-ru175, payout = PAYOUT-DS-nobd-ru200 (cyc_min $2,000, monskip mandatory). Open owner decision: the overnight candidate stack (batches 156-191) - faster eval ru225be45b (96.8% pass, ~3.8wk), funded freq book ~2.1 payouts/mo on Tradeify daily (ds-robust 9/9, optimistic), payout book +be30b (p40=p50=100 all cells), own-book v21 candidate (+33.51/PF3.84/DD146, selection-bias caveat), funnel ~$1,164/mo single-path optimistic - all pending owner, live books unchanged. Newest candidate: COMBINED-STREAM-ru225-a0.30 (funded book + 30% of own v21 on one account) - 0 blown on all 6 daily firms in sim, ~$1,811/mo vs ~$1,129 funded-only, ds-robust 5/5, slip-robust to +1pt; also helps gated firms (0 blown, e.g. tradeify_growth $529-\u003e$1,159/mo); aggressive a=1.0 variant ~$3,490/mo but ~33% bootstrap blowup. Scale caveat: firm sims do not model Tradeify $1,250/payout cap, contract scaling, \u003e10s hold rules, or LucidDaily $8k review trigger/news ban - payout $/mo figures are optimistic. Payout cadence reality (Scale, verified 2026-12-03): ~1.3-1.5 payouts/mo per account on daily-payout plans; 3-4/mo needs 2-3 stacked accounts; weekly-payout plans are impossible at this pace. Forward paper tracking continues on the frozen signal rules, real fills/slippage checks come next, then the sealed hold-out (earliest ~2026-12-11 if every session completes) and risk-desk sign-off.",
+    "candidates":  {
+                       "primary":  {
+                                       "id":  "v20",
+                                       "name":  "Own-capital book v20",
+                                       "role":  "Own-capital book - the adopted champion. v16 plus the ds-drop filter: skip trades that fade a move already stretched more than 1.5 ATR from its 20-bar mean. Not scored against prop-firm eval rules: that path uses the separate EVAL-DS book.",
+                                       "rule":  "v16 rules plus ds-drop cell filter. London-early and New York sessions on higher-volatility days; Fridays excluded. One-point round-trip cost.",
+                                       "stats":  {
+                                                     "trades":  "229 (115-week sim)",
+                                                     "tradesPerWeek":  "2.0",
+                                                     "winRate":  "65.1%",
+                                                     "expectancy":  "+30.24 pts/trade",
+                                                     "profitFactor":  "3.47 scored / 3.36 sim",
+                                                     "maxDrawdown":  "188 pts / $4,458"
+                                                 },
+                                       "label":  "SIMULATED - NOT PROVEN",
+                                       "caveat":  "Year sim at 1% risk on $100k (recomputed from path trades): MNQ +$171.4k, NQ +$124.8k, PF 3.36, worst drop $4,458, longest losing run 5, 29% of weeks negative - all in-sample. The recent 60-day window was stronger (+38.9 exp vs +31.5 full). ds-drop cells were validated by H1-\u003eH2 transfer, but cell selection still carries in-sample bias. Sealed hold-out never scored; no risk-desk pass."
+                                   },
+                       "secondary":  [
+                                         {
+                                             "id":  "eval_ds_ru175",
+                                             "name":  "Eval book - EVAL-DS @ $175 risk",
+                                             "role":  "Prop-firm evaluation book: ds-drop filtered entries, Mondays skipped, $175 risk per trade, scored against a LucidPro 50K eval model. Research recommended ru175 (98.9% headline / 97.8% causal pass) over ru200 (98.6%).",
+                                             "rule":  "ds-drop filtered entries, no Monday trades, $175 risk per trade. LucidPro 50K model: $1,200 daily loss, $2,000 max loss, $3,000 target.",
+                                             "stats":  {
+                                                           "expectancy":  "+14.26 pts/trade (causal)",
+                                                           "simPass":  "97.8%",
+                                                           "medWeeks":  "~4.6",
+                                                           "attempts":  "~1.02"
+                                                       },
+                                             "label":  "SIMULATED EVAL PASS - NOT PROVEN",
+                                             "caveat":  "Monte Carlo (day bootstrap, 3,000 runs) on causal ds - what live actually trades: 97.8% simulated pass, 2.2% breach, ~4.6 weeks median to target, ~1.02 attempts (headline containing-hour read was 98.9%/4.0wk). Still simulation - no real eval has run this, and firm rulebooks change."
+                                         },
+                                         {
+                                             "id":  "payout_ds_ru200",
+                                             "name":  "Payout book - PAYOUT-DS @ $200 risk",
+                                             "role":  "Funded-account book: ds-drop filter, Mondays skipped, $200 risk per trade, built for the 40% best-day consistency rule. cyc_min $2,000 and monskip are mandatory - dropping either collapses the pass rate.",
+                                             "rule":  "ds-drop filtered entries, no Mondays, $200 risk per trade. Payout cycles close at $2,000 profit; a cycle passes if the best day stays under the consistency limit.",
+                                             "stats":  {
+                                                           "trades":  "8-10 sim cycles",
+                                                           "tradesPerWeek":  "3.50",
+                                                           "expectancy":  "+11.99 pts/trade (causal)",
+                                                           "profitFactor":  "1.66",
+                                                           "maxDrawdown":  "503 pts",
+                                                           "payoutPass":  "p40=p50=100%",
+                                                           "medCycWks":  "10.1"
+                                                       },
+                                             "label":  "100% SIMULATED CONSISTENCY PASS - NOT PROVEN",
+                                             "caveat":  "Causal-ds verification: 8-10 simulated cycles still pass p40=p50=100% at ~10.1 weeks median, but PF 1.66/DD 503 is thinner than the +15.76/PF 1.92 headline (old anchor passed 73%). Honest caveat: the best-cycle margin is only about +$39 over the consistency bar - thin. Trades/week is capped ~3.4 at this pass rate. Simulation only - no funded account has run this."
+                                         },
+                                         {
+                                             "id":  "v16",
+                                             "name":  "Own-capital book v16 (prior champion)",
+                                             "role":  "The previous own-capital champion, kept for comparison after v20 was adopted. Not scored against prop-firm eval rules.",
+                                             "rule":  "v15 minus RTH trades with VWAP-stretch above +40 points at entry. London-early and New York sessions on higher-volatility days; Fridays excluded. One-point round-trip cost.",
+                                             "stats":  {
+                                                           "trades":  "241 (115-week sim)",
+                                                           "tradesPerWeek":  "2.1",
+                                                           "winRate":  "63.2% scored / 63.1% sim",
+                                                           "expectancy":  "+27.29 pts/trade (scored)",
+                                                           "profitFactor":  "2.98 scored / 3.05 sim",
+                                                           "maxDrawdown":  "186 pts / $4,458"
+                                                       },
+                                             "label":  "SIMULATED - NOT PROVEN",
+                                             "caveat":  "Year sim at 1% risk: MNQ +$166.9k, NQ +$123.5k. v20 beats it on expectancy (+30.24 vs +27.29) and profit factor (3.47 vs 2.98) with the same drawdown - that is why v20 was adopted. In-sample only."
+                                         }
+                                     ]
+                   },
+    "rows":  [
+                 {
+                     "strategy":  "Own-capital book v20 (adopted)",
+                     "trades":  "229 (115-week sim)",
+                     "expectancy":  "+30.24 pts/trade",
+                     "profitFactor":  "3.47 / 3.36 sim",
+                     "verdict":  "Simulated only - not proven; no risk-desk pass"
+                 },
+                 {
+                     "strategy":  "Own-capital book v16 (prior)",
+                     "trades":  "241 (115-week sim)",
+                     "expectancy":  "+27.29 pts/trade",
+                     "profitFactor":  "2.98-3.05",
+                     "verdict":  "Superseded by v20 - simulated only"
+                 },
+                 {
+                     "strategy":  "Eval book EVAL-DS-ru175 (adopted)",
+                     "trades":  "sim MC, 3,000 runs",
+                     "expectancy":  "+14.26 pts/trade causal",
+                     "profitFactor":  "1.81",
+                     "verdict":  "97.8% causal simulated LucidPro 50K pass - not proven"
+                 },
+                 {
+                     "strategy":  "Payout book PAYOUT-DS-nobd-ru200 (adopted)",
+                     "trades":  "8-10 sim cycles",
+                     "expectancy":  "+11.99 pts/trade causal",
+                     "profitFactor":  "1.66",
+                     "verdict":  "100% simulated consistency pass - thin margin, not proven"
+                 }
+             ],
+    "sizing":  {
+                   "account":  "$100,000 own-capital year sim",
+                   "method":  "The year sim risks 1% per trade ($1,000) on a $100k account and sizes by stop distance: contracts = floor($1,000 / (stop points x $20 per NQ point)). Fees, slippage, gaps and daily-loss headroom are not fully modeled - the sim uses a 1-point round-trip cost.",
+                   "example":  "A 15-point stop risks $300 on one NQ contract, or $30 on one MNQ. A 50-point stop risks $1,000 on one NQ. At MNQ scale the v20 sim made +$171.4k; at NQ scale +$124.8k over 115 weeks - in-sample only. The eval and payout books use fixed $175/$200 risk per trade in their sims."
+               }
+}
