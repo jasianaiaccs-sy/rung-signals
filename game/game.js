@@ -15,6 +15,7 @@
   const SIGNALS = DATA.signals || {};
   const SIG = SIGNALS.primary || {};
   const FORWARD = DATA.forward || {};
+  const OVERNIGHT = COMPANY.overnight || {};
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -546,7 +547,7 @@
   trophy(scene, -16.4, 0.62, 19.35); trophy(scene, -14.6, 0.62, 19.35); trophy(scene, -12.8, 0.62, 19.35);
   const recTex = textTexture(512, 300, [
     { text: "RECORD.md", size: 38, y: 25 },
-    { text: "campaign complete", size: 26, color: "#ffd9bd", y: 95 },
+    { text: COMPANY.campaign && COMPANY.campaign.status ? COMPANY.campaign.status.toLowerCase() : "campaign running", size: 26, color: "#ffd9bd", y: 95 },
     { text: `${OWN.name || "own book"} own book: ${OWN.trades || "—"} trades`, size: 25, color: "#ffe9d4", y: 150 },
     { text: `+${OWN.avgPts || "—"} pts • PF ${OWN.profitFactor || "—"} • DD ${OWN.maxDrawdownPts || "—"}`, size: 25, color: "#ffd9bd", y: 200 },
     { text: "research only • not live", size: 22, color: "#ffc9a8", y: 262 }
@@ -615,8 +616,9 @@
     { text: `SIGNAL ${String(SIG.side || "—").toUpperCase()} @ ${SIG.entry != null ? SIG.entry.toLocaleString() : "—"} • stop ${SIG.stop != null ? SIG.stop.toLocaleString() : "—"} • target ${SIG.target != null ? SIG.target.toLocaleString() : "—"} • ${SIG.entryBarTime || "—"} ${SIG.session || ""}`, size: 21, color: "#d7ffe9", y: 254, x: 30 },
     { text: `MARKET ${MARKET.sessionDate || MARKET.asOf || "—"}: ${MF.onExp ? "onExp" : "—"}/${MF.atrLo ? "atrLo" : "—"}/${MF.rngCon ? "rngCon" : "—"} • ON ${MF.overnightRangeVsMedian || "—"}x • ATR ${MF.atrVsMedian || "—"}x • news ${MF.newsAM || MF.newsPM ? "yes" : "no"}`, size: 20, color: "#bfe8ff", y: 292, x: 30 },
     { text: `BATCH ${COMPANY.latestBatch ? COMPANY.latestBatch.id : "—"}: ${COMPANY.latestBatch ? COMPANY.latestBatch.result : "no result"}`, size: 20, color: "#ffb0b8", y: 330, x: 30 },
-    { text: `CAMPAIGN ${COMPANY.campaign ? COMPANY.campaign.id : "—"} COMPLETE • FORWARD ${FORWARD.prospectiveRows || "—"} prospective rows • ${FORWARD.latestSignalDate || "—"}`, size: 20, color: "#ffe1a8", y: 368, x: 30 },
-    { text: COMPANY.banner || "Research only", size: 18, color: "#8fa9bb", y: 440, x: 30 },
+    { text: `CAMPAIGN ${COMPANY.campaign ? (COMPANY.campaign.status || "RUNNING") : "—"} • target ${COMPANY.campaign ? COMPANY.campaign.id : "—"} • FORWARD ${FORWARD.prospectiveRows || "—"} prospective • ${FORWARD.latestSignalDate || "—"}`, size: 20, color: "#ffe1a8", y: 368, x: 30 },
+    { text: `OVERNIGHT ${OVERNIGHT.batches || "—"}: ${OVERNIGHT.statusLabel || "pending owner decision"}`, size: 18, color: "#c8b8ff", y: 406, x: 30 },
+    { text: COMPANY.banner || "Research only", size: 18, color: "#8fa9bb", y: 442, x: 30 },
     { text: "signals • bots • market — recorded snapshot only", size: 18, color: "#5f7f95", y: 478, x: 30 }
   ], { bg: "#06101c", color: "#eaf7ff", grid: true });
   const rosterTex = textTexture(512, 512, (DATA.bots || []).slice(0, 9).flatMap((b, i) => [
@@ -635,7 +637,8 @@
     () => `payout ${COMPANY.payoutBook ? COMPANY.payoutBook.pass40 : "—"} @40% • eval ${COMPANY.evalBook ? COMPANY.evalBook.pass : "—"} pass`,
     () => `market ${MARKET.sessionDate || MARKET.asOf || "—"}: ${MF.onExp ? "onExp" : "—"}/${MF.atrLo ? "atrLo" : "—"}/${MF.rngCon ? "rngCon" : "—"}`,
     () => `forward ${FORWARD.prospectiveRows || "—"} prospective • latest ${FORWARD.latestSignalDate || "—"}`,
-    () => `batch ${COMPANY.latestBatch ? COMPANY.latestBatch.id : "—"}: ${COMPANY.latestBatch ? COMPANY.latestBatch.result : "no result"}`
+    () => `batch ${COMPANY.latestBatch ? COMPANY.latestBatch.id : "—"}: ${COMPANY.latestBatch ? COMPANY.latestBatch.result : "no result"}`,
+    () => `overnight ${OVERNIGHT.batches || "—"}: ${OVERNIGHT.funnel ? OVERNIGHT.funnel.value : (OVERNIGHT.statusLabel || "pending owner decision")}`
   ];
   let tickerIndex = 0, tickerLast = performance.now();
   function drawTicker(g, w, h) {
@@ -1616,6 +1619,7 @@
     if (y < 4) {
       if (Math.abs(player.x) < 9 && player.z > -8.6 && player.z < -6.4) return { type: "wall" };
       if (player.z > -7.6 && Math.hypot(player.x + 17.25, player.z + 6.9) < 2.4) return { type: "passport" };
+      if (Math.hypot(player.x + 19.5, player.z - 13.2) < 2.3) return { type: "wire" };
       if (Math.hypot(player.x + 11.6, player.z + 6.2) < 2.6) return { type: "intercom" };
       if (Math.hypot(player.x - 19.6, player.z - 14) < 3.2) return { type: "bar" };
       if (Math.hypot(player.x - 25.6, player.z + 2) < 2.4) return { type: "pool" };
@@ -1637,6 +1641,7 @@
     if (!nearThing) return;
     if (nearThing.type === "actor") openCard(nearThing.actor);
     else if (nearThing.type === "wall") openWall();
+    else if (nearThing.type === "wire") openWire();
     else if (nearThing.type === "passport") toast(`Passport — ${visited.size}/${roomDefs.length} suites • ${ensuiteVisited.size}/${roomDefs.length} ensuites • ${areaVisited.size}/${AREA_ORDER.length} areas stamped`);
     else if (nearThing.type === "intercom") openIntercom();
     else if (nearThing.type === "bar") toast("Bar: warm lights, good playlists — local flavor only");
@@ -1667,8 +1672,31 @@
       `<div class="stat"><b>${SIG.side ? String(SIG.side).toUpperCase() : "—"} @ ${SIG.entry != null ? SIG.entry.toLocaleString() : "—"}</b><span>latest signal ${SIG.entryBarTime || ""} ${SIG.session || ""}</span></div>
        <div class="stat"><b>${MF.onExp ? "onExp" : "—"}/${MF.atrLo ? "atrLo" : "—"}/${MF.rngCon ? "rngCon" : "—"}</b><span>market flags ${MARKET.sessionDate || ""}</span></div>
        <div class="stat"><b>${COMPANY.payoutBook ? COMPANY.payoutBook.pass40 : "—"}</b><span>payout book @40% rule</span></div>
-       <div class="stat"><b>${COMPANY.evalBook ? COMPANY.evalBook.name : "—"}</b><span>eval book</span></div>`;
+       <div class="stat"><b>${COMPANY.evalBook ? COMPANY.evalBook.name : "—"}</b><span>eval book</span></div>
+       <div class="stat"><b>${OVERNIGHT.stack ? OVERNIGHT.stack.length : "—"}</b><span>overnight candidates pending</span></div>
+       <div class="stat"><b>${OVERNIGHT.funnel ? OVERNIGHT.funnel.value : "—"}</b><span>funnel sim (optimistic)</span></div>`;
     document.getElementById("cardfoot").textContent = `Snapshot: floor ${SNAP.floor || "unknown"}; record ${SNAP.record || "unknown"}. Sources: ${SNAP.sources || "floor/status.js, RECORD.md, results/"}.`;
+    replyEl.style.display = "none"; document.getElementById("askInput").value = "";
+    cmdsEl.innerHTML = "";
+    [["Clear", "clear"]].forEach(([label, kind, cls]) => {
+      const b = document.createElement("button"); b.className = "cmd" + (cls ? " " + cls : ""); b.textContent = label;
+      b.onclick = () => cardCommand(kind); cmdsEl.appendChild(b);
+    });
+  }
+
+  function openWire() {
+    const stack = OVERNIGHT.stack || [];
+    cardActor = { data: { name: "Research Wire", role: "Overnight candidates", state: "pending", colour: "#c8b8ff", doing: OVERNIGHT.summary || "No overnight snapshot loaded.", result: OVERNIGHT.statusLabel || "Pending owner decision." }, room: null, inspected: true };
+    cardOpen = true; card.style.display = "block";
+    if (locked) { try { document.exitPointerLock(); } catch (e) {} }
+    document.documentElement.style.setProperty("--accent", "#c8b8ff");
+    document.getElementById("cName").textContent = "Research Wire";
+    document.getElementById("cRole").textContent = `Overnight candidates · ${OVERNIGHT.batches || "no batches"} · pending owner`;
+    document.getElementById("doing").textContent = OVERNIGHT.summary || "No overnight snapshot loaded.";
+    document.getElementById("stats").innerHTML = stack.map(s => `<div class="stat"><b>${s.phase || "candidate"}</b><span>${s.book || "—"} — ${s.stats || "—"}</span></div>`).join("") +
+      `<div class="stat"><b>${OVERNIGHT.funnel ? OVERNIGHT.funnel.value : "—"}</b><span>funnel sim (optimistic)</span></div>
+       <div class="stat"><b>${OVERNIGHT.statusLabel || "pending"}</b><span>adoption status</span></div>`;
+    document.getElementById("cardfoot").textContent = `Snapshot: record ${SNAP.record || "unknown"}; app ${SNAP.app || "unknown"}. Sources: ${SNAP.sources || "RECORD.md, app/data/overnight.json"}.`;
     replyEl.style.display = "none"; document.getElementById("askInput").value = "";
     cmdsEl.innerHTML = "";
     [["Clear", "clear"]].forEach(([label, kind, cls]) => {
@@ -1720,11 +1748,12 @@
     const q = String(text || "").toLowerCase();
     if (!q.trim()) return "Type a request, or use the shortcut buttons.";
     if (q.includes("status") || q.includes("doing") || q.includes("working")) return `${a.data.name}: ${a.data.doing || "No results yet."}`;
+    if (q.includes("overnight") || q.includes("candidate") || q.includes("pending") || q.includes("funnel") || q.includes("stack")) return `Overnight wire ${OVERNIGHT.asOf || "unknown"}: ${OVERNIGHT.batches || "no batches"} — ${OVERNIGHT.statusLabel || "pending owner decision"}. ${OVERNIGHT.funnel ? OVERNIGHT.funnel.value : ""} ${OVERNIGHT.summary || ""}`;
     if (q.includes("result") || q.includes("batch") || q.includes("v16") || q.includes("v20") || q.includes("record") || q.includes("campaign")) return a.data.result || "No results yet.";
     if (q.includes("signal") || q.includes("market") || q.includes("nq")) return `Wall snapshot: signal ${String(SIG.side || "—").toUpperCase()} @ ${SIG.entry != null ? SIG.entry.toLocaleString() : "—"} (${SIG.entryBarTime || "—"} ${SIG.session || ""}); market flags ${MF.onExp ? "onExp" : "—"}/${MF.atrLo ? "atrLo" : "—"}/${MF.rngCon ? "rngCon" : "—"}. Data through ${SIGNALS.dataThrough || MARKET.dataThrough || "unknown"}.`;
     if (q.includes("risk") || q.includes("lucid") || q.includes("payout") || q.includes("eval")) return `Scale desk snapshot: no risk-desk PASS yet; eval ${COMPANY.evalBook ? COMPANY.evalBook.name : "—"} is ${COMPANY.evalBook ? COMPANY.evalBook.pass : "—"} simulated pass, payout ${COMPANY.payoutBook ? COMPANY.payoutBook.name : "—"} is ${COMPANY.payoutBook ? COMPANY.payoutBook.pass40 : "—"} at the 40% best-day rule in simulation. Research only.`;
-    if (q.includes("app") || q.includes("phone") || q.includes("mobile")) return "Pocket snapshot: app data is stamped 2026-12-03; signals.json has 2 setups for 2026-12-03 and market.json is through 16:55 ET.";
-    if (q.includes("game") || q.includes("pixel") || q.includes("floor_game")) return "Pixel snapshot: this local game was upgraded 2026-12-03; replies here are not live bot traffic.";
+    if (q.includes("app") || q.includes("phone") || q.includes("mobile")) return `Pocket snapshot: app data is stamped ${SNAP.app || "unknown"}; signals.json has ${SIGNALS.count || "—"} setups for ${SIG.date || SIGNALS.asOf || "unknown"} and market.json is through ${MARKET.dataThrough || "unknown"}.`;
+    if (q.includes("game") || q.includes("pixel") || q.includes("floor_game")) return `Pixel snapshot: this local game was refreshed ${SNAP.record || "unknown"}; replies here are not live bot traffic.`;
     if (q.includes("floor") || q.includes("yard") || q.includes("status.js")) return "Yard snapshot: floor/status.js was updated 17:56 on Dec 2 and is a hand-edited snapshot, not live.";
     if (q.includes("hello") || q.includes("hi") || q.includes("hey")) return `${a.data.name}: home in the penthouse snapshot. Ask for status or latest result.`;
     return `${a.data.name}: I only have the recorded snapshot in this game — no live work or real messages from here.`;
@@ -2099,6 +2128,7 @@
         nearThing = it;
         if (it.type === "actor") nearEl.textContent = `E — inspect ${it.actor.data.name}`;
         else if (it.type === "wall") nearEl.textContent = "E — open the Rung wall";
+        else if (it.type === "wire") nearEl.textContent = "E — research wire";
         else if (it.type === "passport") nearEl.textContent = "E — penthouse passport";
         else if (it.type === "intercom") nearEl.textContent = "E — open penthouse intercom";
         else if (it.type === "bar") nearEl.textContent = "E — the bar";
