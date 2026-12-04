@@ -1,21 +1,21 @@
 ﻿window.RUNG_BOT_STATUS = {
-    "asOf":  "2026-12-04 01:19 ET",
+    "asOf":  "2026-12-04 01:31 ET",
     "note":  "Overnight crew board. Bots update this file to change what the penthouse board shows; no game code changes needed. Snapshot, not live.",
     "bots":  [
                  {
                      "id":  "vega",
-                     "assignment":  "Surgical stack through b241 + firm eligibility b304; surgV17x funded and funnel candidates pending owner",
-                     "lastResult":  "surgV17x funded 0 blown all 15 firms (b241); best funnel surg4noSWP9-\u003esurgV17x $1,226.68/mo fp11.0wk (b233); surgP3 gated p40=p50=100 tf1.60 (b236-237)"
+                     "assignment":  "b250 capstone funnel + b251 regime gates; surgCons funded and surg4noSWP9 eval pending owner",
+                     "lastResult":  "b250 final funnel surg4noSWP9-\u003esurgCons $1,293.88/mo fp11.1wk 0 blown; surgCons funded preferred (stable-toxic drops only, 0.7% blown $2.25/mo mean, ds 9/9); b251 no stable-toxic regime gates"
                  },
                  {
                      "id":  "till",
-                     "assignment":  "Record synced through surgical b241 / firm eligibility b304",
-                     "lastResult":  "RECORD.md / OVERNIGHT through b241 + b304; surgical eval/funded stack and COMBINED-STREAM-ru225-a0.30 pending; hold-out sealed until ~Dec 11-12"
+                     "assignment":  "Record synced through capstone b250 / regime gates b251",
+                     "lastResult":  "RECORD.md / OVERNIGHT through b251; b250 final funnel surg4noSWP9-\u003esurgCons $1,293.88/mo; surgical stack + COMBINED-STREAM pending; hold-out sealed until ~Dec 11-12"
                  },
                  {
                      "id":  "halo",
-                     "assignment":  "Dashboard combined-stream + surgical stack polish",
-                     "lastResult":  "App data 2026-12-04.02; overnight.json still batches 156-303 pending prose refresh; results through BATCH241 + firm eligibility b304"
+                     "assignment":  "Dashboard b250-final stack polish",
+                     "lastResult":  "App data 2026-12-04.02; overnight.json pending b250-final prose refresh; results through BATCH251 + firm eligibility b304"
                  },
                  {
                      "id":  "scale",
@@ -30,17 +30,17 @@
                  {
                      "id":  "pocket",
                      "assignment":  "App polish + overnight.json fresh",
-                     "lastResult":  "App data 2026-12-04.02; overnight.json through batch 303 pending refresh to b241/b304; snapshot labels kept honest"
+                     "lastResult":  "App data 2026-12-04.02; overnight.json pending b250-final prose refresh; snapshot labels kept honest"
                  },
                  {
                      "id":  "yard",
                      "assignment":  "Floor live-polling + ambient polish",
-                     "lastResult":  "floor/status.js snapshot refreshed 2026-12-04 01:09 ET; game reads it for crew pulse"
+                     "lastResult":  "floor/status.js snapshot refreshed 2026-12-04 01:24 ET; game reads it for crew pulse"
                  },
                  {
                      "id":  "pixel",
-                     "assignment":  "Round-7 build â€” batch 241/b304 data refresh on research wire",
-                     "lastResult":  "floor_game data.js refreshed to surgical b241 + firm eligibility b304; research wire + crew pulse live at rung/floor_game/"
+                     "assignment":  "Round-8 build â€” b250-final data refresh on research wire",
+                     "lastResult":  "floor_game data.js refreshed to b250 capstone + b251 regime gates; research wire + crew pulse live at rung/floor_game/"
                  },
                  {
                      "id":  "mausbot",
