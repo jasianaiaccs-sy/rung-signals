@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-04",
- "batches": "156-333 (latest batch 333)",
+ "batches": "156-334 (latest batch 334)",
  "statusLabel": "RESEARCH — NOT ADOPTED · IN-SAMPLE · PENDING OWNER DECISION — not proven live",
  "summary": "Overnight research run through batch 333 — campaign capstone landed at b250 with a final stack, then b311-322 corrected the firm sims against verified payout rules and drawdown mechanics. Surgical (member,weekday) drops produced the new best funnel and funded book. MAJOR CORRECTION b311-315: the combined-stream overlay candidate is NOT viable on most eligible firms once real payout rules and trailing drawdown are modeled — only tradeify_growth stays near-viable, and b321-322 tightened it further: uprofit_day VERIFIED mechanics (EOD trail + hard $1,100 DLL breach) rescore to 67.3% blown — effectively disqualified alongside tradeday_qp; tradeify_growth honest range is ~2-3.5% blown with the DLL pause modeled (~0.2-1.3% without), ~$950-960/mo mean. Candidate stays NOT adopted. All in-sample on the design window; holdout sealed until about Dec 11-12. Source: results/OVERNIGHT_20261203.md + MORNING_SUMMARY_20261204.md (Vega's logs). Later batches 323-332 mapped the survivor frontier: tradeify_growth ~1% blown at a0.30-0.32, lucid_daily and mff_rapid viable only at half book size.",
  "stack": [
