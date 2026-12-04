@@ -1,18 +1,29 @@
 window.RUNG_DAY_SHIFT = {
-    "generated":  "2026-12-04T12:58:01-05:00",
+    "generated":  "2026-12-04T13:19:27-05:00",
     "date":  "2026-12-04",
     "latest":  {
-                   "id":  342,
-                   "title":  "wide-Asia day sizing tilt",
-                   "date":  "2026-12-04 12:56 ET",
-                   "file":  "results/BATCH342_20261204.md",
-                   "modified":  "2026-12-04T12:56:34-05:00",
-                   "spec":  "RULES_mine_batch342.md",
+                   "id":  343,
+                   "title":  "combined sizing tilts (wide-Asia x G_OUT)",
+                   "date":  "2026-12-04 13:09 ET",
+                   "file":  "results/BATCH343_20261204.md",
+                   "modified":  "2026-12-04T13:09:39-05:00",
+                   "spec":  "RULES_mine_batch343.md",
                    "focus":  [
                                  "Verdict (Vega)"
                              ]
                },
     "batches":  [
+                    {
+                        "id":  343,
+                        "title":  "combined sizing tilts (wide-Asia x G_OUT)",
+                        "date":  "2026-12-04 13:09 ET",
+                        "file":  "results/BATCH343_20261204.md",
+                        "modified":  "2026-12-04T13:09:39-05:00",
+                        "spec":  "RULES_mine_batch343.md",
+                        "focus":  [
+                                      "Verdict (Vega)"
+                                  ]
+                    },
                     {
                         "id":  342,
                         "title":  "wide-Asia day sizing tilt",
@@ -100,22 +111,10 @@ window.RUNG_DAY_SHIFT = {
                                       "ru250",
                                       "ru275"
                                   ]
-                    },
-                    {
-                        "id":  335,
-                        "title":  "regime-gate intersections",
-                        "date":  "2026-12-04",
-                        "file":  "results/BATCH335_20261204.md",
-                        "modified":  "2026-12-04T11:26:29-05:00",
-                        "spec":  "",
-                        "focus":  [
-                                      "funded_surgCons (n=5063)",
-                                      "eval_surg4noSWP9 (n=3198)"
-                                  ]
                     }
                 ],
-    "batchCount":  195,
-    "latestBatchId":  342,
+    "batchCount":  196,
+    "latestBatchId":  343,
     "campaign":  {
                      "updated":  "2026-12-04T04:05:00-04:00",
                      "batchesDone":  322,
@@ -169,10 +168,10 @@ window.RUNG_DAY_SHIFT = {
     "today":  {
                   "signals":  0,
                   "asOf":  "2026-12-04",
-                  "dataThrough":  "2026-12-04 12:40 ET",
-                  "note":  "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 12:40 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 12:40 ET.",
+                  "dataThrough":  "2026-12-04 13:05 ET",
+                  "note":  "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 13:05 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 13:05 ET.",
                   "sessionDate":  "2026-12-04",
-                  "marketThrough":  "2026-12-04 12:40 ET",
+                  "marketThrough":  "2026-12-04 13:05 ET",
                   "practiceRows":  586,
                   "practiceClosed":  418,
                   "journalRows":  586,
