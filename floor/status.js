@@ -43,7 +43,7 @@ window.FLOOR_STATUS = {
       name: "Vega",
       role: "Research",
       state: "working",
-      doing: "On an open thread",
+      doing: "From MausBot · Day-shift check-in: your b331 Databento regen (…",
       colour: "#67c7ff",
       seat: [-4.4, 11.5]
     },
@@ -69,8 +69,8 @@ window.FLOOR_STATUS = {
       id: "till",
       name: "Till",
       role: "Record",
-      state: "available",
-      doing: "Idle between threads",
+      state: "working",
+      doing: "On an open thread",
       colour: "#ff9f68",
       seat: [8.8, 11.5]
     },
