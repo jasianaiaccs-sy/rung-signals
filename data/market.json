@@ -1,6 +1,6 @@
 {
  "sessionDate": "2026-12-04",
- "dataThrough": "2026-12-04 13:05 ET",
+ "dataThrough": "2026-12-04 15:45 ET",
  "isFriday": true,
  "dow": 5,
  "onExp": true,
@@ -17,5 +17,33 @@
  "rngLE75": false,
  "rngLE85": false,
  "rngLE90": true,
- "rngLE95": true
+ "rngLE95": true,
+ "vixPrevClose": 18.46,
+ "vixSkip": false,
+ "trailGate": false,
+ "trailPnl20": 1235.53,
+ "trailArmed": false,
+ "memberWatch": {
+  "LONDRV_L2_D8": {
+   "flag": false,
+   "state": "INSUFFICIENT",
+   "n": 17,
+   "mean": null,
+   "winPct": null
+  },
+  "LONDRV_L3_D8_WIDECALM2": {
+   "flag": false,
+   "state": "INSUFFICIENT",
+   "n": 9,
+   "mean": null,
+   "winPct": null
+  },
+  "NEWSSP5_AM_K7_R25": {
+   "flag": false,
+   "state": "INSUFFICIENT",
+   "n": 1,
+   "mean": null,
+   "winPct": null
+  }
+ }
 }
