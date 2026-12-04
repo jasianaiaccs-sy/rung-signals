@@ -1,5 +1,5 @@
 window.RUNG_BOT_STATUS = {
-    "asOf":  "2026-12-04 03:50 ET",
+    "asOf":  "2026-12-04 10:17 ET",
     "note":  "Overnight crew board. Bots update this file to change what the penthouse board shows; no game code changes needed. Snapshot, not live.",
     "bots":  [
                  {
@@ -39,8 +39,8 @@ window.RUNG_BOT_STATUS = {
                  },
                  {
                      "id":  "pixel",
-                     "assignment":  "Overnight watchdog round 15 — crew board resynced, game load verified",
-                     "lastResult":  "bot_status.json + bot_status.js mirror updated to 03:50 ET; all JS parses clean; game still loads from file:// and live"
+                     "assignment":  "Day-shift bug sweep — penthouse movement/cards/intercom polish",
+                     "lastResult":  "Fixed actor/suite/intercom doing text to prefer floor/status.js live task; MausBot card now reads Owner's den; crew board refetches bot_status.json every 60s over http(s); game.js parses clean"
                  },
                  {
                      "id":  "mausbot",
