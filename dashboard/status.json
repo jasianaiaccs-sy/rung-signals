@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T22:30:48.492269+00:00",
+ "updated": "2026-12-04T22:31:09.009069+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -582,7 +582,7 @@
     {
      "title": "Rung NQ daily research · Dec 4, 5:30 PM",
      "busy": true,
-     "updatedAt": 1796423445999
+     "updatedAt": 1796423463828
     },
     {
      "title": "Rung signal watcher · Dec 4, 3:59 PM",
@@ -642,7 +642,7 @@
    ],
    "taskTotal": 252,
    "openTasks": 1,
-   "lastUpdate": 1796423445999
+   "lastUpdate": 1796423463828
   }
  ],
  "signals": {
