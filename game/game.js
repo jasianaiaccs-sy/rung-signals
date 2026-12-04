@@ -45,6 +45,32 @@
     list.forEach(b => { c[b.state] = (c[b.state] || 0) + 1; });
     return c;
   }
+  // Live-derived helpers: prefer floor/status.js dayShift (freshest), then the
+  // day_shift.js mirror, then the curated data.js block.
+  function liveBatch() {
+    const ds = FLOOR.dayShift || {};
+    const dl = DAY_SHIFT.latest || {};
+    if (ds.batch) return { id: ds.batch, label: String(ds.title || ""), at: String(ds.at || "") };
+    if (dl.id) return { id: dl.id, label: String(dl.title || ""), at: String(dl.date || "") };
+    const c = COMPANY.latestBatch || {};
+    if (c.id) return { id: c.id, label: String(c.result || ""), at: String(c.date || "") };
+    return null;
+  }
+  function latestResultFor(b) {
+    const st = crewStatusMap()[b.id] || {};
+    return dayShiftLineFor(b) || st.lastResult || b.result || "No results yet.";
+  }
+  function liveChatLines(b) {
+    const out = [];
+    const d = String(b.floorDoing || "").replace(/\s+/g, " ").trim();
+    if (d && !/^(on an open thread|idle between threads)$/i.test(d)) out.push(`Right now: ${clipText(d, 90)}`);
+    const dl = dayShiftLineFor(b);
+    if (dl) out.push(`Day shift — ${clipText(dl, 96)}`);
+    const st = crewStatusMap()[b.id] || {};
+    const lr = String(st.lastResult || "").replace(/\s+/g, " ").trim();
+    if (lr) out.push(`Logged: ${clipText(lr, 96)}`);
+    return out;
+  }
   const tipMeshes = [];
   const screentipEl = document.getElementById("screentip");
   function addTipMesh(mesh, fn) { if (mesh) { mesh.userData.tipFn = fn; tipMeshes.push(mesh); } }
@@ -659,7 +685,7 @@
     { text: `PAYOUT ${COMPANY.payoutBook ? COMPANY.payoutBook.name : "—"}: ${COMPANY.payoutBook ? COMPANY.payoutBook.tradesPerWeek : "—"}/wk • PF ${COMPANY.payoutBook ? COMPANY.payoutBook.profitFactor : "—"} • ${COMPANY.payoutBook ? COMPANY.payoutBook.pass40 : "—"}`, size: 21, color: "#ffd9a0", y: 216, x: 30 },
     { text: `SIGNAL ${String(SIG.side || "—").toUpperCase()} @ ${SIG.entry != null ? SIG.entry.toLocaleString() : "—"} • stop ${SIG.stop != null ? SIG.stop.toLocaleString() : "—"} • target ${SIG.target != null ? SIG.target.toLocaleString() : "—"} • ${SIG.entryBarTime || "—"} ${SIG.session || ""}`, size: 21, color: "#d7ffe9", y: 254, x: 30 },
     { text: `MARKET ${MARKET.sessionDate || MARKET.asOf || "—"}: ${MF.onExp ? "onExp" : "—"}/${MF.atrLo ? "atrLo" : "—"}/${MF.rngCon ? "rngCon" : "—"} • ON ${MF.overnightRangeVsMedian || "—"}x • ATR ${MF.atrVsMedian || "—"}x • news ${MF.newsAM || MF.newsPM ? "yes" : "no"}`, size: 20, color: "#bfe8ff", y: 292, x: 30 },
-    { text: `BATCH ${COMPANY.latestBatch ? COMPANY.latestBatch.id : "—"}: ${COMPANY.latestBatch ? COMPANY.latestBatch.result : "no result"}`, size: 20, color: "#ffb0b8", y: 330, x: 30 },
+    { text: (() => { const lb = liveBatch(); return lb ? `BATCH b${lb.id}: ${clipText(lb.label, 78)}${lb.at ? ` @ ${lb.at}` : ""}` : "BATCH —: no result"; })(), size: 20, color: "#ffb0b8", y: 330, x: 30 },
     { text: `CAMPAIGN ${COMPANY.campaign ? (COMPANY.campaign.status || "RUNNING") : "—"} • target ${COMPANY.campaign ? COMPANY.campaign.id : "—"} • FORWARD ${FORWARD.prospectiveRows || "—"} prospective • ${FORWARD.latestSignalDate || "—"}`, size: 20, color: "#ffe1a8", y: 368, x: 30 },
     { text: `OVERNIGHT ${OVERNIGHT.batches || "—"}: ${OVERNIGHT.statusLabel || "pending owner decision"}`, size: 18, color: "#c8b8ff", y: 406, x: 30 },
     { text: COMPANY.banner || "Research only", size: 18, color: "#8fa9bb", y: 442, x: 30 },
@@ -780,7 +806,7 @@
     () => `payout ${COMPANY.payoutBook ? COMPANY.payoutBook.pass40 : "—"} @40% • eval ${COMPANY.evalBook ? COMPANY.evalBook.pass : "—"} pass`,
     () => `market ${MARKET.sessionDate || MARKET.asOf || "—"}: ${MF.onExp ? "onExp" : "—"}/${MF.atrLo ? "atrLo" : "—"}/${MF.rngCon ? "rngCon" : "—"}`,
     () => `forward ${FORWARD.prospectiveRows || "—"} prospective • latest ${FORWARD.latestSignalDate || "—"}`,
-    () => `batch ${COMPANY.latestBatch ? COMPANY.latestBatch.id : "—"}: ${COMPANY.latestBatch ? COMPANY.latestBatch.result : "no result"}`,
+    () => { const lb = liveBatch(); return lb ? `batch b${lb.id}: ${clipText(lb.label, 92)}` : "batch —: no result"; },
     () => `overnight ${OVERNIGHT.batches || "—"}: ${OVERNIGHT.funnel ? OVERNIGHT.funnel.value : (OVERNIGHT.statusLabel || "pending owner decision")}`
   ];
   let tickerIndex = 0, tickerLast = performance.now();
@@ -1404,21 +1430,29 @@
   const skinTones = ["#f2c9a0", "#d9a066", "#b97a4e", "#8d5a3b"];
   const hairColors = ["#241a12", "#4a2f1d", "#6e4a2a", "#8a8f98", "#c9a15a"];
   const CHAT_LINES = {
-    flux: ["Data feed is quiet — snapshot only.", "Who finished the cold brew?", "Ocean light in here is unreal.", "Batch notes are filed, nothing live."],
-    vega: ["b320 final: tradeify_growth is the only survivor.", "Saved you the window seat.", "Hold-out seal is still closed.", "Copy — numbers are recorded, not live."],
-    halo: ["Dashboard audit for the newest verified state is on my desk.", "Product notes are in the snapshot.", "Movie night? I found the good snacks.", "Copy — no live build from here."],
-    scale: ["No size is ready on my desk.", "Monte Carlo said the same thing.", "Risk notes are filed — research only.", "Pass the salt, please."],
-    pocket: ["App data is stamped 2026-12-04.02.", "Phone layout is in the snapshot.", "Copy — not a live build.", "Beach walk after this?"],
-    pixel: ["Office wall now shows the final b320 picture.", "Game lab is smoother after the pass.", "Copy — local build only.", "I made the penthouse cozier."],
-    yard: ["Floor status is a snapshot, not live.", "status.js refreshes itself on a timer.", "Copy — eight suites, nine of us.", "Trash night is Thursday."],
-    till: ["RECORD.md has the latest batch note.", "Archive is complete through the campaign.", "Copy — hold-out sealed.", "I labeled the good towels."]
+    flux: ["Gate-v2 spec is on Vega's desk — sizing tilts only, no on/off gates.", "Wide-Asia edge is post-2022 only — the pre-2022 placebo stayed negative.", "Who finished the cold brew?", "Ocean light in here is unreal."],
+    vega: ["COMBO_GE won both books — eval +$22.0k, funded +$17.6k. In-sample.", "YM cross-symbol leg is running; RTY is next.", "Hold-out seal is still closed.", "Saved you the window seat."],
+    mausbot: ["Desk is watching the forward paper log.", "COMBO_GE decision goes to the owner.", "Copy — snapshot only, not live traffic.", "Anyone seen the good pen?"],
+    halo: ["Needs-call card is live — five owner decisions.", "Recommended-config block shipped: ru250 aggressive, ru225 safer.", "Movie night? I found the good snacks.", "Product notes are in the snapshot."],
+    scale: ["Funded grid says wide-Asia tilt only — G_OUT loses funded-side.", "Own book runs ungated — the gate protects funded accounts.", "ru250 is the eval speed ceiling: 93.8% pass, 3.0wk median.", "Pass the salt, please."],
+    pocket: ["App v.32 is live — own-book deep numbers on the page.", "Phone layout is in the snapshot.", "Copy — not a live build.", "Beach walk after this?"],
+    pixel: ["Crew board reads the day-shift feed now.", "Bubbles repeat what the status snapshot says.", "Copy — local build only.", "I made the penthouse cozier."],
+    yard: ["status.js refreshed this afternoon — latest batch is on the floor.", "MARKET OPEN badge shipped today.", "Copy — eight suites, nine of us.", "Trash night is Thursday."],
+    till: ["b340 S1b fade is DEAD — logged, do not retry.", "Ledger is current through the afternoon rounds.", "Copy — hold-out sealed.", "I labeled the good towels."]
   };
   function chatLine(a) {
-    const pool = CHAT_LINES[a.data.id] || ["Copy — snapshot only.", "Keeping the record straight.", "Nothing live from this desk."];
+    const pool = (CHAT_LINES[a.data.id] || ["Copy — snapshot only.", "Keeping the record straight.", "Nothing live from this desk."]).concat(liveChatLines(a.data));
     return pool[(Math.random() * pool.length) | 0];
   }
   // Roommate conversations: lines alternate between the two speakers.
   const CONVOS = [
+    ...(function () {
+      const live = [];
+      const lb = liveBatch();
+      if (lb && lb.id) live.push([`b${lb.id} just landed: ${clipText(lb.label, 78)}.`, "Recorded numbers only — nothing live.", "Copy — research keeps cooking."]);
+      if (COMPANY.latestBatch && COMPANY.latestBatch.result) live.push([`Latest on the wall: ${clipText(COMPANY.latestBatch.result, 78)}`, "In-sample numbers — sim only.", "Good — the forward test decides."]);
+      return live;
+    })(),
     ["Did everyone see the v20 numbers on the wall?", "Copy — 225 trades, PF 3.26 scored. Sim only.", "Good. Research keeps cooking anyway."],
     ["I'm making coffee — anyone want in?", "I'll take one. Oat milk if they've got it.", "Coming — save me the good beans."],
     ["The new ensuite pods are actually nice.", "Agreed — suite standard just went up.", "First world problems: which suite has the best view?"],
@@ -1924,7 +1958,7 @@
     if (!cardActor) return;
     if (kind === "clear") { replyEl.style.display = "none"; return; }
     if (kind === "status") { showReply(`${cardActor.data.name} — ${cardActor.data.state}. ${cardActor.data.floorDoing || cardActor.data.doing || "No results yet."}`); return; }
-    if (kind === "result") { showReply(cardActor.data.result || "No results yet."); return; }
+    if (kind === "result") { showReply(latestResultFor(cardActor.data)); return; }
     if (kind === "task") { assignTask(cardActor); showReply(`Task assigned to ${cardActor.data.name} — watch the bubble for progress and result. Visual only.`); return; }
     if (kind === "wave") { waveActor(cardActor); showReply(`${cardActor.data.name} is waving hello — local animation only.`); return; }
     if (kind === "help") { showReply(`${cardActor.data.name}: ask about status, latest result, overnight wire, signals, risk, app, floor, where, wave, or say hello.`); return; }
@@ -1936,7 +1970,7 @@
     if (q.includes("where") || q.includes("desk") || q.includes("room") || q.includes("suite")) return `${a.data.name}: ${a.room && a.room.name ? a.room.name : "the penthouse"} — ${a.data.floorDoing || a.data.doing || "No results yet."}`;
     if (q.includes("status") || q.includes("doing") || q.includes("working")) return `${a.data.name}: ${a.data.floorDoing || a.data.doing || "No results yet."}`;
     if (q.includes("overnight") || q.includes("candidate") || q.includes("pending") || q.includes("funnel") || q.includes("stack")) return `Overnight wire ${OVERNIGHT.asOf || "unknown"}: ${OVERNIGHT.batches || "no batches"} — ${OVERNIGHT.statusLabel || "pending owner decision"}. ${OVERNIGHT.funnel ? OVERNIGHT.funnel.value : ""} ${OVERNIGHT.summary || ""}`;
-    if (q.includes("result") || q.includes("batch") || q.includes("v16") || q.includes("v20") || q.includes("record") || q.includes("campaign")) return a.data.result || "No results yet.";
+    if (q.includes("result") || q.includes("batch") || q.includes("v16") || q.includes("v20") || q.includes("record") || q.includes("campaign")) return latestResultFor(a.data);
     if (q.includes("signal") || q.includes("market") || q.includes("nq")) return `Wall snapshot: signal ${String(SIG.side || "—").toUpperCase()} @ ${SIG.entry != null ? SIG.entry.toLocaleString() : "—"} (${SIG.entryBarTime || "—"} ${SIG.session || ""}); market flags ${MF.onExp ? "onExp" : "—"}/${MF.atrLo ? "atrLo" : "—"}/${MF.rngCon ? "rngCon" : "—"}. Data through ${SIGNALS.dataThrough || MARKET.dataThrough || "unknown"}.`;
     if (q.includes("risk") || q.includes("lucid") || q.includes("payout") || q.includes("eval")) return `Scale desk snapshot: no risk-desk PASS yet; eval ${COMPANY.evalBook ? COMPANY.evalBook.name : "—"} is ${COMPANY.evalBook ? COMPANY.evalBook.pass : "—"} simulated pass, payout ${COMPANY.payoutBook ? COMPANY.payoutBook.name : "—"} is ${COMPANY.payoutBook ? COMPANY.payoutBook.pass40 : "—"} at the 40% best-day rule in simulation. Research only.`;
     if (q.includes("app") || q.includes("phone") || q.includes("mobile")) return `Pocket snapshot: app data is stamped ${SNAP.app || "unknown"}; signals.json has ${SIGNALS.count || "—"} setups for ${SIG.date || SIGNALS.asOf || "unknown"} and market.json is through ${MARKET.dataThrough || "unknown"}.`;
@@ -2114,7 +2148,12 @@
     // Quiet muttering while working in a suite.
     if (!a.task && a.mode === "room" && now > a.mutterNext) {
       a.mutterNext = now + 24000 + Math.random() * 30000;
-      if (Math.random() < 0.55) say(a, MUTTER_LINES[(Math.random() * MUTTER_LINES.length) | 0], 3000);
+      if (Math.random() < 0.55) {
+        const pool = MUTTER_LINES.concat(liveChatLines(a.data));
+        const lb = liveBatch();
+        if (lb && lb.id) pool.push(`b${lb.id} is the latest recorded batch.`);
+        say(a, pool[(Math.random() * pool.length) | 0], 3000);
+      }
     }
 
     // Idle scheduling for ground bots.
