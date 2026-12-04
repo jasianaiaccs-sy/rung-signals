@@ -1332,6 +1332,16 @@
     for (x = 0; x < W; x += 14) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
     for (y = 0; y < H; y += 13) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
 
+    /* the bot's current task as a tiny title line on its monitor */
+    var doing = String(a.cfg.doing || "");
+    if (doing) {
+      g.font = "7px 'Consolas', monospace";
+      g.fillStyle = st === "offline"
+        ? "rgba(140,160,190,0.22)"
+        : "rgba(150,195,240,0.55)";
+      g.fillText(doing.length > 26 ? doing.slice(0, 25) + "…" : doing, 6, 10);
+    }
+
     var col = a.cfg.colour;
     if (st === "offline") {
       g.fillStyle = "rgba(130,150,180,0.06)";
@@ -1351,7 +1361,7 @@
         /* scrolling code lines */
         g.fillStyle = col;
         for (var r = 0; r < 6; r++) {
-          g.fillRect(8, 10 + r * 13, 30 + Math.random() * 110, 5);
+          g.fillRect(8, 22 + r * 13, 30 + Math.random() * 110, 5);
         }
         /* rising chart trace */
         g.strokeStyle = "rgba(110,231,168,0.9)";
