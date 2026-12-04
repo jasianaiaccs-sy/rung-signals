@@ -61,20 +61,20 @@ window.RUNG_GAME_DATA = {
       id: "250",
       status: "RUNNING",
       date: "2026-12-04",
-      result: "past batch 216; adopted books wired; hold-out sealed until ~Dec 11-12",
+      result: "past batch 224; adopted books wired; hold-out sealed until ~Dec 11-12",
       report: "results/OVERNIGHT_20261203.md"
     },
     latestBatch: {
-      id: "216",
+      id: "224",
       date: "2026-12-04",
-      result: "overnight thru 216: eval ru225be45b 97.9%/4.4wk; funnel ~$1,136/mo @2.2% blown",
-      report: "results/OVERNIGHT_20261203.md"
+      result: "eval225 be45b surgical drops: surg3+noTue 99.2% pass/0.8% breach/3.4wk; surg4 98.2%/3.6wk",
+      report: "results/BATCH224_20261204.md"
     },
     overnight: {
       asOf: "2026-12-04",
-      batches: "156-216 (61 batches, still running toward 250)",
+      batches: "156-224 (results through BATCH224, still running toward 250)",
       statusLabel: "IN-SAMPLE · PENDING OWNER DECISION — not adopted, not proven live",
-      summary: "Overnight research run through batch 216. Every candidate below is a simulation on the design window, re-checked on split tests. The untouched holdout stays sealed until about Dec 11-12.",
+      summary: "Overnight research run through batch 224. Every candidate below is a simulation on the design window, re-checked on split tests. The untouched holdout stays sealed until about Dec 11-12.",
       funnel: {
         label: "Funnel estimate — deterministic path is OPTIMISTIC; bootstrap is the honest range",
         value: "~$1,136/mo mean · 2.2% blown (FULL->FULL) vs ~$1,006/mo · 0% (NOV17->NOV17)",
@@ -110,12 +110,19 @@ window.RUNG_GAME_DATA = {
           book: "eval ru225 be45b → funded ru225 be45b",
           stats: "~$1,164/mo net · first pass ~12.4 wk (deterministic single path — optimistic)",
           note: "Day-resample bootstrap: the funded book drives both risk and most of $/mo; NOV17 funded = 0.0% blown vs FULL 2.2%."
+        },
+        {
+          phase: "6 · Combined stream (pending owner)",
+          book: "COMBINED-STREAM-ru225-a0.30 = funded ru225 be45b nomon + 30% own v21 be45b day pnl",
+          stats: "deterministic 0 blown all 6 daily firms · ~$1811/mo net (vs $1129 funded-only) · lifecycle2 funnel $1880/mo",
+          note: "ds-robust 5/5, slip-robust 0 blown <=+1pt; alpha-scaling approx, own-book selection bias, firm_sim2 optimistic, automation/margin unverified."
         }
       ],
       caveats: [
         "All in-sample, causal completed-hour verified; holdout never scored.",
         "MC noise about +-0.5% pass; bootstrap understates clustering.",
-        "be30b/be45b and every candidate are pending owner confirmation."
+        "be30b/be45b and every candidate are pending owner confirmation.",
+        "COMBINED-STREAM-ru225-a0.30 is pending owner decision; alpha-scaling approx, selection bias, firm_sim2 optimistic."
       ]
     }
   },
@@ -174,8 +181,8 @@ window.RUNG_GAME_DATA = {
     },
     {
       id: "vega", name: "Vega", role: "Research", state: "working", colour: "#67c7ff",
-      doing: "Campaign running past batch 216 toward 250; adopted books wired; overnight candidate stack pending owner decision",
-      result: "RECORD 2026-12-04: campaign running past batch 214/216. Adopted own v20 / EVAL-DS-ru175 / PAYOUT-DS-nobd-ru200 on causal ds; pending eval ru225be45b 97.9%/4.4wk, funded ~2.1-2.28 payouts/mo, funnel ~$1,136/mo @2.2% blown vs NOV17 ~$1,006/mo @0%. Simulation only.",
+      doing: "Campaign running past batch 224 toward 250; adopted books wired; COMBINED-STREAM-ru225-a0.30 pending owner decision",
+      result: "RECORD/OVERNIGHT through batch 224: adopted own v20 / EVAL-DS-ru175 / PAYOUT-DS-nobd-ru200 on causal ds; pending eval225 surgical 99.2%/3.4wk and COMBINED-STREAM-ru225-a0.30 ~$1811/mo deterministic 0 blown. Simulation only.",
       room: "vega"
     },
     {
@@ -187,13 +194,13 @@ window.RUNG_GAME_DATA = {
     {
       id: "halo", name: "Halo", role: "Product", state: "working", colour: "#b48cff",
       doing: "App data version 2026-12-03.48; overnight.json refreshed through batch 216",
-      result: "App data snapshot: version 2026-12-03.48; signals through 2026-12-03 16:55 ET; overnight.json asOf 2026-12-04 batches 156-216.",
+      result: "App data snapshot: version 2026-12-03.48; signals through 2026-12-03 16:55 ET; overnight.json asOf 2026-12-04 batches 156-216; results/OVERNIGHT_20261203.md through batch 224.",
       room: "halo"
     },
     {
       id: "till", name: "Till", role: "Record", state: "available", colour: "#ff9f68",
-      doing: "RECORD.md 2026-12-04 early morning; overnight.json through batch 216; hold-out sealed until ~Dec 11-12",
-      result: "RECORD.md: campaign running past batch 214/216; adopted books causal; pending candidate stack not adopted; hold-out sealed.",
+      doing: "RECORD.md / OVERNIGHT_20261203.md through batch 224; hold-out sealed until ~Dec 11-12",
+      result: "RECORD.md: campaign running past batch 224; adopted books causal; COMBINED-STREAM-ru225-a0.30 and eval225 surgical candidates pending owner; hold-out sealed.",
       room: "till"
     },
     {
@@ -210,7 +217,7 @@ window.RUNG_GAME_DATA = {
     },
     {
       id: "pixel", name: "Pixel", role: "Game", state: "available", colour: "#ff9de2",
-      doing: "First-person Miami penthouse in floor_game/ — refreshed 2026-12-04 with overnight candidate wire",
+      doing: "First-person Miami penthouse in floor_game/ — refreshed 2026-12-04 with auto crew pulse + batch 224 wire",
       result: "This is the local game build. Movement, rooms, dashboard data, and bot replies here are game features, not live bot connections.",
       room: "pixel"
     },
