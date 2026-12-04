@@ -93,6 +93,7 @@
     {
       "id": "fundednext",
       "name": "FundedNext Futures",
+      "_automation": "ALLOWED — EAs and trading bots permitted on Challenge and FundedNext Accounts (via Tradovate integrations); no setup support, no HFT/latency-abuse. CFD side restricts EAs to <$50K accounts + fee; futures has no such cap.",
       "evalType": "1-step challenges (Rapid Pro, Rapid Daily, Legacy, Flex) and instant-funded Direct; sizes 25K-150K",
       "checked": "2026-12-03",
       "sources": [
@@ -126,6 +127,7 @@
     {
       "id": "tradeify",
       "name": "Tradeify",
+      "_automation": "ALLOWED with conditions — trader-owned bots/algos permitted if sole ownership provable, exclusive to Tradeify, non-HFT; they scan for similar orders across accounts and may request live video of you enabling the code. No API auto-execution guarantee — signals must be executable via supported platforms.",
       "evalType": "Growth and Select evaluations (25K-150K, Select also 300K); Lightning is instant funded",
       "checked": "2026-12-03",
       "sources": [
@@ -154,6 +156,7 @@
     {
       "id": "myfundedfutures",
       "name": "MyFundedFutures",
+      "_automation": "ALLOWED with conditions — automated strategies permitted if tailored to your own settings and not exploiting sim fills; no HFT. Live funded accounts must abide by CME guidelines.",
       "evalType": "Builder, Rapid, Rapid EOD, Pro and Flex evaluations; streamlined eval rules per plan",
       "checked": "2026-12-03",
       "sources": [
