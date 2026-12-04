@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T21:24:57.882150+00:00",
+ "updated": "2026-12-04T21:29:40.893727+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -79,8 +79,8 @@
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
    "name": "Scale",
    "title": "Risk (Rung): prop-firm rulebooks (Lucid, Topstep, Apex, FundNext) and the paper-ready gate",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -340,7 +340,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796419457114
+     "updatedAt": 1796419777981
     },
     {
      "title": "V3 Record Reconciliation",
@@ -365,7 +365,7 @@
    ],
    "taskTotal": 12,
    "openTasks": 1,
-   "lastUpdate": 1796419457114
+   "lastUpdate": 1796419777981
   },
   {
    "id": "d7d0e73f-0aa7-446b-ad12-55d0255fe0c2",
@@ -461,7 +461,7 @@
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
      "busy": true,
-     "updatedAt": 1796419496663
+     "updatedAt": 1796419779220
     },
     {
      "title": "Dashboard v2: tabs + bot dispatch",
@@ -496,7 +496,7 @@
    ],
    "taskTotal": 15,
    "openTasks": 1,
-   "lastUpdate": 1796419496663
+   "lastUpdate": 1796419779220
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
@@ -508,8 +508,8 @@
    "tasks": [
     {
      "title": "@MausBot · Vega — two things for your queue:",
-     "busy": true,
-     "updatedAt": 1796419484168
+     "busy": false,
+     "updatedAt": 1796419764661
     },
     {
      "title": "@MausBot · Day-shift check-in: your b331 Databento regen (…",
@@ -568,15 +568,15 @@
     }
    ],
    "taskTotal": 23,
-   "openTasks": 1,
-   "lastUpdate": 1796419484168
+   "openTasks": 0,
+   "lastUpdate": 1796419764661
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": true,
    "tasks": [
     {
