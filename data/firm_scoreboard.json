@@ -1,9 +1,9 @@
 {
  "title": "Firm scoreboard — corrected sims",
- "asOf": "2026-12-04 ~11:15 ET",
- "source": "results/SPRINT_20261204.md firm scoreboard + results/BATCH334_20261204.md (Scale corrected-mechanics sims, b311-b334)",
- "note": "\"Blown\" = share of re-shuffled test paths where the account died. $/mo is the sim estimate — optimistic, no real fills yet. Days-to-pass is the eval at the aggressive-but-safe setting (ru250-275 ≈ 91-94% pass, ~13-14 trading days; safer ru225 ≈ 97%, ~19 days; ru300 is the hard ceiling ~89.5%).",
- "takeaway": "Three doors are open — tradeify_growth at full size, and lucid_daily + mff_rapid at half size. Everything else is dead, capped near-worthless, or unverified.",
+ "asOf": "2026-12-04 ~12:00 ET",
+ "source": "results/SPRINT_20261204.md firm scoreboard + results/BATCH334_20261204.md + BATCH336_20261204.md (Scale corrected-mechanics sims, b311-b336)",
+ "note": "\"Blown\" = share of re-shuffled test paths where the account died. $/mo is the sim estimate — optimistic, no real fills yet. Days-to-pass is the eval at the aggressive-but-safe setting (ru250 ≈ 92% pass with news overlay on, ~13-14 trading days; ru275 drops to ~89% with the overlay — below the bar, batch 336; safer ru225 ≈ 97%, ~19 days).",
+ "takeaway": "Three doors are open — tradeify_growth at full size, and lucid_daily + mff_rapid at half size. Everything else is dead or capped; lucid_pro/lucid_flex resolved as the safest-but-capped backups (b334). Scoreboard fully resolved — zero unknowns.",
  "rows": [
   {"firm": "tradeify_growth", "status": "ALIVE", "bestSize": "full (1.0x)", "usdMo": "~$780-960", "daysToPass": "~13-19", "why": "Only firm that survives at full size: ~1-4% blown paths, best-verified mechanics"},
   {"firm": "lucid_daily", "status": "ALIVE, half size only", "bestSize": "0.5x", "usdMo": "~$560 funded / ~$853 combined", "daysToPass": "~13-14", "why": "Full size blows up 50-85% of paths; at half size ~1-4% blown under either trail — Scale's pick for first buy: DLL ON ($85) + 50% consistency add-on; Option-4 EOD bundle ~2.75x price for a tied trail — skip it. Needs news-flat overlay for funded news ban"},
