@@ -51,6 +51,15 @@
    "cellSignalsToday": 0,
    "signals": [],
    "note": "ES funded-book member specs on ES Yahoo 5m bars \u2014 pts space, NQ-fitted thresholds. Cell = G5+vix>=14+book gates, flagged not removed."
+  },
+  "RTY": {
+   "g5PassToday": false,
+   "hi50Today": false,
+   "vixSkip": false,
+   "signalsToday": 0,
+   "cellSignalsToday": 0,
+   "signals": [],
+   "note": "RTY funded-book member specs on RTY Yahoo 5m bars \u2014 pts space, NQ-fitted thresholds. Cell = G5+vix>=14+book gates, flagged not removed."
   }
  }
 }
