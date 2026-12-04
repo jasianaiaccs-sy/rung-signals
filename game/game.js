@@ -563,10 +563,26 @@
   box(dashG, 12.4, 3.4, 0.16, dark, -9.6, 3.1, -0.05);
   plane(dashG, 11.8, 3.0, new THREE.MeshBasicMaterial({ map: rosterTex }), -9.6, 3.1, 0.0);
   box(dashG, 12.4, 3.4, 0.16, dark, 9.6, 3.1, -0.05);
-  const tickerTex = textTexture(1024, 80, [
-    { text: `${OWN.name || "own book"} ${OWN.winRate || "—"}% WR • PF ${(OWN.profitFactor || "—").split(" ")[0]} • ${OWN.tradesPerWeek || "—"}/wk | signal ${String(SIG.side || "—").toUpperCase()} @ ${SIG.entry != null ? SIG.entry.toLocaleString() : "—"}`, size: 20, y: 10, align: "center", x: 512 },
-    { text: `payout ${COMPANY.payoutBook ? COMPANY.payoutBook.pass40 : "—"} @40% | research only`, size: 20, y: 42, align: "center", x: 512 }
-  ], { bg: "#0a1420", color: "#ffd9a0", grid: false });
+  const tickerMessages = [
+    () => `${OWN.name || "own book"} ${OWN.winRate || "—"}% WR • PF ${(OWN.profitFactor || "—").split(" ")[0]} • ${OWN.tradesPerWeek || "—"}/wk`,
+    () => `signal ${String(SIG.side || "—").toUpperCase()} @ ${SIG.entry != null ? SIG.entry.toLocaleString() : "—"} • stop ${SIG.stop != null ? SIG.stop.toLocaleString() : "—"}`,
+    () => `payout ${COMPANY.payoutBook ? COMPANY.payoutBook.pass40 : "—"} @40% • eval ${COMPANY.evalBook ? COMPANY.evalBook.pass : "—"} pass`,
+    () => `market ${MARKET.sessionDate || MARKET.asOf || "—"}: ${MF.onExp ? "onExp" : "—"}/${MF.atrLo ? "atrLo" : "—"}/${MF.rngCon ? "rngCon" : "—"}`,
+    () => `forward ${FORWARD.prospectiveRows || "—"} prospective • latest ${FORWARD.latestSignalDate || "—"}`,
+    () => `batch ${COMPANY.latestBatch ? COMPANY.latestBatch.id : "—"}: ${COMPANY.latestBatch ? COMPANY.latestBatch.result : "no result"}`
+  ];
+  let tickerIndex = 0, tickerLast = performance.now();
+  function drawTicker(g, w, h) {
+    g.fillStyle = "#0a1420"; g.fillRect(0, 0, w, h);
+    g.fillStyle = "rgba(103,199,255,.14)"; g.fillRect(0, 0, w, h);
+    g.fillStyle = "rgba(255,217,160,.55)"; g.fillRect(0, 0, 8, h);
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillStyle = "#ffd9a0"; g.font = "700 26px system-ui, Segoe UI, Arial";
+    g.fillText(tickerMessages[tickerIndex](), w / 2, 29);
+    g.fillStyle = "#8fd8ff"; g.font = "600 17px system-ui, Segoe UI, Arial";
+    g.fillText("recorded snapshot • research only • not live", w / 2, 59);
+  }
+  const tickerTex = canvasTexture(1024, 80, drawTicker);
   plane(dashG, 15.6, 1.0, new THREE.MeshBasicMaterial({ map: tickerTex }), 0, 0.8, 0.02);
   neon(dashG, 0, 6.55, 0.1, 15.8, 0.04, "#67c7ff", true).castShadow = false;
   neon(dashG, -8.05, 3.6, 0.1, 0.04, 3.6, "#67c7ff", false).castShadow = false;
@@ -620,6 +636,14 @@
   function tickOS(now) {
     if (now - osLast < 700) return;
     osLast = now; osScr.redraw();
+  }
+  function tickTicker(now) {
+    if (now - tickerLast < 3200) return;
+    tickerLast = now;
+    tickerIndex = (tickerIndex + 1) % tickerMessages.length;
+    const g = tickerTex.image.getContext("2d");
+    drawTicker(g, 1024, 80);
+    tickerTex.needsUpdate = true;
   }
   const osMesh = plane(scene, 3.4, 2.1, new THREE.MeshBasicMaterial({ map: osScr.tex }), -11.3, 3.6, -7.8);
   box(scene, 3.52, 2.22, 0.07, dark, -11.3, 3.6, -7.85, { shadow: false });
@@ -1363,7 +1387,12 @@
   }
 
   const visited = new Set();
-  let allSuitesToasted = false, allAreasToasted = false, sawDen = false, sawTerrace = false;
+  const ensuiteVisited = new Set();
+  const areaVisited = new Set();
+  const AREA_KEYS = { "Owner's den": "den", "Bathroom": "bath", "Laundry": "laundry", "Powder room": "powder", "Terrace": "terrace" };
+  const AREA_LABELS = { den: "den", bath: "bath", laundry: "laundry", powder: "powder room", terrace: "terrace" };
+  const AREA_ORDER = ["den", "bath", "laundry", "powder", "terrace"];
+  let allSuitesToasted = false, allEnsuitesToasted = false, allTourToasted = false;
   function zoneName(x, z, y) {
     if (y > 4) {
       if (inRect(x, z, -22, -34, -13, -32)) return "Stair landing";
@@ -1382,19 +1411,35 @@
     if (x > 22) return "Terrace";
     return "Great room";
   }
+  function updateChecklist() {
+    const suiteDone = visited.size, ensuiteDone = ensuiteVisited.size, areaDone = areaVisited.size;
+    const total = roomDefs.length * 2 + AREA_ORDER.length;
+    const done = suiteDone + ensuiteDone + areaDone;
+    let next = "penthouse complete";
+    if (suiteDone < roomDefs.length) next = roomDefs.find(r => !visited.has(r.id)).name;
+    else if (ensuiteDone < roomDefs.length) next = `ensuite — ${roomDefs.find(r => !ensuiteVisited.has(r.id)).name}`;
+    else {
+      const area = AREA_ORDER.find(k => !areaVisited.has(k));
+      if (area) next = AREA_LABELS[area];
+    }
+    document.getElementById("checklist").textContent = `Tour ${done}/${total} • suites ${suiteDone}/${roomDefs.length} • ensuite ${ensuiteDone}/${roomDefs.length} • areas ${areaDone}/${AREA_ORDER.length} • next: ${next}`;
+  }
   function updatePlace() {
     const y = playerY();
     const zone = zoneName(player.x, player.z, y);
-    if (zone === "Owner's den") sawDen = true;
-    if (zone === "Terrace") sawTerrace = true;
+    const areaKey = AREA_KEYS[zone];
+    if (areaKey) areaVisited.add(areaKey);
     if (y > 4) {
       for (const r of roomDefs) {
         if (player.x >= r.x1 && player.x <= r.x2 && player.z >= r.z1 && player.z <= r.z2) visited.add(r.id);
+        if (r.ensuite && inRect(player.x, player.z, r.ensuite.x1, r.ensuite.z1, r.ensuite.x2, r.ensuite.z2)) ensuiteVisited.add(r.id);
       }
     }
     document.getElementById("place").textContent = zone;
+    updateChecklist();
     if (visited.size === roomDefs.length && !allSuitesToasted) { allSuitesToasted = true; toast("All eight suites visited"); }
-    if (visited.size === roomDefs.length && sawDen && sawTerrace && !allAreasToasted) { allAreasToasted = true; toast("Penthouse fully explored — suites, den, terrace"); }
+    if (ensuiteVisited.size === roomDefs.length && !allEnsuitesToasted) { allEnsuitesToasted = true; toast("All eight ensuites found"); }
+    if (visited.size === roomDefs.length && ensuiteVisited.size === roomDefs.length && areaVisited.size === AREA_ORDER.length && !allTourToasted) { allTourToasted = true; toast("Penthouse tour complete — suites, ensuites, den, bath, laundry, powder, terrace"); }
   }
 
   /* ---------------- interaction ---------------- */
@@ -1432,6 +1477,11 @@
       if (Math.hypot(player.x - 12.1, player.z - 17.3) < 3.4) return { type: "bath" };
       if (Math.hypot(player.x - 17, player.z - 18) < 3.2) return { type: "laundry" };
       if (Math.hypot(player.x + 20, player.z - 4) < 3.0) return { type: "powder" };
+    } else {
+      for (const r of roomDefs) {
+        if (r.ensuite && inRect(player.x, player.z, r.ensuite.x1, r.ensuite.z1, r.ensuite.x2, r.ensuite.z2)) return { type: "ensuite", room: r };
+        if (r.console && Math.hypot(player.x - r.console.x, player.z - r.console.z) < 2.4) return { type: "suite", room: r };
+      }
     }
     return null;
   }
@@ -1446,6 +1496,13 @@
     else if (nearThing.type === "bath") toast("Full bath — tub, vanity, the works. Suite standard.");
     else if (nearThing.type === "laundry") toast("Laundry — wash, dry, fold. Penthouse logistics.");
     else if (nearThing.type === "powder") toast("Powder room — for guests, kept ready");
+    else if (nearThing.type === "suite") openSuiteConsole(nearThing.room);
+    else if (nearThing.type === "ensuite") toast(`Ensuite — ${nearThing.room.name}'s private bath`);
+  }
+  function openSuiteConsole(r) {
+    const a = actors.find(x => x.room === r);
+    if (a) { markInspected(a); openCard(a); }
+    else toast(`${r.name} console — no roommate assigned`);
   }
   function openWall() {
     cardActor = { data: { name: "Rung Wall", role: "Penthouse dashboard", state: "available", colour: "#67c7ff", doing: "Signals, bot status and market numbers — a recorded snapshot, not live.", result: `Own book ${OWN.name || "—"}: ${OWN.trades || "—"} trades, ${OWN.winRate || "—"}% WR, +${OWN.avgPts || "—"} pts, PF ${OWN.profitFactor || "—"}. Signal ${String(SIG.side || "—").toUpperCase()} @ ${SIG.entry != null ? SIG.entry.toLocaleString() : "—"}.` }, room: null, inspected: true };
@@ -1751,6 +1808,7 @@
     keys.add(e.key.toLowerCase());
     if (e.key.toLowerCase() === "e") interact();
     if (e.key.toLowerCase() === "f") toggleFullscreen();
+    if (e.key.toLowerCase() === "p") document.body.classList.toggle("photo");
     if (cardOpen && e.key === "Escape") closeCard();
     if (intercomOpen && e.key === "Escape") closeIntercom();
     if (!cardOpen && !intercomOpen) {
@@ -1847,6 +1905,11 @@
       const moving = Math.hypot(player.vx, player.vz) > 0.45;
       const bobTarget = moving ? 0.055 : 0;
       player.bob += (bobTarget - player.bob) * Math.min(1, dt * 9);
+      const targetFov = moving && (keys.has("shift") || touchSprint) ? 78 : 74;
+      if (Math.abs(camera.fov - targetFov) > 0.05) {
+        camera.fov += (targetFov - camera.fov) * Math.min(1, dt * 6);
+        camera.updateProjectionMatrix();
+      }
       updatePlace();
     } else {
       player.vx *= 0.8; player.vz *= 0.8;
@@ -1856,7 +1919,7 @@
     for (const a of actors) updateActor(a, dt, now);
     waterTex.offset.x = (now / 9000) % 1; waterTex.offset.y = (now / 14000) % 1;
     tickAmbientMotes(now / 1000, dt); tickSteam(now / 1000); tickPoolFloats(now / 1000);
-    tickOS(now);
+    tickOS(now); tickTicker(now);
 
     nearActor = null; nearThing = null;
     if ((locked || touchActive) && !cardOpen && !intercomOpen) {
@@ -1872,6 +1935,8 @@
         else if (it.type === "bath") nearEl.textContent = "E — the bathroom";
         else if (it.type === "laundry") nearEl.textContent = "E — the laundry";
         else if (it.type === "powder") nearEl.textContent = "E — the powder room";
+        else if (it.type === "suite") nearEl.textContent = `E — ${it.room.name} console`;
+        else if (it.type === "ensuite") nearEl.textContent = `E — ${it.room.name} ensuite`;
         nearEl.style.display = "block";
       } else nearEl.style.display = "none";
     } else nearEl.style.display = "none";
