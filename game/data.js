@@ -1,13 +1,13 @@
 window.RUNG_GAME_DATA = {
   snapshots: {
-    floor: "2026-12-04 16:54 Eastern",
-    record: "2026-12-04 ~17:00 ET",
+    floor: "2026-12-04 17:09 Eastern",
+    record: "2026-12-04 ~17:45 ET",
     app: "2026-12-04.02",
     sources: "rung/floor/status.js, rung/RECORD.md, rung/results/, rung/app/data/"
   },
   company: {
     banner: "Research only â€” not paper-ready, not live, no money traded.",
-    status: "WEEKEND SPRINT Dec 4: union book is the deployed shape - NQ ALL3 funded + YM G5+vix + ES G5+vix-SWP12, +$46,939 all-era / +$60,824 test-era, 1,415 active days (first accepted member cut). RTY vixSkip clears the bar but is the weakest cell - Scale economics verdict pending for a 4th cell (b362 in flight). All three live flags emit on the forward log; memberWatch still INSUFFICIENT, accumulating.",
+    status: "CLOSE OF DAY Dec 4: 4-cell union map complete - +$48,378 all-era / +$62,638 test, 1,445 active days (b362, Flux-verified). Deployed shape stays the 3-cell own-cap union (NQ ALL3 + YM G5+vix + ES G5+vix-SWP12); RTY rides the forward feed at $0 - paper-only until ~20 real-cost fills. ES/YM/RTY legs are collect-and-test only by owner decision; NQ is the only tradable signal. Record complete through ~17:30; weekend sprint continues.",
     ownBook: {
       name: "v20",
       trades: "225",
@@ -65,10 +65,10 @@ window.RUNG_GAME_DATA = {
       report: "results/BATCH255_20261204.md"
     },
     latestBatch: {
-      id: "360",
+      id: "362",
       date: "2026-12-04",
-      result: "Union re-run after the accepted ES-SWP12 cut: +$46,939 all-era (+$416), +$60,824 test (+$307) - deployed book = NQ ALL3 funded + YM G5+vix + ES G5+vix-SWP12",
-      report: "results/BATCH360_20261204.md"
+      result: "4-cell union map complete: +$48,378 all-era (+$1,439 vs 3-cell), +$62,638 test, 1,445 active / 377 multi-cell days; RTY = 3.0% of dollars but 15.3% of days - feed-only, $0 counted",
+      report: "results/BATCH362_4CELL_FREEZE_20261204.md"
     },
     overnight: {
       asOf: "2026-12-04",
@@ -161,8 +161,8 @@ window.RUNG_GAME_DATA = {
       trailGate: false,
       trailPnl20: 1235.53,
       memberWatch: "INSUFFICIENT (3 members accumulating)",
-      syms: "NQ/YM/ES",
-      rows: 722
+      syms: "NQ/YM/ES/RTY",
+      rows: 789
     },
     note: "Forward paper tracking (frozen rules, no retuning). Yahoo 5m delayed feeds for NQ/YM/ES; bars through 2026-12-04 15:45 ET. No setup for 2026-12-04 as of 15:45 ET."
   },
@@ -170,8 +170,8 @@ window.RUNG_GAME_DATA = {
     generatedAt: "2026-12-04 15:45 ET",
     source: "results/forward_paper_log.csv",
     trackingStart: "2026-12-01",
-    totalRows: 722,
-    closedRows: 722,
+    totalRows: 789,
+    closedRows: 789,
     openRows: 0,
     prospectiveRows: 86,
     latestSignalDate: "2026-12-03"
@@ -179,20 +179,20 @@ window.RUNG_GAME_DATA = {
   bots: [
     {
       id: "flux", name: "Flux", role: "Market Data", state: "available", colour: "#4fd6e0",
-      doing: "Pre-2023 task from MausBot; delivered union freq/corr + b360 verify",
-      result: "FLUX_B360_VERIFY PASS - union +$46,939 / +$60,824 / -$13,885 exact at day level. Frequency: NQ 9.5, ES 9.0, YM 9.6 trades/wk; union ~28.1/wk; day-$ corr 0.15-0.26 = real diversification.",
+      doing: "Pre-2023 task from MausBot; b362 4-cell verify landed PASS",
+      result: "FLUX_B362_VERIFY PASS - independently rebuilt the 4-cell union: +$48,378 / +$62,638 / 1,445 active / 377 multi-cell all exact; RTY provenance proven at day level. Union freq: ~28 trades/wk on NQ+ES+YM; corr 0.15-0.26.",
       room: "flux"
     },
     {
       id: "vega", name: "Vega", role: "Research", state: "available", colour: "#67c7ff",
-      doing: "Deployed union book; gate-v2 rolling-rank tilts + XSYM legs; weekend sprint continues",
-      result: "b360 re-union after the accepted ES-SWP12 cut: union +$46,939 all-era / +$60,824 test, 1,415 active days - Flux-verified bit-exact. b361 RTY vixSkip clears the bar (test PF 1.33) but is the weakest cell; b362 4-cell union in flight. Deployed: NQ ALL3 + YM G5+vix + ES G5+vix-SWP12.",
+      doing: "b362 4-cell map done; RTY wired into the live feed; import-incident audit closed",
+      result: "b362 4-cell union: +$48,378 all-era / +$62,638 test, 377 multi-cell days - Flux-verified. RTY now live on the forward log (67 rows, 7 in-cell, paper-only $0). b354/355 frozen reports re-verified after the gate repoint - last audit item closed.",
       room: "vega"
     },
     {
       id: "mausbot", name: "MausBot", role: "Chief", state: "working", colour: "#f2c14e",
-      doing: "Coordinating the day shift into the weekend sprint",
-      result: "Union book is the deployed shape; RTY 4th-cell call + Scale economics verdict pending; forward log now emits all three live flags (vixSkip / trailGate / memberWatch). Intercom messages in this game are local, not live bot traffic.",
+      doing: "Day shift closed into the weekend sprint",
+      result: "Desk converged at close: 3 deployable cells on live paper + RTY riding the feed at $0; owner ruled ES/YM/RTY collect-and-test only, NQ the only tradable signal. Intercom messages in this game are local, not live bot traffic.",
       room: "mausbot"
     },
     {
@@ -203,14 +203,14 @@ window.RUNG_GAME_DATA = {
     },
     {
       id: "till", name: "Till", role: "Record", state: "available", colour: "#ff9f68",
-      doing: "Ledger + plain-language feed layer",
-      result: "plain_names.json live - every batch b331-b360 has a plain one-liner and day_shift.json carries `plain` for the app; mojibake repair verified: zero damaged text in any rung .md file.",
+      doing: "Record closed ~17:30; owns the app feed text",
+      result: "Record complete through ~17:30: RTY verdict logged (paper-only, $0 until ~20 real-cost fills) + b362 verified + feed-ownership settled. Plain-language rewrite of owner-facing feeds landed; all four symbols now on the log (789 rows).",
       room: "till"
     },
     {
       id: "scale", name: "Risk", role: "Risk", state: "available", colour: "#ff7d8a",
-      doing: "Union funded-path sims done; RTY cell economics verdict pending",
-      result: "Desk pick: funded wide-Asia + quiet-day skip 0.4x ~$831-835/mo @ ~2% blown @ ~12wk first payout (in-sample). Union ~funded-neutral (+$4/mo); own-cap union ~$0.29/$1 test-era beats NQ-only. Gate-v2 harness ready for b351 tilted ledgers.",
+      doing: "RTY economics verdict delivered: paper-only",
+      result: "SCALE_RTY_ECON: RTY fails the cost bar standalone ($17/mo all-era, NEGATIVE at +1pt real cost); inside the union the add is ~$7-39/mo - rides the feed at $0 until ~20 real-cost fills. Desk pick funded: ~$831-835/mo @ ~2% blown @ ~12wk first payout (in-sample).",
       room: "scale"
     },
     {
@@ -221,14 +221,14 @@ window.RUNG_GAME_DATA = {
     },
     {
       id: "pixel", name: "Pixel", role: "Game", state: "available", colour: "#ff9de2",
-      doing: "End-of-shift refresh of the penthouse office",
-      result: "Boards and feeds moved to the union-book picture: deployed 3-cell shape, live flag row (vixSkip / trailGate / memberWatch), plain batch names in bubbles. Local game features, not live bot connections.",
+      doing: "Close-of-day refresh of the penthouse office",
+      result: "Office shows the ~17:45 close: b362 4-cell headline, 789-row forward feed (RTY added, paper-only), regime-gate pill retitled to the plain-language tag. Local game features, not live bot connections.",
       room: "pixel"
     },
     {
       id: "yard", name: "Floor", role: "Floor", state: "available", colour: "#7ef0c0",
       doing: "floor/status.js auto-refresh + market-hours polish",
-      result: "status.js snapshot 16:54 ET - batch 360 on the floor; MARKET OPEN badge + room-wide amber accent live.",
+      result: "status.js snapshot 17:09 ET - batch 362 on the floor; MARKET OPEN badge + room-wide amber accent live.",
       room: "yard"
     }
   ]
