@@ -1481,6 +1481,45 @@
   const tourBeam = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.3, 3.4, 12, 1, true), tourMat); tourBeam.position.y = 1.7; tourBeacon.add(tourBeam);
   const tourRingA = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.76, 40), tourMat); tourRingA.rotation.x = -Math.PI / 2; tourRingA.position.y = 0.06; tourBeacon.add(tourRingA);
   const tourRingB = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.4, 32), tourMat); tourRingB.rotation.x = -Math.PI / 2; tourRingB.position.y = 0.08; tourBeacon.add(tourRingB);
+  // Passport board by the grand stair stamps suites, ensuites, and areas as they are visited.
+  const passportScr = hudScreen(512, 320);
+  function drawPassport(g, w, h) {
+    hudChrome(g, w, h, "#67c7ff");
+    g.textAlign = "left"; g.textBaseline = "top";
+    g.fillStyle = "#9fe8ff"; g.font = "800 30px system-ui";
+    g.fillText("PENTHOUSE PASSPORT", 20, 16);
+    g.fillStyle = "#5f7f95"; g.font = "600 14px system-ui";
+    g.fillText("LOCAL TOUR STAMPS — NOT LIVE", 20, 48);
+    const total = roomDefs.length * 2 + AREA_ORDER.length;
+    const done = visited.size + ensuiteVisited.size + areaVisited.size;
+    function cell(x, y, cw, ch, main, sub, on, color) {
+      g.fillStyle = on ? color : "#0d1a24"; g.globalAlpha = on ? 0.86 : 1;
+      g.fillRect(x, y, cw, ch);
+      g.globalAlpha = 1;
+      g.strokeStyle = on ? color : "#24405a"; g.lineWidth = 2; g.strokeRect(x + 1, y + 1, cw - 2, ch - 2);
+      g.fillStyle = on ? "#04121a" : "#9fb4c4";
+      g.font = "700 13px system-ui"; g.fillText(main, x + 8, y + 6);
+      g.fillStyle = on ? "#0a2030" : "#5f7f95"; g.font = "600 10px system-ui";
+      g.fillText(sub, x + 8, y + 23);
+      if (on) { g.fillStyle = "#04121a"; g.font = "800 18px system-ui"; g.fillText("✓", x + cw - 24, y + 8); }
+    }
+    g.fillStyle = "#67c7ff"; g.font = "800 16px system-ui"; g.fillText("SUITES", 20, 76);
+    g.fillStyle = "#b48cff"; g.fillText("ENSUITES", 190, 76);
+    g.fillStyle = "#7ef0c0"; g.fillText("AREAS", 360, 76);
+    roomDefs.forEach((r, i) => {
+      const short = String(r.name || r.id).replace(/\s*Suite\s*$/i, "");
+      const col = i % 2, row = (i / 2) | 0, x = 20 + col * 78, y = 92 + row * 42;
+      cell(x, y, 72, 36, short, "suite", visited.has(r.id), r.accent);
+      cell(x + 170, y, 72, 36, short, "ensuite", ensuiteVisited.has(r.id), r.accent);
+    });
+    AREA_ORDER.forEach((k, i) => cell(360, 92 + i * 42, 132, 36, AREA_LABELS[k], "area", areaVisited.has(k), "#7ef0c0"));
+    g.fillStyle = "#8fe0ff"; g.font = "700 15px system-ui";
+    g.fillText(`${done}/${total} stamped`, 20, 292);
+  }
+  passportScr.draw = drawPassport;
+  passportScr.redraw();
+  wallBoard(scene, -17.25, 5.0, -7.72, 2.7, 1.6, passportScr.tex, 0);
+  let passportKey = "";
   let allSuitesToasted = false, allEnsuitesToasted = false, allTourToasted = false;
   function zoneName(x, z, y) {
     if (y > 4) {
@@ -1502,6 +1541,7 @@
   }
   function updateChecklist() {
     const suiteDone = visited.size, ensuiteDone = ensuiteVisited.size, areaDone = areaVisited.size;
+    const crewDone = actors.filter(a => a.inspected).length;
     const total = roomDefs.length * 2 + AREA_ORDER.length;
     const done = suiteDone + ensuiteDone + areaDone;
     let next = "penthouse complete", target = null;
@@ -1520,7 +1560,9 @@
         target = { ...AREA_TARGETS[area], y: 0, color: "#67c7ff" };
       }
     }
-    document.getElementById("checklist").textContent = `Tour ${done}/${total} • suites ${suiteDone}/${roomDefs.length} • ensuite ${ensuiteDone}/${roomDefs.length} • areas ${areaDone}/${AREA_ORDER.length} • next: ${next}`;
+    document.getElementById("checklist").textContent = `Tour ${done}/${total} • suites ${suiteDone}/${roomDefs.length} • ensuite ${ensuiteDone}/${roomDefs.length} • areas ${areaDone}/${AREA_ORDER.length} • crew ${crewDone}/${actors.length} • next: ${next}`;
+    const passportKeyNow = `${suiteDone}/${ensuiteDone}/${areaDone}`;
+    if (passportKeyNow !== passportKey) { passportKey = passportKeyNow; passportScr.redraw(); }
     if (target) {
       tourBeacon.visible = true;
       tourBeacon.position.set(target.x, target.y, target.z);
@@ -1573,6 +1615,7 @@
     const y = playerY();
     if (y < 4) {
       if (Math.abs(player.x) < 9 && player.z > -8.6 && player.z < -6.4) return { type: "wall" };
+      if (player.z > -7.6 && Math.hypot(player.x + 17.25, player.z + 6.9) < 2.4) return { type: "passport" };
       if (Math.hypot(player.x + 11.6, player.z + 6.2) < 2.6) return { type: "intercom" };
       if (Math.hypot(player.x - 19.6, player.z - 14) < 3.2) return { type: "bar" };
       if (Math.hypot(player.x - 25.6, player.z + 2) < 2.4) return { type: "pool" };
@@ -1594,6 +1637,7 @@
     if (!nearThing) return;
     if (nearThing.type === "actor") openCard(nearThing.actor);
     else if (nearThing.type === "wall") openWall();
+    else if (nearThing.type === "passport") toast(`Passport — ${visited.size}/${roomDefs.length} suites • ${ensuiteVisited.size}/${roomDefs.length} ensuites • ${areaVisited.size}/${AREA_ORDER.length} areas stamped`);
     else if (nearThing.type === "intercom") openIntercom();
     else if (nearThing.type === "bar") toast("Bar: warm lights, good playlists — local flavor only");
     else if (nearThing.type === "pool") toast("Infinity edge — the Atlantic is right there");
@@ -1663,7 +1707,7 @@
     markInspected(a);
   }
   function markInspected(a) {
-    if (!a.inspected) { a.inspected = true; toast(`${a.data.name} inspected`); }
+    if (!a.inspected) { a.inspected = true; toast(`${a.data.name} inspected`); updateChecklist(); }
   }
   function cardCommand(kind) {
     if (!cardActor) return;
@@ -2055,6 +2099,7 @@
         nearThing = it;
         if (it.type === "actor") nearEl.textContent = `E — inspect ${it.actor.data.name}`;
         else if (it.type === "wall") nearEl.textContent = "E — open the Rung wall";
+        else if (it.type === "passport") nearEl.textContent = "E — penthouse passport";
         else if (it.type === "intercom") nearEl.textContent = "E — open penthouse intercom";
         else if (it.type === "bar") nearEl.textContent = "E — the bar";
         else if (it.type === "pool") nearEl.textContent = "E — pool edge";
