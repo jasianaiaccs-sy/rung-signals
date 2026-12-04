@@ -197,6 +197,9 @@ let h='<span class="badge">'+esc(o.statusLabel||'RESEARCH — not adopted')+'</s
 if(o.asOf)h+='<p class="sub" style="margin-top:8px">Run of '+esc(o.asOf)+(o.batches?' · batches '+esc(o.batches):'')+'</p>';
 if(o.summary)h+='<p class="sub">'+esc(o.summary)+'</p>';
 h+='<div class="detailbody" style="padding:0;margin-top:10px">'+o.stack.map(it=>'<div class="metric" style="margin-top:10px"><label>'+esc(it.phase||'')+' — '+esc(it.book||'')+'</label><strong>'+esc(it.stats||'')+'</strong>'+(it.note?'<p class="sub" style="margin:4px 0 0">'+esc(it.note)+'</p>':'')+'</div>').join('')+'</div>';
+if(Array.isArray(o.pending)&&o.pending.length){h+='<p class="sub" style="margin-top:14px"><strong>Pending owner decision — in-sample research only, none of this is adopted or proven live:</strong></p><div class="detailbody" style="padding:0">'+o.pending.map(it=>'<div class="metric" style="margin-top:10px"><label>'+esc(it.name||'')+'</label><strong>'+esc(it.stats||'')+'</strong>'+(it.note?'<p class="sub" style="margin:4px 0 0">'+esc(it.note)+'</p>':'')+'</div>').join('')+'</div>'}
+if(o.funnel&&(o.funnel.value||o.funnel.detail))h+='<p class="sub" style="margin-top:10px"><strong>'+esc(o.funnel.label||'Funnel estimate')+':</strong> '+esc(o.funnel.value||'')+(o.funnel.detail?' — '+esc(o.funnel.detail):'')+'</p>';
+if(o.riskFootnote)h+='<p class="sub" style="margin-top:8px">'+esc(o.riskFootnote)+'</p>';
 el.innerHTML=h}
 /* ===== three-books leaderboard ===== */
 function booksBoard(d){const el=$('#booksBoard');if(!el)return;const bj=booksJson(d),rec=d&&d.record;const recCand={};const primary=rec&&rec.candidates&&rec.candidates.primary;if(primary&&primary.id)recCand[primary.id]=primary;((rec&&rec.candidates&&rec.candidates.secondary)||[]).forEach(c=>{if(c&&c.id)recCand[c.id]=c});const recFor=id=>id==='own_v20'?(recCand.v20||primary):recCand[id];const adopted=bj?bj.books:null;
