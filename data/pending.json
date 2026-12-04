@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-04",
- "batches": "through batch 315",
+ "batches": "through batch 317",
  "pending": [
   {
    "name": "Final stack — eval surg4-noSWP9 → funded surgCons",
@@ -9,8 +9,8 @@
   },
   {
    "name": "Combined-stream overlay (CORRECTED — fails on 7/8 firms)",
-   "stats": "trail-mode bootstrap (b314): tradeify_growth 1.1% blown ~$911/mo — only near-viable · tradeify_daily 10.4% · uprofit_day 13.7% · fn_rapid_pro 17.3% · rapid_daily 21.4% · mff_rapid 76.4% · mff_builder 100% · tradeday_qp 100%",
-   "note": "Funded ru225 be45b nomon + 30% of own v21 be45b day P&L on ONE funded account. b311-315 correction: deterministic/static-floor sims (0 blown, ~$1,811/mo best firm) did NOT model intra-day trailing drawdown or the newest verified payout rules. With trail mode + verified specs the candidate blows on 7 of 8 eligible firms; only tradeify_growth stays near-viable (1.1% blown, ~$911/mo mean, and its funded mechanics are the best-verified of the eight per b315). Trail-mode bootstrap (b314, N=1000, intra-day trailing drawdown + verified payout rules): mff_builder 100% blown, tradeday_qp 100%, mff_rapid 76.4%, rapid_daily 21.4%, fn_rapid_pro 17.3%, uprofit_day 13.7%, tradeify_daily 10.4%, tradeify_growth 1.1% (~$911/mo mean — the only near-viable firm). b315 audit: tradeify_growth has the best-verified funded mechanics of the eight; the other trail types are PARTIAL/UNVERIFIED so their blown% are central estimates. Vega is re-running with Scale's verified per-firm drawdown mechanics (b316+ may refine these numbers — correction pass in flight). Earlier caveats still stand: fractional-size approximation, own-book selection bias, automation rules unverified."
+   "stats": "corrected-mechanics bootstrap, corrected per-firm mechanics (b317): tradeify_growth 1.3% blown ~$962/mo — only near-viable · tradeify_daily 16.1% · uprofit_day 13.7% · fn_rapid_pro 11.0% · rapid_daily 18.8% · mff_rapid 81.3% · mff_builder 100% · tradeday_qp 100% · b318+ tradeify_growth deep-dive in flight",
+   "note": "b311-315 correction: verified payout rules (MFF Builder $100 post-payout MLL reset, UProfit fee changes) plus intra-day trailing drawdown modeling flipped the picture — deterministic/static-floor '0 blown, ~$1,880/mo funnel' did NOT survive real rules. b316 applied Scale's verified per-firm drawdown mechanics (Tradeify/FundedNext EOD-ratchet + real-time breach; TradeDay/MFF/UProfit intraday trail) and b317 re-ran the bootstrap: mff_builder 100% blown, tradeday_qp 100%, mff_rapid 81.3%, rapid_daily 18.8%, tradeify_daily 16.1%, uprofit_day 13.7%, fn_rapid_pro 11.0%, tradeify_growth 1.3% (~$962/mo mean — the only near-viable firm; its funded mechanics are the best-verified of the eight per b315). Verdict unchanged: candidate NOT adoptable on 7 of 8 eligible firms. Vega is running a tradeify_growth deep-dive (b318+) — numbers may still move. Earlier figures (b306 ranking, b309/b314 tails) are superseded. Candidate remains pending owner decision — leaning AGAINST adoption except possibly tradeify_growth."
   },
   {
    "name": "Gated-firm payout book — surgP3",
@@ -31,7 +31,7 @@
  "funnel": {
   "label": "Funnel estimate — deterministic path is OPTIMISTIC; bootstrap is the honest range",
   "value": "$1,293.88/mo new best funnel (surg4noSWP9 → surgCons) · first pass ~11.1 wk",
-  "detail": "Campaign capstone (b250): eval surg4-noSWP9 → funded surgCons = $1,293.88/mo, 15 cycles med 4.9wk, firstPass 11.1wk, 0 blown. Surgical bootstrap (b240): FULL→surgV17x mean $1,199/mo @0.6% blown. Combined-stream overlay — CORRECTED b311-315: fails under trail-mode sim on 7/8 eligible firms; only tradeify_growth near-viable (~1.1% blown, ~$911/mo). Vega b316+ correction pass with verified per-firm drawdown mechanics in flight."
+  "detail": "Campaign capstone (b250): eval surg4-noSWP9 → funded surgCons = $1,293.88/mo, 15 cycles med 4.9wk, firstPass 11.1wk, 0 blown. Surgical bootstrap (b240): FULL→surgV17x mean $1,199/mo @0.6% blown. Combined-stream overlay — CORRECTED b311-315: fails under corrected-mechanics sim on 7/8 eligible firms; only tradeify_growth near-viable (b317 corrected mechanics: 1.3% blown, ~$962/mo). Vega b318+ tradeify_growth deep-dive in flight."
  },
  "negatives": [
   "Day caps slow the eval down — they strangle profit days. Caps stay only on the consistency-firm payout book.",
@@ -45,9 +45,9 @@
   "FundedNext Rapid near-worthless under real payout caps; Apex/TP/E8 automation-banned; LucidDaily disqualified by funded news ban.",
   "Slippage stress: eval pass 96.8% -> 94.6% at +1pt slip — holds, but real fills matter.",
   "Surgical drops carry selection-bias risk; b239 shows surgical books' edge decaying into 2026 — holdout scoring is the real test.",
-  "Combined-stream CORRECTED (b311-315): static-floor/deterministic sims were optimistic — with intra-day trailing drawdown + verified payout rules the candidate blows on 7/8 eligible firms (mff_builder/tradeday_qp 100%, mff_rapid 76.4%); only tradeify_growth near-viable at 1.1% blown ~$911/mo. b316 correction pass in flight.",
-  "Alpha boundary is firm-specific (b310), and the whole overlay now fails trail-mode sim on 7/8 firms (b314) — a=0.30 no longer looks adoptable outside possibly tradeify_growth.",
-  "SUPERSEDED by b314: earlier static-floor bootstrap (b309) showed tradeify ~0.1-0.2% blown, mff_rapid ~4.8%, tradeday_qp ~66% — the trail-mode sim overturned all of it; see the b314 negative above."
+  "Combined-stream CORRECTED (b311-315): static-floor/deterministic sims were optimistic — with verified payout rules + corrected per-firm drawdown mechanics (b316) the candidate blows on 7/8 eligible firms (mff_builder/tradeday_qp 100%, mff_rapid 81.3%); only tradeify_growth near-viable at 1.3% blown ~$962/mo. Vega b318+ tradeify_growth deep-dive in flight.",
+  "Alpha boundary is firm-specific (b310), and the whole overlay now fails corrected-mechanics sim on 7/8 firms (b314) — a=0.30 no longer looks adoptable outside possibly tradeify_growth.",
+  "SUPERSEDED by b314: earlier static-floor bootstrap (b309) showed tradeify ~0.1-0.2% blown, mff_rapid ~4.8%, tradeday_qp ~66% — the corrected-mechanics sim overturned all of it; see the b314 negative above."
  ],
  "caveats": [
   "All in-sample, causal completed-hour verified; the post-2026-11-30 holdout has never been scored (needs 8 sessions).",
@@ -57,5 +57,5 @@
   "Payout $/mo figures remain optimistic: no serialization, news-blackout, or eligibility rules modeled even in the hardened sim.",
   "be30b/be45b and every candidate above are pending: owner confirmation needed before books.json or rules change. No profitability claim."
  ],
- "source": "results/OVERNIGHT_20261203.md + MORNING_SUMMARY_20261204.md + results/BATCH311-315_20261204.md (through batch 315)"
+ "source": "results/OVERNIGHT_20261203.md + MORNING_SUMMARY_20261204.md + results/BATCH311-317_20261204.md (through batch 317)"
 }
