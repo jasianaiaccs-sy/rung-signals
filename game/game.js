@@ -45,6 +45,9 @@
     list.forEach(b => { c[b.state] = (c[b.state] || 0) + 1; });
     return c;
   }
+  const tipMeshes = [];
+  const screentipEl = document.getElementById("screentip");
+  function addTipMesh(mesh, fn) { if (mesh) { mesh.userData.tipFn = fn; tipMeshes.push(mesh); } }
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -669,7 +672,7 @@
     s = String(s || "").replace(/\s+/g, " ").trim();
     return s.length > n ? s.slice(0, n - 1).trim() + "…" : s;
   }
-  function dayShiftLineFor(b) {
+  function dayShiftHitFor(b) {
     const name = String(b.name || "").toLowerCase();
     const id = String(b.id || "").toLowerCase();
     const hits = DAY_SPRINT.filter(s => {
@@ -678,13 +681,28 @@
       if (id === "mausbot") return who.includes("maus") || who.includes("chief");
       return who.includes(name) || who.includes(id);
     });
-    if (!hits.length) return "";
-    const hit = hits.reduce((best, s) => (String(s.result || "").length > String(best.result || "").length ? s : best), hits[0]);
+    return hits.length ? hits.reduce((best, s) => (String(s.result || "").length > String(best.result || "").length ? s : best), hits[0]) : null;
+  }
+  function dayShiftResultParts(hit) {
     const result = String(hit.result || "").replace(/\s+/g, " ").trim();
-    if (result.length < 20 || /^(working|done|live|partial|pending)$/i.test(result)) return "";
+    if (result.length < 20 || /^(working|done|live|partial|pending)$/i.test(result)) return null;
     const status = String(hit.status || "").trim();
     const prefix = status && !/^done$/i.test(status) ? `${status}: ` : "";
-    return clipText(`${prefix}${result}`, 120);
+    return { prefix, result };
+  }
+  function dayShiftLineFor(b) {
+    const hit = dayShiftHitFor(b);
+    if (!hit) return "";
+    const parts = dayShiftResultParts(hit);
+    return parts ? clipText(`${parts.prefix}${parts.result}`, 120) : "";
+  }
+  function dayShiftTipFor(b) {
+    const hit = dayShiftHitFor(b);
+    if (!hit) return "";
+    const parts = dayShiftResultParts(hit);
+    if (!parts) return "";
+    const title = String(hit.item || "").replace(/\s+/g, " ").trim();
+    return `${title ? `b-line: ${title} — ` : ""}${parts.prefix}${parts.result}`;
   }
   const rosterScr = hudScreen(1024, 460);
   rosterScr.draw = (g, w, h) => {
@@ -740,7 +758,21 @@
   box(dashG, 16.4, 5.6, 0.18, dark, 0, 3.6, -0.1);
   plane(dashG, 15.6, 4.4, new THREE.MeshBasicMaterial({ map: dashTex }), 0, 3.6, 0.02);
   box(dashG, 12.4, 3.4, 0.16, dark, -9.6, 3.1, -0.05);
-  plane(dashG, 11.8, 3.3, new THREE.MeshBasicMaterial({ map: rosterScr.tex }), -9.6, 3.1, 0.0);
+  const rosterMesh = plane(dashG, 11.8, 3.3, new THREE.MeshBasicMaterial({ map: rosterScr.tex }), -9.6, 3.1, 0.0);
+  addTipMesh(rosterMesh, (uv) => {
+    if (!uv) return "";
+    const w = 1024, h = 460, cols = 3, cw = (w - 48) / cols, ch = (h - 76) / 3;
+    const px = uv.x * w, py = (1 - uv.y) * h;
+    const col = Math.floor((px - 24) / cw), row = Math.floor((py - 76) / ch);
+    if (col < 0 || col > 2 || row < 0 || row > 2) return "";
+    const cells = (DATA.bots || []).slice(0, 9);
+    const b = cells[row * cols + col];
+    if (!b) return "";
+    const st = crewStatusMap()[b.id] || {};
+    const assignment = b.floorDoing || st.assignment || b.doing || "no assignment logged";
+    const latestFull = dayShiftTipFor(b) || st.lastResult || b.result || "no results yet";
+    return `${b.name} — ${b.role}\nNOW: ${clipText(assignment, 170)}\nLATEST: ${clipText(latestFull, 280)}`;
+  });
   box(dashG, 12.4, 3.4, 0.16, dark, 9.6, 3.1, -0.05);
   const tickerMessages = [
     () => `${OWN.name || "own book"} ${OWN.winRate || "—"}% WR • PF ${(OWN.profitFactor || "—").split(" ")[0]} • ${OWN.tradesPerWeek || "—"}/wk`,
@@ -763,7 +795,8 @@
     g.fillText("recorded snapshot • research only • not live", w / 2, 59);
   }
   const tickerTex = canvasTexture(1024, 80, drawTicker);
-  plane(dashG, 15.6, 1.0, new THREE.MeshBasicMaterial({ map: tickerTex }), 0, 0.8, 0.02);
+  const tickerMesh = plane(dashG, 15.6, 1.0, new THREE.MeshBasicMaterial({ map: tickerTex }), 0, 0.8, 0.02);
+  addTipMesh(tickerMesh, () => tickerMessages[tickerIndex]());
   neon(dashG, 0, 6.55, 0.1, 15.8, 0.04, "#67c7ff", true).castShadow = false;
   neon(dashG, -8.05, 3.6, 0.1, 0.04, 3.6, "#67c7ff", false).castShadow = false;
   neon(dashG, 8.05, 3.6, 0.1, 0.04, 3.6, "#67c7ff", false).castShadow = false;
@@ -842,6 +875,18 @@
     const g = tickerTex.image.getContext("2d");
     drawTicker(g, 1024, 80);
     tickerTex.needsUpdate = true;
+  }
+  function updateScreenTip() {
+    if (!screentipEl) return;
+    let text = "";
+    if ((locked || touchActive) && !cardOpen && !intercomOpen && tipMeshes.length) {
+      raycaster.setFromCamera(center, camera);
+      const hits = raycaster.intersectObjects(tipMeshes, false);
+      const hit = hits.find(h => h.uv && h.object.userData.tipFn);
+      if (hit) text = String(hit.object.userData.tipFn(hit.uv) || "");
+    }
+    if (text) { screentipEl.textContent = text; screentipEl.style.display = "block"; }
+    else screentipEl.style.display = "none";
   }
   const osMesh = plane(scene, 3.4, 2.1, new THREE.MeshBasicMaterial({ map: osScr.tex }), -11.3, 3.6, -7.8);
   box(scene, 3.52, 2.22, 0.07, dark, -11.3, 3.6, -7.85, { shadow: false });
@@ -1200,7 +1245,12 @@
     scr.redraw();
     const scrZ = north ? r.z1 - 0.28 : r.z2 - 0.32;
     const scrRot = north ? 0 : Math.PI;
-    plane(U8, 2.3, 1.29, new THREE.MeshBasicMaterial({ map: scr.tex }), deskX, 2.55, scrZ, { rotY: scrRot });
+    const scrMesh = plane(U8, 2.3, 1.29, new THREE.MeshBasicMaterial({ map: scr.tex }), deskX, 2.55, scrZ, { rotY: scrRot });
+    addTipMesh(scrMesh, () => {
+      const doing = String(botData && (botData.floorDoing || botData.doing) || "No results yet.");
+      const res = String(botData && botData.result || "").replace(/\s+/g, " ").trim();
+      return `${(botData && botData.name) || r.name} — ${String((botData && botData.role) || r.themeLabel || "suite").toUpperCase()}\n${clipText(doing, 220)}${res ? `\n${clipText(res, 280)}` : ""}`;
+    });
     box(U8, 2.42, 1.41, 0.07, dark, deskX, 2.55, north ? scrZ - 0.06 : scrZ + 0.06, { shadow: false });
     // Accent board on the inside of the door wall.
     const boardTex = textTexture(512, 220, [
@@ -2297,7 +2347,7 @@
       tourRingB.scale.setScalar(1 + Math.sin(ft * 2.4 + 1.1) * 0.22);
       tourBeam.rotation.y += dt * 0.8;
     }
-    tickOS(now); tickTicker(now);
+    tickOS(now); tickTicker(now); updateScreenTip();
 
     nearActor = null; nearThing = null;
     if ((locked || touchActive) && !cardOpen && !intercomOpen) {
