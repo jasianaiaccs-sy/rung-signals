@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T16:09:12.139354+00:00",
+ "updated": "2026-12-04T16:09:44.029184+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -282,7 +282,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796400548963
+     "updatedAt": 1796400577712
     },
     {
      "title": "Main",
@@ -292,7 +292,7 @@
    ],
    "taskTotal": 12,
    "openTasks": 1,
-   "lastUpdate": 1796400548963
+   "lastUpdate": 1796400577712
   },
   {
    "id": "1ff4fdf8-01cc-426a-9d53-a3d777a8ab11",
@@ -335,7 +335,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796400543022
+     "updatedAt": 1796400558519
     },
     {
      "title": "V3 Record Reconciliation",
@@ -360,7 +360,7 @@
    ],
    "taskTotal": 11,
    "openTasks": 1,
-   "lastUpdate": 1796400543022
+   "lastUpdate": 1796400558519
   },
   {
    "id": "d7d0e73f-0aa7-446b-ad12-55d0255fe0c2",
@@ -388,7 +388,7 @@
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
      "busy": true,
-     "updatedAt": 1796400548970
+     "updatedAt": 1796400583334
     },
     {
      "title": "#Rung floor status update",
@@ -418,7 +418,7 @@
    ],
    "taskTotal": 9,
    "openTasks": 1,
-   "lastUpdate": 1796400548970
+   "lastUpdate": 1796400583334
   },
   {
    "id": "adeca43e-299d-4d8a-9cbb-e7f1fe71e2b2",
@@ -456,7 +456,7 @@
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
      "busy": true,
-     "updatedAt": 1796400545583
+     "updatedAt": 1796400578995
     },
     {
      "title": "Dashboard v2: tabs + bot dispatch",
@@ -491,7 +491,7 @@
    ],
    "taskTotal": 15,
    "openTasks": 1,
-   "lastUpdate": 1796400545583
+   "lastUpdate": 1796400578995
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
@@ -504,7 +504,7 @@
     {
      "title": "@MausBot · Day-shift check-in: your b331 Databento regen (…",
      "busy": true,
-     "updatedAt": 1796400545358
+     "updatedAt": 1796400571508
     },
     {
      "title": "@Flux · Flux here — day-shift sprint. I specced the vol…",
@@ -564,7 +564,7 @@
    ],
    "taskTotal": 22,
    "openTasks": 1,
-   "lastUpdate": 1796400545358
+   "lastUpdate": 1796400571508
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
@@ -577,7 +577,7 @@
     {
      "title": "Rung signal watcher · Dec 4, 11:08 AM",
      "busy": true,
-     "updatedAt": 1796400544241
+     "updatedAt": 1796400579879
     },
     {
      "title": "Rung signal watcher · Dec 4, 11:03 AM",
@@ -637,14 +637,14 @@
    ],
    "taskTotal": 189,
    "openTasks": 1,
-   "lastUpdate": 1796400544241
+   "lastUpdate": 1796400579879
   }
  ],
  "signals": {
   "asOf": "2026-12-04",
-  "dataThrough": "2026-12-04 10:50 ET",
+  "dataThrough": "2026-12-04 10:55 ET",
   "signals": [],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 10:50 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 10:50 ET."
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 10:55 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 10:55 ET."
  },
  "campaign": {
   "campaign": "rung reversal engine mining",
