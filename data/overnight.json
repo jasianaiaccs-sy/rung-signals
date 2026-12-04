@@ -1,0 +1,51 @@
+{
+ "asOf": "2026-12-03",
+ "batches": "156-191 (36 batches, finished about 11 PM ET)",
+ "statusLabel": "IN-SAMPLE · PENDING OWNER DECISION — not adopted, not proven live",
+ "summary": "Overnight research run finished batches 156-191. Every candidate below is a simulation on the design window (through Oct 2026), re-checked on 3x3 split tests. The untouched holdout stays sealed until about Dec 11-12.",
+ "stack": [
+  {
+   "phase": "1 · Eval — get funded",
+   "book": "ECFG ru225 + be45b (weekday book)",
+   "stats": "96.8% pass · 3.8 wk median · 3.69 trades/wk",
+   "note": "Fastest legal eval found. Robust: 8/9 split tests at 95%+ pass."
+  },
+  {
+   "phase": "2 · Funded — daily-payout firms (Tradeify etc)",
+   "book": "ECFG ru225 (Monday-skip off) + be45b",
+   "stats": "4.74 trades/wk · 2.10 payouts/mo on Tradeify (~$25.2k/yr) · 1.50/mo Lucid · 0 blown in sim",
+   "note": "Robust 9/9. Safety variant NOV17 (drops one member): ~2.2/mo with eval 97.4% pass / 4.6 wk — less payout, safer eval."
+  },
+  {
+   "phase": "3 · Funded — consistency-gated firms",
+   "book": "PAYOUT-DS ru200 + be30b",
+   "stats": "Best-day consistency p40=p50=100% in all 9 split tests · 1.41 payouts/mo Tradeify",
+   "note": "The fallback if a daily-payout firm is not used."
+  },
+  {
+   "phase": "Own-capital book",
+   "book": "v21 candidate = v20 members minus NR8 + be45b",
+   "stats": "+33.51 pts/trade · PF 3.84 · DD 146 pts · 1.49 trades/wk",
+   "note": "Robust 9/9. Caveat: the dropped member was picked on the same data — selection-bias risk."
+  }
+ ],
+ "funnel": {
+  "label": "Best-case funnel — OPTIMISTIC single-path estimate",
+  "value": "~$1,164/mo net",
+  "detail": "eval ru225+be45b then funded ru225+be45b on a daily-payout firm · 14 cycles, median 5.1 wk, first pass about 12.4 wk. Gated-firm variant: about $609/mo. Safety variant NOV17: about $1,070/mo."
+ },
+ "negatives": [
+  "Day caps (stop after a set number of trades or dollars) slow the eval down — they strangle profit days. Caps stay only on the consistency-firm payout book.",
+  "Mondays add about 1 trade/week but break payout consistency — Monday-skip stays ON for payout books and OFF for eval and funded-frequency books.",
+  "Payout consistency collapses at ru225 and above — ru200 is the wall for gated firms.",
+  "One-book stack rejected: great funded numbers but eval pass fails robustness (1/9 split tests). Two books stay.",
+  "Weekly payouts still impossible — daily-payout firms are the cadence answer."
+ ],
+ "caveats": [
+  "All in-sample, causal completed-hour verified.",
+  "MC noise about +-0.5% pass; the lifecycle funnel is one deterministic path — optimistic.",
+  "Trailing-floor sim never binds in-sample — real trailing-MLL firms are stricter.",
+  "be30b/be45b are adopted-candidates: owner confirmation is needed before books.json or rules change."
+ ],
+ "source": "results/OVERNIGHT_20261203.md"
+}
