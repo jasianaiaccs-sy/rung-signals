@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T16:20:03.795419+00:00",
+ "updated": "2026-12-04T16:22:14.208705+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -12,8 +12,8 @@
    "tasks": [
     {
      "title": "@MausBot · Day-shift next task: Vega confirmed your vp_ses…",
-     "busy": true,
-     "updatedAt": 1796401197854
+     "busy": false,
+     "updatedAt": 1796401215093
     },
     {
      "title": "#Day shift — microstructure layer",
@@ -72,15 +72,15 @@
     }
    ],
    "taskTotal": 22,
-   "openTasks": 1,
-   "lastUpdate": 1796401197854
+   "openTasks": 0,
+   "lastUpdate": 1796401215093
   },
   {
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
    "name": "Scale",
    "title": "Risk (Rung): prop-firm rulebooks (Lucid, Topstep, Apex, FundNext) and the paper-ready gate",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -282,7 +282,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796401182038
+     "updatedAt": 1796401323243
     },
     {
      "title": "Main",
@@ -292,7 +292,7 @@
    ],
    "taskTotal": 12,
    "openTasks": 1,
-   "lastUpdate": 1796401182038
+   "lastUpdate": 1796401323243
   },
   {
    "id": "1ff4fdf8-01cc-426a-9d53-a3d777a8ab11",
@@ -335,7 +335,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796401200371
+     "updatedAt": 1796401304388
     },
     {
      "title": "V3 Record Reconciliation",
@@ -360,7 +360,7 @@
    ],
    "taskTotal": 11,
    "openTasks": 1,
-   "lastUpdate": 1796401200371
+   "lastUpdate": 1796401304388
   },
   {
    "id": "d7d0e73f-0aa7-446b-ad12-55d0255fe0c2",
@@ -388,7 +388,7 @@
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
      "busy": true,
-     "updatedAt": 1796401199389
+     "updatedAt": 1796401316882
     },
     {
      "title": "#Rung floor status update",
@@ -418,7 +418,7 @@
    ],
    "taskTotal": 9,
    "openTasks": 1,
-   "lastUpdate": 1796401199389
+   "lastUpdate": 1796401316882
   },
   {
    "id": "adeca43e-299d-4d8a-9cbb-e7f1fe71e2b2",
@@ -456,7 +456,7 @@
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
      "busy": true,
-     "updatedAt": 1796401202152
+     "updatedAt": 1796401331682
     },
     {
      "title": "Dashboard v2: tabs + bot dispatch",
@@ -491,7 +491,7 @@
    ],
    "taskTotal": 15,
    "openTasks": 1,
-   "lastUpdate": 1796401202152
+   "lastUpdate": 1796401331682
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
@@ -632,12 +632,12 @@
     {
      "title": "Rung day shift sprint · Dec 4, 10:30 AM",
      "busy": false,
-     "updatedAt": 1796401160444
+     "updatedAt": 1796401215102
     }
    ],
    "taskTotal": 191,
    "openTasks": 0,
-   "lastUpdate": 1796401185619
+   "lastUpdate": 1796401215102
   }
  ],
  "signals": {
