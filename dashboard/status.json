@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-04T18:29:35.253732+00:00",
+ "updated": "2026-12-04T18:34:25.092940+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
    "name": "Flux",
    "title": "Market Data & Microstructure",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "@MausBot · Next day-shift task for you, Flux — the pre-202…",
-     "busy": true,
-     "updatedAt": 1796408973531
+     "busy": false,
+     "updatedAt": 1796409184123
     },
     {
      "title": "@MausBot · Day-shift next task: Vega confirmed your vp_ses…",
@@ -72,15 +72,15 @@
     }
    ],
    "taskTotal": 23,
-   "openTasks": 1,
-   "lastUpdate": 1796408973531
+   "openTasks": 0,
+   "lastUpdate": 1796409184123
   },
   {
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
    "name": "Scale",
    "title": "Risk (Rung): prop-firm rulebooks (Lucid, Topstep, Apex, FundNext) and the paper-ready gate",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -225,14 +225,14 @@
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
    "name": "Pixel",
    "title": "Game (Rung): first-person office the user walks in and talks to the bots",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "@MausBot · Pixel — day-shift check-in. Your office files (…",
-     "busy": true,
-     "updatedAt": 1796408971401
+     "busy": false,
+     "updatedAt": 1796409220434
     },
     {
      "title": "@MausBot · Watchdog round (~3:45 AM ET). Game/floor-visual…",
@@ -291,21 +291,21 @@
     }
    ],
    "taskTotal": 13,
-   "openTasks": 1,
-   "lastUpdate": 1796408971401
+   "openTasks": 0,
+   "lastUpdate": 1796409220434
   },
   {
    "id": "1ff4fdf8-01cc-426a-9d53-a3d777a8ab11",
    "name": "Till",
    "title": "Record",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "@MausBot · Till — fresh results landed since your last rec…",
-     "busy": true,
-     "updatedAt": 1796408955922
+     "busy": false,
+     "updatedAt": 1796409043888
     },
     {
      "title": "#Day shift — record keeper",
@@ -364,8 +364,8 @@
     }
    ],
    "taskTotal": 12,
-   "openTasks": 1,
-   "lastUpdate": 1796408955922
+   "openTasks": 0,
+   "lastUpdate": 1796409043888
   },
   {
    "id": "d7d0e73f-0aa7-446b-ad12-55d0255fe0c2",
@@ -577,17 +577,22 @@
    "title": "",
    "activity": "working",
    "busy": true,
-   "waitingForTeammates": true,
+   "waitingForTeammates": false,
    "tasks": [
     {
-     "title": "Rung signal watcher · Dec 4, 1:28 PM",
+     "title": "Rung signal watcher · Dec 4, 1:34 PM",
      "busy": true,
-     "updatedAt": 1796408971270
+     "updatedAt": 1796409262318
+    },
+    {
+     "title": "Rung signal watcher · Dec 4, 1:28 PM",
+     "busy": false,
+     "updatedAt": 1796408993922
     },
     {
      "title": "Rung day shift sprint · Dec 4, 1:25 PM",
-     "busy": false,
-     "updatedAt": 1796408948714
+     "busy": true,
+     "updatedAt": 1796409263875
     },
     {
      "title": "Rung signal watcher · Dec 4, 1:23 PM",
@@ -633,23 +638,18 @@
      "title": "Rung signal watcher · Dec 4, 12:59 PM",
      "busy": false,
      "updatedAt": 1796407198482
-    },
-    {
-     "title": "Rung signal watcher · Dec 4, 12:54 PM",
-     "busy": false,
-     "updatedAt": 1796406881356
     }
    ],
-   "taskTotal": 221,
-   "openTasks": 1,
-   "lastUpdate": 1796408971270
+   "taskTotal": 222,
+   "openTasks": 2,
+   "lastUpdate": 1796409263875
   }
  ],
  "signals": {
   "asOf": "2026-12-04",
-  "dataThrough": "2026-12-04 13:15 ET",
+  "dataThrough": "2026-12-04 13:20 ET",
   "signals": [],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 13:15 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 13:15 ET."
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 13:20 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 13:20 ET."
  },
  "campaign": {
   "campaign": "rung reversal engine mining",
