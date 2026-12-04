@@ -1,20 +1,33 @@
 {
- "generated": "2026-12-04T16:24:57-05:00",
+ "generated": "2026-12-04T16:29:40-05:00",
  "date": "2026-12-04",
  "latest": {
-  "id": 358,
-  "title": "BATCH358_MEMBERMAP_v1",
+  "id": 359,
+  "title": "BATCH359_DROP_v1",
   "date": "2026-12-04",
-  "file": "results/BATCH358_20261204.md",
-  "modified": "2026-12-04T16:18:22-05:00",
+  "file": "results/BATCH359_20261204.md",
+  "modified": "2026-12-04T16:29:05-05:00",
   "spec": "",
   "focus": [
-   "Funded book, per member (fit / test / all)",
-   "Deployable cell (G5+vix>=14, RTH only), all-era",
-   "Verdict (Vega)"
+   "Results",
+   "Verdict (Vega)",
+   "Desk-rule clarifying line (proposed)"
   ]
  },
  "batches": [
+  {
+   "id": 359,
+   "title": "BATCH359_DROP_v1",
+   "date": "2026-12-04",
+   "file": "results/BATCH359_20261204.md",
+   "modified": "2026-12-04T16:29:05-05:00",
+   "spec": "",
+   "focus": [
+    "Results",
+    "Verdict (Vega)",
+    "Desk-rule clarifying line (proposed)"
+   ]
+  },
   {
    "id": 358,
    "title": "BATCH358_MEMBERMAP_v1",
@@ -105,23 +118,10 @@
     "funded — ALL3 $sum by calendar year",
     "Verdict (Vega)"
    ]
-  },
-  {
-   "id": 351,
-   "title": "TRAILGATE_XSYM_v1 on the YM funded book",
-   "date": "2026-12-04",
-   "file": "results/BATCH351_20261204.md",
-   "modified": "2026-12-04T14:37:29-05:00",
-   "spec": "",
-   "focus": [
-    "day-level book (YM pts)",
-    "G5 trades under the layers (YM pts)",
-    "Verdict (Vega)"
-   ]
   }
  ],
- "batchCount": 209,
- "latestBatchId": 358,
+ "batchCount": 210,
+ "latestBatchId": 359,
  "campaign": {
   "updated": "2026-12-04T04:05:00-04:00",
   "batchesDone": 322,
