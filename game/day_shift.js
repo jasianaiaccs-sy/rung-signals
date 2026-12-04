@@ -1,5 +1,5 @@
 window.RUNG_DAY_SHIFT = {
-    "generated":  "2026-12-04T12:30:50-05:00",
+    "generated":  "2026-12-04T12:38:26-05:00",
     "date":  "2026-12-04",
     "latest":  {
                    "id":  341,
@@ -141,11 +141,11 @@ window.RUNG_DAY_SHIFT = {
                                  {
                                      "item":  "Engine rebuild on Databento 1m",
                                      "who":  "Vega",
-                                     "result":  "DONE ~11:09 — b331 ran the 9-member universe + canonical books on NQ 1m 2010â†’2026 (8,004 trades). RESULT: edge is REGIME-BOUND — positive only 2015/2020/2022â†’2026, negative 2010-14 \u0026 2016-19 \u0026 2021; eval MC pass 26.4% over full history (vs 99.1% on the 2.4y window). Phase-2 LANDED: splits + gate intersections (G5) + ON-VA tests + sizing tilt (b338-ONVA) + playbook replay + variants + proposal. b338G5 pseudo-OOS DONE ~12:01: G5 positive in BOTH halves (funded +$7.0k/+$19.8k; eval +$6.6k/+$13.5k) but gated lucid_daily 0.5x still 69% boot blown — consistency evidence only, NOT paper-ready. b339 pre-open G5 DONE ~12:15: prior-day proxies weaker, loses both-halves proof (funded +$1.7k but pre-half still -$6.3k). IN FLIGHT: ES/YM/RTY transfer test, V17 cut study, Scale gated-stream bootstrap DONE (b339-GFUND: gate fails funded - ungated 0.5x combined is the real path), ES/YM/RTY 2010 backfill pull (Flux, $10.74 approved)",
+                                     "result":  "DONE ~11:09 — b331 ran the 9-member universe + canonical books on NQ 1m 2010→2026 (8,004 trades). RESULT: edge is REGIME-BOUND — positive only 2015/2020/2022→2026, negative 2010-14 \u0026 2016-19 \u0026 2021; eval MC pass 26.4% over full history (vs 99.1% on the 2.4y window). Phase-2 LANDED: splits + gate intersections (G5) + ON-VA tests + sizing tilt (b338-ONVA) + playbook replay + variants + proposal. b338G5 pseudo-OOS DONE ~12:01: G5 positive in BOTH halves (funded +$7.0k/+$19.8k; eval +$6.6k/+$13.5k) but gated lucid_daily 0.5x still 69% boot blown — consistency evidence only, NOT paper-ready. b339 pre-open G5 DONE ~12:15: prior-day proxies weaker, loses both-halves proof (funded +$1.7k but pre-half still -$6.3k). IN FLIGHT: ES/YM/RTY transfer test, V17 cut study, Scale gated-stream bootstrap DONE (b339-GFUND: gate fails funded - ungated 0.5x combined is the real path), ES/YM/RTY 2010 backfill pull (Flux, $10.74 approved)",
                                      "status":  "DONE — gate holds as consistency check; firm econ still fails"
                                  },
                                  {
-                                     "item":  "Per-session strategy coverage (every session Ã— strategy)",
+                                     "item":  "Per-session strategy coverage (every session × strategy)",
                                      "who":  "Vega/Flux",
                                      "result":  "SPLITS LANDED: edge = RTH/New York hours only + choppy/high-range/high-vol regimes. G5 filter = funded +$26.8k 13/17yrs in-sample; ON-VA gate REJECTED (b337) but b338 sizing tilt flips book positive in-sample (V3 double-outside-VA +$7.3k vs -$1.6k). Flux delivered premarket_filter for ALL 4 symbols (nq/es/ym/rty, leakage-safe) + ASIA/POST scan. Full per-session matrix pending",
                                      "status":  "PARTIAL — gate fitting on premarket tables next"
@@ -159,7 +159,7 @@ window.RUNG_DAY_SHIFT = {
                                  {
                                      "item":  "Volume/orderflow proxies (no tick data bought)",
                                      "who":  "Flux",
-                                     "result":  "DONE + EXTENDED: vp_session (20,940) + session_returns + regime Ã—4 + index_divergence + macro_event_days + DATA_QA passed + premarket_filter_nq.parquet (4,171Ã—100 leakage-safe, the gate-fitting input) + ASIA/POST scan + vp_session handoff — DATA STACK COMPLETE, ES/YM/RTY premarket tables next",
+                                     "result":  "DONE + EXTENDED: vp_session (20,940) + session_returns + regime ×4 + index_divergence + macro_event_days + DATA_QA passed + premarket_filter_nq.parquet (4,171×100 leakage-safe, the gate-fitting input) + ASIA/POST scan + vp_session handoff — DATA STACK COMPLETE, ES/YM/RTY premarket tables next",
                                      "status":  "DONE — cross-symbol extension running"
                                  },
                                  {
@@ -173,10 +173,10 @@ window.RUNG_DAY_SHIFT = {
     "today":  {
                   "signals":  0,
                   "asOf":  "2026-12-04",
-                  "dataThrough":  "2026-12-04 12:15 ET",
-                  "note":  "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 12:15 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 12:15 ET.",
+                  "dataThrough":  "2026-12-04 12:20 ET",
+                  "note":  "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 12:20 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 12:20 ET.",
                   "sessionDate":  "2026-12-04",
-                  "marketThrough":  "2026-12-04 12:15 ET",
+                  "marketThrough":  "2026-12-04 12:20 ET",
                   "practiceRows":  586,
                   "practiceClosed":  418,
                   "journalRows":  586,
