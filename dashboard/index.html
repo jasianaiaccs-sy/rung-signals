@@ -71,6 +71,8 @@ label{display:block;color:var(--muted);font-size:.78rem;margin:10px 0 5px}
 .book h3{margin:2px 0 2px;font-size:1.05rem}
 .book .role{color:var(--muted);font-size:.8rem;margin-bottom:8px}
 .book .big{font-size:1.45rem;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.book.hot{border-color:color-mix(in srgb,var(--accent) 45%,#243044);box-shadow:0 0 22px color-mix(in srgb,var(--accent) 12%,transparent)}
+.book.hot .hotag{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.12em;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 50%,transparent);border-radius:99px;padding:2px 8px;margin-bottom:6px}
 .badge{display:inline-block;border:1px solid var(--warn);color:var(--warn);border-radius:999px;padding:2px 9px;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
 .jstats{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .statchip{background:#0d1420;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:.78rem;color:var(--muted)}
@@ -450,7 +452,7 @@ function journalCsv(){var es=journalFiltered(),cols=['date','time','candidate','
 
 function renderOvernight(){var el=$('#overnightBody');if(!el)return;var o=APP&&APP.overnight;if(!o){el.innerHTML='<div class="empty">Overnight research summary unavailable.</div>';return}
 var stack=(o.stack||[]).map(function(s){return '<div class="book" style="margin:8px 0"><h3>'+esc(s.phase||'')+'</h3><div class="role">'+esc(s.book||'')+'</div><div class="big" style="font-size:1.05rem">'+esc(s.stats||'')+'</div>'+(s.note?'<p class="note">'+esc(s.note)+'</p>':'')+'</div>'}).join('');
-var pend=(o.pending||[]).map(function(p){return '<div class="book" style="margin:8px 0"><h3>'+esc(p.name||'')+'</h3><div class="big" style="font-size:1.05rem">'+esc(p.stats||'')+'</div>'+(p.note?'<p class="note">'+esc(p.note)+'</p>':'')+'</div>'}).join('');
+var pend=(o.pending||[]).map(function(p,i){return '<div class="book'+(i===0?' hot':'')+'" style="margin:8px 0">'+(i===0?'<span class="hotag">LEAD CANDIDATE</span>':'')+'<h3>'+esc(p.name||'')+'</h3><div class="big" style="font-size:1.05rem">'+esc(p.stats||'')+'</div>'+(p.note?'<p class="note">'+esc(p.note)+'</p>':'')+'</div>'}).join('');
 var neg=(o.negatives||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
 var cav=(o.caveats||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
 el.innerHTML='<p class="note" style="margin-top:0"><strong>'+esc(o.statusLabel||'')+'</strong>'+(o.batches?' · batches '+esc(o.batches):'')+(o.asOf?' · '+esc(o.asOf):'')+'</p>'+(o.summary?'<p class="note">'+esc(o.summary)+'</p>':'')+(pend?'<h3>Pending your decision</h3><div class="books">'+pend+'</div>':'')+'<h3>Candidate stack by phase</h3><div class="books">'+stack+'</div>'+(o.funnel?'<div class="metric" style="margin:10px 0"><label>'+esc(o.funnel.label||'Funnel estimate')+'</label><strong>'+esc(o.funnel.value||'')+'</strong><span class="note" style="display:block;margin-top:4px">'+esc(o.funnel.detail||'')+'</span></div>':'')+(neg?'<h3>What did not work</h3><ul class="road" style="padding-left:18px;margin:6px 0">'+neg+'</ul>':'')+(cav?'<h3>Honest limits</h3><ul class="road" style="padding-left:18px;margin:6px 0">'+cav+'</ul>':'')+(o.riskFootnote?'<p class="note" style="margin-top:10px;border-top:1px solid var(--line);padding-top:8px"><strong>Risk-profile footnote:</strong> '+esc(o.riskFootnote)+'</p>':'')+'<p class="note">Source: '+esc(o.source||'results/OVERNIGHT_20261203.md')+' · display only — books.json and rules unchanged.</p>'}
