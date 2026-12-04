@@ -169,6 +169,7 @@
   <div class="meta">
     <div><b id="clock">--:--</b> local · <span id="headcount">0</span> on the floor · <span id="workingcount" style="color:var(--work)">0 working</span></div>
     <div>Status read from <b>status.js</b> · <span id="updated">—</span><span class="snap" id="snap">Snapshot · not live</span></div>
+    <div id="latestResult"></div>
     <div id="note"></div>
   </div>
 </div>
@@ -219,6 +220,18 @@
   var CFG = window.FLOOR_STATUS || { bots: [] };
   var BOTS = CFG.bots || [];
   var overnightInfo = CFG.overnight || null;
+  var dayShiftInfo = CFG.dayShift || null;
+
+  function renderLatest() {
+    var el = document.getElementById("latestResult");
+    if (!el) return;
+    el.textContent = dayShiftInfo && dayShiftInfo.batch
+      ? "Latest result · batch " + dayShiftInfo.batch +
+        (dayShiftInfo.title ? " — " + dayShiftInfo.title : "") +
+        (dayShiftInfo.at ? " · " + dayShiftInfo.at : "")
+      : "";
+  }
+  renderLatest();
 
   var STATE = {
     working:   { label: "Working",   colour: "#6ee7a8" },
@@ -1972,7 +1985,9 @@
     });
     if (cfg.updated) document.getElementById("updated").textContent = cfg.updated;
     if (cfg.note != null) document.getElementById("note").textContent = cfg.note;
-    overnightInfo = cfg.overnight || null;
+    overnightInfo = cfg.overnight || overnightInfo;
+    if (cfg.dayShift !== undefined) dayShiftInfo = cfg.dayShift;
+    renderLatest();
     updateCounts();
     document.getElementById("snap").textContent = "Live · auto-refresh";
   }
@@ -2070,7 +2085,8 @@
     scene: scene, actors: actors, camera: camera, renderer: renderer,
     applyStatus: applyStatus, pollStatus: pollStatus,
     drawTicker: drawTicker,
-    overnight: function () { return overnightInfo; }
+    overnight: function () { return overnightInfo; },
+    dayShift: function () { return dayShiftInfo; }
   };
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
