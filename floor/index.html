@@ -256,6 +256,7 @@
   var ownBookInfo = CFG.ownBook || null;
 
   var lastBatch = null;
+  var batchFlashAt = 0;
   function renderLatest() {
     var el = document.getElementById("latestResult");
     if (!el) return;
@@ -263,6 +264,7 @@
     if (batch && lastBatch && batch !== lastBatch) {
       el.classList.add("flash");
       setTimeout(function () { el.classList.remove("flash"); }, 2600);
+      batchFlashAt = performance.now();
     }
     lastBatch = batch || lastBatch;
     el.textContent = dayShiftInfo && dayShiftInfo.batch
@@ -1556,6 +1558,16 @@
     g.lineWidth = 2;
     g.strokeRect(1, 1, W - 2, H - 2);
     g.globalAlpha = 1;
+
+    /* brief gold border flash on every screen when a new batch lands */
+    var bf = batchFlashAt ? Math.max(0, 1 - (performance.now() - batchFlashAt) / 2600) : 0;
+    if (bf > 0.01 && st !== "offline") {
+      g.strokeStyle = "#ffd27a";
+      g.globalAlpha = bf * 0.85;
+      g.lineWidth = 3;
+      g.strokeRect(1.5, 1.5, W - 3, H - 3);
+      g.globalAlpha = 1;
+    }
     a.sTex.needsUpdate = true;
   }
 
