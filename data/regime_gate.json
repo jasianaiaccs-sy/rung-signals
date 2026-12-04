@@ -1,8 +1,8 @@
 {
- "title": "Regime gate — batch 335 headline",
- "asOf": "2026-12-04 ~11:55 ET",
- "source": "results/BATCH335_20261204.md (Vega regime-gate intersections, pre-declared gates G1-G6)",
- "headline": "The edge is regime-bound — gated cells flip the book from losing to winning, but this is in-sample and still under validation.",
- "detail": "Ungated funded book (n=5,063): -$8,372 total, only 6 of 17 years positive. Best gate cells: G2 (RTH-only + high range rank) +$30,231, 13/17 positive years; G5 (RTH + high range rank + positive vol z) +$26,776, 13/17 positive years on 1,081 trades. Eval book (n=3,198): ungated -$1,621, 7/17 -> G5 +$20,034, 11/17 positive years. Flux is building the pre-open feature table so the gate can be computed before the open.",
- "caveat": "In-sample intersections on the design window — not proven, not adopted, awaiting forward validation on fresh data. No strategy rules changed. Nothing is paper-ready yet — research only."
+ "title": "Regime gate — batch 335/338 headline",
+ "asOf": "2026-12-04 ~12:15 ET",
+ "source": "results/BATCH335_20261204.md + results/BATCH338-GATE_20261204.md (Vega regime-gate intersections + pseudo-OOS)",
+ "headline": "The edge is regime-bound — the G5 gate held up in both halves of the sample, but it is consistency evidence, not a true holdout, and it is NOT paper-ready yet.",
+ "detail": "G5 = RTH-only + range_rank_20≥0.67 + rth_vol_z20>0. Pseudo-OOS split: funded book G5 made +$6,968 (2010–19) and +$19,808 (2020–26) vs ungated −$48,488 / +$40,117; eval book G5 +$6,559 / +$13,476 vs ungated −$31,536 / +$29,914. Neighbor thresholds (rr60, rr75, half vol-z) are also positive in both halves — the result is not a knife-edge. But thresholds were selected on the full sample, so this is consistency evidence only. On lucid_daily firm econ the gated stream still shows 69.2% boot-blown at 0.5x size — far from paper-ready.",
+ "caveat": "In-sample-selected thresholds checked on period halves — not true out-of-sample, not adopted, not paper-ready (69% blown at half size on the gated funded stream). No strategy rules changed. Awaiting a clean forward test."
 }
