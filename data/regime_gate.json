@@ -4,5 +4,5 @@
  "source": "results/BATCH335_20261204.md (Vega regime-gate intersections, pre-declared gates G1-G6)",
  "headline": "The edge is regime-bound — gated cells flip the book from losing to winning, but this is in-sample and still under validation.",
  "detail": "Ungated funded book (n=5,063): -$8,372 total, only 6 of 17 years positive. Best gate cells: G2 (RTH-only + high range rank) +$30,231, 13/17 positive years; G5 (RTH + high range rank + positive vol z) +$26,776, 13/17 positive years on 1,081 trades. Eval book (n=3,198): ungated -$1,621, 7/17 -> G5 +$20,034, 11/17 positive years. Flux is building the pre-open feature table so the gate can be computed before the open.",
- "caveat": "In-sample intersections on the design window — not proven, not adopted, awaiting forward validation on fresh data. No strategy rules changed."
+ "caveat": "In-sample intersections on the design window — not proven, not adopted, awaiting forward validation on fresh data. No strategy rules changed. Nothing is paper-ready yet — research only."
 }
