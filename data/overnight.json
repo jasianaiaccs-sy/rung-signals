@@ -1,38 +1,93 @@
 {
  "asOf": "2026-12-04",
- "batches": "156-216 (61 batches, still running toward 250)",
+ "batches": "156-302 (latest batch 302)",
  "statusLabel": "IN-SAMPLE · PENDING OWNER DECISION — not adopted, not proven live",
- "summary": "Overnight research run through batch 216. Every candidate below is a simulation on the design window (through Oct 2026), re-checked on split tests. The untouched holdout stays sealed until about Dec 11-12. Source: results/OVERNIGHT_20261203.md (Vega's running log).",
+ "summary": "Overnight research run through batch 302. Every candidate below is a simulation on the design window (through Oct 2026), re-checked on split tests. The untouched holdout stays sealed until about Dec 11-12. Source: results/OVERNIGHT_20261203.md (Vega's running log).",
+ "pending": [
+  {
+   "name": "Combined-stream overlay (NEW)",
+   "stats": "~$1,811/mo net · 0 blown on all 6 daily firms · ds-robust 5/5 · slip-robust to +1pt",
+   "note": "Funded ru225 be45b nomon + 30% of own v21 be45b day P&L on ONE funded account (b219-222). +$682/mo vs funded-only. Caveats: fractional-size approximation, own-book selection bias, firm automation rules for summed contracts unverified. Aggressive variant alpha=1.0: ~$3,490/mo but ~33% blowup chance per ~2yr window — owner's risk call."
+  },
+  {
+   "name": "Eval book upgrade",
+   "stats": "98.5% pass · 3.6 wk median · ds-robust 9/9 (no-Tuesday)",
+   "note": "New frontier via weekday ablation (b218-219): drop Tuesday trades. Balanced variant noTue minus SWP9: 99.1%/4.2wk. Safety-max noTue minus V17+SWP9: 99.7%/4.6wk, tpw 1.94. Prior member-drop candidates still valid (97.9%/4.4wk)."
+  },
+  {
+   "name": "Funded book — safer variant",
+   "stats": "~2.28 payouts/mo Tradeify · 0.5% blown in bootstrap",
+   "note": "NOV17 (drop V17_SCRATCH8_NOFRI): strictly better funded book on risk AND firm_sim $/mo vs FULL's 2.9% blown (b207/208/210). Trade-off: FULL extracts more in the deterministic funnel ($1,164 vs ~$1,006/mo) because its extra trades finish payout cycles faster."
+  },
+  {
+   "name": "Funded book — max extraction",
+   "stats": "2.10 payouts/mo Tradeify · $25.2k/yr · 2.9% blown",
+   "note": "ECFG ru225 monskip-OFF + be45b, FULL members — best deterministic funnel $1,136/mo mean at 2.2% blown in bootstrap (b181/184/208/210)."
+  },
+  {
+   "name": "Gated-firm payout book",
+   "stats": "p40=p50=100% consistency · 1.41 payouts/mo",
+   "note": "PAYOUT-DS ru200 + be30b holds 100% best-day consistency in all split tests. Alt ru175+be30b weakly dominates ru200 (same payouts, better expectancy/PF) — owner choice (b195/196)."
+  },
+  {
+   "name": "Own-capital book v21",
+   "stats": "+33.51 pts/trade · PF 3.84 · DD 146 pts · 1.49 trades/wk",
+   "note": "v20 members minus NR8_VOLDN_DAY_P40 + be45b, ds-robust 9/9 (b190). Year breakdown improving every year (2026: +42.9 pts/trade). Caveat: the dropped member was picked on the same data — selection-bias risk."
+  },
+  {
+   "name": "Breakeven stops be30b / be45b",
+   "stats": "improve all adopted books in simulation",
+   "note": "be45b is the sweet spot across every book tested; timing sweep closed (b180/194/209/212). Still adopted-candidates — owner confirmation needed before books.json or rules change."
+  }
+ ],
  "stack": [
   {
    "phase": "1 · Eval — get funded",
-   "book": "ECFG ru225 be45b (best: minus SWP9_RNGCON_P40_R175)",
-   "stats": "96.8% pass · ~4.0 wk median · 3.69 trades/wk · best variant 97.9%/4.4wk robust 9/9",
-   "note": "Fastest legal eval found. Safety-max variant (minus V17+SWP9): 99.3% pass / 5.2 wk."
+   "book": "ECFG ru225 + be45b, minus Tuesday trades (weekday book)",
+   "stats": "98.5% pass · 3.6 wk median · exp +15.87 · ds-robust 9/9",
+   "note": "New best eval candidate via weekday ablation (b218/219) — Tuesday trades removed, Wednesday essential, Thursday neutral. Safety-max noTue minus V17+SWP9: 99.7% / 4.6 wk. Note: eval no-Tue and funded keep-Tue diverge on purpose — different phases, different exposure."
   },
   {
    "phase": "2 · Funded — daily-payout firms (Tradeify etc)",
-   "book": "ECFG ru225 (Monday-skip off) + be45b — NOV17 variant strictly better on risk",
-   "stats": "4.74 trades/wk · 2.10 payouts/mo on Tradeify (~$25.2k/yr) · 1.50/mo Lucid · 0 blown in sim",
-   "note": "NOV17 (drops V17_SCRATCH8_NOFRI): ~2.28 payouts/mo, blown 0.5% vs 2.9% of bootstrap resamples — less payout risk, slightly slower payout cycles."
+   "book": "ECFG ru225 (Monday-skip off) + be45b — FULL or NOV17",
+   "stats": "FULL: 4.74 trades/wk · 2.10 payouts/mo (~$25.2k/yr) · 2.9% blown · NOV17: ~2.28/mo · 0.5% blown",
+   "note": "NOV17 is strictly better on risk and firm_sim $/mo; FULL wins the deterministic funnel ($1,164 vs ~$1,006/mo) by completing cycles faster. Both ds-robust 9/9. NEW: combined-stream overlay adds 30% of own v21 for ~$1,811/mo at 0 blown (pending item above)."
   },
   {
    "phase": "3 · Funded — consistency-gated firms",
-   "book": "PAYOUT-DS ru200 + be30b (alt: ru175 + be30b)",
-   "stats": "Best-day consistency p40=p50=100% in all 9 split tests · 1.41 payouts/mo Tradeify",
-   "note": "The fallback if a daily-payout firm is not used. Alt ru175 keeps the same payout rate with better expectancy/PF."
+   "book": "PAYOUT-DS ru200 (alt ru175) + be30b",
+   "stats": "Best-day consistency p40=p50=100% in all split tests · 1.41 payouts/mo Tradeify",
+   "note": "The fallback if a daily-payout firm is not used. ru175 weakly dominates ru200 — same payouts, better expectancy/PF."
   },
   {
    "phase": "Own-capital book",
-   "book": "v21 candidate = v20 members minus NR8_VOLDN_DAY_P40 + be45b",
+   "book": "v21 candidate = v20 members minus NR8 + be45b",
    "stats": "+33.51 pts/trade · PF 3.84 · DD 146 pts · 1.49 trades/wk",
-   "note": "Robust 9/9. Caveat: the dropped member was picked on the same data (selection bias). Alt v20+be45b: +31.27 PF 3.58 DD 187."
-  },
-  {
-   "phase": "Full funnel (eval → funded)",
-   "book": "eval ru225 be45b → funded ru225 be45b",
-   "stats": "~$1,164/mo net · first pass ~12.4 wk (deterministic single path — optimistic)",
-   "note": "Day-resample bootstrap: the funded book drives both risk and most of $/mo; NOV17 funded = 0.0% blown vs FULL 2.2%."
+   "note": "Robust 9/9. Improving every year in the breakdown (2026: +42.9/5.10, DD 83). Caveat: the dropped member was picked on the same data — selection-bias risk."
   }
- ]
+ ],
+ "funnel": {
+  "label": "Funnel estimate — deterministic path is OPTIMISTIC; bootstrap is the honest range",
+  "value": "~$1,811/mo combined-stream (pending) · ~$1,136/mo funded-only mean",
+  "detail": "Funded-only bootstrap N=500 day-resamples: FULL->FULL $1,136/mo @2.2% blown vs NOV17->NOV17 $1,006/mo @0.0%. Combined-stream a0.30: ~$1,811/mo deterministic, 0 blown on all 6 daily firms in firm_sim, ds-robust — but fractional-size approximation and unverified margin/automation rules. Aggressive alpha=1.0: ~$3,490/mo at ~33% blowup odds."
+ },
+ "negatives": [
+  "Day caps (stop after a set number of trades or dollars) slow the eval down — they strangle profit days. Caps stay only on the consistency-firm payout book.",
+  "Mondays add about 1 trade/week but break payout consistency — Monday-skip stays ON for payout books and OFF for eval and funded-frequency books.",
+  "Payout consistency collapses at ru225 and above — ru200 is the wall for gated firms.",
+  "One-book stack rejected: great funded numbers but eval pass fails robustness (1/9 split tests). Two books stay.",
+  "Weekly payouts still impossible — daily-payout firms are the cadence answer.",
+  "Friday-skip is a NULL result — the book has no Friday trades to skip. mnqC caps never bind (max is 10).",
+  "Stacking own + prop books at full size is concentrated, not diversified: correlations 0.84-0.95, ~33% blowup odds. Only the 30% overlay stays at 0 blown.",
+  "Slippage stress: eval pass drops 96.8% -> 94.6% at +1pt slip; funnel $1,164 -> $1,096/mo — holds, but real fills matter."
+ ],
+ "caveats": [
+  "All in-sample, causal completed-hour verified; the post-2026-11-30 holdout has never been scored (needs 8 sessions).",
+  "MC noise about +-0.5% pass; bootstrap resamples days iid — it understates clustering, so real blowup risk is higher than 0.5-2.9%.",
+  "Combined-stream alpha-scaling approximates fractional contracts (intraday drawdown shape ignored) and sums contract counts — margin headroom and each member's firm automation policy are unverified.",
+  "firm_sim and lifecycle funnel disagree on NOV17 vs FULL — trust the bootstrap range, not either single number.",
+  "Trailing-floor sim never binds in-sample — real trailing-MLL firms are stricter.",
+  "be30b/be45b and every candidate above are pending: owner confirmation is needed before books.json or rules change."
+ ],
+ "source": "results/OVERNIGHT_20261203.md (running log through batch 222)"
 }
