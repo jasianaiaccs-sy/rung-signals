@@ -225,8 +225,8 @@ window.RUNG_GAME_DATA = {
     },
     {
       id: "pixel", name: "Pixel", role: "Game", state: "available", colour: "#ff9de2",
-      doing: "Rung Wall latest batch -> b338-GATE G5 pseudo-OOS + crew-board regime/gate subtitle",
-      result: "Rung Wall BATCH line now shows b338-GATE G5 pseudo-OOS landed (funded +$6.9k/+$19.8k both periods, consistency only, research only); crew board subtitle flags regime/gate as not paper-ready when today's stack has regime/gate batches. Wave button and day_shift feed still live. Local game features, not live bot connections.",
+      doing: "HUD regime-gate pill from regime_gate.js + UTF-8 mirror fix",
+      result: "Penthouse HUD now shows a regime-gate pill under the snapshot line from regime_gate.js (app/data/regime_gate.json) with floor/status.js fallback, colored green/amber/red/grey (currently amber: PASSED FIRST TEST — NOT PAPER-READY). publish_game.ps1 now writes day_shift/regime_gate mirrors as UTF-8 so em dashes stay clean. Rung Wall still shows b338-GATE G5 pseudo-OOS; day_shift feed live. Local game features, not live bot connections.",
       room: "pixel"
     },
     {
