@@ -1339,7 +1339,7 @@
       baseColour: new THREE.Color(st.colour),
       lead: lead,
       sprite: sprite, t: Math.random() * 20, phase: Math.random() * Math.PI * 2,
-      sel: 0, wave: 0, hop: 0, bubbleT: 0,
+      sel: 0, wave: 0, hop: 0, bubbleT: 0, stretch: 0, shade: shade,
       bubble: bubble, bubbleMat: bubbleMat, bubbleTex: null
     });
     return root;
@@ -1813,6 +1813,17 @@
         a.rig.position.y += Math.sin(hopK * Math.PI * 3) * 0.20 * hopK;
       }
 
+      /* a quick stretch when its task line changes */
+      if (a.stretch > 0) {
+        a.stretch = Math.max(0, a.stretch - dt * 1.6);
+        var stK = Math.sin((1 - a.stretch) * Math.PI);
+        a.rig.scale.set(
+          a.shade * (1 - stK * 0.05),
+          a.shade * (1 + stK * 0.16),
+          a.shade * (1 - stK * 0.05));
+        if (a.stretch === 0) a.rig.scale.setScalar(a.shade);
+      }
+
       /* speech bubble fades in fast and out gently over its 7s life */
       if (a.bubbleT > 0) {
         a.bubbleT -= dt;
@@ -1969,7 +1980,8 @@
         a.sprite.material.map = labelTexture(bot);
         a.sprite.material.needsUpdate = true;
         if (oldMap) oldMap.dispose();
-        if (doingChanged || stateChanged) showBubble(a, bot);
+        if (doingChanged) { showBubble(a, bot); a.stretch = 1; }
+        else if (stateChanged) showBubble(a, bot);
         if (stateChanged) {
           if (nb.state === "available") a.wave = 1.4;
           else if (nb.state === "working") a.hop = 1;
