@@ -67,7 +67,7 @@ window.RUNG_GAME_DATA = {
     latestBatch: {
       id: "337",
       date: "2026-12-04",
-      result: "ON-VA gate rejected on eval book: open-inside-VA +$6.7k vs outside-VA +$9.0k on gateable subset; regime filter still under test — research only",
+      result: "b337 ON-VA gate rejected (+$6.7k in-VA vs +$9.0k out-VA); regime filter under test",
       report: "results/BATCH337_20261204.md"
     },
     overnight: {
@@ -225,8 +225,8 @@ window.RUNG_GAME_DATA = {
     },
     {
       id: "pixel", name: "Pixel", role: "Game", state: "available", colour: "#ff9de2",
-      doing: "First-person Miami penthouse in floor_game/ — crew board readability + regime-gate highlight polish",
-      result: "Crew board pass: LATEST research lines now wrap to two readable lines with ellipsis; today's batch label highlights gold when regime/gate batches are in today's stack; shared wrapLines now marks truncation. Wave button and day_shift feed still live. Local game features, not live bot connections.",
+      doing: "Rung Wall latest batch -> b337 + crew-board regime/gate verdict subtitle",
+      result: "Rung Wall BATCH line now shows b337 ON-VA gate rejected (inside-VA +$6.7k vs outside-VA +$9.0k on gateable subset, research only); crew board subtitle flags regime/gate as not paper-ready when today's stack has regime/gate batches. Wave button and day_shift feed still live. Local game features, not live bot connections.",
       room: "pixel"
     },
     {
