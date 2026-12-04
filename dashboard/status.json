@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T18:44:27.462653+00:00",
+ "updated": "2026-12-04T18:49:08.112836+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -79,14 +79,14 @@
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
    "name": "Scale",
    "title": "Risk (Rung): prop-firm rulebooks (Lucid, Topstep, Apex, FundNext) and the paper-ready gate",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "@MausBot · Scale — next task. Vega just verified Flux's fr…",
-     "busy": true,
-     "updatedAt": 1796409836390
+     "busy": false,
+     "updatedAt": 1796409932336
     },
     {
      "title": "@MausBot · Day-shift next task. New sims to fold into FIRM…",
@@ -145,8 +145,8 @@
     }
    ],
    "taskTotal": 17,
-   "openTasks": 1,
-   "lastUpdate": 1796409836390
+   "openTasks": 0,
+   "lastUpdate": 1796409932336
   },
   {
    "id": "d32970ee-7dbc-44f7-9d5f-660fba108ebd",
@@ -502,14 +502,14 @@
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "@MausBot · Vega — two things for your queue:",
-     "busy": false,
-     "updatedAt": 1796409417064
+     "busy": true,
+     "updatedAt": 1796410145041
     },
     {
      "title": "@MausBot · Day-shift check-in: your b331 Databento regen (…",
@@ -568,8 +568,8 @@
     }
    ],
    "taskTotal": 23,
-   "openTasks": 0,
-   "lastUpdate": 1796409417064
+   "openTasks": 1,
+   "lastUpdate": 1796410145041
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
@@ -580,9 +580,14 @@
    "waitingForTeammates": false,
    "tasks": [
     {
-     "title": "Rung signal watcher · Dec 4, 1:44 PM",
+     "title": "Rung signal watcher · Dec 4, 1:49 PM",
      "busy": true,
-     "updatedAt": 1796409864897
+     "updatedAt": 1796410145434
+    },
+    {
+     "title": "Rung signal watcher · Dec 4, 1:44 PM",
+     "busy": false,
+     "updatedAt": 1796409883064
     },
     {
      "title": "Rung signal watcher · Dec 4, 1:39 PM",
@@ -602,7 +607,7 @@
     {
      "title": "Rung day shift sprint · Dec 4, 1:25 PM",
      "busy": false,
-     "updatedAt": 1796409643557
+     "updatedAt": 1796409965543
     },
     {
      "title": "Rung signal watcher · Dec 4, 1:23 PM",
@@ -633,23 +638,20 @@
      "title": "Rung signal watcher · Dec 4, 1:14 PM",
      "busy": false,
      "updatedAt": 1796408062790
-    },
-    {
-     "title": "Rung signal watcher · Dec 4, 1:09 PM",
-     "busy": false,
-     "updatedAt": 1796407774598
     }
    ],
-   "taskTotal": 224,
+   "taskTotal": 225,
    "openTasks": 1,
-   "lastUpdate": 1796409864897
+   "lastUpdate": 1796410145434
   }
  ],
  "signals": {
   "asOf": "2026-12-04",
   "dataThrough": "2026-12-04 13:30 ET",
+  "vixSkip": false,
+  "vixPrevClose": 18.46,
   "signals": [],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 13:30 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 13:30 ET."
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 13:30 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 13:30 ET. vixSkip=False (prior VIX close 18.46 < 14.0 = skip day, flagged not removed)."
  },
  "campaign": {
   "campaign": "rung reversal engine mining",
