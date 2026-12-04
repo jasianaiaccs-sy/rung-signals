@@ -1839,7 +1839,8 @@
     if (q.includes("hello") || q.includes("hi") || q.includes("hey")) return `${a.data.name}: home in the penthouse snapshot. Ask for status or latest result.`;
     return `${a.data.name}: I only have the recorded snapshot in this game — no live work or real messages from here.`;
   }
-  function closeCard() { cardOpen = false; card.style.display = "none"; cardActor = null; }
+  function showVeilIfUnlocked() { if (!touchActive && !locked) veil.style.display = "grid"; }
+  function closeCard() { cardOpen = false; card.style.display = "none"; cardActor = null; showVeilIfUnlocked(); }
   document.getElementById("close").onclick = closeCard;
   document.getElementById("askSend").onclick = () => {
     if (!cardActor) return;
@@ -1851,7 +1852,7 @@
   /* ---------------- intercom ---------------- */
   const intercomEl = document.getElementById("intercom");
   function openIntercom() { intercomOpen = true; intercomEl.style.display = "block"; if (locked) { try { document.exitPointerLock(); } catch (e) {} } document.getElementById("intercomInput").focus(); }
-  function closeIntercom() { intercomOpen = false; intercomEl.style.display = "none"; }
+  function closeIntercom() { intercomOpen = false; intercomEl.style.display = "none"; showVeilIfUnlocked(); }
   document.getElementById("broadcast").onclick = () => {
     const input = document.getElementById("intercomInput");
     const msg = input.value.trim() || "Intercom check — recorded snapshot only.";
