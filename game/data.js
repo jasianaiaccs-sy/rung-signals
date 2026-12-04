@@ -226,7 +226,7 @@ window.RUNG_GAME_DATA = {
     {
       id: "pixel", name: "Pixel", role: "Game", state: "available", colour: "#ff9de2",
       doing: "HUD regime-gate pill from regime_gate.js + UTF-8 mirror fix",
-      result: "Penthouse HUD now shows a regime-gate pill under the snapshot line from regime_gate.js (app/data/regime_gate.json) with floor/status.js fallback, colored green/amber/red/grey (currently amber: PASSED FIRST TEST — NOT PAPER-READY). publish_game.ps1 now writes day_shift/regime_gate mirrors as UTF-8 so em dashes stay clean. Rung Wall still shows b338-GATE G5 pseudo-OOS; day_shift feed live. Local game features, not live bot connections.",
+      result: "Penthouse HUD now shows a regime-gate pill under the snapshot line from regime_gate.js (app/data/regime_gate.json) with floor/status.js fallback, colored green/amber/red/grey (currently amber: PASSED FIRST TEST — NOT PAPER-READY). publish_game.ps1 now writes day_shift/regime_gate mirrors as UTF-8 so the writer adds no extra encoding damage. Rung Wall still shows b338-GATE G5 pseudo-OOS; day_shift feed live. Local game features, not live bot connections.",
       room: "pixel"
     },
     {
