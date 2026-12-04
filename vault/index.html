@@ -60,6 +60,7 @@
   <div class="card" id="gateCard">
     <label for="pw">Vault password</label>
     <input type="password" id="pw" autocomplete="current-password" placeholder="Your vault password">
+    <label style="margin-top:8px;font-size:12px;color:var(--dim);display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="showPw"> Show password</label>
     <div class="row"><button id="unlockBtn">Unlock</button></div>
     <div class="err" id="gateErr"></div>
     <div class="ok hidden" id="gateOk"></div>
@@ -254,6 +255,7 @@ function doLock(){KEY=null;ITEMS=[];hide('#vaultUI');show('#gateCard');show('#ha
 let _hidAt=0;
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){_hidAt=Date.now()}else{const al=$('#autoLock');if(al&&al.checked&&_hidAt&&Date.now()-_hidAt>600000)doLock();_hidAt=0}});
 const _al=$('#autoLock');if(_al){try{_al.checked=localStorage.getItem('rung_vault_autolock')!=='0'}catch(e){}_al.addEventListener('change',()=>{try{localStorage.setItem('rung_vault_autolock',_al.checked?'1':'0')}catch(e){}})}
+const _sp=$('#showPw');if(_sp)_sp.addEventListener('change',()=>{const pw=$('#pw');if(pw)pw.type=_sp.checked?'text':'password'});
 window.addEventListener('pagehide',()=>{/* key lives only in memory; ciphertext stays in localStorage */});
 
 $('#expBtn').addEventListener('click',async()=>{
