@@ -137,6 +137,9 @@
     padding: 1px 5px; background: rgba(255,255,255,0.04);
   }
 
+  #latestResult { transition: color .5s ease; }
+  #latestResult.flash { color: #ffd27a; }
+
   #note {
     margin-top: 9px; padding-top: 8px;
     border-top: 1px solid rgba(120,165,220,0.14);
@@ -226,9 +229,16 @@
   var overnightInfo = CFG.overnight || null;
   var dayShiftInfo = CFG.dayShift || null;
 
+  var lastBatch = null;
   function renderLatest() {
     var el = document.getElementById("latestResult");
     if (!el) return;
+    var batch = dayShiftInfo && dayShiftInfo.batch;
+    if (batch && lastBatch && batch !== lastBatch) {
+      el.classList.add("flash");
+      setTimeout(function () { el.classList.remove("flash"); }, 2600);
+    }
+    lastBatch = batch || lastBatch;
     el.textContent = dayShiftInfo && dayShiftInfo.batch
       ? "Latest result · batch " + dayShiftInfo.batch +
         (dayShiftInfo.title ? " — " + dayShiftInfo.title : "") +
