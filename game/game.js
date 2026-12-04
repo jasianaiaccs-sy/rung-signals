@@ -1304,11 +1304,11 @@
   const hairColors = ["#241a12", "#4a2f1d", "#6e4a2a", "#8a8f98", "#c9a15a"];
   const CHAT_LINES = {
     flux: ["Data feed is quiet — snapshot only.", "Who finished the cold brew?", "Ocean light in here is unreal.", "Batch notes are filed, nothing live."],
-    vega: ["b255 stack is pending owner sign-off.", "Saved you the window seat.", "Hold-out seal is still closed.", "Copy — numbers are recorded, not live."],
-    halo: ["Dashboard audit for the b255-final stack is on my desk.", "Product notes are in the snapshot.", "Movie night? I found the good snacks.", "Copy — no live build from here."],
+    vega: ["b310 says the alpha boundary is firm-specific.", "Saved you the window seat.", "Hold-out seal is still closed.", "Copy — numbers are recorded, not live."],
+    halo: ["Dashboard audit for the newest verified state is on my desk.", "Product notes are in the snapshot.", "Movie night? I found the good snacks.", "Copy — no live build from here."],
     scale: ["No size is ready on my desk.", "Monte Carlo said the same thing.", "Risk notes are filed — research only.", "Pass the salt, please."],
     pocket: ["App data is stamped 2026-12-04.02.", "Phone layout is in the snapshot.", "Copy — not a live build.", "Beach walk after this?"],
-    pixel: ["Movement bug is fixed — W is true forward now.", "Game lab is smoother after the pass.", "Copy — local build only.", "I made the penthouse cozier."],
+    pixel: ["Crew board is refreshed to the b310 state.", "Game lab is smoother after the pass.", "Copy — local build only.", "I made the penthouse cozier."],
     yard: ["Floor status is a snapshot, not live.", "status.js refreshes itself on a timer.", "Copy — eight suites, nine of us.", "Trash night is Thursday."],
     till: ["RECORD.md has the latest batch note.", "Archive is complete through the campaign.", "Copy — hold-out sealed.", "I labeled the good towels."]
   };
