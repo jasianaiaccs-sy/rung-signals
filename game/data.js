@@ -65,10 +65,10 @@ window.RUNG_GAME_DATA = {
       report: "results/BATCH255_20261204.md"
     },
     latestBatch: {
-      id: "337",
+      id: "338-GATE",
       date: "2026-12-04",
-      result: "b337 ON-VA gate rejected (+$6.7k in-VA vs +$9.0k out-VA); regime filter under test",
-      report: "results/BATCH337_20261204.md"
+      result: "G5 pseudo-OOS landed: funded +$6.9k/+$19.8k both periods; consistency only — research only",
+      report: "results/BATCH338-GATE_20261204.md"
     },
     overnight: {
       asOf: "2026-12-04",
@@ -225,8 +225,8 @@ window.RUNG_GAME_DATA = {
     },
     {
       id: "pixel", name: "Pixel", role: "Game", state: "available", colour: "#ff9de2",
-      doing: "Rung Wall latest batch -> b337 + crew-board regime/gate verdict subtitle",
-      result: "Rung Wall BATCH line now shows b337 ON-VA gate rejected (inside-VA +$6.7k vs outside-VA +$9.0k on gateable subset, research only); crew board subtitle flags regime/gate as not paper-ready when today's stack has regime/gate batches. Wave button and day_shift feed still live. Local game features, not live bot connections.",
+      doing: "Rung Wall latest batch -> b338-GATE G5 pseudo-OOS + crew-board regime/gate subtitle",
+      result: "Rung Wall BATCH line now shows b338-GATE G5 pseudo-OOS landed (funded +$6.9k/+$19.8k both periods, consistency only, research only); crew board subtitle flags regime/gate as not paper-ready when today's stack has regime/gate batches. Wave button and day_shift feed still live. Local game features, not live bot connections.",
       room: "pixel"
     },
     {
