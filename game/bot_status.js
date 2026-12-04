@@ -39,8 +39,8 @@ window.RUNG_BOT_STATUS = {
     },
     {
       "id": "pixel",
-      "assignment": "Day-shift card + crew-board polish — Wave shortcut, typed wave replies, readable LATEST lines, regime/gate highlight",
-      "lastResult": "Crew board LATEST lines now wrap two readable lines with ellipsis; today's batch label goes gold when regime/gate batches are in today's stack; Wave button + day_shift feed still live. game.js parses clean"
+      "assignment": "Day-shift polish — Rung Wall latest batch b337 + crew-board regime/gate not-paper-ready subtitle",
+      "lastResult": "Rung Wall BATCH line updated to b337 ON-VA gate rejected (+$6.7k inside-VA vs +$9.0k outside-VA gateable subset, research only); crew board subtitle now flags regime/gate as not paper-ready. game.js/data.js parse clean"
     },
     {
       "id": "mausbot",
