@@ -1,0 +1,193 @@
+{
+ "generated": "2026-12-04T10:31:31-05:00",
+ "date": "2026-12-04",
+ "latest": {
+  "id": 332,
+  "title": "lucid_daily intraday-trail frontier + mff_rapid 0.5x",
+  "date": "2026-12-04 10:27 ET",
+  "file": "results/BATCH332_20261204.md",
+  "modified": "2026-12-04T10:27:41-05:00",
+  "spec": "RULES_mine_batch332.md",
+  "focus": [
+   "lucid_intra",
+   "mff_rapid"
+  ]
+ },
+ "batches": [
+  {
+   "id": 332,
+   "title": "lucid_daily intraday-trail frontier + mff_rapid 0.5x",
+   "date": "2026-12-04 10:27 ET",
+   "file": "results/BATCH332_20261204.md",
+   "modified": "2026-12-04T10:27:41-05:00",
+   "spec": "RULES_mine_batch332.md",
+   "focus": [
+    "lucid_intra",
+    "mff_rapid"
+   ]
+  },
+  {
+   "id": 327,
+   "title": "lucid_daily size frontier (EOD trail)",
+   "date": "2026-12-04 09:09 ET",
+   "file": "results/BATCH327_20261204.md",
+   "modified": "2026-12-04T09:09:25-05:00",
+   "spec": "RULES_mine_batch327.md",
+   "focus": [
+    "funded-surgCons-NF",
+    "combined-a0.30-NF"
+   ]
+  },
+  {
+   "id": 326,
+   "title": "lucid_daily news-flat x DD variants",
+   "date": "2026-12-04 09:07 ET",
+   "file": "results/BATCH326_20261204.md",
+   "modified": "2026-12-04T09:07:22-05:00",
+   "spec": "RULES_mine_batch326.md",
+   "focus": [
+    "EVAL consistency (surg4noSWP9 news-flat, ru225 be45b)"
+   ]
+  },
+  {
+   "id": 325,
+   "title": "news-flat overlay",
+   "date": "2026-12-04 09:06 ET",
+   "file": "results/BATCH325_20261204.md",
+   "modified": "2026-12-04T09:06:57-05:00",
+   "spec": "RULES_mine_batch325.md",
+   "focus": [
+    "COMBINED a=0.30 (funded FULL + own v21)"
+   ]
+  },
+  {
+   "id": 324,
+   "title": "firm-rescue alpha + DLL pause",
+   "date": "2026-12-04 08:55 ET",
+   "file": "results/BATCH324_20261204.md",
+   "modified": "2026-12-04T08:56:26-05:00",
+   "spec": "RULES_mine_batch324.md",
+   "focus": [
+    "tradeify_daily (dll=1000.0)",
+    "fn_rapid_pro (dll=None)",
+    "rapid_daily (dll=1000.0)",
+    "mff_rapid (dll=None)",
+    "uprofit_day (dll=1100.0)"
+   ]
+  },
+  {
+   "id": 323,
+   "title": "tradeify_growth alpha x DLL sweep",
+   "date": "2026-12-04 08:55 ET",
+   "file": "results/BATCH323_20261204.md",
+   "modified": "2026-12-04T08:56:13-05:00",
+   "spec": "RULES_mine_batch323.md",
+   "focus": []
+  },
+  {
+   "id": 322,
+   "title": "tradeify_growth DLL $1,250 pause: cross-seed robustness",
+   "date": "2026-12-04 03:54 ET",
+   "file": "results/BATCH322_20261204.md",
+   "modified": "2026-12-04T03:54:18-05:00",
+   "spec": "RULES_mine_batch322.md",
+   "focus": []
+  },
+  {
+   "id": 321,
+   "title": "uprofit_day verified mechanics (EOD trail + hard DLL) + tradeday_qp lock confirm",
+   "date": "2026-12-04 03:53 ET",
+   "file": "results/BATCH321_20261204.md",
+   "modified": "2026-12-04T03:53:26-05:00",
+   "spec": "RULES_mine_batch321.md",
+   "focus": [
+    "spec",
+    "OLD intraday/no-DLL",
+    "NEW eod_peak+dll_breach",
+    "tradeday_qp det (spec unchanged)"
+   ]
+  }
+ ],
+ "batchCount": 184,
+ "latestBatchId": 332,
+ "campaign": {
+  "updated": "2026-12-04T04:05:00-04:00",
+  "batchesDone": 322,
+  "nextBatch": 323,
+  "targetBatches": 250,
+  "holdout": "SEALED - 2/8 complete post-2026-11-30 sessions; rerun ~2026-12-11",
+  "statusShort": "ADOPTED v20+eval_ds_ru175+payout_ds_ru200 live; overnight sweep done thru b322 (two concurrent sessions; collision at b202 recovered, b224=concurrent surgical-drops; b321/b322 corrected combined-stream verdicts). COMBINED-STREAM funded ru225 be45b nomon + 0.30*own v21 be45b - early deterministic 0-blown claim SUPERSEDED by b314-b322 (only tradeify_growth near-viable; see tail). Vega additions at b300-series to avoid "
+ },
+ "sprint": {
+  "file": "results/SPRINT_20261204.md",
+  "updated": "~10:35 ET",
+  "board": [
+   {
+    "item": "Databento bulk pull (NQ/ES/YM/RTY 1m)",
+    "who": "Vega/infra",
+    "result": "Done, verified vs TradingView",
+    "status": "DONE"
+   },
+   {
+    "item": "Engine rebuild on Databento 1m",
+    "who": "Vega",
+    "result": "Not started",
+    "status": "PENDING"
+   },
+   {
+    "item": "Per-session strategy coverage (every session × strategy)",
+    "who": "Vega",
+    "result": "Not started",
+    "status": "PENDING"
+   },
+   {
+    "item": "Firm configs: fastest eval pass >90%",
+    "who": "Scale",
+    "result": "DONE: FIRMS.md \"Speed-optimized eval configs\" + FIRMS_CADENCE round-9; aggressive eval band ru250-275 = 91-94% pass / 13-14 days; payout-speed ranking published; flagged sims LANDED as b332 — lucid 0.5x viable (~$560-853/mo), mff_rapid 0.5x revived",
+    "status": "DONE"
+   },
+   {
+    "item": "Volume/orderflow proxies (no tick data bought)",
+    "who": "Flux",
+    "result": "FLUX_DATA_SOURCES_20261203.md delivered",
+    "status": "PARTIAL"
+   },
+   {
+    "item": "App/dashboard updates",
+    "who": "Halo/Pocket",
+    "result": "Working",
+    "status": "LIVE"
+   }
+  ]
+ },
+ "today": {
+  "signals": 0,
+  "asOf": "2026-12-04",
+  "dataThrough": "2026-12-04 10:15 ET",
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 10:15 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 10:15 ET.",
+  "sessionDate": "2026-12-04",
+  "marketThrough": "2026-12-04 10:15 ET",
+  "practiceRows": 586,
+  "practiceClosed": 418,
+  "journalRows": 586,
+  "journalClosed": 418
+ },
+ "pending": {
+  "funnelLabel": "Funnel estimate — deterministic path is OPTIMISTIC; bootstrap is the honest range",
+  "funnelValue": "$1,293.88/mo new best funnel (surg4noSWP9 → surgCons) · first pass ~11.1 wk",
+  "combinedName": "Combined-stream overlay (CORRECTED — fails on 7/8 firms)",
+  "combinedStats": "NOT adoptable on 7/8 firms (b316/b317 corrected sim) · b321-322 verified rescore: uprofit_day 67.3% blown + tradeday_qp ~100% — effectively disqualified · tradeify_growth FINAL: only viable firm — ~2-3.5% blown with DLL pause (~0.2-1.3% without), ~$950-960/mo mean"
+ },
+ "recordNote": "Day update ~10:20 ET (overnight corrections + morning sprint): the firm-sim numbers in the candidate paragraphs below are SUPERSEDED. After real firm rules and real trailing drawdowns were modeled (b311-b322), the combined-stream candidate survives on only ONE firm: tradeify_growth, roughly 1-3.6% of resampled paths blown, about $950-960/month mean. uprofit_day, tradeday_qp and mff_builder are disqualified by verified rules; mff_rapid, fn_rapid_pro and rapid_daily fail the tails; tradeify_daily is marginal (~16% blown). Separately, LucidDaily (the user's first account type) only works at about HALF book size: funded-only ~0.5% blown / ~$560/mo, combined stream ~3.4% blown / ~$853/mo at 0.5x (b325-b327). New...",
+ "sources": [
+  "results/BATCH*.md",
+  "results/SPRINT_*.md",
+  "campaign_progress.json",
+  "RECORD.md",
+  "app/data/signals.json",
+  "app/data/market.json",
+  "app/data/progress.json",
+  "app/data/journal.json",
+  "app/data/pending.json"
+ ]
+}
