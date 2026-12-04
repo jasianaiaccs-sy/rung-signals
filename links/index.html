@@ -65,13 +65,33 @@
 
   <div class="card">
     <h2>Trading status</h2>
-    <div class="note">
-      Books: own-capital <b>v16</b> · eval <b>v8mon</b> · payout <b>v8pay</b> — campaign batches 1–100 done 2026-12-03.<br>
-      Signal watcher runs every ~5 min during the NY session; emails fire on new signals.
-    </div>
+    <div class="note" id="statusNote">Signal watcher runs every ~5 min during the NY session; alerts go to phone (ntfy) and email on new signals.</div>
   </div>
 
   <footer>Made by MausBot for the boss · updates live on GitHub Pages</footer>
 </div>
+<script>
+// Keep the status card in sync with whatever the app currently reports.
+(async function(){
+  var el=document.getElementById('statusNote');if(!el)return;
+  try{
+    var base='../data/';
+    var [rec,ver]=await Promise.all([
+      fetch(base+'record.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
+      fetch(base+'version.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})
+    ]);
+    var bits=[];
+    if(rec&&rec.candidates){
+      var c=rec.candidates;
+      if(c.primary&&c.primary.name)bits.push('Own-capital book: <b>'+escH(c.primary.name)+'</b>');
+      (c.secondary||[]).forEach(function(s){if(s&&s.name)bits.push(escH(s.name))});
+    }
+    if(ver&&ver.v)bits.push('App version <b>'+escH(ver.v)+'</b>');
+    bits.push('Signal watcher runs every ~5 min during the NY session; alerts go to phone (ntfy) and email on new signals.');
+    if(bits.length)el.innerHTML=bits.join('<br>');
+  }catch(e){/* keep fallback text */}
+  function escH(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+})();
+</script>
 </body>
 </html>
