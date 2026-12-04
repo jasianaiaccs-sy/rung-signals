@@ -77,7 +77,12 @@
     <div class="note" id="statusNote">Signal watcher runs every ~5 min during the NY session; alerts go to phone (ntfy) and email on new signals.</div>
   </div>
 
-  <footer>Made by MausBot for the boss · updates live on GitHub Pages</footer>
+    <div class="card" style="text-align:center">
+    <button id="cpyLink" style="background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 18px;font:inherit;cursor:pointer">Copy this page's link</button>
+    <div class="note" id="cpyOut" style="margin-top:8px"></div>
+  </div>
+
+<footer>Made by MausBot for the boss · updates live on GitHub Pages</footer>
 </div>
 <script>
 // Keep the status card in sync with whatever the app currently reports.
@@ -101,6 +106,13 @@
   }catch(e){/* keep fallback text */}
   function escH(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 })();
+</script>
+<script>
+document.getElementById('cpyLink').addEventListener('click',async()=>{
+  const o=document.getElementById('cpyOut');
+  try{await navigator.clipboard.writeText(location.href);o.textContent='Copied — paste it anywhere.'}
+  catch(e){o.textContent=location.href}
+});
 </script>
 </body>
 </html>
