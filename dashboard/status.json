@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T05:56:00.530809+00:00",
+ "updated": "2026-12-04T05:59:25.726626+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -147,8 +147,8 @@
    "id": "d32970ee-7dbc-44f7-9d5f-660fba108ebd",
    "name": "Pocket",
    "title": "Mobile (Rung): private phone app for the user's NQ signals",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -193,8 +193,8 @@
     },
     {
      "title": "@MausBot · work",
-     "busy": true,
-     "updatedAt": 1796363758572
+     "busy": false,
+     "updatedAt": 1796363919248
     },
     {
      "title": "New thread",
@@ -203,8 +203,8 @@
     }
    ],
    "taskTotal": 10,
-   "openTasks": 1,
-   "lastUpdate": 1796363758572
+   "openTasks": 0,
+   "lastUpdate": 1796363919248
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
@@ -247,7 +247,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796363740612
+     "updatedAt": 1796363949214
     },
     {
      "title": "New thread",
@@ -257,20 +257,20 @@
    ],
    "taskTotal": 8,
    "openTasks": 1,
-   "lastUpdate": 1796363740612
+   "lastUpdate": 1796363949214
   },
   {
    "id": "1ff4fdf8-01cc-426a-9d53-a3d777a8ab11",
    "name": "Till",
    "title": "Record",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "@MausBot · Overnight update for the record: Vega's campaig…",
      "busy": false,
-     "updatedAt": 1796361484533
+     "updatedAt": 1796363923944
     },
     {
      "title": "Record: campaign complete",
@@ -279,8 +279,8 @@
     },
     {
      "title": "@MausBot · work",
-     "busy": true,
-     "updatedAt": 1796363751351
+     "busy": false,
+     "updatedAt": 1796363775422
     },
     {
      "title": "V3 Record Reconciliation",
@@ -304,8 +304,8 @@
     }
    ],
    "taskTotal": 7,
-   "openTasks": 1,
-   "lastUpdate": 1796363751351
+   "openTasks": 0,
+   "lastUpdate": 1796363923944
   },
   {
    "id": "d7d0e73f-0aa7-446b-ad12-55d0255fe0c2",
@@ -318,7 +318,7 @@
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
      "busy": true,
-     "updatedAt": 1796363758761
+     "updatedAt": 1796363949362
     },
     {
      "title": "#Rung floor status update",
@@ -348,7 +348,7 @@
    ],
    "taskTotal": 6,
    "openTasks": 1,
-   "lastUpdate": 1796363758761
+   "lastUpdate": 1796363949362
   },
   {
    "id": "adeca43e-299d-4d8a-9cbb-e7f1fe71e2b2",
@@ -360,13 +360,13 @@
    "tasks": [
     {
      "title": "@MausBot · Next dashboard round: Vega's overnight campaign…",
-     "busy": false,
-     "updatedAt": 1796361679544
+     "busy": true,
+     "updatedAt": 1796363965156
     },
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
-     "busy": true,
-     "updatedAt": 1796363759800
+     "busy": false,
+     "updatedAt": 1796363843112
     },
     {
      "title": "Dashboard v2: tabs + bot dispatch",
@@ -416,7 +416,7 @@
    ],
    "taskTotal": 11,
    "openTasks": 1,
-   "lastUpdate": 1796363759800
+   "lastUpdate": 1796363965156
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
@@ -429,7 +429,7 @@
     {
      "title": "@MausBot · Watchdog check-in (overnight directive still ac…",
      "busy": true,
-     "updatedAt": 1796363757805
+     "updatedAt": 1796363930469
     },
     {
      "title": "@MausBot · Rung daily research run — batch 152 assigned to…",
@@ -474,7 +474,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796363712740
+     "updatedAt": 1796363964203
     },
     {
      "title": "v15 mix-and-match NQ strategy battery",
@@ -489,7 +489,7 @@
    ],
    "taskTotal": 17,
    "openTasks": 2,
-   "lastUpdate": 1796363757805
+   "lastUpdate": 1796363964203
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
@@ -502,7 +502,7 @@
     {
      "title": "Rung overnight team watchdog · Dec 4, 12:15 AM",
      "busy": false,
-     "updatedAt": 1796362024588
+     "updatedAt": 1796363923949
     },
     {
      "title": "Rung NQ daily research · Dec 3, 5:30 PM",
@@ -562,7 +562,7 @@
    ],
    "taskTotal": 162,
    "openTasks": 0,
-   "lastUpdate": 1796362024588
+   "lastUpdate": 1796363923949
   }
  ],
  "signals": {
@@ -615,10 +615,10 @@
  "campaign": {
   "campaign": "rung reversal engine mining",
   "updated": "2026-12-04T01:05:00-04:00",
-  "batches_done": 220,
-  "next_batch": 221,
+  "batches_done": 303,
+  "next_batch": 304,
   "target_batches": 250,
-  "status": "ADOPTED v20+eval_ds_ru175+payout_ds_ru200 live; overnight lever sweep b192-220 done. NEW CANDIDATE pending owner: COMBINED-STREAM funded ru225 be45b nomon + 0.30*own v21 be45b (0 blown 6 daily firms, ~\\/mo vs \\ funded-only). Aggressive alt alpha=1.0 ~\\/mo but ~33% blowup/resample. Eval book rule-agnostic (b211: 96-97% pass all firm eval specs).",
+  "status": "ADOPTED v20+eval_ds_ru175+payout_ds_ru200 live; overnight sweep done thru b224 (two concurrent sessions; collision at b202 recovered, b224=concurrent surgical-drops). NEW CANDIDATE pending owner: COMBINED-STREAM funded ru225 be45b nomon + 0.30*own v21 be45b - 0 blown 6 daily firms ~/mo, ds-robust 5/5, slip-robust <=1pt, gated-firm payout overlay also 0-blown with big gains (b301). Vega additions at b300-series to avoid collision. | b303: firm_sim2 hardened with verified payout constraints - combined-stream edge survives 0-blown; FN Rapid models ~worthless under real caps.",
   "stop_rule": "stop when a stretch of batches produces no adoptions or a true blocker",
   "own_book": {
    "id": "v16",
@@ -664,9 +664,10 @@
    "calendar": "b32 TOD map -> v12 (14:30-15:00 drop, b33); b37 blanket Monday -> v13; b38 surgical weekday -> v14; b39 weak cells -> v15; b40 member x hour cells null â€” vein closed"
   },
   "open_veins": [
-   "combined-stream alpha boundary 0.30-0.35 refinement (b220/b221/b222 running)",
-   "own-book member selection bias caveat on v21 (b196/b201 anomaly: funded book drops need ECFG keys not own-book members)",
-   "batch201 anomaly: NOV17 funded member ablation produced identical rows - drop keys likely wrong for ECFG book"
+   "concurrent session running b225+ toward 250 - coordinate numbering",
+   "batch201 anomaly: NOV17 funded member ablation identical rows (drop keys wrong for ECFG book)",
+   "alpha boundary 0.30-0.34 knife-edge - a=0.30 chosen for margin",
+   "combined-stream gated-firm overlay needs consistency-rule verification vs propfirms.json"
   ],
   "closed_veins": [
    "ORB sleeve (3x DD fail)",
@@ -697,7 +698,10 @@
    "Friday-skip eval (b203: no Friday trades)",
    "weekday drops (b204: every weekday contributes)",
    "eval book firm-rule sensitivity (b211: pass% 96-97 all specs)",
-   "full own-book overlay on funded account (b217/218: blown everywhere; alpha<=0.30 required)"
+   "full own-book overlay on funded account (b217/218: blown everywhere; alpha<=0.30 required)",
+   "combined-stream alpha>0.34 (b223: blows)",
+   "payout-book overlay rejection by consistency gates (b301: did NOT happen)",
+   "multi-account combined stack as risk-free (b302: blowup exposure scales)"
   ],
   "notes": "v16 final: 241 trades (2.1/wk), OOS pts +27.29/2.98/DD186 h1+30.86 h2+27.82; year-sim MNQ \\,877 NQ \\,491 PF3.05 DD\\,458. vs v15: higher exp/PF/lower DD but fewer trades (freq recovery failed). cool1 cooldown looked strong (+33.69/3.88/DD131) but n=152<200 floor - rejected per frozen bar, logged for future study. | STUDY63 eval-speed: v8mon =61% pass/39% blow/med 0.6wk/E-cost \\ vs \\=83%/17%/2.6wk/\\. STUDY64: pass20=0% all configs; pass35 max 33%; anchor v8pay_dc550c5@300 stays (73% pass40). | STOP: 25/25 generator families already mined b01-12; remaining veins need new data or credentials (b57). | STUDY75: v16 own book eval MC 98.0% pass @\\ / 90.2% @\\ / 82.0% @\\ — beats v8mon eval book; flagged for owner decision."
  }
