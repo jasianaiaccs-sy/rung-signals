@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-04",
- "batches": "through batch 304",
+ "batches": "through batch 310",
  "pending": [
   {
    "name": "Final stack — eval surg4-noSWP9 → funded surgCons",
@@ -9,8 +9,8 @@
   },
   {
    "name": "Combined-stream overlay (biggest $/mo, different risk)",
-   "stats": "lifecycle2 funnel ~$1,880/mo · mff_rapid ~$1,811/mo · mff_builder ~$1,647/mo · tradeify_daily ~$1,403/mo · 0 blown all 15 firms (hardened sim) · ds-robust 5/5 · slip-robust ≤ +1pt",
-   "note": "Funded ru225 be45b nomon + 30% of own v21 be45b day P&L on ONE funded account (b219-222). b303-304 eligibility under hardened firm_sim2 (verified payout caps): LucidDaily DISQUALIFIED (news ban); automation-banned: Apex PA, TPT Pro, E8 Zero/Signature. Eligible 0-blown ranking: mff_rapid $1,811, mff_builder $1,647, tradeify_daily $1,403, tradeify_growth $1,327, tradeday_qp $1,045, uprofit_day $690, fn_rapid_pro $186, rapid_daily $157. Aggressive alt a=1.0 ~$3,490/mo at ~33% blowup odds; N-account stacking multiplies both. Caveats: fractional-size approximation, own-book selection bias, static-floor sim still optimistic (no serialization/news detail), automation rules unverified."
+   "stats": "lifecycle2 funnel ~$1,880/mo · corrected eligible ranking: mff_rapid $1,811 > mff_builder $1,464 > tradeify_daily $1,403 > tradeday_qp $1,045 > tradeify_growth $780 > uprofit_day $304 > fn_rapid_pro $186 > rapid_daily $157 · corrected-spec bootstrap tails: tradeify ~0.1-0.2% blown, mff_rapid ~4.8%, tradeday_qp ~66% unusable · a=0.32 still 0-blown deterministic, boundary firm-specific (b310)",
+   "note": "Funded ru225 be45b nomon + 30% of own v21 be45b day P&L on ONE funded account (b219-222). b303-304 eligibility under hardened firm_sim2; b306-b308 corrected payout specs (mff_builder split, tradeify_growth cap ladder, uprofit cap, fn_rapid_pro no buffer, tradeday_qp exact split) — corrected ranking above, not the earlier b304 one. b309 corrected-spec bootstrap N=2000: deterministic 0-blown is not tail-safe — tradeify_daily 0.2% / tradeify_growth 0.1% blown, mff_builder 2.1%, uprofit 2.3%, fn_rapid_pro 2.5%, rapid_daily 2.2%, mff_rapid 4.8%, tradeday_qp ~66% unusable. b310: a=0.34 blows most firms deterministically but NOT tradeify_daily/growth — alpha boundary is firm-specific; b309 tails still govern adoption. Caveats: fractional-size approximation, own-book selection bias, static-floor sim still optimistic; mff_builder max_payouts, uprofit min_request, soft-pause DLLs, intraday trailing DD unverified. Aggressive alt a=1.0 ~$3,490/mo at ~33% blowup odds; N-account stacking multiplies both. Candidate NOT adopted pending owner decision."
   },
   {
    "name": "Gated-firm payout book — surgP3",
@@ -31,7 +31,7 @@
  "funnel": {
   "label": "Funnel estimate — deterministic path is OPTIMISTIC; bootstrap is the honest range",
   "value": "$1,293.88/mo new best funnel (surg4noSWP9 → surgCons) · first pass ~11.1 wk",
-  "detail": "Campaign capstone (b250): eval surg4-noSWP9 → funded surgCons = $1,293.88/mo, 15 cycles med 4.9wk, firstPass 11.1wk, 0 blown. Surgical bootstrap (b240): FULL→surgV17x mean $1,199/mo @0.6% blown. Combined-stream overlay remains the biggest $/mo pending candidate — lifecycle2 funnel ~$1,880/mo (b222), 0 blown on all 15 firms under the hardened payout-cap sim (b303), best eligible firm mff_rapid ~$1,811/mo — but is a different risk structure."
+  "detail": "Campaign capstone (b250): eval surg4-noSWP9 → funded surgCons = $1,293.88/mo, 15 cycles med 4.9wk, firstPass 11.1wk, 0 blown. Surgical bootstrap (b240): FULL→surgV17x mean $1,199/mo @0.6% blown. Combined-stream overlay remains the biggest $/mo pending candidate — lifecycle2 funnel ~$1,880/mo (b222); under corrected specs (b306-b308) best eligible firm is still mff_rapid ~$1,811/mo but corrected-spec bootstrap tails (b309) show tradeify firms ~0.1-0.2% blown vs mff_rapid ~4.8% and tradeday_qp ~66% unusable — tails govern adoption."
  },
  "negatives": [
   "Day caps slow the eval down — they strangle profit days. Caps stay only on the consistency-firm payout book.",
@@ -44,7 +44,10 @@
   "Full-size own+prop stacking is concentrated risk: correlations 0.84-0.95, ~33% blowup odds. Only the 30% overlay stays at 0 blown.",
   "FundedNext Rapid near-worthless under real payout caps; Apex/TP/E8 automation-banned; LucidDaily disqualified by funded news ban.",
   "Slippage stress: eval pass 96.8% -> 94.6% at +1pt slip — holds, but real fills matter.",
-  "Surgical drops carry selection-bias risk; b239 shows surgical books' edge decaying into 2026 — holdout scoring is the real test."
+  "Surgical drops carry selection-bias risk; b239 shows surgical books' edge decaying into 2026 — holdout scoring is the real test.",
+  "Combined-stream bootstrap tails (b309, corrected specs): mff_rapid ~4.8% blown and tradeday_qp ~66% unusable — deterministic 0-blown understates real blowup risk; tails govern adoption.",
+  "Alpha boundary is firm-specific (b310): a=0.34 blows most eligible firms but NOT tradeify_daily/tradeify_growth deterministically — a=0.30 kept for margin across all.",
+  "Corrected-spec bootstrap (b309): deterministic 0-blown is optimistic — tradeify ~0.1-0.2% blown, mff_rapid ~4.8%, tradeday_qp ~66% unusable; alpha boundary now firm-specific (b310: a=0.34 spares only tradeify_daily/growth)."
  ],
  "caveats": [
   "All in-sample, causal completed-hour verified; the post-2026-11-30 holdout has never been scored (needs 8 sessions).",
@@ -54,5 +57,5 @@
   "Payout $/mo figures remain optimistic: no serialization, news-blackout, or eligibility rules modeled even in the hardened sim.",
   "be30b/be45b and every candidate above are pending: owner confirmation needed before books.json or rules change. No profitability claim."
  ],
- "source": "results/OVERNIGHT_20261203.md + results/BATCH303_20261204.md (through batch 304)"
+ "source": "results/OVERNIGHT_20261203.md + results/BATCH310_20261204.md (through batch 310)"
 }
