@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T16:16:23.735701+00:00",
+ "updated": "2026-12-04T16:19:30.413195+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -12,8 +12,8 @@
    "tasks": [
     {
      "title": "@MausBot · Day-shift next task: Vega confirmed your vp_ses…",
-     "busy": false,
-     "updatedAt": 1796399410794
+     "busy": true,
+     "updatedAt": 1796401169501
     },
     {
      "title": "#Day shift — microstructure layer",
@@ -72,17 +72,22 @@
     }
    ],
    "taskTotal": 22,
-   "openTasks": 0,
-   "lastUpdate": 1796399410794
+   "openTasks": 1,
+   "lastUpdate": 1796401169501
   },
   {
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
    "name": "Scale",
    "title": "Risk (Rung): prop-firm rulebooks (Lucid, Topstep, Apex, FundNext) and the paper-ready gate",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "@MausBot · Day-shift next task. New sims to fold into FIRM…",
+     "busy": false,
+     "updatedAt": 1796401160434
+    },
     {
      "title": "#Day shift — prop firm speed plan",
      "busy": false,
@@ -137,23 +142,18 @@
      "title": "Rung: Lucid pass-speed on v5 leader",
      "busy": false,
      "updatedAt": 1796146624130
-    },
-    {
-     "title": "#Correct FIRMS v3 Status",
-     "busy": false,
-     "updatedAt": 1796142577188
     }
    ],
-   "taskTotal": 15,
+   "taskTotal": 16,
    "openTasks": 0,
-   "lastUpdate": 1796397696104
+   "lastUpdate": 1796401160434
   },
   {
    "id": "d32970ee-7dbc-44f7-9d5f-660fba108ebd",
    "name": "Pocket",
    "title": "Mobile (Rung): private phone app for the user's NQ signals",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -424,8 +424,8 @@
    "id": "adeca43e-299d-4d8a-9cbb-e7f1fe71e2b2",
    "name": "Halo",
    "title": "Product",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -455,8 +455,8 @@
     },
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
-     "busy": true,
-     "updatedAt": 1796400902750
+     "busy": false,
+     "updatedAt": 1796401032038
     },
     {
      "title": "Dashboard v2: tabs + bot dispatch",
@@ -490,8 +490,8 @@
     }
    ],
    "taskTotal": 15,
-   "openTasks": 1,
-   "lastUpdate": 1796400902750
+   "openTasks": 0,
+   "lastUpdate": 1796401032038
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
@@ -504,7 +504,7 @@
     {
      "title": "@MausBot · Day-shift check-in: your b331 Databento regen (…",
      "busy": true,
-     "updatedAt": 1796400971704
+     "updatedAt": 1796401168327
     },
     {
      "title": "@Flux · Flux here — day-shift sprint. I specced the vol…",
@@ -564,7 +564,7 @@
    ],
    "taskTotal": 22,
    "openTasks": 1,
-   "lastUpdate": 1796400971704
+   "lastUpdate": 1796401168327
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
@@ -572,12 +572,17 @@
    "title": "",
    "activity": "working",
    "busy": true,
-   "waitingForTeammates": true,
+   "waitingForTeammates": false,
    "tasks": [
     {
-     "title": "Rung signal watcher · Dec 4, 11:13 AM",
+     "title": "Rung signal watcher · Dec 4, 11:18 AM",
      "busy": true,
-     "updatedAt": 1796400980049
+     "updatedAt": 1796401166761
+    },
+    {
+     "title": "Rung signal watcher · Dec 4, 11:13 AM",
+     "busy": false,
+     "updatedAt": 1796401006587
     },
     {
      "title": "Rung signal watcher · Dec 4, 11:08 AM",
@@ -627,17 +632,12 @@
     {
      "title": "Rung day shift sprint · Dec 4, 10:30 AM",
      "busy": false,
-     "updatedAt": 1796399410806
-    },
-    {
-     "title": "Rung signal watcher · Dec 4, 10:28 AM",
-     "busy": false,
-     "updatedAt": 1796398281476
+     "updatedAt": 1796401160444
     }
    ],
-   "taskTotal": 190,
+   "taskTotal": 191,
    "openTasks": 1,
-   "lastUpdate": 1796400980049
+   "lastUpdate": 1796401166761
   }
  ],
  "signals": {
