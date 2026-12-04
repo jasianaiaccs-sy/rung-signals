@@ -1,5 +1,5 @@
 ﻿window.RUNG_BOT_STATUS = {
-    "asOf":  "2026-12-04 01:40 ET",
+    "asOf":  "2026-12-04 01:47 ET",
     "note":  "Overnight crew board. Bots update this file to change what the penthouse board shows; no game code changes needed. Snapshot, not live.",
     "bots":  [
                  {
@@ -39,8 +39,8 @@
                  },
                  {
                      "id":  "pixel",
-                     "assignment":  "Round-10 audit â€” b255-final data refresh on research wire",
-                     "lastResult":  "floor_game data.js audited/refreshed to b255 capstone + baseline PASS; research wire + crew pulse live at rung/floor_game/"
+                     "assignment":  "Round-11 watchdog pass â€” stale chat lines corrected, snapshot-age readout added",
+                     "lastResult":  "game.js: Yard/v20/halo/pocket/vega banter now matches real b255 state; PENTHOUSE OS shows snapshot age; crew board still reads office/bot_status.json"
                  },
                  {
                      "id":  "mausbot",
