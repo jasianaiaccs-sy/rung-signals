@@ -7,7 +7,7 @@
    "label": "Funded pick (the gated path)",
    "book": "NQ wide_only + vix_skip at 0.4x size",
    "income": "~$830/mo simulated",
-   "blowRisk": "~1–2% in bootstrap sims",
+   "blowRisk": "~1–2%",
    "note": "The best income-per-blow-risk cell on the board. Clean firms under the gate: Lucid (all plans — LucidDaily recommended), Topstep, FN Rapid, Tradeify, TradeDay, UProfit."
  },
  "alt": {
