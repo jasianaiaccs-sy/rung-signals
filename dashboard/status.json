@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T17:19:20.280568+00:00",
+ "updated": "2026-12-04T17:24:19.080504+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -225,8 +225,8 @@
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
    "name": "Pixel",
    "title": "Game (Rung): first-person office the user walks in and talks to the bots",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -281,8 +281,8 @@
     },
     {
      "title": "@MausBot · work",
-     "busy": false,
-     "updatedAt": 1796404634377
+     "busy": true,
+     "updatedAt": 1796405041165
     },
     {
      "title": "Main",
@@ -291,15 +291,15 @@
     }
    ],
    "taskTotal": 12,
-   "openTasks": 0,
-   "lastUpdate": 1796404634377
+   "openTasks": 1,
+   "lastUpdate": 1796405041165
   },
   {
    "id": "1ff4fdf8-01cc-426a-9d53-a3d777a8ab11",
    "name": "Till",
    "title": "Record",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -334,8 +334,8 @@
     },
     {
      "title": "@MausBot · work",
-     "busy": true,
-     "updatedAt": 1796404754046
+     "busy": false,
+     "updatedAt": 1796404894928
     },
     {
      "title": "V3 Record Reconciliation",
@@ -359,15 +359,15 @@
     }
    ],
    "taskTotal": 11,
-   "openTasks": 1,
-   "lastUpdate": 1796404754046
+   "openTasks": 0,
+   "lastUpdate": 1796404894928
   },
   {
    "id": "d7d0e73f-0aa7-446b-ad12-55d0255fe0c2",
    "name": "Yard",
    "title": "Floor",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -387,8 +387,8 @@
     },
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
-     "busy": true,
-     "updatedAt": 1796404734795
+     "busy": false,
+     "updatedAt": 1796404821878
     },
     {
      "title": "#Rung floor status update",
@@ -417,15 +417,15 @@
     }
    ],
    "taskTotal": 9,
-   "openTasks": 1,
-   "lastUpdate": 1796404734795
+   "openTasks": 0,
+   "lastUpdate": 1796404821878
   },
   {
    "id": "adeca43e-299d-4d8a-9cbb-e7f1fe71e2b2",
    "name": "Halo",
    "title": "Product",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -455,8 +455,8 @@
     },
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
-     "busy": true,
-     "updatedAt": 1796404677192
+     "busy": false,
+     "updatedAt": 1796404927155
     },
     {
      "title": "Dashboard v2: tabs + bot dispatch",
@@ -490,8 +490,8 @@
     }
    ],
    "taskTotal": 15,
-   "openTasks": 1,
-   "lastUpdate": 1796404677192
+   "openTasks": 0,
+   "lastUpdate": 1796404927155
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
@@ -504,7 +504,7 @@
     {
      "title": "@MausBot · Day-shift check-in: your b331 Databento regen (…",
      "busy": true,
-     "updatedAt": 1796404494892
+     "updatedAt": 1796404852782
     },
     {
      "title": "@Flux · Flux here — day-shift sprint. I specced the vol…",
@@ -564,7 +564,7 @@
    ],
    "taskTotal": 22,
    "openTasks": 1,
-   "lastUpdate": 1796404494892
+   "lastUpdate": 1796404852782
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
@@ -575,9 +575,14 @@
    "waitingForTeammates": true,
    "tasks": [
     {
-     "title": "Rung signal watcher · Dec 4, 12:19 PM",
+     "title": "Rung signal watcher · Dec 4, 12:24 PM",
      "busy": true,
-     "updatedAt": 1796404756328
+     "updatedAt": 1796405054848
+    },
+    {
+     "title": "Rung signal watcher · Dec 4, 12:19 PM",
+     "busy": false,
+     "updatedAt": 1796404769695
     },
     {
      "title": "Rung signal watcher · Dec 4, 12:14 PM",
@@ -628,23 +633,18 @@
      "title": "Rung signal watcher · Dec 4, 11:28 AM",
      "busy": false,
      "updatedAt": 1796401767345
-    },
-    {
-     "title": "Rung signal watcher · Dec 4, 11:23 AM",
-     "busy": false,
-     "updatedAt": 1796401490665
     }
    ],
-   "taskTotal": 203,
+   "taskTotal": 204,
    "openTasks": 1,
-   "lastUpdate": 1796404756328
+   "lastUpdate": 1796405054848
   }
  ],
  "signals": {
   "asOf": "2026-12-04",
-  "dataThrough": "2026-12-04 12:05 ET",
+  "dataThrough": "2026-12-04 12:10 ET",
   "signals": [],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 12:05 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 12:05 ET."
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 12:10 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 12:10 ET."
  },
  "campaign": {
   "campaign": "rung reversal engine mining",
