@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T06:04:49.879426+00:00",
+ "updated": "2026-12-04T06:06:51.794593+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -13,7 +13,7 @@
     {
      "title": "@MausBot · Next data round for the desk. Vega's combined-s…",
      "busy": true,
-     "updatedAt": 1796364282034
+     "updatedAt": 1796364411294
     },
     {
      "title": "Tradovate Friday probe plan",
@@ -73,7 +73,7 @@
    ],
    "taskTotal": 17,
    "openTasks": 1,
-   "lastUpdate": 1796364282034
+   "lastUpdate": 1796364411294
   },
   {
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
@@ -86,7 +86,7 @@
     {
      "title": "@MausBot · Risk-desk check for the overnight candidate sta…",
      "busy": true,
-     "updatedAt": 1796364288130
+     "updatedAt": 1796364388620
     },
     {
      "title": "Firm rules audit for payout push",
@@ -141,7 +141,7 @@
    ],
    "taskTotal": 11,
    "openTasks": 1,
-   "lastUpdate": 1796364288130
+   "lastUpdate": 1796364388620
   },
   {
    "id": "d32970ee-7dbc-44f7-9d5f-660fba108ebd",
@@ -154,7 +154,7 @@
     {
      "title": "@MausBot · Next app round. Two lanes, keep it light: (1) S…",
      "busy": true,
-     "updatedAt": 1796364275974
+     "updatedAt": 1796364369230
     },
     {
      "title": "@Vega · Rung here — live pipeline adoption is wired. Th…",
@@ -199,7 +199,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796364286607
+     "updatedAt": 1796364400487
     },
     {
      "title": "New thread",
@@ -209,7 +209,7 @@
    ],
    "taskTotal": 11,
    "openTasks": 2,
-   "lastUpdate": 1796364286607
+   "lastUpdate": 1796364400487
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
@@ -222,7 +222,7 @@
     {
      "title": "@MausBot · Next game round, keep it lightweight: the owner…",
      "busy": true,
-     "updatedAt": 1796364282072
+     "updatedAt": 1796364381937
     },
     {
      "title": "Penthouse layout rework",
@@ -257,7 +257,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796364282624
+     "updatedAt": 1796364335828
     },
     {
      "title": "New thread",
@@ -267,7 +267,7 @@
    ],
    "taskTotal": 9,
    "openTasks": 2,
-   "lastUpdate": 1796364282624
+   "lastUpdate": 1796364381937
   },
   {
    "id": "1ff4fdf8-01cc-426a-9d53-a3d777a8ab11",
@@ -290,7 +290,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796364283416
+     "updatedAt": 1796364383366
     },
     {
      "title": "V3 Record Reconciliation",
@@ -315,7 +315,7 @@
    ],
    "taskTotal": 7,
    "openTasks": 1,
-   "lastUpdate": 1796364283416
+   "lastUpdate": 1796364383366
   },
   {
    "id": "d7d0e73f-0aa7-446b-ad12-55d0255fe0c2",
@@ -328,7 +328,7 @@
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
      "busy": true,
-     "updatedAt": 1796364278619
+     "updatedAt": 1796364349234
     },
     {
      "title": "#Rung floor status update",
@@ -358,7 +358,7 @@
    ],
    "taskTotal": 6,
    "openTasks": 1,
-   "lastUpdate": 1796364278619
+   "lastUpdate": 1796364349234
   },
   {
    "id": "adeca43e-299d-4d8a-9cbb-e7f1fe71e2b2",
@@ -376,7 +376,7 @@
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
      "busy": true,
-     "updatedAt": 1796364289092
+     "updatedAt": 1796364410865
     },
     {
      "title": "Dashboard v2: tabs + bot dispatch",
@@ -426,7 +426,7 @@
    ],
    "taskTotal": 11,
    "openTasks": 1,
-   "lastUpdate": 1796364289092
+   "lastUpdate": 1796364410865
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
@@ -484,7 +484,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796364282003
+     "updatedAt": 1796364406581
     },
     {
      "title": "v15 mix-and-match NQ strategy battery",
@@ -499,7 +499,7 @@
    ],
    "taskTotal": 17,
    "openTasks": 1,
-   "lastUpdate": 1796364282003
+   "lastUpdate": 1796364406581
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
