@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T05:19:33.028671+00:00",
+ "updated": "2026-12-04T05:25:05.932428+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -48,7 +48,7 @@
     {
      "title": "@MausBot · work",
      "busy": false,
-     "updatedAt": 1796361410493
+     "updatedAt": 1796361815024
     },
     {
      "title": "Rung v13/v14 batteries",
@@ -73,7 +73,7 @@
    ],
    "taskTotal": 16,
    "openTasks": 0,
-   "lastUpdate": 1796361410493
+   "lastUpdate": 1796361815024
   },
   {
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
@@ -86,7 +86,7 @@
     {
      "title": "@MausBot · Risk-desk check for the overnight candidate sta…",
      "busy": true,
-     "updatedAt": 1796361565994
+     "updatedAt": 1796361896039
     },
     {
      "title": "Firm rules audit for payout push",
@@ -141,14 +141,14 @@
    ],
    "taskTotal": 11,
    "openTasks": 1,
-   "lastUpdate": 1796361565994
+   "lastUpdate": 1796361896039
   },
   {
    "id": "d32970ee-7dbc-44f7-9d5f-660fba108ebd",
    "name": "Pocket",
    "title": "Mobile (Rung): private phone app for the user's NQ signals",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -193,8 +193,8 @@
     },
     {
      "title": "@MausBot · work",
-     "busy": false,
-     "updatedAt": 1796361356986
+     "busy": true,
+     "updatedAt": 1796361855084
     },
     {
      "title": "New thread",
@@ -203,15 +203,15 @@
     }
    ],
    "taskTotal": 10,
-   "openTasks": 0,
-   "lastUpdate": 1796361356986
+   "openTasks": 1,
+   "lastUpdate": 1796361855084
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
    "name": "Pixel",
    "title": "Game (Rung): first-person office the user walks in and talks to the bots",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -246,8 +246,8 @@
     },
     {
      "title": "@MausBot · work",
-     "busy": false,
-     "updatedAt": 1796361357340
+     "busy": true,
+     "updatedAt": 1796361848162
     },
     {
      "title": "New thread",
@@ -256,15 +256,15 @@
     }
    ],
    "taskTotal": 8,
-   "openTasks": 0,
-   "lastUpdate": 1796361357340
+   "openTasks": 1,
+   "lastUpdate": 1796361848162
   },
   {
    "id": "1ff4fdf8-01cc-426a-9d53-a3d777a8ab11",
    "name": "Till",
    "title": "Record",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -279,8 +279,8 @@
     },
     {
      "title": "@MausBot · work",
-     "busy": false,
-     "updatedAt": 1796361277559
+     "busy": true,
+     "updatedAt": 1796361866676
     },
     {
      "title": "V3 Record Reconciliation",
@@ -304,8 +304,8 @@
     }
    ],
    "taskTotal": 7,
-   "openTasks": 0,
-   "lastUpdate": 1796361484533
+   "openTasks": 1,
+   "lastUpdate": 1796361866676
   },
   {
    "id": "d7d0e73f-0aa7-446b-ad12-55d0255fe0c2",
@@ -318,7 +318,7 @@
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
      "busy": false,
-     "updatedAt": 1796361322641
+     "updatedAt": 1796361903597
     },
     {
      "title": "#Rung floor status update",
@@ -348,7 +348,7 @@
    ],
    "taskTotal": 6,
    "openTasks": 0,
-   "lastUpdate": 1796361322641
+   "lastUpdate": 1796361903597
   },
   {
    "id": "adeca43e-299d-4d8a-9cbb-e7f1fe71e2b2",
@@ -360,13 +360,13 @@
    "tasks": [
     {
      "title": "@MausBot · Next dashboard round: Vega's overnight campaign…",
-     "busy": true,
-     "updatedAt": 1796361572418
+     "busy": false,
+     "updatedAt": 1796361679544
     },
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
-     "busy": false,
-     "updatedAt": 1796361150757
+     "busy": true,
+     "updatedAt": 1796361905232
     },
     {
      "title": "Dashboard v2: tabs + bot dispatch",
@@ -416,7 +416,7 @@
    ],
    "taskTotal": 11,
    "openTasks": 1,
-   "lastUpdate": 1796361572418
+   "lastUpdate": 1796361905232
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
@@ -429,7 +429,7 @@
     {
      "title": "@MausBot · Watchdog check-in (overnight directive still ac…",
      "busy": true,
-     "updatedAt": 1796361518910
+     "updatedAt": 1796361876627
     },
     {
      "title": "@MausBot · Rung daily research run — batch 152 assigned to…",
@@ -474,7 +474,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796361559119
+     "updatedAt": 1796361892923
     },
     {
      "title": "v15 mix-and-match NQ strategy battery",
@@ -489,20 +489,20 @@
    ],
    "taskTotal": 17,
    "openTasks": 2,
-   "lastUpdate": 1796361559119
+   "lastUpdate": 1796361892923
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "working",
-   "busy": true,
-   "waitingForTeammates": false,
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": true,
    "tasks": [
     {
      "title": "Rung overnight team watchdog · Dec 4, 12:15 AM",
      "busy": false,
-     "updatedAt": 1796361484540
+     "updatedAt": 1796361679550
     },
     {
      "title": "Rung NQ daily research · Dec 3, 5:30 PM",
@@ -562,7 +562,7 @@
    ],
    "taskTotal": 162,
    "openTasks": 0,
-   "lastUpdate": 1796361484540
+   "lastUpdate": 1796361679550
   }
  ],
  "signals": {
