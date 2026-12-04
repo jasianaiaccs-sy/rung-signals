@@ -725,6 +725,16 @@
   plane(scene, 2.2, 0.55, new THREE.MeshBasicMaterial({ map: signTex }), -17.25, 3.6, -7.72);
 
   // Animated "PENTHOUSE OS" HUD panel on the north wall.
+  function snapAge() {
+    const m = String(SNAP.floor || SNAP.record || "").match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+    if (!m) return null;
+    const then = new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
+    if (isNaN(then)) return null;
+    const mins = Math.max(0, Math.round((Date.now() - then.getTime()) / 60000));
+    if (mins < 60) return `${mins}m old`;
+    const h = Math.floor(mins / 60), r = mins % 60;
+    return r ? `${h}h ${r}m old` : `${h}h old`;
+  }
   const osScr = hudScreen(512, 320);
   osScr.draw = (g, w, h) => {
     hudChrome(g, w, h, "#67c7ff");
@@ -759,8 +769,15 @@
       x === 0 ? g.moveTo(26 + x, y) : g.lineTo(26 + x, y);
     }
     g.stroke();
+    const age = snapAge();
+    g.textAlign = "right";
     g.fillStyle = "#67c7ff"; g.font = "700 14px system-ui";
-    g.fillText("SYS NOMINAL", w - 120, 22);
+    g.fillText("SYS NOMINAL", w - 26, 22);
+    if (age) {
+      g.fillStyle = "#5f7f95"; g.font = "600 12px system-ui";
+      g.fillText(`SNAP ${age}`, w - 26, 42);
+    }
+    g.textAlign = "left";
   };
   let osLast = 0;
   function tickOS(now) {
@@ -1287,12 +1304,12 @@
   const hairColors = ["#241a12", "#4a2f1d", "#6e4a2a", "#8a8f98", "#c9a15a"];
   const CHAT_LINES = {
     flux: ["Data feed is quiet — snapshot only.", "Who finished the cold brew?", "Ocean light in here is unreal.", "Batch notes are filed, nothing live."],
-    vega: ["V16 book stays frozen; research continues.", "Saved you the window seat.", "Hold-out seal is still closed.", "Copy — numbers are recorded, not live."],
-    halo: ["Dashboard still needs the v22 pass.", "Product notes are in the snapshot.", "Movie night? I found the good snacks.", "Copy — no live build from here."],
+    vega: ["b255 stack is pending owner sign-off.", "Saved you the window seat.", "Hold-out seal is still closed.", "Copy — numbers are recorded, not live."],
+    halo: ["Dashboard audit for the b255-final stack is on my desk.", "Product notes are in the snapshot.", "Movie night? I found the good snacks.", "Copy — no live build from here."],
     scale: ["No size is ready on my desk.", "Monte Carlo said the same thing.", "Risk notes are filed — research only.", "Pass the salt, please."],
-    pocket: ["App shell updated this afternoon.", "Phone layout is in the snapshot.", "Copy — not a live build.", "Beach walk after this?"],
+    pocket: ["App data is stamped 2026-12-04.02.", "Phone layout is in the snapshot.", "Copy — not a live build.", "Beach walk after this?"],
     pixel: ["Movement bug is fixed — W is true forward now.", "Game lab is smoother after the pass.", "Copy — local build only.", "I made the penthouse cozier."],
-    yard: ["Floor status is a snapshot, not live.", "status.js was edited by hand.", "Copy — eight suites, nine of us.", "Trash night is Thursday."],
+    yard: ["Floor status is a snapshot, not live.", "status.js refreshes itself on a timer.", "Copy — eight suites, nine of us.", "Trash night is Thursday."],
     till: ["RECORD.md has the latest batch note.", "Archive is complete through the campaign.", "Copy — hold-out sealed.", "I labeled the good towels."]
   };
   function chatLine(a) {
@@ -1301,7 +1318,7 @@
   }
   // Roommate conversations: lines alternate between the two speakers.
   const CONVOS = [
-    ["Did everyone see the v20 numbers on the wall?", "Copy — 229 trades, PF 3.47 scored. Sim only.", "Good. Research keeps cooking anyway."],
+    ["Did everyone see the v20 numbers on the wall?", "Copy — 225 trades, PF 3.26 scored. Sim only.", "Good. Research keeps cooking anyway."],
     ["I'm making coffee — anyone want in?", "I'll take one. Oat milk if they've got it.", "Coming — save me the good beans."],
     ["The new ensuite pods are actually nice.", "Agreed — suite standard just went up.", "First world problems: which suite has the best view?"],
     ["Movie night on the terrace?", "Only if someone brings the good snacks.", "I'm in — I'll handle the playlist."],
@@ -1314,7 +1331,7 @@
   ];
   const MUTTER_LINES = [
     "Still on it — snapshot numbers only.", "v20 is the adopted book — sim only.",
-    "Hold-out seal is still closed.", "Batch 156 logged the BE-stop check.",
+    "Hold-out seal is still closed.", "The b255 regime retest found no stable-toxic gates.",
     "Coffee break soon — promise.", "Numbers first, stories second.",
     "The wall dashboard never lies.", "Quiet morning on the desk.", "Good light in here today."
   ];
@@ -1815,7 +1832,7 @@
     if (q.includes("risk") || q.includes("lucid") || q.includes("payout") || q.includes("eval")) return `Scale desk snapshot: no risk-desk PASS yet; eval ${COMPANY.evalBook ? COMPANY.evalBook.name : "—"} is ${COMPANY.evalBook ? COMPANY.evalBook.pass : "—"} simulated pass, payout ${COMPANY.payoutBook ? COMPANY.payoutBook.name : "—"} is ${COMPANY.payoutBook ? COMPANY.payoutBook.pass40 : "—"} at the 40% best-day rule in simulation. Research only.`;
     if (q.includes("app") || q.includes("phone") || q.includes("mobile")) return `Pocket snapshot: app data is stamped ${SNAP.app || "unknown"}; signals.json has ${SIGNALS.count || "—"} setups for ${SIG.date || SIGNALS.asOf || "unknown"} and market.json is through ${MARKET.dataThrough || "unknown"}.`;
     if (q.includes("game") || q.includes("pixel") || q.includes("floor_game")) return `Pixel snapshot: this local game was refreshed ${SNAP.record || "unknown"}; replies here are not live bot traffic.`;
-    if (q.includes("floor") || q.includes("yard") || q.includes("status.js")) return "Yard snapshot: floor/status.js was updated 17:56 on Dec 2 and is a hand-edited snapshot, not live.";
+    if (q.includes("floor") || q.includes("yard") || q.includes("status.js")) return `Yard snapshot: floor/status.js was auto-generated ${FLOOR.updated || SNAP.floor || "recently"} by refresh_status.py — a snapshot, not live.`;
     if (q.includes("hello") || q.includes("hi") || q.includes("hey")) return `${a.data.name}: home in the penthouse snapshot. Ask for status or latest result.`;
     return `${a.data.name}: I only have the recorded snapshot in this game — no live work or real messages from here.`;
   }
