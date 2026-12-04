@@ -1,21 +1,29 @@
 window.RUNG_DAY_SHIFT = {
-    "generated":  "2026-12-04T12:54:42-05:00",
+    "generated":  "2026-12-04T12:58:01-05:00",
     "date":  "2026-12-04",
     "latest":  {
-                   "id":  341,
-                   "title":  "member pruning check",
-                   "date":  "2026-12-04 12:48 ET",
-                   "file":  "results/BATCH341_20261204.md",
-                   "modified":  "2026-12-04T12:48:51-05:00",
-                   "spec":  "RULES_mine_batch341.md",
+                   "id":  342,
+                   "title":  "wide-Asia day sizing tilt",
+                   "date":  "2026-12-04 12:56 ET",
+                   "file":  "results/BATCH342_20261204.md",
+                   "modified":  "2026-12-04T12:56:34-05:00",
+                   "spec":  "RULES_mine_batch342.md",
                    "focus":  [
-                                 "Prune criterion check (universe rows, net pts)",
-                                 "eval book (canonical, prune set applied = none)",
-                                 "funded book (canonical, prune set applied = none)",
-                                 "Verdict"
+                                 "Verdict (Vega)"
                              ]
                },
     "batches":  [
+                    {
+                        "id":  342,
+                        "title":  "wide-Asia day sizing tilt",
+                        "date":  "2026-12-04 12:56 ET",
+                        "file":  "results/BATCH342_20261204.md",
+                        "modified":  "2026-12-04T12:56:34-05:00",
+                        "spec":  "RULES_mine_batch342.md",
+                        "focus":  [
+                                      "Verdict (Vega)"
+                                  ]
+                    },
                     {
                         "id":  341,
                         "title":  "member pruning check",
@@ -104,21 +112,10 @@ window.RUNG_DAY_SHIFT = {
                                       "funded_surgCons (n=5063)",
                                       "eval_surg4noSWP9 (n=3198)"
                                   ]
-                    },
-                    {
-                        "id":  334,
-                        "title":  "lucid_daily firm econ, Databento funded stream",
-                        "date":  "",
-                        "file":  "results/BATCH334_20261204.md",
-                        "modified":  "2026-12-04T11:27:25-05:00",
-                        "spec":  "",
-                        "focus":  [
-                                      "scale"
-                                  ]
                     }
                 ],
-    "batchCount":  194,
-    "latestBatchId":  341,
+    "batchCount":  195,
+    "latestBatchId":  342,
     "campaign":  {
                      "updated":  "2026-12-04T04:05:00-04:00",
                      "batchesDone":  322,
