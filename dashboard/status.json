@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T06:17:34.274000+00:00",
+ "updated": "2026-12-04T06:29:57.237739+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -13,7 +13,7 @@
     {
      "title": "@MausBot · Next data round for the desk. Vega's combined-s…",
      "busy": true,
-     "updatedAt": 1796365049182
+     "updatedAt": 1796365794439
     },
     {
      "title": "Tradovate Friday probe plan",
@@ -52,8 +52,8 @@
     },
     {
      "title": "@MausBot · work",
-     "busy": false,
-     "updatedAt": 1796361815024
+     "busy": true,
+     "updatedAt": 1796365795268
     },
     {
      "title": "Rung v13/v14 batteries",
@@ -72,8 +72,8 @@
     }
    ],
    "taskTotal": 17,
-   "openTasks": 1,
-   "lastUpdate": 1796365049182
+   "openTasks": 2,
+   "lastUpdate": 1796365795268
   },
   {
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
@@ -199,7 +199,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796365048572
+     "updatedAt": 1796365779909
     },
     {
      "title": "New thread",
@@ -209,7 +209,7 @@
    ],
    "taskTotal": 11,
    "openTasks": 1,
-   "lastUpdate": 1796365048572
+   "lastUpdate": 1796365779909
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
@@ -257,7 +257,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796365039163
+     "updatedAt": 1796365757044
     },
     {
      "title": "New thread",
@@ -267,7 +267,7 @@
    ],
    "taskTotal": 9,
    "openTasks": 1,
-   "lastUpdate": 1796365039163
+   "lastUpdate": 1796365757044
   },
   {
    "id": "1ff4fdf8-01cc-426a-9d53-a3d777a8ab11",
@@ -290,7 +290,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796365051523
+     "updatedAt": 1796365786371
     },
     {
      "title": "V3 Record Reconciliation",
@@ -315,20 +315,20 @@
    ],
    "taskTotal": 7,
    "openTasks": 1,
-   "lastUpdate": 1796365051523
+   "lastUpdate": 1796365786371
   },
   {
    "id": "d7d0e73f-0aa7-446b-ad12-55d0255fe0c2",
    "name": "Yard",
    "title": "Floor",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
-     "busy": true,
-     "updatedAt": 1796365030203
+     "busy": false,
+     "updatedAt": 1796365723091
     },
     {
      "title": "#Rung floor status update",
@@ -357,8 +357,8 @@
     }
    ],
    "taskTotal": 6,
-   "openTasks": 1,
-   "lastUpdate": 1796365030203
+   "openTasks": 0,
+   "lastUpdate": 1796365723091
   },
   {
    "id": "adeca43e-299d-4d8a-9cbb-e7f1fe71e2b2",
@@ -376,7 +376,7 @@
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
      "busy": true,
-     "updatedAt": 1796365053449
+     "updatedAt": 1796365796559
     },
     {
      "title": "Dashboard v2: tabs + bot dispatch",
@@ -426,14 +426,14 @@
    ],
    "taskTotal": 11,
    "openTasks": 1,
-   "lastUpdate": 1796365053449
+   "lastUpdate": 1796365796559
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -483,8 +483,8 @@
     },
     {
      "title": "@MausBot · work",
-     "busy": true,
-     "updatedAt": 1796365048770
+     "busy": false,
+     "updatedAt": 1796365768760
     },
     {
      "title": "v15 mix-and-match NQ strategy battery",
@@ -498,8 +498,8 @@
     }
    ],
    "taskTotal": 17,
-   "openTasks": 1,
-   "lastUpdate": 1796365048770
+   "openTasks": 0,
+   "lastUpdate": 1796365768760
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
@@ -512,7 +512,7 @@
     {
      "title": "Rung overnight team watchdog · Dec 4, 12:15 AM",
      "busy": false,
-     "updatedAt": 1796364897877
+     "updatedAt": 1796365768331
     },
     {
      "title": "Rung NQ daily research · Dec 3, 5:30 PM",
@@ -572,7 +572,7 @@
    ],
    "taskTotal": 162,
    "openTasks": 0,
-   "lastUpdate": 1796364897877
+   "lastUpdate": 1796365768331
   }
  ],
  "signals": {
