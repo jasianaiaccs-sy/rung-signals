@@ -163,6 +163,10 @@
     #hud { top: 10px; left: 10px; padding: 10px 12px 9px; min-width: 0; }
     #hud h1 { font-size: 19px; }
     #hud .meta { font-size: 10px; }
+    #hud .hudline {
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden; overflow-wrap: break-word;
+    }
   }
 </style>
 </head>
@@ -176,9 +180,9 @@
   <div class="meta">
     <div><b id="clock">--:--</b> local · <span id="headcount">0</span> on the floor · <span id="workingcount" style="color:var(--work)">0 working</span></div>
     <div>Status read from <b>status.js</b> · <span id="updated">—</span><span class="snap" id="snap">Snapshot · not live</span></div>
-    <div id="latestResult"></div>
-    <div id="firstAccount"></div>
-    <div id="scoreboard"></div>
+    <div id="latestResult" class="hudline"></div>
+    <div id="firstAccount" class="hudline"></div>
+    <div id="scoreboard" class="hudline"></div>
     <div id="note"></div>
   </div>
 </div>
