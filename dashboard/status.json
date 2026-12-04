@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T16:02:22.737673+00:00",
+ "updated": "2026-12-04T16:04:23.502202+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -225,8 +225,8 @@
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
    "name": "Pixel",
    "title": "Game (Rung): first-person office the user walks in and talks to the bots",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -281,8 +281,8 @@
     },
     {
      "title": "@MausBot · work",
-     "busy": true,
-     "updatedAt": 1796400138382
+     "busy": false,
+     "updatedAt": 1796400202562
     },
     {
      "title": "Main",
@@ -291,8 +291,8 @@
     }
    ],
    "taskTotal": 12,
-   "openTasks": 1,
-   "lastUpdate": 1796400138382
+   "openTasks": 0,
+   "lastUpdate": 1796400202562
   },
   {
    "id": "1ff4fdf8-01cc-426a-9d53-a3d777a8ab11",
@@ -456,7 +456,7 @@
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
      "busy": true,
-     "updatedAt": 1796400139749
+     "updatedAt": 1796400177608
     },
     {
      "title": "Dashboard v2: tabs + bot dispatch",
@@ -491,7 +491,7 @@
    ],
    "taskTotal": 15,
    "openTasks": 1,
-   "lastUpdate": 1796400139749
+   "lastUpdate": 1796400177608
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
@@ -570,10 +570,15 @@
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": true,
    "tasks": [
+    {
+     "title": "Rung signal watcher · Dec 4, 11:03 AM",
+     "busy": true,
+     "updatedAt": 1796400258366
+    },
     {
      "title": "Rung signal watcher · Dec 4, 10:58 AM",
      "busy": false,
@@ -628,16 +633,11 @@
      "title": "Rung signal watcher · Dec 4, 10:18 AM",
      "busy": false,
      "updatedAt": 1796397764069
-    },
-    {
-     "title": "Rung day shift sprint · Dec 4, 10:15 AM",
-     "busy": false,
-     "updatedAt": 1796397330218
     }
    ],
-   "taskTotal": 187,
-   "openTasks": 0,
-   "lastUpdate": 1796400066336
+   "taskTotal": 188,
+   "openTasks": 1,
+   "lastUpdate": 1796400258366
   }
  ],
  "signals": {
