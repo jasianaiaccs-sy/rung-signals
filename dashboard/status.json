@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T16:54:31.491433+00:00",
+ "updated": "2026-12-04T16:55:03.320552+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -282,7 +282,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796403243266
+     "updatedAt": 1796403301282
     },
     {
      "title": "Main",
@@ -292,7 +292,7 @@
    ],
    "taskTotal": 12,
    "openTasks": 1,
-   "lastUpdate": 1796403243266
+   "lastUpdate": 1796403301282
   },
   {
    "id": "1ff4fdf8-01cc-426a-9d53-a3d777a8ab11",
@@ -335,7 +335,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796403271028
+     "updatedAt": 1796403295227
     },
     {
      "title": "V3 Record Reconciliation",
@@ -360,7 +360,7 @@
    ],
    "taskTotal": 11,
    "openTasks": 1,
-   "lastUpdate": 1796403271028
+   "lastUpdate": 1796403295227
   },
   {
    "id": "d7d0e73f-0aa7-446b-ad12-55d0255fe0c2",
@@ -388,7 +388,7 @@
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
      "busy": true,
-     "updatedAt": 1796403266879
+     "updatedAt": 1796403299515
     },
     {
      "title": "#Rung floor status update",
@@ -418,7 +418,7 @@
    ],
    "taskTotal": 9,
    "openTasks": 1,
-   "lastUpdate": 1796403266879
+   "lastUpdate": 1796403299515
   },
   {
    "id": "adeca43e-299d-4d8a-9cbb-e7f1fe71e2b2",
@@ -456,7 +456,7 @@
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
      "busy": true,
-     "updatedAt": 1796403262405
+     "updatedAt": 1796403299819
     },
     {
      "title": "Dashboard v2: tabs + bot dispatch",
@@ -491,14 +491,14 @@
    ],
    "taskTotal": 15,
    "openTasks": 1,
-   "lastUpdate": 1796403262405
+   "lastUpdate": 1796403299819
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -570,14 +570,14 @@
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "working",
-   "busy": true,
-   "waitingForTeammates": false,
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": true,
    "tasks": [
     {
      "title": "Rung signal watcher · Dec 4, 11:53 AM",
-     "busy": true,
-     "updatedAt": 1796403267664
+     "busy": false,
+     "updatedAt": 1796403290136
     },
     {
      "title": "Rung signal watcher · Dec 4, 11:49 AM",
@@ -636,8 +636,8 @@
     }
    ],
    "taskTotal": 198,
-   "openTasks": 1,
-   "lastUpdate": 1796403267664
+   "openTasks": 0,
+   "lastUpdate": 1796403290136
   }
  ],
  "signals": {
