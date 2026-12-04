@@ -1,0 +1,22 @@
+{
+ "title": "Firm scoreboard — corrected sims",
+ "asOf": "2026-12-04 ~10:40 ET",
+ "source": "results/SPRINT_20261204.md firm scoreboard (Scale corrected-mechanics sims, b311-b333)",
+ "note": "\"Blown\" = share of re-shuffled test paths where the account died. $/mo is the sim estimate — optimistic, no real fills yet. Days-to-pass is the eval at the aggressive-but-safe setting (ru250-275 ≈ 91-94% pass, ~13-14 trading days; safer ru225 ≈ 97%, ~19 days; ru300 is the hard ceiling ~89.5%).",
+ "takeaway": "Three doors are open — tradeify_growth at full size, and lucid_daily + mff_rapid at half size. Everything else is dead, capped near-worthless, or unverified.",
+ "rows": [
+  {"firm": "tradeify_growth", "status": "ALIVE", "bestSize": "full (1.0x)", "usdMo": "~$780-960", "daysToPass": "~13-19", "why": "Only firm that survives at full size: ~1-4% blown paths, best-verified mechanics"},
+  {"firm": "lucid_daily", "status": "ALIVE, half size only", "bestSize": "0.5x", "usdMo": "~$560 funded / ~$853 combined", "daysToPass": "~13-14", "why": "Full size blows up 50-85% of paths; at half size ~1-4% blown under either trail — Scale's pick for first buy: DLL ON ($85) + 50% consistency add-on; Option-4 EOD bundle ~2.75x price for a tied trail — skip it. Needs news-flat overlay for funded news ban"},
+  {"firm": "mff_rapid", "status": "ALIVE, half size only", "bestSize": "0.5x", "usdMo": "~$560 funded / ~$853 combined", "daysToPass": "~10-14 (fastest legal eval)", "why": "Full size 81% blown; half size 0.1-4% blown — revived by b332; EOD-trail variant is a wash (b333). Equal-risk LucidDaily alternative; automation allowed w/ conditions"},
+  {"firm": "tradeify_daily (Select Daily)", "status": "MARGINAL", "bestSize": "0.15x own-book only", "usdMo": "~$1,120", "daysToPass": "~13-19", "why": "~7.7-16% blown depending on book mix — highest $/mo of the marginal firms but ~1-in-13 blow rate; Scale flags only if chasing $/mo and accepting the risk"},
+  {"firm": "uprofit_day", "status": "DEAD", "bestSize": "—", "usdMo": "—", "daysToPass": "—", "why": "~14% blown AND automation rules unverified — two strikes"},
+  {"firm": "fn_rapid_pro", "status": "DEAD", "bestSize": "—", "usdMo": "~$186 ceiling", "daysToPass": "~13-19", "why": "~11% blown + payouts stop after ~5 requests (~$150-190/mo max)"},
+  {"firm": "rapid_daily", "status": "DEAD", "bestSize": "—", "usdMo": "~$145-190 ceiling", "daysToPass": "~13-19", "why": "~19% blown + same 5-payout cap"},
+  {"firm": "mff_builder", "status": "DEAD", "bestSize": "—", "usdMo": "—", "daysToPass": "~10-14", "why": "100% of paths blow up — the post-payout drawdown floor is too tight for this book"},
+  {"firm": "tradeday_qp", "status": "DEAD", "bestSize": "—", "usdMo": "—", "daysToPass": "—", "why": "100% blown AND the app blocks automated trading anyway"},
+  {"firm": "apex / TPT / E8", "status": "DEAD", "bestSize": "—", "usdMo": "—", "daysToPass": "—", "why": "Automation banned outright — can't run our signals there"},
+  {"firm": "topstep (XFA)", "status": "DEAD (b333)", "bestSize": "0.25x marginal only", "usdMo": "~$249-383", "daysToPass": "~13-19", "why": "Funded tails fail: std path 21% blown at 0.5x, consistency path 73-85% blown at any size; only std@0.25x survives (~4% blown) — and automation policy still unverified"},
+  {"firm": "lucid_pro / lucid_flex", "status": "UNKNOWN", "bestSize": "—", "usdMo": "old sim ~$422 / ~$170", "daysToPass": "~13-19", "why": "Eligible but not re-run under corrected drawdown mechanics"}
+ ],
+ "caveat": "Research estimates only — in-sample sims, not promises. Nothing here is adopted or proven live; owner decision required. lucid_pro/lucid_flex still pending corrected-mechanics sims (Scale)."
+}
