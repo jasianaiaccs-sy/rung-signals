@@ -90,6 +90,12 @@ details.rgrp>summary{cursor:pointer;padding:14px 16px;font-weight:750}
 .detailbody{padding:0 16px 14px}
 .chartwrap{background:#0d1420;border:1px solid var(--line);border-radius:16px;padding:14px}
 .chartwrap svg{width:100%;height:auto;display:block}
+.pnlchart .pb{transition:opacity .15s ease}
+.pnlchart .pb:hover{opacity:.75}
+.prog{height:10px;border-radius:999px;background:#0d1420;border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.prog i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#fff));transition:width .6s ease}
+.campstat{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.sparkline{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .chartlegend{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:.76rem;color:var(--muted)}
 .chartlegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .road{margin:0;padding-left:20px}
@@ -256,6 +262,8 @@ details.rgrp>summary:hover{color:var(--text)}
     <div id="marketPulse"></div>
     <div id="signalCard"></div>
     <div class="card"><p class="eyebrow">Your day at a glance</p><div class="chips" id="todayStats"></div><div id="topPick"></div></div>
+    <div class="card"><p class="eyebrow">Practice P&amp;L · every tracked strategy summed</p><div class="chartwrap"><svg class="pnlchart" id="pnlChart" viewBox="0 0 680 180" role="img" aria-label="Daily practice points summed across all tracked strategies"></svg></div><p class="note" id="pnlNote"></p></div>
+    <div class="card"><p class="eyebrow">Research run</p><div id="campRun"></div></div>
     <details class="rgrp"><summary>The main strategy</summary><div class="detailbody" id="mainStrategy"></div></details>
   </section>
 
@@ -264,7 +272,7 @@ details.rgrp>summary:hover{color:var(--text)}
   </section>
 
   <section class="pane" data-pane="journal" hidden>
-    <div class="card"><p class="eyebrow">Trading journal</p><div class="jstats" id="journalStats"></div><div class="jtoolbar"><select id="jFilter" aria-label="Filter journal"></select></div><div id="journalList"></div></div>
+    <div class="card"><p class="eyebrow">Trading journal</p><div class="jstats" id="journalStats"></div><div class="chartwrap" style="margin:10px 0"><svg class="pnlchart" id="journalSpark" viewBox="0 0 680 120" role="img" aria-label="Cumulative practice points across all closed signals"></svg><p class="note" id="journalSparkNote" style="margin-top:6px"></p></div><div class="jtoolbar"><select id="jFilter" aria-label="Filter journal"></select></div><div id="journalList"></div></div>
   </section>
 
   <section class="pane" data-pane="roadmap" hidden data-name="roadmap">
@@ -316,12 +324,14 @@ var TITLES={today:'Today',roster:'Roster',journal:'Journal',roadmap:'Roadmap',se
 
 function showTab(tab){document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('active',b.dataset.tab===tab)});document.querySelectorAll('.pane').forEach(function(p){var on=p.dataset.pane===tab;p.hidden=!on;if(on){p.classList.remove('tabin');void p.offsetWidth;p.classList.add('tabin')}else p.classList.remove('tabin')});$('#pageTitle').textContent=TITLES[tab]||tab;if(tab==='bots')populateCmdBots();setTimeout(animateNums,30)}
 document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){showTab(b.dataset.tab)}});showTab('today');
+document.addEventListener('keydown',function(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName||''))return;var tabs=[].slice.call(document.querySelectorAll('.tab')),i=tabs.findIndex(function(b){return b.classList.contains('active')});if(e.key==='ArrowRight'&&i<tabs.length-1)tabs[i+1].click();else if(e.key==='ArrowLeft'&&i>0)tabs[i-1].click()});
 
 function todayET(){var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());var o={};p.forEach(function(x){o[x.type]=x.value});return{date:o.year+'-'+o.month+'-'+o.day,dow:o.weekday,time:(+o.hour)*60+(+o.minute)}}
 function sessionName(now){var t=now.time;if(now.dow==='Sat')return'Weekend';if(t>=120&&t<510)return'London';if(t>=510&&t<960)return'New York';if(t>=960&&t<1080)return'After hours';if(t>=1080||t<120)return'Overnight';return'Asia'}
 function sessionBucket(now){var t=now.time;if(t>=510&&t<960)return'New York';if(t>=120&&t<510)return'London';if(t>=1080||t<120)return'Overnight';if(t>=960&&t<1080)return'After hours';return'Asia'}
 function cdText(now){var names={120:'London session',510:'New York session',960:'After hours',1080:'Overnight session',1200:'Asia session'};var marks=[120,510,960,1080,1200],t=now.time,best=null,bestM=null;marks.forEach(function(m){[m,m+1440].forEach(function(x){if(x>t&&(!best||x<best)){best=x;bestM=m}})});if(best==null){best=marks[0]+1440;bestM=marks[0]}var mins=Math.max(0,best-t),h=Math.floor(mins/60),m=mins%60;return 'Next session in '+(h?h+'h ':'')+(m?m+'m':'')+' — '+names[bestM]}
-function updateClock(){var el=$('#mktCd');if(el)el.textContent=cdText(todayET())}
+function etClock(){try{return new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date())+' ET'}catch(e){return''}}
+function updateClock(){var el=$('#mktCd');if(el)el.textContent='Now '+etClock()+' · '+cdText(todayET())}
 function marketOpen(now){return now.dow!=='Sat'&&now.dow!=='Sun'&&now.time>=510&&now.time<960}
 
 async function fetchJSON(url){try{var r=await fetch(url,{cache:'no-store'});if(!r.ok)return null;return await r.json()}catch(e){return null}}
@@ -392,6 +402,26 @@ function renderTodayStats(){var p=APP&&APP.progress,ro=APP&&APP.roster;var chips
 var best=null;if(p&&p.byCandidate){for(var k in p.byCandidate){var c=p.byCandidate[k];if(c&&c.closed>=3&&(c.netPtsSum||0)>0){var avg=c.netPtsSum/c.closed,wr=c.wins?c.wins/c.closed*100:0;if(!best||avg>best.avg)best={name:k,avg:avg,n:c.closed,wr:wr}}}}var label=best?(ro&&ro.candidates&&ro.candidates[best.name]?(ro.candidates[best.name].label||ro.candidates[best.name].name||best.name):best.name):null;var primary=APP&&APP.record&&APP.record.candidates&&APP.record.candidates.primary;
 $('#topPick').innerHTML=best?'<div class="toppick">Best paper record right now: <b>'+esc(label||best.name)+'</b> — '+num(best.wr,0)+'% wins, avg <b>'+(best.avg>0?'+':'')+best.avg.toFixed(1)+' pts</b> over '+best.n+' practice trades. Paper only.</div>':(primary?'<div class="toppick">Main strategy on probation: <b>'+esc(primary.name||'Main strategy')+'</b> — '+esc(String((primary.stats&&primary.stats.expectancy)||'—'))+'. Paper only.</div>':'<div class="empty">No finished practice trades yet.</div>')}
 
+function renderPnl(){var p=APP&&APP.progress,s=p&&p.dailyNet,svg=$('#pnlChart'),note=$('#pnlNote');if(!svg)return;if(!Array.isArray(s)||s.length<2){svg.innerHTML='<text x="20" y="40" fill="#7d8b9c" font-size="12">P&amp;L data unavailable.</text>';if(note)note.textContent='';return}
+var W=680,H=180,pl=10,pr=10,pt=16,pb=24,pw=W-pl-pr,ph=H-pt-pb;var vals=s.map(function(x){return +x.net||0});var mx=Math.max.apply(null,vals.map(function(v){return Math.abs(v)}))||1;var n=vals.length,bw=Math.min(30,pw/n*0.62),zeroY=pt+ph/2,span=ph*0.46;var Y=function(v){return zeroY-(v/mx)*span};var g='';g+='<line x1="'+pl+'" y1="'+zeroY+'" x2="'+(W-pr)+'" y2="'+zeroY+'" stroke="#2a3648" stroke-width="1"/>';
+var total=vals.reduce(function(a,b){return a+b},0);s.forEach(function(d,i){var v=vals[i],x=pl+pw*((i+0.5)/n),y=Y(v),h=Math.max(1.5,Math.abs(y-zeroY));g+='<rect class="pb" x="'+(x-bw/2).toFixed(1)+'" y="'+Math.min(y,zeroY).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="3" style="fill:'+(v>=0?'var(--good)':'var(--bad)')+'" opacity="0.85"><title>'+esc(d.date)+' — '+(v>=0?'+':'')+num(v,0)+' pts (all strategies)</title></rect>'});
+g+='<text x="'+pl+'" y="'+(H-8)+'" font-size="10" fill="#64748b">'+esc(s[0].date)+'</text><text x="'+(W-pr)+'" y="'+(H-8)+'" text-anchor="end" font-size="10" fill="#64748b">'+esc(s[n-1].date)+'</text>';
+svg.innerHTML=g;if(note)note.textContent=n+' signal days · total '+(total>=0?'+':'')+num(total,0)+' pts summed across every tracked strategy · bars are daily sums, overlapping signals — paper only, not a per-strategy result.'}
+
+function renderCampRun(){var c=(LIVE&&LIVE.campaign)||(APP&&APP.campaign),el=$('#campRun');if(!el)return;if(!c){el.innerHTML='<div class="empty">Campaign data unavailable.</div>';return}
+var done=c.batches_done,tgt=c.target_batches,pct=(tgt&&done!=null)?Math.min(100,done/tgt*100):null,ob=c.own_book&&c.own_book.oos_pts,ys=c.own_book&&c.own_book.year_sim;
+var bits=[chip('Batches',done!=null?done+' / '+(tgt||'—'):'—'),chip('Next batch',c.next_batch!=null?c.next_batch:'—')];if(c.holdout)bits.push(chip('Holdout',String(c.holdout).slice(0,60)));
+el.innerHTML='<div class="campstat">'+bits.join('')+'</div>'+(pct!=null?'<div class="prog"><i style="width:'+pct.toFixed(1)+'%"></i></div><p class="note" style="margin:2px 0 6px">'+pct.toFixed(0)+'% of target batches</p>':'')+'<p class="note">'+esc(c.status||'')+'</p>'+(ob?'<p class="note">Own book out-of-sample: <b>'+(ob.exp>=0?'+':'')+num(ob.exp,1)+' pts/trade</b> · PF '+num(ob.pf,2)+' · WR '+num(ob.wr,0)+'% · '+num(ob.n,0)+' trades'+(ys&&ys.nq!=null?' · year sim NQ '+money(ys.nq):'')+' — simulation only.</p>':'')}
+
+function renderJournalSpark(){var svg=$('#journalSpark'),note=$('#journalSparkNote');if(!svg)return;var es=(((JOURNAL&&JOURNAL.entries)||[]).filter(function(e){return e.status==='closed'&&e.netPts!=null}).sort(function(a,b){return (a.date+a.time)<(b.date+b.time)?-1:1}));
+if(es.length<2){svg.innerHTML='';if(note)note.textContent='';return}
+var cum=[],s=0;es.forEach(function(e){s+=+e.netPts||0;cum.push(s)});var W=680,H=120,pl=10,pr=10,pt=14,pb=8,pw=W-pl-pr,ph=H-pt-pb;var mn=Math.min.apply(null,cum),mx=Math.max.apply(null,cum);if(mn>0)mn=0;if(mx<0)mx=0;var span=(mx-mn)||1;var X=function(i){return pl+pw*(i/(cum.length-1))},Y=function(v){return pt+(1-(v-mn)/span)*ph};var d=cum.map(function(v,i){return (i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)}).join(' ');var area=d+' L'+X(cum.length-1).toFixed(1)+' '+(pt+ph)+' L'+pl+' '+(pt+ph)+' Z';var last=cum[cum.length-1];
+var g='';if(mn<0&&mx>0){var zy=Y(0);g+='<line x1="'+pl+'" y1="'+zy+'" x2="'+(W-pr)+'" y2="'+zy+'" stroke="#2a3648" stroke-width="1"/>'}
+g+='<path d="'+area+'" fill="rgba(70,230,255,.08)"/><path class="sparkline" d="'+d+'" style="stroke:var(--accent)"/>';
+g+='<circle cx="'+X(cum.length-1)+'" cy="'+Y(last)+'" r="4" style="fill:var(--accent)"/>';
+g+='<text x="'+pl+'" y="'+(H-2)+'" font-size="10" fill="#64748b">'+esc(es[0].date)+'</text><text x="'+(W-pr)+'" y="'+(H-2)+'" text-anchor="end" font-size="10" fill="#64748b">'+esc(es[es.length-1].date)+'</text>';
+svg.innerHTML=g;if(note)note.textContent=es.length+' closed practice signals · cumulative '+(last>=0?'+':'')+num(last,0)+' pts across all strategies summed · paper only.'}
+
 function renderMainStrategy(){var c=APP&&APP.record&&APP.record.candidates&&APP.record.candidates.primary;var el=$('#mainStrategy');if(!c){el.innerHTML='<div class="empty">Strategy record unavailable.</div>';return}var st=Object.entries(c.stats||{}).map(function(kv){return stat(statLabel(kv[0]),kv[1])}).join('');el.innerHTML='<h3>'+esc(c.name||'Main strategy')+'</h3><p class="note">'+esc(c.role||'')+'</p><p class="note">'+esc(c.rule||'')+'</p><div class="grid">'+st+'</div>'+(c.caveat?'<p class="note"><strong>'+esc(c.caveat)+'</strong></p>':'')+'<p class="note">'+esc((APP&&APP.record&&APP.record.status)||'')+'</p>'}
 
 function frozenClosed(j){return(((j&&j.entries)||[]).filter(function(e){return e.frozen&&e.status==='closed'&&e.netPts!=null}).sort(function(a,b){return (a.date+a.time)<(b.date+b.time)?-1:1}))}
@@ -441,7 +471,7 @@ function speak(t){t=String(t||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').tr
 function localAnswer(q){q=String(q||'').toLowerCase();var bots=Array.isArray(LIVE&&LIVE.bots)?LIVE.bots:[];if(/bot|status|working|idle|floor/.test(q)){var c={working:0,idle:0,quiet:0,waiting:0};bots.forEach(function(b){var s=botPill(b);c[s]=(c[s]||0)+1});var names=bots.filter(function(b){return botPill(b)==='working'}).map(function(b){return b.name}).join(', ');return 'Bot floor: '+(names?'working now — '+names:c.working+' working')+'. '+c.idle+' idle, '+c.quiet+' quiet, '+c.waiting+' waiting.'}var s=pickSignal(signalPayload());if(/signal|today|trade|buy|sell|long|short/.test(q)&&s){return 'Today\'s signal is '+String(s.side||'a setup').toUpperCase()+' for '+candLabel(s)+'. Entry '+(s.entry!=null?(+s.entry).toFixed(2):'—')+', stop '+(s.stop!=null?(+s.stop).toFixed(2):'—')+', target '+(s.target!=null?(+s.target).toFixed(2):'—')+'. Paper only.'}if(/stat|progress|win|record|proof/.test(q)){var p=APP&&APP.progress;return 'Practice log has '+(p?p.closedRows:'—')+' finished trades and '+(p?p.prospectiveRows:'—')+' fresh trades toward proof.'}if(/book|roadmap|payout|eval|leader/.test(q)){var ids=bookIds();return 'Roadmap has '+ids.length+' adopted paper books: '+ids.map(function(id){return bookName(id)}).join(', ')+'. All simulated, not proven.'}if(/plan|size|account|firm|risk/.test(q)){return 'Trading plan is '+planLabel()+'. Suggested risk is '+(riskDollars()!=null?money(riskDollars()):'not set')+' per trade. Sim rules only.'}if(/time|session|market|open|clock/.test(q)){var now=todayET();return 'It is the '+sessionBucket(now)+' session'+(marketOpen(now)?', market open':'')+'. '+cdText(now)+'.'}return 'I can answer from the desk data: ask for bot status, today\'s signal, stats, books, plan, or the session clock. Full chat answers need the local server.'}
 async function askJarvis(q){q=String(q||'').replace(/^jarvis[, ]*/i,'').trim();if(!q){jSet('','Tap the core to speak');return}jLog('You',q);jSet('thinking','Thinking');var ans=null,src='desk data';if(IS_LOCAL){try{var r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:q,wait:30})});var d=await r.json();if(d&&d.ok&&d.reply){ans=d.reply;src=d.source||'MausBot'}}catch(e){}}if(!ans)ans=localAnswer(q);jLog(src==='MausBot'?'MausBot':'Jarvis',ans);speak(ans)}
 function initJarvis(){var j=$('#jarvis'),orb=$('#jarvisOrb');if(!j||!orb)return;var SR=window.SpeechRecognition||window.webkitSpeechRecognition;var rec=null,listening=false;function stop(){if(rec){try{rec.stop()}catch(e){}}listening=false;j.classList.remove('listening')}orb.onclick=function(){j.classList.toggle('open');if(!SR){jSet('','Voice input needs Chrome or Edge — the public link still answers by text.');return}if(listening){stop();jSet('','Tap the core to speak');return}try{rec=new SR();rec.lang='en-US';rec.interimResults=false;rec.onresult=function(e){var t=e.results&&e.results[0]&&e.results[0][0]&&e.results[0][0].transcript;if(t){listening=false;j.classList.remove('listening');askJarvis(t)}};rec.onend=function(){if(listening){listening=false;j.classList.remove('listening');jSet('','Tap the core to speak')}};rec.onerror=function(){listening=false;j.classList.remove('listening');jSet('','Mic blocked — allow microphone and try again')};rec.start();listening=true;jSet('listening','Listening…')}catch(e){jSet('','Tap the core to speak')}}}
-function renderAll(){if(APP){renderMarket(APP.market||(LIVE&&LIVE.market));renderRoster();renderTodayStats();renderMainStrategy();renderJournal();renderProgression(APP.progression);renderRoadmap();renderPlan();renderDataStatus()}if(LIVE){renderSignal();renderBots(LIVE.bots);if(LIVE.commands)renderCommands(LIVE.commands);else renderCommands(null)}setFresh(LIVE&&LIVE.updated?LIVE.updated:null,IS_LOCAL&&LIVE&&LIVE.liveOk?'live':'snapshot')}
+function renderAll(){if(APP){renderMarket(APP.market||(LIVE&&LIVE.market));renderRoster();renderTodayStats();renderPnl();renderCampRun();renderMainStrategy();renderJournal();renderJournalSpark();renderProgression(APP.progression);renderRoadmap();renderPlan();renderDataStatus()}if(LIVE){renderCampRun();renderSignal();renderBots(LIVE.bots);if(LIVE.commands)renderCommands(LIVE.commands);else renderCommands(null)}setFresh(LIVE&&LIVE.updated?LIVE.updated:null,IS_LOCAL&&LIVE&&LIVE.liveOk?'live':'snapshot')}
 async function refreshApp(){await loadApp(false);await loadLive();renderAll()}
 async function refreshLive(){await loadLive();if(APP)renderAll();else await loadApp(true)}
 $('#refreshBtn').onclick=function(){loadApp(true).then(loadLive).then(renderAll)};
