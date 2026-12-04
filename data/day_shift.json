@@ -1,20 +1,33 @@
 {
- "generated": "2026-12-04T16:29:40-05:00",
+ "generated": "2026-12-04T16:48:47-05:00",
  "date": "2026-12-04",
  "latest": {
-  "id": 359,
-  "title": "BATCH359_DROP_v1",
+  "id": 360,
+  "title": "BATCH360_REUNION_v1",
   "date": "2026-12-04",
-  "file": "results/BATCH359_20261204.md",
-  "modified": "2026-12-04T16:29:05-05:00",
+  "file": "results/BATCH360_20261204.md",
+  "modified": "2026-12-04T16:36:58-05:00",
   "spec": "",
   "focus": [
-   "Results",
-   "Verdict (Vega)",
-   "Desk-rule clarifying line (proposed)"
-  ]
+   "Union after prune vs b357 baseline",
+   "Verdict (Vega)"
+  ],
+  "plain": "Re-ran the 3-market book after dropping a loser - the improvement carried over; still beats NQ alone."
  },
  "batches": [
+  {
+   "id": 360,
+   "title": "BATCH360_REUNION_v1",
+   "date": "2026-12-04",
+   "file": "results/BATCH360_20261204.md",
+   "modified": "2026-12-04T16:36:58-05:00",
+   "spec": "",
+   "focus": [
+    "Union after prune vs b357 baseline",
+    "Verdict (Vega)"
+   ],
+   "plain": "Re-ran the 3-market book after dropping a loser - the improvement carried over; still beats NQ alone."
+  },
   {
    "id": 359,
    "title": "BATCH359_DROP_v1",
@@ -26,7 +39,8 @@
     "Results",
     "Verdict (Vega)",
     "Desk-rule clarifying line (proposed)"
-   ]
+   ],
+   "plain": "Tested dropping one setup that loses on ES in every era - it passed the check and comes out; book improves a little."
   },
   {
    "id": 358,
@@ -39,7 +53,8 @@
     "Funded book, per member (fit / test / all)",
     "Deployable cell (G5+vix>=14, RTH only), all-era",
     "Verdict (Vega)"
-   ]
+   ],
+   "plain": "Mapped which setups carry the book on NQ/ES/YM - the same top-2 earn everywhere; below that each market is different."
   },
   {
    "id": 357,
@@ -52,7 +67,8 @@
     "Per-cell ($/day-level)",
     "Combined book (NQ_funded + YM + ES, one micro each)",
     "Verdict (Vega)"
-   ]
+   ],
+   "plain": "Combined the NQ+ES+YM books beat NQ alone by about 10% in both old and new market eras - diversification works."
   },
   {
    "id": 356,
@@ -65,7 +81,8 @@
     "day-level book (ES pts)",
     "ES G5 trades under the skip (ES pts)",
     "Verdict (Vega)"
-   ]
+   ],
+   "plain": "Fear-gauge-low skip day tested on ES - helps recent results but still an in-sample test, not proven live."
   },
   {
    "id": 355,
@@ -78,7 +95,8 @@
     "eval book (1700 book-days / 1636 drop-days, 232 NEWSSP5 trades removed)",
     "funded book (2321 book-days / 2262 drop-days, 247 NEWSSP5 trades removed)",
     "Verdict (Vega)"
-   ]
+   ],
+   "plain": "Tested dropping the news-spike setup - mixed: helps old-era losses, gives back some new-era gains."
   },
   {
    "id": 354,
@@ -91,7 +109,8 @@
     "eval book (1700 book-days / 1348 drop-days, 1163 LONDRV trades removed)",
     "funded book (2321 book-days / 1941 drop-days, 1447 LONDRV trades removed)",
     "Verdict (Vega)"
-   ]
+   ],
+   "plain": "Tested dropping the London-drive setup - kills most of the old-regime bleed but it wins in the new era; net wash."
   },
   {
    "id": 353,
@@ -104,24 +123,12 @@
     "day-level book (YM pts)",
     "G5 trades under each skip (YM pts)",
     "Verdict (Vega)"
-   ]
-  },
-  {
-   "id": 352,
-   "title": "post-stack residual-bleed ledger",
-   "date": "2026-12-04",
-   "file": "results/BATCH352_20261204.md",
-   "modified": "2026-12-04T14:42:04-05:00",
-   "spec": "",
-   "focus": [
-    "eval — ALL3 $sum by calendar year",
-    "funded — ALL3 $sum by calendar year",
-    "Verdict (Vega)"
-   ]
+   ],
+   "plain": "Tested a different fear-gauge skip level on YM - evidence says keep the current level; the change would cost edge."
   }
  ],
- "batchCount": 210,
- "latestBatchId": 359,
+ "batchCount": 211,
+ "latestBatchId": 360,
  "campaign": {
   "updated": "2026-12-04T04:05:00-04:00",
   "batchesDone": 322,
