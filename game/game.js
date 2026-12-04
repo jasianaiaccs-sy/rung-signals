@@ -18,7 +18,24 @@
   const OVERNIGHT = COMPANY.overnight || {};
   const FLOOR = window.FLOOR_STATUS || {};
   const FLOOR_BOTS = FLOOR.bots || [];
+  const floorById = {};
+  FLOOR_BOTS.forEach(b => { floorById[b.id] = b; });
+  (DATA.bots || []).forEach(b => {
+    const f = floorById[b.id];
+    if (f) { b.state = f.state || b.state; b.floorDoing = f.doing || ""; }
+  });
   if (FLOOR.updated) SNAP.floor = FLOOR.updated;
+  // Crew board data: canonical JSON is ../office/bot_status.json (bots edit it
+  // without touching game code). bot_status.js mirrors it so file:// works;
+  // when served over http(s), fetch("bot_status.json") overrides with the
+  // published copy.
+  let CREW_STATUS = window.RUNG_BOT_STATUS || null;
+  function crewStatus() { return CREW_STATUS; }
+  function crewStatusMap() {
+    const m = {};
+    (((crewStatus() || {}).bots) || []).forEach(s => { if (s && s.id) m[s.id] = s; });
+    return m;
+  }
   function crewCounts() {
     const c = { working: 0, available: 0, waiting: 0, offline: 0 };
     const list = FLOOR_BOTS.length ? FLOOR_BOTS : (DATA.bots || []);
@@ -554,14 +571,15 @@
   // Records shelf + trophies in the den.
   shelfUnit(scene, -14.6, 19.2, Math.PI, "#ff9f68");
   trophy(scene, -16.4, 0.62, 19.35); trophy(scene, -14.6, 0.62, 19.35); trophy(scene, -12.8, 0.62, 19.35);
-  const recTex = textTexture(512, 300, [
-    { text: "RECORD.md", size: 38, y: 25 },
-    { text: COMPANY.campaign && COMPANY.campaign.status ? COMPANY.campaign.status.toLowerCase() : "campaign running", size: 26, color: "#ffd9bd", y: 95 },
-    { text: `${OWN.name || "own book"} own book: ${OWN.trades || "—"} trades`, size: 25, color: "#ffe9d4", y: 150 },
-    { text: `+${OWN.avgPts || "—"} pts • PF ${OWN.profitFactor || "—"} • DD ${OWN.maxDrawdownPts || "—"}`, size: 25, color: "#ffd9bd", y: 200 },
-    { text: "research only • not live", size: 22, color: "#ffc9a8", y: 262 }
-  ], { bg: "#1d130c", color: "#fff0df" });
-  wallBoard(scene, -19.5, 2.6, 12.06, 2.6, 1.5, recTex, 0);
+  const wireTex = textTexture(512, 300, [
+    { text: "RESEARCH WIRE", size: 38, y: 25 },
+    { text: String(OVERNIGHT.batches || "overnight candidates"), size: 24, color: "#c8b8ff", y: 78 },
+    { text: String(OVERNIGHT.statusLabel || "pending owner decision").slice(0, 56), size: 18, color: "#ffd9a0", y: 112 },
+    { text: `funnel: ${String(OVERNIGHT.funnel ? OVERNIGHT.funnel.value : "—").slice(0, 46)}`, size: 20, color: "#d7ffe9", y: 152 },
+    { text: `latest ${COMPANY.latestBatch ? COMPANY.latestBatch.id : "—"}: ${String(COMPANY.latestBatch ? COMPANY.latestBatch.result : "no result").slice(0, 34)}`, size: 18, color: "#bfe8ff", y: 198 },
+    { text: "simulation only • pending owner • not live", size: 18, color: "#ffc9a8", y: 244 }
+  ], { bg: "#101426", color: "#eef4ff" });
+  wallBoard(scene, -19.5, 2.6, 12.06, 2.6, 1.5, wireTex, 0);
   // Bar cart + art in the den.
   const cart = new THREE.Group(); cart.position.set(-14.8, 0, 13.4); scene.add(cart);
   box(cart, 1.4, 0.08, 0.6, marbleMat, 0, 0.9, 0);
@@ -630,15 +648,48 @@
     { text: COMPANY.banner || "Research only", size: 18, color: "#8fa9bb", y: 442, x: 30 },
     { text: "signals • bots • market — recorded snapshot only", size: 18, color: "#5f7f95", y: 478, x: 30 }
   ], { bg: "#06101c", color: "#eaf7ff", grid: true });
-  const rosterTex = textTexture(512, 512, (DATA.bots || []).slice(0, 9).flatMap((b, i) => [
-    { text: `${b.name} — ${b.role}`, size: 26, y: 30 + i * 52, color: b.colour },
-    { text: `${b.state} • ${String(b.doing || "").slice(0, 44)}`, size: 19, color: "#9fb4c4", y: 58 + i * 52 }
-  ]), { bg: "#081320", color: "#e8fbff" });
+  // Crew board: each bot's overnight assignment + last shipped result, driven
+  // by office/bot_status.json (window.RUNG_BOT_STATUS / fetched bot_status.json).
+  const rosterScr = hudScreen(1024, 460);
+  rosterScr.draw = (g, w, h) => {
+    hudChrome(g, w, h, "#67c7ff");
+    g.textAlign = "left"; g.textBaseline = "top";
+    g.fillStyle = "#9fe8ff"; g.font = "800 30px system-ui";
+    g.fillText("CREW BOARD", 24, 14);
+    g.fillStyle = "#5f7f95"; g.font = "600 16px system-ui";
+    const asOf = (crewStatus() || {}).asOf ? `as of ${(crewStatus() || {}).asOf} • ` : "";
+    g.fillText(`${asOf}overnight assignments & last shipped • snapshot, not live`, 24, 50);
+    const smap = crewStatusMap();
+    const cells = (DATA.bots || []).slice(0, 9);
+    const cols = 3, cw = (w - 48) / cols, ch = (h - 76) / 3;
+    cells.forEach((b, i) => {
+      const cx = 24 + (i % cols) * cw, cy = 76 + Math.floor(i / cols) * ch;
+      const st = smap[b.id] || {};
+      const assignment = st.assignment || b.doing || "no assignment logged";
+      const lastResult = st.lastResult || b.result || "no results yet";
+      g.fillStyle = b.colour || "#67c7ff"; g.font = "800 21px system-ui";
+      g.fillText(b.name, cx, cy);
+      g.fillStyle = "#5f7f95"; g.font = "600 13px system-ui";
+      g.fillText(`${b.role} • ${b.state || "—"}`, cx, cy + 23);
+      g.fillStyle = "#ffd9a0"; g.font = "700 13px system-ui";
+      g.fillText("NOW", cx, cy + 42);
+      g.fillStyle = "#eaf7ff"; g.font = "600 16px system-ui";
+      wrapLines(g, assignment, cx, cy + 56, cw - 14, 18, 2);
+      g.fillStyle = "#7ef0c0"; g.font = "700 13px system-ui";
+      g.fillText("LAST", cx, cy + 96);
+      g.fillStyle = "#9fb4c4"; g.font = "600 15px system-ui";
+      wrapLines(g, lastResult, cx, cy + 109, cw - 14, 16, 1);
+    });
+  };
+  rosterScr.redraw();
+  fetch("bot_status.json").then(r => (r && r.ok) ? r.json() : null).then(j => {
+    if (j && Array.isArray(j.bots) && j.bots.length) { CREW_STATUS = j; rosterScr.redraw(); }
+  }).catch(() => {});
   const dashG = new THREE.Group(); dashG.position.set(0, 0, -7.8); scene.add(dashG);
   box(dashG, 16.4, 5.6, 0.18, dark, 0, 3.6, -0.1);
   plane(dashG, 15.6, 4.4, new THREE.MeshBasicMaterial({ map: dashTex }), 0, 3.6, 0.02);
   box(dashG, 12.4, 3.4, 0.16, dark, -9.6, 3.1, -0.05);
-  plane(dashG, 11.8, 3.0, new THREE.MeshBasicMaterial({ map: rosterTex }), -9.6, 3.1, 0.0);
+  plane(dashG, 11.8, 3.3, new THREE.MeshBasicMaterial({ map: rosterScr.tex }), -9.6, 3.1, 0.0);
   box(dashG, 12.4, 3.4, 0.16, dark, 9.6, 3.1, -0.05);
   const tickerMessages = [
     () => `${OWN.name || "own book"} ${OWN.winRate || "—"}% WR • PF ${(OWN.profitFactor || "—").split(" ")[0]} • ${OWN.tradesPerWeek || "—"}/wk`,
@@ -1706,7 +1757,7 @@
     document.getElementById("stats").innerHTML = stack.map(s => `<div class="stat"><b>${s.phase || "candidate"}</b><span>${s.book || "—"} — ${s.stats || "—"}</span></div>`).join("") +
       `<div class="stat"><b>${OVERNIGHT.funnel ? OVERNIGHT.funnel.value : "—"}</b><span>funnel sim (optimistic)</span></div>
        <div class="stat"><b>${OVERNIGHT.statusLabel || "pending"}</b><span>adoption status</span></div>`;
-    document.getElementById("cardfoot").textContent = `Snapshot: record ${SNAP.record || "unknown"}; app ${SNAP.app || "unknown"}. Sources: ${SNAP.sources || "RECORD.md, app/data/overnight.json"}.`;
+    document.getElementById("cardfoot").textContent = `Snapshot: record ${SNAP.record || "unknown"}; app ${SNAP.app || "unknown"}. Sources: ${SNAP.sources || "RECORD.md, app/data/overnight.json"}. ${OVERNIGHT.riskFootnote || ""}`;
     replyEl.style.display = "none"; document.getElementById("askInput").value = "";
     cmdsEl.innerHTML = "";
     [["Clear", "clear"]].forEach(([label, kind, cls]) => {
