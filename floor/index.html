@@ -55,6 +55,8 @@
     margin-top: 8px; font-size: 11px; color: var(--dim); line-height: 1.5;
   }
   #hud .meta b { color: #cfe0f5; font-weight: 600; }
+  #workingcount { color: var(--work); }
+  #workingcount.full { color: #ffd27a; font-weight: 600; }
   #hud .snap {
     display: inline-block; margin-left: 7px; padding: 1px 7px 2px;
     border: 1px solid rgba(255,177,92,0.45); border-radius: 999px;
@@ -183,7 +185,7 @@
   <div class="kicker">Rung research floor</div>
   <h1>RUNG<span> · </span>FLOOR</h1>
   <div class="meta">
-    <div><b id="clock">--:--</b> local · <span id="headcount">0</span> on the floor · <span id="workingcount" style="color:var(--work)">0 working</span></div>
+    <div><b id="clock">--:--</b> local · <span id="headcount">0</span> on the floor · <span id="workingcount">0/9 working</span></div>
     <div>Status read from <b>status.js</b> · <span id="updated">—</span><span class="snap" id="snap">Snapshot · not live</span></div>
     <div id="latestResult" class="hudline"></div>
     <div id="firstAccount" class="hudline"></div>
@@ -2018,7 +2020,9 @@
   function updateCounts() {
     document.getElementById("headcount").textContent = String(BOTS.length);
     var nWorking = BOTS.filter(function (b) { return b.state === "working"; }).length;
-    document.getElementById("workingcount").textContent = nWorking + "/" + BOTS.length + " working";
+    var wc = document.getElementById("workingcount");
+    wc.textContent = nWorking + "/" + BOTS.length + " working";
+    wc.classList.toggle("full", nWorking === BOTS.length && BOTS.length > 0);
   }
 
   (function buildChips() {
