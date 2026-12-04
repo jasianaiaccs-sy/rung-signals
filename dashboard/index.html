@@ -476,13 +476,14 @@ var chips=(g.chips||[]).map(function(s){return chip(s[0],s[1])}).join('');
 gc.innerHTML='<div class="card"><p class="eyebrow">Safety gate — regime filter (research)</p><p style="margin:4px 0 8px">'+esc(g.headline||'')+'</p>'+(chips?'<div class="chips">'+chips+'</div>':'')+(g.statusTag?'<p class="note" style="margin-top:8px"><span class="badge">'+esc(g.statusTag)+'</span> <span class="note">in-sample consistency check only — awaiting clean forward test</span></p>':'')+'</div>'}
 
 function renderGolive(){var el=$('#goliveCard');if(!el)return;var g=APP&&APP.golive;if(!g){el.innerHTML='';return}
-var pick=g.pick||{},alt=g.alt||{};
+var pick=g.pick||{},alt=g.alt||{},picks=g.picks||[];
 var pend=(g.pending||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
 var morn=(g.morning||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
+var pickHtml=picks.length?picks.map(function(p,i){return '<p style="margin:8px 0 0"><strong>'+(i+1)+'. '+esc(p.name||'')+':</strong> '+esc(p.income||'')+(p.blowRisk?' — '+esc(p.blowRisk):'')+'</p>'+(p.note?'<p class="note" style="margin:1px 0 0">'+esc(p.note)+'</p>':'')}).join(''):('<p style="margin:6px 0"><strong>'+esc(pick.label||'Funded pick')+':</strong> '+esc(pick.book||'')+' — '+esc(pick.income||'')+', '+esc(pick.blowRisk||'')+' blow risk in sims.</p>'+(pick.note?'<p class="note" style="margin-top:2px">'+esc(pick.note)+'</p>':''));
 el.innerHTML='<div class="card"><p class="eyebrow">'+esc(g.title||'Go-live checklist')+(g.asOf?' · '+esc(g.asOf):'')+'</p>'+
 '<p style="margin:4px 0 6px"><span class="badge">'+esc(g.statusTag||'ACCUMULATING')+'</span></p>'+
-'<p style="margin:6px 0"><strong>'+esc(pick.label||'Funded pick')+':</strong> '+esc(pick.book||'')+' — '+esc(pick.income||'')+', '+esc(pick.blowRisk||'')+' blow risk in sims.</p>'+
-(pick.note?'<p class="note" style="margin-top:2px">'+esc(pick.note)+'</p>':'')+
+(g.pickIntro?'<p class="note" style="margin:2px 0 0">'+esc(g.pickIntro)+'</p>':'')+
+pickHtml+
 (alt.text?'<p class="note" style="margin-top:6px"><strong>'+esc(alt.label||'Alternative')+':</strong> '+esc(alt.text)+'</p>':'')+
 (g.excluded?'<p class="note" style="margin-top:6px">'+esc(g.excluded)+'</p>':'')+
 (g.eval?'<p class="note" style="margin-top:6px">'+esc(g.eval)+'</p>':'')+
