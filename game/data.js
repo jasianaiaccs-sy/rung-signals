@@ -221,8 +221,8 @@ window.RUNG_GAME_DATA = {
     },
     {
       id: "pixel", name: "Pixel", role: "Game", state: "available", colour: "#ff9de2",
-      doing: "Close-of-day refresh of the penthouse office",
-      result: "Office shows the ~17:45 close: b362 4-cell headline, 789-row forward feed (RTY added, paper-only), regime-gate pill retitled to the plain-language tag. Local game features, not live bot connections.",
+      doing: "Penthouse polish: hover tooltips + DAY SHIFT banner",
+      result: "Hover tooltips live on desk screens, crew board and ticker; DAY SHIFT banner shows while today's sprint board is live; day_shift feed mojibake fixed at source. Verified on GitHub Pages. Local game features, not live bot connections.",
       room: "pixel"
     },
     {
