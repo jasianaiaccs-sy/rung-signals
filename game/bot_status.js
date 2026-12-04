@@ -1,5 +1,5 @@
 window.RUNG_BOT_STATUS = {
-  "asOf": "2026-12-04 11:26 ET",
+  "asOf": "2026-12-04 11:55 ET",
   "note": "Overnight crew board. Bots update this file to change what the penthouse board shows; no game code changes needed. Snapshot, not live.",
   "bots": [
     {
@@ -39,8 +39,8 @@ window.RUNG_BOT_STATUS = {
     },
     {
       "id": "pixel",
-      "assignment": "Day-shift card + crew-board polish — Wave shortcut, typed wave replies, latest research lines",
-      "lastResult": "Added Wave button + typed 'wave' reply (~2.1s right-arm wave); crew board now prefers day_shift sprint research lines and shows today's latest batch in the header. game.js parses clean"
+      "assignment": "Day-shift card + crew-board polish — Wave shortcut, typed wave replies, readable LATEST lines, regime/gate highlight",
+      "lastResult": "Crew board LATEST lines now wrap two readable lines with ellipsis; today's batch label goes gold when regime/gate batches are in today's stack; Wave button + day_shift feed still live. game.js parses clean"
     },
     {
       "id": "mausbot",
