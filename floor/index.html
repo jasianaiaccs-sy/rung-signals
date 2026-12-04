@@ -57,6 +57,15 @@
   #hud .meta b { color: #cfe0f5; font-weight: 600; }
   #workingcount { color: var(--work); }
   #workingcount.full { color: #ffd27a; font-weight: 600; }
+  .mbadge {
+    display: inline-block; margin-left: 2px; padding: 1px 7px 2px;
+    border: 1px solid rgba(140,160,190,0.4); border-radius: 999px;
+    color: #6b7889; font-size: 9px; letter-spacing: 0.10em;
+    text-transform: uppercase; white-space: nowrap;
+  }
+  .mbadge.open {
+    border-color: rgba(110,231,168,0.55); color: #6ee7a8;
+  }
   #hud .snap {
     display: inline-block; margin-left: 7px; padding: 1px 7px 2px;
     border: 1px solid rgba(255,177,92,0.45); border-radius: 999px;
@@ -185,7 +194,7 @@
   <div class="kicker">Rung research floor</div>
   <h1>RUNG<span> · </span>FLOOR</h1>
   <div class="meta">
-    <div><b id="clock">--:--</b> local · <span id="headcount">0</span> on the floor · <span id="workingcount">0/9 working</span></div>
+    <div><b id="clock">--:--</b> local · <span id="headcount">0</span> on the floor · <span id="workingcount">0/9 working</span> · <span id="marketbadge" class="mbadge">MARKET CLOSED</span></div>
     <div>Status read from <b>status.js</b> · <span id="updated">—</span><span class="snap" id="snap">Snapshot · not live</span></div>
     <div id="latestResult" class="hudline"></div>
     <div id="firstAccount" class="hudline"></div>
@@ -2193,6 +2202,11 @@
     var d = new Date();
     clockEl.textContent =
       String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+    var et = etTime();
+    var open = et.dow >= 1 && et.dow <= 5 && et.h >= 9.5 && et.h < 16;
+    var mb = document.getElementById("marketbadge");
+    mb.textContent = open ? "MARKET OPEN" : "MARKET CLOSED";
+    mb.classList.toggle("open", open);
   }
   tickClock();
   updateAmbience();
