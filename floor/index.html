@@ -241,6 +241,7 @@
   var dayShiftInfo = CFG.dayShift || null;
   var firstAccountInfo = CFG.firstAccount || null;
   var scoreboardInfo = CFG.scoreboard || null;
+  var regimeGateInfo = CFG.regimeGate || null;
 
   var lastBatch = null;
   function renderLatest() {
@@ -1439,6 +1440,21 @@
       g.textAlign = "left";
     }
 
+    /* regime-gate verdict pill, bottom-right of the screen */
+    if (regimeGateInfo && regimeGateInfo.tag && st !== "offline") {
+      var tones = { green: "#6ee7a8", amber: "#ffb15c", red: "#ff6b6b", grey: "#6b7889" };
+      var tc = tones[regimeGateInfo.tone] || tones.grey;
+      var label = "GATE·" + String(regimeGateInfo.tone || "").toUpperCase();
+      g.font = "6px 'Consolas', monospace";
+      var tw = g.measureText(label).width + 8;
+      g.globalAlpha = 0.85;
+      g.fillStyle = tc;
+      g.fillRect(W - 6 - tw, H - 15, tw, 9);
+      g.globalAlpha = 1;
+      g.fillStyle = "#04070d";
+      g.fillText(label, W - 6 - tw + 3, H - 8.5);
+    }
+
     var col = a.cfg.colour;
     if (st === "offline") {
       g.fillStyle = "rgba(130,150,180,0.06)";
@@ -2105,6 +2121,7 @@
     if (cfg.dayShift !== undefined) dayShiftInfo = cfg.dayShift;
     if (cfg.firstAccount !== undefined) firstAccountInfo = cfg.firstAccount;
     if (cfg.scoreboard !== undefined) scoreboardInfo = cfg.scoreboard;
+    if (cfg.regimeGate !== undefined) regimeGateInfo = cfg.regimeGate;
     gateMode = !!(dayShiftInfo && dayShiftInfo.gate);
     renderLatest();
     renderFirstAccount();
@@ -2210,7 +2227,8 @@
     dayShift: function () { return dayShiftInfo; },
     firstAccount: function () { return firstAccountInfo; },
     scoreboard: function () { return scoreboardInfo; },
-    gateMode: function () { return gateMode; }
+    gateMode: function () { return gateMode; },
+    regimeGate: function () { return regimeGateInfo; }
   };
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
