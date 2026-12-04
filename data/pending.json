@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-04",
- "batches": "through batch 303",
+ "batches": "through batch 304",
  "pending": [
   {
    "name": "Final stack — eval surg4-noSWP9 → funded surgCons",
@@ -9,8 +9,8 @@
   },
   {
    "name": "Combined-stream overlay (biggest $/mo, different risk)",
-   "stats": "~$1,811/mo MFF Rapid · ~$1,647/mo MFF Builder · ~$1,403/mo Tradeify daily (hardened sim) · 0 blown · ds-robust 5/5 · slip-robust ≤ +1pt",
-   "note": "Funded ru225 be45b nomon + 30% of own v21 be45b day P&L on ONE funded account (b219-222). b304 eligibility: LucidDaily DISQUALIFIED (news ban); automation-banned: Apex PA, TPT Pro, E8 Zero/Signature. Eligible 0-blown ranking: mff_rapid $1,811, mff_builder $1,647, tradeify_daily $1,403. Aggressive alt a=1.0 ~$3,490/mo at ~33% blowup odds; N-account stacking multiplies both. Caveats: fractional-size approximation, own-book selection bias, automation rules unverified."
+   "stats": "lifecycle2 funnel ~$1,880/mo · mff_rapid ~$1,811/mo · mff_builder ~$1,647/mo · tradeify_daily ~$1,403/mo · 0 blown all 15 firms (hardened sim) · ds-robust 5/5 · slip-robust ≤ +1pt",
+   "note": "Funded ru225 be45b nomon + 30% of own v21 be45b day P&L on ONE funded account (b219-222). b303-304 eligibility under hardened firm_sim2 (verified payout caps): LucidDaily DISQUALIFIED (news ban); automation-banned: Apex PA, TPT Pro, E8 Zero/Signature. Eligible 0-blown ranking: mff_rapid $1,811, mff_builder $1,647, tradeify_daily $1,403, tradeify_growth $1,327, tradeday_qp $1,045, uprofit_day $690, fn_rapid_pro $186, rapid_daily $157. Aggressive alt a=1.0 ~$3,490/mo at ~33% blowup odds; N-account stacking multiplies both. Caveats: fractional-size approximation, own-book selection bias, static-floor sim still optimistic (no serialization/news detail), automation rules unverified."
   },
   {
    "name": "Gated-firm payout book — surgP3",
@@ -31,7 +31,7 @@
  "funnel": {
   "label": "Funnel estimate — deterministic path is OPTIMISTIC; bootstrap is the honest range",
   "value": "$1,293.88/mo new best funnel (surg4noSWP9 → surgCons) · first pass ~11.1 wk",
-  "detail": "Campaign capstone (b250): eval surg4-noSWP9 → funded surgCons = $1,293.88/mo, 15 cycles med 4.9wk, firstPass 11.1wk, 0 blown. Surgical bootstrap (b240): FULL→surgV17x mean $1,199/mo @0.6% blown. Combined-stream overlay remains the biggest $/mo pending candidate (~$1,403-1,811/mo by firm) but is a different risk structure."
+  "detail": "Campaign capstone (b250): eval surg4-noSWP9 → funded surgCons = $1,293.88/mo, 15 cycles med 4.9wk, firstPass 11.1wk, 0 blown. Surgical bootstrap (b240): FULL→surgV17x mean $1,199/mo @0.6% blown. Combined-stream overlay remains the biggest $/mo pending candidate — lifecycle2 funnel ~$1,880/mo (b222), 0 blown on all 15 firms under the hardened payout-cap sim (b303), best eligible firm mff_rapid ~$1,811/mo — but is a different risk structure."
  },
  "negatives": [
   "Day caps slow the eval down — they strangle profit days. Caps stay only on the consistency-firm payout book.",
@@ -54,5 +54,5 @@
   "Payout $/mo figures remain optimistic: no serialization, news-blackout, or eligibility rules modeled even in the hardened sim.",
   "be30b/be45b and every candidate above are pending: owner confirmation needed before books.json or rules change. No profitability claim."
  ],
- "source": "results/OVERNIGHT_20261203.md + results/BATCH303_20261204.md (through batch 303)"
+ "source": "results/OVERNIGHT_20261203.md + results/BATCH303_20261204.md (through batch 304)"
 }
