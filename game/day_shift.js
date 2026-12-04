@@ -1,22 +1,55 @@
 window.RUNG_DAY_SHIFT = {
-    "generated":  "2026-12-04T17:41:57-05:00",
+    "generated":  "2026-12-04T17:52:38-05:00",
     "date":  "2026-12-04",
     "latest":  {
-                   "id":  363,
-                   "title":  "V22_SLOT_UNION drop-test on the post-SWP12 ES cell",
+                   "id":  365,
+                   "title":  "mff_builder funded re-sim under verified EOD-trail spec",
                    "date":  "2026-12-04",
-                   "file":  "results/BATCH363_20261204.md",
-                   "modified":  "2026-12-04T17:38:39-05:00",
+                   "file":  "results/BATCH365_20261204.md",
+                   "modified":  "2026-12-04T17:51:25-05:00",
                    "spec":  "",
                    "focus":  [
-                                 "Sanity gate",
-                                 "Results (net pts, 1-pt cost inside `net`)",
-                                 "Verdict — KEEP (frozen criterion)",
-                                 "Read (Vega, numbers already decided by the criterion)"
+                                 "Verified spec applied",
+                                 "Deterministic",
+                                 "Bootstrap (combined, iid (pnl,dev) N=1000)",
+                                 "Verdict — Builder does NOT beat tradeify_daily; pick unchanged",
+                                 "Caveats"
                              ],
                    "plain":  null
                },
     "batches":  [
+                    {
+                        "id":  365,
+                        "title":  "mff_builder funded re-sim under verified EOD-trail spec",
+                        "date":  "2026-12-04",
+                        "file":  "results/BATCH365_20261204.md",
+                        "modified":  "2026-12-04T17:51:25-05:00",
+                        "spec":  "",
+                        "focus":  [
+                                      "Verified spec applied",
+                                      "Deterministic",
+                                      "Bootstrap (combined, iid (pnl,dev) N=1000)",
+                                      "Verdict — Builder does NOT beat tradeify_daily; pick unchanged",
+                                      "Caveats"
+                                  ],
+                        "plain":  null
+                    },
+                    {
+                        "id":  364,
+                        "title":  "mff_rapid income under the verified ±2min news-flat ban",
+                        "date":  "2026-12-04",
+                        "file":  "results/BATCH364_20261204.md",
+                        "modified":  "2026-12-04T17:48:38-05:00",
+                        "spec":  "",
+                        "focus":  [
+                                      "Overlay construction",
+                                      "Deterministic income (combined stream, $/mo)",
+                                      "iid day-resample bootstrap (N=1000, combined stream)",
+                                      "Verdict — the numbers the owner is choosing between",
+                                      "Caveats"
+                                  ],
+                        "plain":  null
+                    },
                     {
                         "id":  363,
                         "title":  "V22_SLOT_UNION drop-test on the post-SWP12 ES cell",
@@ -30,7 +63,7 @@ window.RUNG_DAY_SHIFT = {
                                       "Verdict — KEEP (frozen criterion)",
                                       "Read (Vega, numbers already decided by the criterion)"
                                   ],
-                        "plain":  null
+                        "plain":  "Re-tested one watch-list setup on the trimmed ES book - it stays on watch: a little weaker on the newest data but better overall quality; still in-sample."
                     },
                     {
                         "id":  362,
@@ -100,38 +133,10 @@ window.RUNG_DAY_SHIFT = {
                                       "Verdict (Vega)"
                                   ],
                         "plain":  "Mapped which setups carry the book on NQ/ES/YM - the same top-2 earn everywhere; below that each market is different."
-                    },
-                    {
-                        "id":  357,
-                        "title":  "BATCH357_UNION_v1",
-                        "date":  "2026-12-04",
-                        "file":  "results/BATCH357_20261204.md",
-                        "modified":  "2026-12-04T15:49:17-05:00",
-                        "spec":  "",
-                        "focus":  [
-                                      "Per-cell ($/day-level)",
-                                      "Combined book (NQ_funded + YM + ES, one micro each)",
-                                      "Verdict (Vega)"
-                                  ],
-                        "plain":  "Combined the NQ+ES+YM books beat NQ alone by about 10% in both old and new market eras - diversification works."
-                    },
-                    {
-                        "id":  356,
-                        "title":  "VIXSKIP_ES_v1: vix\u003c14 skip on the ES book",
-                        "date":  "2026-12-04",
-                        "file":  "results/BATCH356_20261204.md",
-                        "modified":  "2026-12-04T15:32:04-05:00",
-                        "spec":  "",
-                        "focus":  [
-                                      "day-level book (ES pts)",
-                                      "ES G5 trades under the skip (ES pts)",
-                                      "Verdict (Vega)"
-                                  ],
-                        "plain":  "Fear-gauge-low skip day tested on ES - helps recent results but still an in-sample test, not proven live."
                     }
                 ],
-    "batchCount":  214,
-    "latestBatchId":  363,
+    "batchCount":  216,
+    "latestBatchId":  365,
     "campaign":  {
                      "updated":  "2026-12-04T04:05:00-04:00",
                      "batchesDone":  322,
