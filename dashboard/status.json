@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T17:04:32.253089+00:00",
+ "updated": "2026-12-04T17:04:39.809836+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -335,7 +335,7 @@
     {
      "title": "@MausBot · work",
      "busy": true,
-     "updatedAt": 1796403860546
+     "updatedAt": 1796403877945
     },
     {
      "title": "V3 Record Reconciliation",
@@ -360,7 +360,7 @@
    ],
    "taskTotal": 11,
    "openTasks": 1,
-   "lastUpdate": 1796403860546
+   "lastUpdate": 1796403877945
   },
   {
    "id": "d7d0e73f-0aa7-446b-ad12-55d0255fe0c2",
@@ -388,7 +388,7 @@
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
      "busy": true,
-     "updatedAt": 1796403870676
+     "updatedAt": 1796403876550
     },
     {
      "title": "#Rung floor status update",
@@ -418,7 +418,7 @@
    ],
    "taskTotal": 9,
    "openTasks": 1,
-   "lastUpdate": 1796403870676
+   "lastUpdate": 1796403876550
   },
   {
    "id": "adeca43e-299d-4d8a-9cbb-e7f1fe71e2b2",
@@ -456,7 +456,7 @@
     {
      "title": "@MausBot · Owner directive while Vega runs batches: make e…",
      "busy": true,
-     "updatedAt": 1796403862409
+     "updatedAt": 1796403875315
     },
     {
      "title": "Dashboard v2: tabs + bot dispatch",
@@ -491,7 +491,7 @@
    ],
    "taskTotal": 15,
    "openTasks": 1,
-   "lastUpdate": 1796403862409
+   "lastUpdate": 1796403875315
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
@@ -577,7 +577,7 @@
     {
      "title": "Rung signal watcher · Dec 4, 12:04 PM",
      "busy": true,
-     "updatedAt": 1796403867827
+     "updatedAt": 1796403877679
     },
     {
      "title": "Rung signal watcher · Dec 4, 11:58 AM",
@@ -637,7 +637,7 @@
    ],
    "taskTotal": 200,
    "openTasks": 1,
-   "lastUpdate": 1796403867827
+   "lastUpdate": 1796403877679
   }
  ],
  "signals": {
