@@ -1,0 +1,35 @@
+{
+ "title": "Go-live checklist",
+ "asOf": "2026-12-04",
+ "source": "results/SCALE_GOLIVE_CHECKLIST_20261204.md",
+ "statusTag": "ACCUMULATING — not paper-ready yet",
+ "pick": {
+   "label": "Funded pick (the gated path)",
+   "book": "NQ wide_only + vix_skip at 0.4x size",
+   "income": "~$830/mo simulated",
+   "blowRisk": "~1–2% in bootstrap sims",
+   "note": "The best income-per-blow-risk cell on the board. Clean firms under the gate: Lucid (all plans — LucidDaily recommended), Topstep, FN Rapid, Tradeify, TradeDay, UProfit."
+ },
+ "alt": {
+   "label": "The other option (ungated)",
+   "text": "MFF Rapid ungated earns ~$1,811/mo — roughly double the gated path — but needs ~5 days/week of activity and a bigger blow budget. Ungated also keeps every MFF plan open."
+ },
+ "excluded": "Under the pause gate: FundedNext Direct (1-trade/week clause) and all MFF plans (7 days no trade = closure). Apex is excluded anyway (no automation).",
+ "morning": [
+   "VIX day-skip: if yesterday's VIX close was under 14.0, skip funded trading that day (free to check)",
+   "Trail gate: if the rolling 20-day PnL drops below −$2,000 it pauses until it recovers above −$500",
+   "Fridays: no trades at all (book convention, frozen)",
+   "News days: the funded book sits them out automatically; evals trade them"
+ ],
+ "pending": [
+   "Everything is in-sample simulation — the forward log is still thin",
+   "vixSkip: skipped days must keep being losers; 2–3 winning skipped days kills it",
+   "Trail gate: on the real book it has never tripped — if live behaviour differs wildly, re-review",
+   "Member watch: not enough forward rows yet — all member flags are 'watch', not 'act'",
+   "RTY: needs ~20 real-cost fills before it counts in the union — paper only until then",
+   "If real drawdown tracks the bad-path sims, step down to 0.3x (~$700/mo) rather than stop"
+ ],
+ "eval": "Eval phase (both paths): LucidDaily ru250 preferred — ~3.0 weeks median to pass at ~94%, expected fee ~$91. Run evals unfiltered — the news-day skip hurts pass rate.",
+ "ownCapital": "Own-capital path: under ~$4.4k accumulated stay all-prop. $4.4k–15k runs union units (1 NQ-book + 1 MYM + 1 MES per ~$4.4k). Runs ungated — the gate protects funded accounts, not yours.",
+ "caveat": "Not a green light. All sim, all in-sample, and the edge is a 2023+ regime artifact. Nothing is paper-ready by the desk's own standard until the forward log covers a few weeks of every flag above."
+}
