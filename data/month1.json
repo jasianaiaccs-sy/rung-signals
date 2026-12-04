@@ -35,5 +35,6 @@
   "Honest caveat (b339): the ~10-16 week first-payout figure is a deterministic-path estimate. Resampled paths are harsher — ungated combined at 0.5x shows ~3.5% blow risk and ~$850/mo, which is the real funded path. Vega's G5 regime gate does NOT make LucidDaily funded safe — on the gated stream 72% of resampled paths blow at 0.5x (~$55/mo) and it pays far less."
  ],
  "note": "Source: FIRST_ACCOUNT.md month-1 section (risk desk, 2026-12-04 ~12:24 ET, incl. b339 gate check). Simulated at half size on LucidDaily 50K.",
- "caveat": "In-sample research estimates, not promises. The regime gate is still under validation — nothing is paper-ready yet."
+ "caveat": "In-sample research estimates, not promises. The regime gate is still under validation — nothing is paper-ready yet.",
+ "asOf": "2026-12-04 ~12:35 ET"
 }
