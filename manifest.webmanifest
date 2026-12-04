@@ -8,6 +8,11 @@
   "background_color": "#0b1118",
   "theme_color": "#0b1118",
   "description": "Private NQ research signals",
+  "shortcuts": [
+    { "name": "Journal", "url": "./index.html?tab=journal" },
+    { "name": "Roadmap", "url": "./index.html?tab=roadmap" },
+    { "name": "Settings", "url": "./index.html?tab=settings" }
+  ],
   "icons": [
     { "src": "icon.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
