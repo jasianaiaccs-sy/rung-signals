@@ -1,19 +1,35 @@
 {
- "generated": "2026-12-04T10:35:33-05:00",
+ "generated": "2026-12-04T10:49:36-05:00",
  "date": "2026-12-04",
  "latest": {
-  "id": 332,
-  "title": "lucid_daily intraday-trail frontier + mff_rapid 0.5x",
-  "date": "2026-12-04 10:27 ET",
-  "file": "results/BATCH332_20261204.md",
-  "modified": "2026-12-04T10:27:41-05:00",
-  "spec": "RULES_mine_batch332.md",
+  "id": 333,
+  "title": "Topstep XFA funded + MFF Rapid EOD",
+  "date": "2026-12-04 10:35 ET",
+  "file": "results/BATCH333_20261204.md",
+  "modified": "2026-12-04T10:37:30-05:00",
+  "spec": "RULES_mine_batch333.md",
   "focus": [
-   "lucid_intra",
-   "mff_rapid"
+   "firm/path",
+   "xfa_std",
+   "xfa_con",
+   "mff_rapid_eod"
   ]
  },
  "batches": [
+  {
+   "id": 333,
+   "title": "Topstep XFA funded + MFF Rapid EOD",
+   "date": "2026-12-04 10:35 ET",
+   "file": "results/BATCH333_20261204.md",
+   "modified": "2026-12-04T10:37:30-05:00",
+   "spec": "RULES_mine_batch333.md",
+   "focus": [
+    "firm/path",
+    "xfa_std",
+    "xfa_con",
+    "mff_rapid_eod"
+   ]
+  },
   {
    "id": 332,
    "title": "lucid_daily intraday-trail frontier + mff_rapid 0.5x",
@@ -92,24 +108,10 @@
    "modified": "2026-12-04T03:54:18-05:00",
    "spec": "RULES_mine_batch322.md",
    "focus": []
-  },
-  {
-   "id": 321,
-   "title": "uprofit_day verified mechanics (EOD trail + hard DLL) + tradeday_qp lock confirm",
-   "date": "2026-12-04 03:53 ET",
-   "file": "results/BATCH321_20261204.md",
-   "modified": "2026-12-04T03:53:26-05:00",
-   "spec": "RULES_mine_batch321.md",
-   "focus": [
-    "spec",
-    "OLD intraday/no-DLL",
-    "NEW eod_peak+dll_breach",
-    "tradeday_qp det (spec unchanged)"
-   ]
   }
  ],
- "batchCount": 184,
- "latestBatchId": 332,
+ "batchCount": 185,
+ "latestBatchId": 333,
  "campaign": {
   "updated": "2026-12-04T04:05:00-04:00",
   "batchesDone": 322,
@@ -163,10 +165,10 @@
  "today": {
   "signals": 0,
   "asOf": "2026-12-04",
-  "dataThrough": "2026-12-04 10:20 ET",
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 10:20 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 10:20 ET.",
+  "dataThrough": "2026-12-04 10:35 ET",
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 10:35 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 10:35 ET.",
   "sessionDate": "2026-12-04",
-  "marketThrough": "2026-12-04 10:20 ET",
+  "marketThrough": "2026-12-04 10:35 ET",
   "practiceRows": 586,
   "practiceClosed": 418,
   "journalRows": 586,
