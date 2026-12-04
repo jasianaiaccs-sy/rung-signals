@@ -272,6 +272,7 @@
     lastBatch = batch || lastBatch;
     el.textContent = dayShiftInfo && dayShiftInfo.batch
       ? "Latest result · batch " + dayShiftInfo.batch +
+        (dayShiftInfo.count ? " · " + dayShiftInfo.count + " today" : "") +
         (dayShiftInfo.title ? " — " + dayShiftInfo.title : "") +
         (dayShiftInfo.at ? " · " + dayShiftInfo.at : "") +
         (dayShiftInfo.gate ? " · gate test" : "")
