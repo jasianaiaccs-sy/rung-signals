@@ -1,27 +1,27 @@
 {
- "title": "The day-filter test — 'only trade in the right kind of day'",
+ "title": "The day-filter test â€” 'only trade in the right kind of day'",
  "asOf": "2026-12-04 ~17:10 ET",
  "source": "results/BATCH335_20261204.md + results/BATCH338G5_20261204.md + results/BATCH339-G5PRE_20261204.md + results/BATCH339-GFUND_20261204.md + results/SCALE_FUNDGRID_20261204.md (Vega day-filter tests, two-half-history check, pre-open variant, funded-account sim, funded-path grid)",
- "headline": "The 'good day' filter makes money in both old and new market eras on paper — but it is NOT the funded answer. The version you could know before the open is weaker, and in the funded-account test it pays so little that most re-randomized paths still blow at half size.",
- "detail": "The filter (call it G5) only trades during market hours, only when the day's range is in the top third of the last 20 days and volume is running above its recent average. Checked on two halves of history: on the funded book it made +$6,968 (2010–19) and +$19,808 (2020–26) where the unfiltered book lost −$48,488 / made +$40,117; on the eval book +$6,559 / +$13,476 vs unfiltered −$31,536 / +$29,914. Nearby settings also worked in both halves — not a lucky knife-edge. But the settings were picked using the full history, so this is a consistency check, not proof. Two follow-up tests: (1) the pre-open version — using only yesterday's data so you know it before the open — is weaker and fails the clean both-halves check; (2) in the funded-account simulation the filtered stream FAILS: at half size 72.2% of re-randomized paths blow paying only ~$55/mo, and even quarter size pays just ~$21/mo — the filter makes funded poorer, not safer. The tested funded path is the UNFILTERED combined book — the funded-path grid shows plain 0.4x ~$669/mo (~0.5% blown), skip-news-days 0.5x ~$681/mo (~2.3%), or plain 0.5x ~$853/mo (~3.5%).",
- "caveat": "Settings were picked on past data and checked on halves — not true out-of-sample, not adopted, not paper-ready. The follow-up test shows the filter does not rescue the funded account; the unfiltered combined book at smaller size or with news days dropped remains the tested funded path. No strategy rules changed. Awaiting a clean forward test.",
+ "headline": "The 'good day' filter makes money in both old and new market eras on paper â€” but it is NOT the funded answer. The version you could know before the open is weaker, and in the funded-account test it pays so little that most re-randomized paths still blow at half size.",
+ "detail": "The filter (call it G5) only trades during market hours, only when the day's range is in the top third of the last 20 days and volume is running above its recent average. Checked on two halves of history: on the funded book it made +$6,968 (2010â€“19) and +$19,808 (2020â€“26) where the unfiltered book lost âˆ’$48,488 / made +$40,117; on the eval book +$6,559 / +$13,476 vs unfiltered âˆ’$31,536 / +$29,914. Nearby settings also worked in both halves â€” not a lucky knife-edge. But the settings were picked using the full history, so this is a consistency check, not proof. Two follow-up tests: (1) the pre-open version â€” using only yesterday's data so you know it before the open â€” is weaker and fails the clean both-halves check; (2) in the funded-account simulation the filtered stream FAILS: at half size 72.2% of re-randomized paths blow paying only ~$55/mo, and even quarter size pays just ~$21/mo â€” the filter makes funded poorer, not safer. The tested funded path is the UNFILTERED combined book â€” the funded-path grid shows plain 0.4x ~$669/mo (~0.5% blown), skip-news-days 0.5x ~$681/mo (~2.3%), or plain 0.5x ~$853/mo (~3.5%).",
+ "caveat": "Settings were picked on past data and checked on halves â€” not true out-of-sample, not adopted, not paper-ready. The follow-up test shows the filter does not rescue the funded account; the unfiltered combined book at smaller size or with news days dropped remains the tested funded path. No strategy rules changed. Awaiting a clean forward test.",
  "chips": [
   [
    "Both-halves check",
-   "PASS — consistency only"
+   "PASS â€” consistency only"
   ],
   [
    "Pre-open version",
-   "weaker — not equivalent"
+   "weaker â€” not equivalent"
   ],
   [
    "Funded test on filtered stream",
-   "72% blown at half size — fails"
+   "72% blown at half size â€” fails"
   ],
   [
    "Tested funded path",
-   "0.4x ~$669/mo @0.5% · skip-news 0.5x ~$681 @2.3%"
+   "0.4x ~$669/mo @0.5% Â· skip-news 0.5x ~$681 @2.3%"
   ]
  ],
- "statusTag": "PROMISING ON PAPER — NOT READY, NOT THE FUNDED ANSWER"
+ "statusTag": "PROMISING ON PAPER â€” NOT READY, NOT THE FUNDED ANSWER"
 }
