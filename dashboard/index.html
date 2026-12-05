@@ -484,6 +484,7 @@ el.innerHTML='<div class="card"><p class="eyebrow">'+esc(g.title||'Go-live check
 '<p style="margin:4px 0 6px"><span class="badge">'+esc(g.statusTag||'ACCUMULATING')+'</span></p>'+
 (g.pickIntro?'<p class="note" style="margin:2px 0 0">'+esc(g.pickIntro)+'</p>':'')+
 pickHtml+
+((g.ruledOut||[]).map(function(x){return '<p class="note" style="margin-top:6px">'+esc(x)+'</p>'}).join(''))+
 (alt.text?'<p class="note" style="margin-top:6px"><strong>'+esc(alt.label||'Alternative')+':</strong> '+esc(alt.text)+'</p>':'')+
 (g.excluded?'<p class="note" style="margin-top:6px">'+esc(g.excluded)+'</p>':'')+
 (g.eval?'<p class="note" style="margin-top:6px">'+esc(g.eval)+'</p>':'')+
