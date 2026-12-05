@@ -1,5 +1,5 @@
 {
     "note":  "Bump \"v\" on every deploy. The open app polls this file and reloads itself when the value changes.",
-    "v":  "2026-12-05.1558",
-    "ts":  "2026-12-05T20:58:19.000000"
+    "v":  "2026-12-05.1601",
+    "ts":  "2026-12-05T21:01:57.000000"
 }
