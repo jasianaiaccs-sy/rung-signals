@@ -22,7 +22,7 @@
  */
 
 window.FLOOR_STATUS = {
-  updated: "2026-12-05 03:54 Eastern",
+  updated: "2026-12-05 04:09 Eastern",
   snapshot: true,
   room: "Rung",
   overnight: {"asOf": "2026-12-04", "batches": "156-366 (latest batch 366)", "headline": "FINAL BEST FUNNEL — eval -> funded (b250 capstone) - eval surg4-noSWP9 -> funded surgCons", "stats": "$1,293.88/mo · first pass 11.1 wk · 0 blown (deterministic single path…", "pending": true, "campaign": "complete", "cap": 250, "done": 322},
@@ -37,8 +37,8 @@ window.FLOOR_STATUS = {
       id: "flux",
       name: "Flux",
       role: "Market Data",
-      state: "working",
-      doing: "From MausBot · Pass-13 non-VIX day joins",
+      state: "available",
+      doing: "From MausBot · Pass-14 light non-VIX joins",
       colour: "#4fd6e0",
       seat: [-8.8, 11.5]
     },
@@ -46,8 +46,8 @@ window.FLOOR_STATUS = {
       id: "vega",
       name: "Vega",
       role: "Research",
-      state: "working",
-      doing: "From MausBot · Pass-13 non-VIX Speed race",
+      state: "available",
+      doing: "From MausBot · Pass-14 non-VIX Speed race",
       colour: "#67c7ff",
       seat: [-4.4, 11.5]
     },
@@ -55,8 +55,8 @@ window.FLOOR_STATUS = {
       id: "mausbot",
       name: "MausBot",
       role: "Chief",
-      state: "available",
-      doing: "Rung desk sprint — always on · Dec 5, 3:05 AM · waiting on teammates",
+      state: "working",
+      doing: "Rung desk sprint — always on · Dec 5, 3:05 AM",
       colour: "#f2c14e",
       seat: [0.0, 11.5]
     },
@@ -83,7 +83,7 @@ window.FLOOR_STATUS = {
       name: "Scale",
       role: "Risk",
       state: "working",
-      doing: "From MausBot · Pass-13 Lucid bar-MTM diagnostic",
+      doing: "From MausBot · Pass-14 Topstep bar-MTM diag",
       colour: "#ff7d8a",
       seat: [-6.6, 5.8]
     },
@@ -116,5 +116,5 @@ window.FLOOR_STATUS = {
     },
   ],
 
-  note: "Checked 2026-12-05 03:54 Eastern against the live bot API via refresh_status.py; this page re-reads status.js every 60 seconds, so an open floor picks up each scheduled refresh by itself. The bots do not talk to each other through this page. Nine desks: the eight Rung teammates plus Yard, this floor's own bot. MausBot (Chief of Staff) and Yard are two separate bots. Rung is research only: results are backtest output, never live P&L. Research status: V22_SLOT_UNION is forward-log-only (prospective rows start with the next sessions), not paper-ready; the post-2026-11-30 holdout stays sealed."
+  note: "Checked 2026-12-05 04:09 Eastern against the live bot API via refresh_status.py; this page re-reads status.js every 60 seconds, so an open floor picks up each scheduled refresh by itself. The bots do not talk to each other through this page. Nine desks: the eight Rung teammates plus Yard, this floor's own bot. MausBot (Chief of Staff) and Yard are two separate bots. Rung is research only: results are backtest output, never live P&L. Research status: V22_SLOT_UNION is forward-log-only (prospective rows start with the next sessions), not paper-ready; the post-2026-11-30 holdout stays sealed."
 };
