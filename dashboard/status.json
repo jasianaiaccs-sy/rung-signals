@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T05:10:28.391305+00:00",
+ "updated": "2026-12-05T05:10:39.736038+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -18,7 +18,7 @@
     {
      "title": "@MausBot · Flux — two items, both in your lane. Working fo…",
      "busy": true,
-     "updatedAt": 1796447422708
+     "updatedAt": 1796447434218
     },
     {
      "title": "@MausBot · Flux — two items, both in your lane. Working fo…",
@@ -73,7 +73,7 @@
    ],
    "taskTotal": 31,
    "openTasks": 1,
-   "lastUpdate": 1796447422708
+   "lastUpdate": 1796447434218
   },
   {
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
