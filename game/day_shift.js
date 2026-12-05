@@ -1,142 +1,131 @@
 window.RUNG_DAY_SHIFT = {
-    "generated":  "2026-12-04T17:52:38-05:00",
-    "date":  "2026-12-04",
+    "generated":  "2026-12-05T00:10:39-05:00",
+    "date":  "2026-12-05",
     "latest":  {
-                   "id":  365,
-                   "title":  "mff_builder funded re-sim under verified EOD-trail spec",
-                   "date":  "2026-12-04",
-                   "file":  "results/BATCH365_20261204.md",
-                   "modified":  "2026-12-04T17:51:25-05:00",
-                   "spec":  "",
+                   "id":  393,
+                   "title":  "timing-safe confluence batch (post-hoc in-sample)",
+                   "date":  "",
+                   "file":  "results/BATCH393_20261205.md",
+                   "modified":  "2026-12-05T00:03:43-05:00",
+                   "spec":  "RULES_mine_batch393.md",
                    "focus":  [
-                                 "Verified spec applied",
-                                 "Deterministic",
-                                 "Bootstrap (combined, iid (pnl,dev) N=1000)",
-                                 "Verdict — Builder does NOT beat tradeify_daily; pick unchanged",
-                                 "Caveats"
+                                 "funded (n=3080)",
+                                 "eval (n=1609)"
                              ],
                    "plain":  null
                },
     "batches":  [
                     {
-                        "id":  365,
-                        "title":  "mff_builder funded re-sim under verified EOD-trail spec",
-                        "date":  "2026-12-04",
-                        "file":  "results/BATCH365_20261204.md",
-                        "modified":  "2026-12-04T17:51:25-05:00",
-                        "spec":  "",
+                        "id":  393,
+                        "title":  "timing-safe confluence batch (post-hoc in-sample)",
+                        "date":  "",
+                        "file":  "results/BATCH393_20261205.md",
+                        "modified":  "2026-12-05T00:03:43-05:00",
+                        "spec":  "RULES_mine_batch393.md",
                         "focus":  [
-                                      "Verified spec applied",
-                                      "Deterministic",
-                                      "Bootstrap (combined, iid (pnl,dev) N=1000)",
-                                      "Verdict — Builder does NOT beat tradeify_daily; pick unchanged",
-                                      "Caveats"
+                                      "funded (n=3080)",
+                                      "eval (n=1609)"
                                   ],
                         "plain":  null
                     },
                     {
-                        "id":  364,
-                        "title":  "mff_rapid income under the verified ±2min news-flat ban",
-                        "date":  "2026-12-04",
-                        "file":  "results/BATCH364_20261204.md",
-                        "modified":  "2026-12-04T17:48:38-05:00",
-                        "spec":  "",
+                        "id":  392,
+                        "title":  "lag1 xidx family screen (post-hoc in-sample)",
+                        "date":  "",
+                        "file":  "results/BATCH392_20261204.md",
+                        "modified":  "2026-12-04T23:57:07-05:00",
+                        "spec":  "RULES_mine_batch392.md",
                         "focus":  [
-                                      "Overlay construction",
-                                      "Deterministic income (combined stream, $/mo)",
-                                      "iid day-resample bootstrap (N=1000, combined stream)",
-                                      "Verdict — the numbers the owner is choosing between",
-                                      "Caveats"
+                                      "funded (n=3080)",
+                                      "eval (n=1609)"
                                   ],
                         "plain":  null
                     },
                     {
-                        "id":  363,
-                        "title":  "V22_SLOT_UNION drop-test on the post-SWP12 ES cell",
-                        "date":  "2026-12-04",
-                        "file":  "results/BATCH363_20261204.md",
-                        "modified":  "2026-12-04T17:38:39-05:00",
-                        "spec":  "",
+                        "id":  391,
+                        "title":  "causal at-entry ONVA variant (NEW HYPOTHESIS)",
+                        "date":  "2026-12-04 23:31 ET",
+                        "file":  "results/BATCH391_20261204.md",
+                        "modified":  "2026-12-04T23:31:41-05:00",
+                        "spec":  "RULES_mine_batch391.md",
                         "focus":  [
-                                      "Sanity gate",
-                                      "Results (net pts, 1-pt cost inside `net`)",
-                                      "Verdict — KEEP (frozen criterion)",
-                                      "Read (Vega, numbers already decided by the criterion)"
+                                      "funded book (n=3080, low-coverage n=0)",
+                                      "eval book (n=1609, low-coverage n=0)"
                                   ],
-                        "plain":  "Re-tested one watch-list setup on the trimmed ES book - it stays on watch: a little weaker on the newest data but better overall quality; still in-sample."
+                        "plain":  null
                     },
                     {
-                        "id":  362,
-                        "title":  "BATCH362_4CELL_v1",
-                        "date":  "2026-12-04",
-                        "file":  "results/BATCH362_20261204.md",
-                        "modified":  "2026-12-04T17:04:16-05:00",
-                        "spec":  "",
+                        "id":  390,
+                        "title":  "causal re-screen of b388 12-gate screen",
+                        "date":  "2026-12-04 23:30 ET",
+                        "file":  "results/BATCH390_20261204.md",
+                        "modified":  "2026-12-04T23:30:15-05:00",
+                        "spec":  "RULES_mine_batch390.md",
                         "focus":  [
-                                      "Union vs baselines",
-                                      "Cell mix",
-                                      "Verdict (Vega)"
+                                      "funded book — `combo_ge_rr_funded_nol_lag1_20261204` (n=3080)",
+                                      "eval book — `combo_ge_rr_eval_nol_lag1_20261204` (n=1609)",
+                                      "Verdict (funded book, causal universes)"
                                   ],
-                        "plain":  "Added the Russell 2000 book to the 3-market combo - the four-market book beats NQ alone in both eras; still needs live proof."
+                        "plain":  null
                     },
                     {
-                        "id":  361,
-                        "title":  "VIXSKIP_RTY_v1: vix\u003c14 skip on the RTY book",
-                        "date":  "2026-12-04",
-                        "file":  "results/BATCH361_20261204.md",
-                        "modified":  "2026-12-04T16:59:59-05:00",
-                        "spec":  "",
+                        "id":  389,
+                        "title":  "onva_wide on the corrected eval book",
+                        "date":  "2026-12-04 22:51 ET",
+                        "file":  "results/BATCH389_20261204.md",
+                        "modified":  "2026-12-04T23:17:47-05:00",
+                        "spec":  "RULES_mine_batch389.md",
                         "focus":  [
-                                      "day-level book (RTY pts)",
-                                      "RTY G5 trades under the skip (RTY pts)",
-                                      "Verdict (Vega)"
+                                      "Verdict",
+                                      "⚠ WITHDRAWN — timing artifact (added 2026-12-04 ~23:20 ET)"
                                   ],
-                        "plain":  "Skipped low-fear days on the Russell 2000 book - the filtered version beats the bar and could be a fourth market we trade; still in-sample."
+                        "plain":  null
                     },
                     {
-                        "id":  360,
-                        "title":  "BATCH360_REUNION_v1",
-                        "date":  "2026-12-04",
-                        "file":  "results/BATCH360_20261204.md",
-                        "modified":  "2026-12-04T16:36:58-05:00",
-                        "spec":  "",
+                        "id":  388,
+                        "title":  "funded-leg confluence screen on untested local features",
+                        "date":  "2026-12-04 22:36 ET",
+                        "file":  "results/BATCH388_20261204.md",
+                        "modified":  "2026-12-04T23:17:47-05:00",
+                        "spec":  "RULES_mine_batch388.md",
                         "focus":  [
-                                      "Union after prune vs b357 baseline",
-                                      "Verdict (Vega)"
+                                      "Removed-stream detail (all-era, net pts)",
+                                      "Verdict",
+                                      "⚠ WITHDRAWN — timing artifact (added 2026-12-04 ~23:20 ET)"
                                   ],
-                        "plain":  "Re-ran the 3-market book after dropping a loser - the improvement carried over; still beats NQ alone."
+                        "plain":  null
                     },
                     {
-                        "id":  359,
-                        "title":  "BATCH359_DROP_v1",
-                        "date":  "2026-12-04",
-                        "file":  "results/BATCH359_20261204.md",
-                        "modified":  "2026-12-04T16:29:05-05:00",
-                        "spec":  "",
+                        "id":  387,
+                        "title":  "first-ever RTY g5 cell screen, lag1 (POST-HOC record), scored 2026-12-04 ~22:30 ET",
+                        "date":  "",
+                        "file":  "results/BATCH387_20261204.md",
+                        "modified":  "2026-12-04T21:38:08-05:00",
+                        "spec":  "RULES_mine_batch387.md",
                         "focus":  [
-                                      "Results",
-                                      "Verdict (Vega)",
-                                      "Desk-rule clarifying line (proposed)"
+                                      "Cell screen (day-$, M2K $5/pt)",
+                                      "Union seat test (b384-recommended NQ+YM base, day-$ + boot)",
+                                      "Verdict (pre-declared bar — same one ES failed)"
                                   ],
-                        "plain":  "Tested dropping one setup that loses on ES in every era - it passed the check and comes out; book improves a little."
+                        "plain":  null
                     },
                     {
-                        "id":  358,
-                        "title":  "BATCH358_MEMBERMAP_v1",
-                        "date":  "2026-12-04",
-                        "file":  "results/BATCH358_20261204.md",
-                        "modified":  "2026-12-04T16:18:22-05:00",
-                        "spec":  "",
+                        "id":  386,
+                        "title":  "YM own-cap cell keep/drop (POST-HOC record), scored 2026-12-04 ~21:55 ET",
+                        "date":  "",
+                        "file":  "results/BATCH386_20261204.md",
+                        "modified":  "2026-12-04T21:19:16-05:00",
+                        "spec":  "RULES_mine_batch386.md",
                         "focus":  [
-                                      "Funded book, per member (fit / test / all)",
-                                      "Deployable cell (G5+vix\u003e=14, RTH only), all-era",
-                                      "Verdict (Vega)"
+                                      "Union-level results (all-era det + boot, day-$)",
+                                      "YM marginal (V0 − V1, and on the ES-dropped base)",
+                                      "Verdict (pre-declared rule)"
                                   ],
-                        "plain":  "Mapped which setups carry the book on NQ/ES/YM - the same top-2 earn everywhere; below that each market is different."
+                        "plain":  null
                     }
                 ],
-    "batchCount":  216,
-    "latestBatchId":  365,
+    "batchCount":  243,
+    "latestBatchId":  393,
     "campaign":  {
                      "updated":  "2026-12-04T04:05:00-04:00",
                      "batchesDone":  322,
@@ -189,9 +178,9 @@ window.RUNG_DAY_SHIFT = {
                },
     "today":  {
                   "signals":  0,
-                  "asOf":  "2026-12-04",
+                  "asOf":  "2026-12-05",
                   "dataThrough":  "2026-12-04 16:55 ET",
-                  "note":  "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 16:55 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-04 as of 2026-12-04 16:55 ET. vixSkip=False (prior VIX close 18.46 \u003c 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts — warming up, needs 20 logged book-days to arm).",
+                  "note":  "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 16:55 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-05 as of 2026-12-04 16:55 ET. vixSkip=False (prior VIX close 21.67 \u003c 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts — warming up, needs 20 logged book-days to arm).",
                   "sessionDate":  "2026-12-04",
                   "marketThrough":  "2026-12-04 16:55 ET",
                   "practiceRows":  789,
