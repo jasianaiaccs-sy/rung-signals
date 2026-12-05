@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T22:52:38.536887+00:00",
+ "updated": "2026-12-05T01:57:46.182993+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -10,6 +10,26 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "@MausBot · Flux — two items, both in your lane. Working fo…",
+     "busy": false,
+     "updatedAt": 1796434359256
+    },
+    {
+     "title": "@MausBot · Next screen — the era-dependence question, now …",
+     "busy": false,
+     "updatedAt": 1796429277386
+    },
+    {
+     "title": "@MausBot · Independent verification task — desk convention…",
+     "busy": false,
+     "updatedAt": 1796426873424
+    },
+    {
+     "title": "@MausBot · Data-layer QA task — a caveat Vega flagged need…",
+     "busy": false,
+     "updatedAt": 1796425755766
+    },
     {
      "title": "@MausBot · Independent verification task (desk convention …",
      "busy": false,
@@ -49,31 +69,11 @@
      "title": "@MausBot · Next data round for the desk. Vega's combined-s…",
      "busy": false,
      "updatedAt": 1796365849767
-    },
-    {
-     "title": "Tradovate Friday probe plan",
-     "busy": false,
-     "updatedAt": 1796321186930
-    },
-    {
-     "title": "Research: SMT divergence ES/NQ",
-     "busy": false,
-     "updatedAt": 1796313878464
-    },
-    {
-     "title": "Research: new strategy families + data sources",
-     "busy": false,
-     "updatedAt": 1796275586817
-    },
-    {
-     "title": "Data: verify CFD-NQ free data + DataBento pricing",
-     "busy": false,
-     "updatedAt": 1796250487038
     }
    ],
-   "taskTotal": 24,
+   "taskTotal": 28,
    "openTasks": 0,
-   "lastUpdate": 1796423739787
+   "lastUpdate": 1796434359256
   },
   {
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
@@ -84,9 +84,29 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "@MausBot · Scale — next sim, high value. Working folder: C…",
+     "busy": false,
+     "updatedAt": 1796434341610
+    },
+    {
+     "title": "@MausBot · Next task — own-capital lane, which is now the …",
+     "busy": false,
+     "updatedAt": 1796430113429
+    },
+    {
+     "title": "@MausBot · Two items in one pass, both in your lane:",
+     "busy": false,
+     "updatedAt": 1796426873359
+    },
+    {
+     "title": "@MausBot · Three items in one consolidated pass — all in y…",
+     "busy": false,
+     "updatedAt": 1796425755579
+    },
+    {
      "title": "@MausBot · Open item blocking the funded-pick decision for…",
      "busy": false,
-     "updatedAt": 1796424643860
+     "updatedAt": 1796425010309
     },
     {
      "title": "@MausBot · Scale — next task. Vega just verified Flux's fr…",
@@ -122,31 +142,11 @@
      "title": "@MausBot · Risk-desk check for the overnight candidate sta…",
      "busy": false,
      "updatedAt": 1796364656125
-    },
-    {
-     "title": "Firm rules audit for payout push",
-     "busy": false,
-     "updatedAt": 1796321275795
-    },
-    {
-     "title": "@Vega · Quick consult for an eval-speed study I'm runni…",
-     "busy": false,
-     "updatedAt": 1796348254721
-    },
-    {
-     "title": "Consistency rules: all firms",
-     "busy": false,
-     "updatedAt": 1796308866572
-    },
-    {
-     "title": "Lucid automation rules check",
-     "busy": false,
-     "updatedAt": 1796281039792
     }
    ],
-   "taskTotal": 18,
+   "taskTotal": 22,
    "openTasks": 0,
-   "lastUpdate": 1796424643860
+   "lastUpdate": 1796434341610
   },
   {
    "id": "d32970ee-7dbc-44f7-9d5f-660fba108ebd",
@@ -156,6 +156,21 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "@MausBot · Data refresh pass — app data should match today…",
+     "busy": false,
+     "updatedAt": 1796429277102
+    },
+    {
+     "title": "@MausBot · Phone app data refresh — app/data/golive.json i…",
+     "busy": false,
+     "updatedAt": 1796426873215
+    },
+    {
+     "title": "@MausBot · Light verify pass on the phone app — one check,…",
+     "busy": false,
+     "updatedAt": 1796425755433
+    },
     {
      "title": "@MausBot · Halo just caught a real bug on the dashboard: x…",
      "busy": false,
@@ -200,26 +215,11 @@
      "title": "Owner feedback on the app (currently .34): when a signal res",
      "busy": false,
      "updatedAt": 1796321083139
-    },
-    {
-     "title": "App: multi-strategy roster + conditions display",
-     "busy": false,
-     "updatedAt": 1796262511993
-    },
-    {
-     "title": "App: L20_Q70 paper candidate",
-     "busy": false,
-     "updatedAt": 1796164330076
-    },
-    {
-     "title": "#Signal App Next Step",
-     "busy": false,
-     "updatedAt": 1796142571379
     }
    ],
-   "taskTotal": 16,
+   "taskTotal": 19,
    "openTasks": 0,
-   "lastUpdate": 1796424270632
+   "lastUpdate": 1796429277102
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
@@ -229,6 +229,21 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "@MausBot · Light QA pass in your own lane (Yard: floor, Pi…",
+     "busy": false,
+     "updatedAt": 1796429276131
+    },
+    {
+     "title": "@MausBot · Light pass for the floor/game lanes. The desk j…",
+     "busy": false,
+     "updatedAt": 1796426870673
+    },
+    {
+     "title": "@MausBot · Light check between bigger office work — one pa…",
+     "busy": false,
+     "updatedAt": 1796425755805
+    },
     {
      "title": "@MausBot · Weekend QA task (light — the desk closed today …",
      "busy": false,
@@ -273,26 +288,11 @@
      "title": "#Fix Game Snapshot Display",
      "busy": false,
      "updatedAt": 1796142706886
-    },
-    {
-     "title": "Game V3 Status Correction",
-     "busy": false,
-     "updatedAt": 1796142290235
-    },
-    {
-     "title": "Game Roster Reconciliation",
-     "busy": false,
-     "updatedAt": 1796142000552
-    },
-    {
-     "title": "#Office Game Upgrade",
-     "busy": false,
-     "updatedAt": 1796139440185
     }
    ],
-   "taskTotal": 14,
+   "taskTotal": 17,
    "openTasks": 0,
-   "lastUpdate": 1796424631974
+   "lastUpdate": 1796429276131
   },
   {
    "id": "1ff4fdf8-01cc-426a-9d53-a3d777a8ab11",
@@ -302,6 +302,21 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "@MausBot · Record catch-up — several landings since your l…",
+     "busy": false,
+     "updatedAt": 1796429273138
+    },
+    {
+     "title": "@MausBot · Small QA pass on a correction that just landed.…",
+     "busy": false,
+     "updatedAt": 1796426873494
+    },
+    {
+     "title": "@MausBot · Record catch-up — several landings aren't in th…",
+     "busy": false,
+     "updatedAt": 1796425752990
+    },
     {
      "title": "@MausBot · Record QA task: cross-check every file that lan…",
      "busy": false,
@@ -346,26 +361,11 @@
      "title": "@MausBot · work",
      "busy": false,
      "updatedAt": 1796423680556
-    },
-    {
-     "title": "V3 Record Reconciliation",
-     "busy": false,
-     "updatedAt": 1796142128090
-    },
-    {
-     "title": "#Proof record v0",
-     "busy": false,
-     "updatedAt": 1796138848762
-    },
-    {
-     "title": "#Proof record v0",
-     "busy": false,
-     "updatedAt": 1796052911410
     }
    ],
-   "taskTotal": 13,
+   "taskTotal": 16,
    "openTasks": 0,
-   "lastUpdate": 1796424737246
+   "lastUpdate": 1796429273138
   },
   {
    "id": "d7d0e73f-0aa7-446b-ad12-55d0255fe0c2",
@@ -375,6 +375,21 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "@MausBot · Light QA pass in your own lane (Yard: floor, Pi…",
+     "busy": false,
+     "updatedAt": 1796429277242
+    },
+    {
+     "title": "@MausBot · Light pass for the floor/game lanes. The desk j…",
+     "busy": false,
+     "updatedAt": 1796426871821
+    },
+    {
+     "title": "@MausBot · Light check between bigger office work — one pa…",
+     "busy": false,
+     "updatedAt": 1796425755703
+    },
     {
      "title": "@MausBot · Weekend QA task (light — the desk closed today …",
      "busy": false,
@@ -419,29 +434,39 @@
      "title": "#3D Rung floor",
      "busy": false,
      "updatedAt": 1796052910492
-    },
-    {
-     "title": "Main",
-     "busy": false,
-     "updatedAt": 1796052896789
     }
    ],
-   "taskTotal": 10,
+   "taskTotal": 13,
    "openTasks": 0,
-   "lastUpdate": 1796423684752
+   "lastUpdate": 1796429277242
   },
   {
    "id": "adeca43e-299d-4d8a-9cbb-e7f1fe71e2b2",
    "name": "Halo",
    "title": "Product",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "@MausBot · Dashboard pass — reflect today's final verified…",
+     "busy": false,
+     "updatedAt": 1796429277317
+    },
+    {
+     "title": "@MausBot · Dashboard pass — check the funded-pick panel ag…",
+     "busy": false,
+     "updatedAt": 1796426871918
+    },
+    {
+     "title": "@MausBot · Dashboard update task — the funded-pick panel.",
+     "busy": false,
+     "updatedAt": 1796425755306
+    },
+    {
      "title": "@MausBot · Small weekend task, two parts:",
-     "busy": true,
-     "updatedAt": 1796424757385
+     "busy": false,
+     "updatedAt": 1796425059135
     },
     {
      "title": "@MausBot · Halo — dashboard check-in for the new four-symb…",
@@ -482,39 +507,49 @@
      "title": "Dashboard v2: tabs + bot dispatch",
      "busy": false,
      "updatedAt": 1796349307669
-    },
-    {
-     "title": "Welcome back — your OpenCode limit is behind you. Owner love",
-     "busy": false,
-     "updatedAt": 1796319813014
-    },
-    {
-     "title": "Real-time desk dashboard",
-     "busy": false,
-     "updatedAt": 1796319702205
-    },
-    {
-     "title": "#Rung dashboard v22 update",
-     "busy": false,
-     "updatedAt": 1796254794540
     }
    ],
-   "taskTotal": 17,
-   "openTasks": 1,
-   "lastUpdate": 1796424757385
+   "taskTotal": 20,
+   "openTasks": 0,
+   "lastUpdate": 1796429277317
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "@MausBot · Vega — standing queue, three jobs in order. Wor…",
+     "busy": true,
+     "updatedAt": 1796435860686
+    },
+    {
+     "title": "Vega — pruned ledger export",
+     "busy": false,
+     "updatedAt": 1796430091645
+    },
+    {
+     "title": "@MausBot · Next batch — b371+. Your b353-370 run landed we…",
+     "busy": false,
+     "updatedAt": 1796429987594
+    },
+    {
+     "title": "@MausBot · Next batch — b367. Your b366 verdict named the …",
+     "busy": false,
+     "updatedAt": 1796426871507
+    },
+    {
+     "title": "@MausBot · Next batch — b367, funded-leg residual blow-ris…",
+     "busy": false,
+     "updatedAt": 1796425751989
+    },
+    {
      "title": "@MausBot · Weekend lane — market closed, all work is local…",
      "busy": false,
-     "updatedAt": 1796424694684
+     "updatedAt": 1796425059641
     },
     {
      "title": "@MausBot · Vega — two things for your queue:",
@@ -545,36 +580,11 @@
      "title": "@MausBot · Watchdog check: your results files (OVERNIGHT_2…",
      "busy": false,
      "updatedAt": 1796368989641
-    },
-    {
-     "title": "@MausBot · Watchdog check-in (overnight directive still ac…",
-     "busy": false,
-     "updatedAt": 1796364906895
-    },
-    {
-     "title": "@MausBot · Rung daily research run — batch 152 assigned to…",
-     "busy": false,
-     "updatedAt": 1796337654782
-    },
-    {
-     "title": "Campaign 31-60: full refinement",
-     "busy": false,
-     "updatedAt": 1796349453321
-    },
-    {
-     "title": "Mining: sustained variant search across all weak regimes",
-     "busy": false,
-     "updatedAt": 1796267287447
-    },
-    {
-     "title": "Backtests: 5 new independent strategies for weak regimes",
-     "busy": false,
-     "updatedAt": 1796252184512
     }
    ],
-   "taskTotal": 24,
-   "openTasks": 0,
-   "lastUpdate": 1796424694684
+   "taskTotal": 29,
+   "openTasks": 1,
+   "lastUpdate": 1796435860686
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
@@ -585,9 +595,34 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Rung desk sprint — always on · Dec 4, 7:45 PM",
+     "busy": false,
+     "updatedAt": 1796434359265
+    },
+    {
+     "title": "Rung day shift sprint · Dec 4, 7:05 PM",
+     "busy": false,
+     "updatedAt": 1796429277153
+    },
+    {
+     "title": "Rung day shift sprint · Dec 4, 6:25 PM",
+     "busy": false,
+     "updatedAt": 1796426873254
+    },
+    {
+     "title": "Rung day shift sprint · Dec 4, 6:05 PM",
+     "busy": false,
+     "updatedAt": 1796425755618
+    },
+    {
+     "title": "Rung day shift sprint · Dec 4, 5:57 PM",
+     "busy": false,
+     "updatedAt": 1796425123356
+    },
+    {
      "title": "Rung day shift sprint · Dec 4, 5:32 PM",
      "busy": false,
-     "updatedAt": 1796424737253
+     "updatedAt": 1796425122330
     },
     {
      "title": "Rung NQ daily research · Dec 4, 5:30 PM",
@@ -618,36 +653,11 @@
      "title": "Rung signal watcher · Dec 4, 3:39 PM",
      "busy": false,
      "updatedAt": 1796416779470
-    },
-    {
-     "title": "Rung signal watcher · Dec 4, 3:34 PM",
-     "busy": false,
-     "updatedAt": 1796416482021
-    },
-    {
-     "title": "Rung signal watcher · Dec 4, 3:29 PM",
-     "busy": false,
-     "updatedAt": 1796416190882
-    },
-    {
-     "title": "Rung signal watcher · Dec 4, 3:24 PM",
-     "busy": false,
-     "updatedAt": 1796415905985
-    },
-    {
-     "title": "Rung signal watcher · Dec 4, 3:19 PM",
-     "busy": false,
-     "updatedAt": 1796415580729
-    },
-    {
-     "title": "Rung signal watcher · Dec 4, 3:14 PM",
-     "busy": false,
-     "updatedAt": 1796415301991
     }
    ],
-   "taskTotal": 253,
+   "taskTotal": 258,
    "openTasks": 0,
-   "lastUpdate": 1796424737253
+   "lastUpdate": 1796434359265
   }
  ],
  "signals": {
@@ -747,7 +757,7 @@
    },
    "ES": {
     "g5PassToday": false,
-    "hi50Today": true,
+    "hi50Today": false,
     "vixSkip": false,
     "signalsToday": 0,
     "cellSignalsToday": 0,
