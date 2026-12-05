@@ -22,11 +22,11 @@
  */
 
 window.FLOOR_STATUS = {
-  updated: "2026-12-05 17:24 Eastern",
+  updated: "2026-12-05 17:39 Eastern",
   snapshot: true,
   room: "Rung",
   overnight: {"asOf": "2026-12-05", "batches": "156-438 (latest batch 438)", "headline": "FINAL BEST FUNNEL — eval -> funded (b250 capstone) - eval surg4-noSWP9 -> funded surgCons", "stats": "$1,293.88/mo · first pass 11.1 wk · 0 blown (deterministic single path…", "pending": true, "campaign": "complete", "cap": 250, "done": 322},
-  dayShift: {"batch": 393, "title": "timing-safe confluence batch (post-hoc in-sample)", "count": 243, "at": "12:03 AM", "recent": [{"id": 393, "title": "timing-safe confluence batch (post-hoc in-sample)"}, {"id": 392, "title": "lag1 xidx family screen (post-…"}, {"id": 391, "title": "causal at-entry ONVA variant (…"}]},
+  dayShift: {"batch": 438, "title": "BATCH430-432 — last unraced CLEAR joins on dlc40 + asia25+gap", "count": 283, "at": "4:43 AM", "recent": [{"id": 438, "title": "BATCH430-432 — last unraced CLEAR joins on dlc40 + asia25+gap"}, {"id": 437, "title": "BATCH437 SKEW + MOVE joins, in…"}, {"id": 436, "title": "BATCH436-437 repaired COT + xi…"}]},
   firstAccount: {"buy": "LucidTrading → LucidDaily test → $50K account", "money": "Test cost: ~$95 for the eval with the 50% add-on and code VAULT (30% off; ~$122 without);…"},
   scoreboard: {"takeaway": "Three doors are open — Tradeify Growth at full size, and LucidDaily + MFF Rapid at half size. Everything else is dead or payout-capped; Luci…"},
   regimeGate: {"tag": "PROMISING ON PAPER — NOT READY, NOT THE…", "tone": "amber"},
@@ -56,7 +56,7 @@ window.FLOOR_STATUS = {
       name: "MausBot",
       role: "Chief",
       state: "available",
-      doing: "Main",
+      doing: "Rung NQ daily research · Dec 5, 5:30 PM",
       colour: "#f2c14e",
       seat: [0.0, 11.5]
     },
@@ -116,5 +116,5 @@ window.FLOOR_STATUS = {
     },
   ],
 
-  note: "Checked 2026-12-05 17:24 Eastern against the live bot API via refresh_status.py; this page re-reads status.js every 60 seconds, so an open floor picks up each scheduled refresh by itself. The bots do not talk to each other through this page. Nine desks: the eight Rung teammates plus Yard, this floor's own bot. MausBot (Chief of Staff) and Yard are two separate bots. Rung is research only: results are backtest output, never live P&L. Research status: V22_SLOT_UNION is forward-log-only (prospective rows start with the next sessions), not paper-ready; the post-2026-11-30 holdout stays sealed."
+  note: "Checked 2026-12-05 17:39 Eastern against the live bot API via refresh_status.py; this page re-reads status.js every 60 seconds, so an open floor picks up each scheduled refresh by itself. The bots do not talk to each other through this page. Nine desks: the eight Rung teammates plus Yard, this floor's own bot. MausBot (Chief of Staff) and Yard are two separate bots. Rung is research only: results are backtest output, never live P&L. Research status: V22_SLOT_UNION is forward-log-only (prospective rows start with the next sessions), not paper-ready; the post-2026-11-30 holdout stays sealed."
 };
