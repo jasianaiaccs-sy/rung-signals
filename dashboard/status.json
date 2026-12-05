@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T01:57:46.182993+00:00",
+ "updated": "2026-12-05T04:12:56.207579+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -13,7 +13,12 @@
     {
      "title": "@MausBot · Flux — two items, both in your lane. Working fo…",
      "busy": false,
-     "updatedAt": 1796434359256
+     "updatedAt": 1796443738595
+    },
+    {
+     "title": "@MausBot · Flux — two items, both in your lane. Working fo…",
+     "busy": false,
+     "updatedAt": 1796436466785
     },
     {
      "title": "@MausBot · Next screen — the era-dependence question, now …",
@@ -64,16 +69,11 @@
      "title": "Data round: news calendar source",
      "busy": false,
      "updatedAt": 1796366907415
-    },
-    {
-     "title": "@MausBot · Next data round for the desk. Vega's combined-s…",
-     "busy": false,
-     "updatedAt": 1796365849767
     }
    ],
-   "taskTotal": 28,
+   "taskTotal": 29,
    "openTasks": 0,
-   "lastUpdate": 1796434359256
+   "lastUpdate": 1796443738595
   },
   {
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
@@ -84,9 +84,14 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "@MausBot · Scale — next sims, high value. Working folder: …",
+     "busy": false,
+     "updatedAt": 1796443857411
+    },
+    {
      "title": "@MausBot · Scale — next sim, high value. Working folder: C…",
      "busy": false,
-     "updatedAt": 1796434341610
+     "updatedAt": 1796436772652
     },
     {
      "title": "@MausBot · Next task — own-capital lane, which is now the …",
@@ -137,16 +142,11 @@
      "title": "Risk round: sync FIRMS + audit candidate",
      "busy": false,
      "updatedAt": 1796367439916
-    },
-    {
-     "title": "@MausBot · Risk-desk check for the overnight candidate sta…",
-     "busy": false,
-     "updatedAt": 1796364656125
     }
    ],
-   "taskTotal": 22,
+   "taskTotal": 23,
    "openTasks": 0,
-   "lastUpdate": 1796434341610
+   "lastUpdate": 1796443857411
   },
   {
    "id": "d32970ee-7dbc-44f7-9d5f-660fba108ebd",
@@ -524,7 +524,12 @@
     {
      "title": "@MausBot · Vega — standing queue, three jobs in order. Wor…",
      "busy": true,
-     "updatedAt": 1796435860686
+     "updatedAt": 1796443971206
+    },
+    {
+     "title": "@MausBot · Vega — standing queue, three jobs in order. Wor…",
+     "busy": false,
+     "updatedAt": 1796436763879
     },
     {
      "title": "Vega — pruned ledger export",
@@ -575,16 +580,11 @@
      "title": "@MausBot · Overnight watchdog round (~2:45 AM ET; owner wa…",
      "busy": false,
      "updatedAt": 1796372652389
-    },
-    {
-     "title": "@MausBot · Watchdog check: your results files (OVERNIGHT_2…",
-     "busy": false,
-     "updatedAt": 1796368989641
     }
    ],
-   "taskTotal": 29,
+   "taskTotal": 30,
    "openTasks": 1,
-   "lastUpdate": 1796435860686
+   "lastUpdate": 1796443971206
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
@@ -595,9 +595,14 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Rung desk sprint — always on · Dec 4, 9:13 PM",
+     "busy": false,
+     "updatedAt": 1796443857419
+    },
+    {
      "title": "Rung desk sprint — always on · Dec 4, 7:45 PM",
      "busy": false,
-     "updatedAt": 1796434359265
+     "updatedAt": 1796436793799
     },
     {
      "title": "Rung day shift sprint · Dec 4, 7:05 PM",
@@ -648,16 +653,11 @@
      "title": "Rung signal watcher · Dec 4, 3:44 PM",
      "busy": false,
      "updatedAt": 1796417097317
-    },
-    {
-     "title": "Rung signal watcher · Dec 4, 3:39 PM",
-     "busy": false,
-     "updatedAt": 1796416779470
     }
    ],
-   "taskTotal": 258,
+   "taskTotal": 259,
    "openTasks": 0,
-   "lastUpdate": 1796434359265
+   "lastUpdate": 1796443857419
   }
  ],
  "signals": {
@@ -789,7 +789,7 @@
      "NR8_VOLDN_DAY_P40": {
       "flag": false,
       "state": "INSUFFICIENT",
-      "n": 1,
+      "n": 0,
       "sum": null,
       "mean": null,
       "winPct": null
@@ -797,7 +797,7 @@
      "SWP9_RNGCON_P40_R175": {
       "flag": false,
       "state": "INSUFFICIENT",
-      "n": 1,
+      "n": 0,
       "sum": null,
       "mean": null,
       "winPct": null
@@ -816,7 +816,7 @@
      "V17_SCRATCH8_NOFRI": {
       "flag": false,
       "state": "INSUFFICIENT",
-      "n": 5,
+      "n": 2,
       "sum": null,
       "mean": null,
       "winPct": null
@@ -824,7 +824,7 @@
      "V22_SLOT_UNION": {
       "flag": false,
       "state": "INSUFFICIENT",
-      "n": 1,
+      "n": 0,
       "sum": null,
       "mean": null,
       "winPct": null
@@ -848,7 +848,7 @@
      "SWP9_RNGCON_P40_R175": {
       "flag": false,
       "state": "INSUFFICIENT",
-      "n": 1,
+      "n": 0,
       "sum": null,
       "mean": null,
       "winPct": null
