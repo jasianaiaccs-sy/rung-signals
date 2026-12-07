@@ -1,5 +1,5 @@
 {
     "note":  "Bump \"v\" on every deploy. The open app polls this file and reloads itself when the value changes, so new signals and app updates appear without the user refreshing.",
-    "v":  "2026-12-07.1109",
-    "ts":  "2026-12-07T16:09:31.000000"
+    "v":  "2026-12-07.1114",
+    "ts":  "2026-12-07T16:14:29.000000"
 }
