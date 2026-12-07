@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-07",
- "dataThrough": "2026-12-07 09:25 ET",
+ "dataThrough": "2026-12-07 09:30 ET",
  "vixSkip": false,
  "vixPrevClose": 21.67,
  "trailGate": false,
@@ -32,13 +32,13 @@
   }
  },
  "signals": [],
- "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-07 09:25 ET. B5 signals are intraday events \u2014 this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-07 as of 2026-12-07 09:25 ET. vixSkip=False (prior VIX close 21.67 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts \u2014 warming up, needs 20 logged book-days to arm).",
+ "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-07 09:30 ET. B5 signals are intraday events \u2014 this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-07 as of 2026-12-07 09:30 ET. vixSkip=False (prior VIX close 21.67 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts \u2014 warming up, needs 20 logged book-days to arm).",
  "xsym": {
   "YM": {
-   "g5PassToday": null,
+   "g5PassToday": false,
    "hi50Today": false,
    "vixSkip": false,
-   "signalsToday": 0,
+   "signalsToday": 2,
    "cellSignalsToday": 0,
    "memberWatch": {
     "V17_SCRATCH8_NOFRI": {
@@ -90,12 +90,53 @@
      "winPct": null
     }
    },
-   "signals": [],
+   "signals": [
+    {
+     "member": "LONDRV_L2_D8",
+     "side": "short",
+     "entryBarTime": "04:25",
+     "entry": 50924.0,
+     "stop": 50999.0,
+     "target": 50811.5,
+     "xsymCell": false,
+     "memberWatch": null,
+     "experimental": true,
+     "gates": {
+      "rthWin": false,
+      "notMon": false,
+      "hi50": false,
+      "notSurg": true,
+      "notNeg": true,
+      "notDropped": true,
+      "g5": false
+     }
+    },
+    {
+     "member": "LONDRV_L3_D8_WIDECALM2",
+     "side": "short",
+     "entryBarTime": "06:40",
+     "entry": 50956.0,
+     "stop": 51031.0,
+     "target": 50843.5,
+     "xsymCell": false,
+     "memberWatch": null,
+     "experimental": true,
+     "gates": {
+      "rthWin": false,
+      "notMon": false,
+      "hi50": true,
+      "notSurg": true,
+      "notNeg": true,
+      "notDropped": true,
+      "g5": false
+     }
+    }
+   ],
    "note": "YM funded-book member specs on YM Yahoo 5m bars \u2014 pts space, NQ-fitted thresholds. Cell = G5+vix>=14+book gates, flagged not removed."
   },
   "ES": {
-   "g5PassToday": null,
-   "hi50Today": false,
+   "g5PassToday": false,
+   "hi50Today": true,
    "vixSkip": false,
    "signalsToday": 0,
    "cellSignalsToday": 0,
@@ -145,10 +186,10 @@
    "note": "ES funded-book member specs on ES Yahoo 5m bars \u2014 pts space, NQ-fitted thresholds. Cell = G5+vix>=14+book gates, flagged not removed."
   },
   "RTY": {
-   "g5PassToday": null,
+   "g5PassToday": false,
    "hi50Today": false,
    "vixSkip": false,
-   "signalsToday": 0,
+   "signalsToday": 2,
    "cellSignalsToday": 0,
    "memberWatch": {
     "V17_SCRATCH8_NOFRI": {
@@ -200,7 +241,48 @@
      "winPct": null
     }
    },
-   "signals": [],
+   "signals": [
+    {
+     "member": "LONDRV_L2_D8",
+     "side": "short",
+     "entryBarTime": "04:20",
+     "entry": 2774.7,
+     "stop": 2782.72,
+     "target": 2762.68,
+     "xsymCell": false,
+     "memberWatch": null,
+     "experimental": true,
+     "gates": {
+      "rthWin": false,
+      "notMon": false,
+      "hi50": false,
+      "notSurg": true,
+      "notNeg": true,
+      "notDropped": true,
+      "g5": false
+     }
+    },
+    {
+     "member": "LONDRV_L3_D8_WIDECALM2",
+     "side": "short",
+     "entryBarTime": "06:50",
+     "entry": 2780.4,
+     "stop": 2788.52,
+     "target": 2768.22,
+     "xsymCell": false,
+     "memberWatch": null,
+     "experimental": true,
+     "gates": {
+      "rthWin": false,
+      "notMon": false,
+      "hi50": true,
+      "notSurg": true,
+      "notNeg": true,
+      "notDropped": true,
+      "g5": false
+     }
+    }
+   ],
    "note": "RTY funded-book member specs on RTY Yahoo 5m bars \u2014 pts space, NQ-fitted thresholds. Cell = G5+vix>=14+book gates, flagged not removed."
   }
  }
