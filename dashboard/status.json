@@ -1,7 +1,170 @@
 {
- "updated": "2026-12-06T22:30:38.144873+00:00",
+ "updated": "2026-12-07T14:35:30.084350+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
+  {
+   "id": "f8ba5151-12e2-47c8-9c71-aa4ba326826e",
+   "name": "Cashier",
+   "title": "Payout & Account Ops (Rung)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "family_vote eval-lane test",
+     "busy": false,
+     "updatedAt": 1796621929979
+    },
+    {
+     "title": "First funded account — priced paths",
+     "busy": false,
+     "updatedAt": 1796620203137
+    },
+    {
+     "title": "@MausBot · First job — rebuild the money model from scratc…",
+     "busy": false,
+     "updatedAt": 1796617731764
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1796609896558
+    }
+   ],
+   "taskTotal": 4,
+   "openTasks": 0,
+   "lastUpdate": 1796621929979
+  },
+  {
+   "id": "e3f9b08b-7497-42fd-9550-3532243b0aa9",
+   "name": "Forge",
+   "title": "Engine Care (Rung)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "@MausBot · First job — engine health check + one known req…",
+     "busy": false,
+     "updatedAt": 1796611695779
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1796609896341
+    }
+   ],
+   "taskTotal": 2,
+   "openTasks": 0,
+   "lastUpdate": 1796611695779
+  },
+  {
+   "id": "088ca8a3-cea2-4580-896d-9fbcdb734854",
+   "name": "Crank",
+   "title": "Parameter Mutation Lab (Rung)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "@MausBot · First job — first pass of the mutation lab. Rea…",
+     "busy": false,
+     "updatedAt": 1796618413716
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1796609896299
+    }
+   ],
+   "taskTotal": 2,
+   "openTasks": 0,
+   "lastUpdate": 1796618413716
+  },
+  {
+   "id": "2321ca95-883c-4ab1-b168-211dd85ebd84",
+   "name": "Audit",
+   "title": "Verification (Rung)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "@MausBot · New job: parameter-robustness sweep on crt_d10 …",
+     "busy": false,
+     "updatedAt": 1796618955636
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1796617975386
+    }
+   ],
+   "taskTotal": 2,
+   "openTasks": 0,
+   "lastUpdate": 1796618955636
+  },
+  {
+   "id": "ac395fb1-0202-4f4b-a044-efc52b8877d3",
+   "name": "Scout",
+   "title": "Edge Hunter (Rung)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Discretion-as-code research",
+     "busy": false,
+     "updatedAt": 1796621143720
+    },
+    {
+     "title": "Aval OTE video transcript study",
+     "busy": false,
+     "updatedAt": 1796620163647
+    },
+    {
+     "title": "High-frequency edge hunt",
+     "busy": false,
+     "updatedAt": 1796619959064
+    },
+    {
+     "title": "@MausBot · First hunt. The book: NQ intraday mean-reversio…",
+     "busy": false,
+     "updatedAt": 1796619255345
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1796608758004
+    }
+   ],
+   "taskTotal": 5,
+   "openTasks": 0,
+   "lastUpdate": 1796621143720
+  },
+  {
+   "id": "f3424976-a3d4-465b-8b96-ec149ae6d6ff",
+   "name": "Ledger",
+   "title": "Win/Loss Anatomy (Rung)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "@MausBot · First job. Source: results\\asia25_on_open_gap_s…",
+     "busy": false,
+     "updatedAt": 1796619249062
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1796608757875
+    }
+   ],
+   "taskTotal": 2,
+   "openTasks": 0,
+   "lastUpdate": 1796619249062
+  },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
    "name": "Flux",
@@ -10,6 +173,16 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Pull NQ trades tick data",
+     "busy": false,
+     "updatedAt": 1796621203713
+    },
+    {
+     "title": "Tick data for custom terminal",
+     "busy": false,
+     "updatedAt": 1796620251136
+    },
     {
      "title": "Pass-23 Grok retry",
      "busy": false,
@@ -59,21 +232,11 @@
      "title": "#Pass-13 Flux CLEAR joins",
      "busy": false,
      "updatedAt": 1796460926222
-    },
-    {
-     "title": "Pass-13 non-VIX day joins",
-     "busy": false,
-     "updatedAt": 1796461470211
-    },
-    {
-     "title": "Pass-12 Flux Speed joins",
-     "busy": false,
-     "updatedAt": 1796458933012
     }
    ],
-   "taskTotal": 55,
+   "taskTotal": 57,
    "openTasks": 0,
-   "lastUpdate": 1796477518447
+   "lastUpdate": 1796621203713
   },
   {
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
@@ -83,6 +246,21 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "family_vote funded gate",
+     "busy": false,
+     "updatedAt": 1796621720339
+    },
+    {
+     "title": "HF survivors Scale gate",
+     "busy": false,
+     "updatedAt": 1796621895238
+    },
+    {
+     "title": "@Vega · MausBot requested matched funded marked-MTM s12…",
+     "busy": false,
+     "updatedAt": 1796619514836
+    },
     {
      "title": "Verify max funded accounts per firm",
      "busy": false,
@@ -127,26 +305,11 @@
      "title": "@Vega · Pass-15 b426–429 complete, four shipped Flux jo…",
      "busy": false,
      "updatedAt": 1796462713701
-    },
-    {
-     "title": "Pass-15 risk evidence audit",
-     "busy": false,
-     "updatedAt": 1796462574734
-    },
-    {
-     "title": "Pass-14 Topstep bar-MTM diag",
-     "busy": false,
-     "updatedAt": 1796462273216
-    },
-    {
-     "title": "Pass-13 Lucid bar-MTM diagnostic",
-     "busy": false,
-     "updatedAt": 1796461184296
     }
    ],
-   "taskTotal": 49,
+   "taskTotal": 52,
    "openTasks": 0,
-   "lastUpdate": 1796568259906
+   "lastUpdate": 1796621895238
   },
   {
    "id": "d32970ee-7dbc-44f7-9d5f-660fba108ebd",
@@ -156,6 +319,21 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Order-flow panels v1",
+     "busy": false,
+     "updatedAt": 1796621881581
+    },
+    {
+     "title": "@Flux · Heads-up for the terminal wiring: real NQ tick …",
+     "busy": false,
+     "updatedAt": 1796622276160
+    },
+    {
+     "title": "Custom trading terminal UI scope",
+     "busy": false,
+     "updatedAt": 1796620260211
+    },
     {
      "title": "@MausBot · Data refresh pass — app data should match today…",
      "busy": false,
@@ -200,26 +378,11 @@
      "title": "@MausBot · Next app round. Two lanes, keep it light: (1) S…",
      "busy": false,
      "updatedAt": 1796364544017
-    },
-    {
-     "title": "@Vega · Rung here — live pipeline adoption is wired. Th…",
-     "busy": false,
-     "updatedAt": 1796332910799
-    },
-    {
-     "title": "@Halo · For Rung dashboard v2.1 I'm simplifying the pub…",
-     "busy": false,
-     "updatedAt": 1796325391214
-    },
-    {
-     "title": "Owner feedback on the app (currently .34): when a signal res",
-     "busy": false,
-     "updatedAt": 1796321083139
     }
    ],
-   "taskTotal": 19,
+   "taskTotal": 22,
    "openTasks": 0,
-   "lastUpdate": 1796429277102
+   "lastUpdate": 1796622276160
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
@@ -360,12 +523,12 @@
     {
      "title": "@MausBot · work",
      "busy": false,
-     "updatedAt": 1796423680556
+     "updatedAt": 1796608818059
     }
    ],
    "taskTotal": 16,
    "openTasks": 0,
-   "lastUpdate": 1796429273138
+   "lastUpdate": 1796608818059
   },
   {
    "id": "d7d0e73f-0aa7-446b-ad12-55d0255fe0c2",
@@ -522,9 +685,34 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Discretion sizing test b460",
+     "busy": false,
+     "updatedAt": 1796621501002
+    },
+    {
+     "title": "HF edge battery b456",
+     "busy": false,
+     "updatedAt": 1796621038932
+    },
+    {
+     "title": "OTE transcript spec test",
+     "busy": false,
+     "updatedAt": 1796620954460
+    },
+    {
+     "title": "Old champion — proper retest",
+     "busy": false,
+     "updatedAt": 1796620790057
+    },
+    {
+     "title": "Aval spec — Silver Bullet backtest",
+     "busy": false,
+     "updatedAt": 1796620057547
+    },
+    {
      "title": "Backtest dol_risk skip on KEEP book",
      "busy": false,
-     "updatedAt": 1796568698671
+     "updatedAt": 1796611273326
     },
     {
      "title": "Pass-23 Grok retry",
@@ -555,36 +743,11 @@
      "title": "@Flux · Pass-15 data-side root-cause fix is done (Flux,…",
      "busy": false,
      "updatedAt": 1796462896807
-    },
-    {
-     "title": "@Flux · Pass-15 defect alert, canonical rung/results. W…",
-     "busy": false,
-     "updatedAt": 1796462762438
-    },
-    {
-     "title": "Pass-15 four shipped joins race",
-     "busy": false,
-     "updatedAt": 1796462736873
-    },
-    {
-     "title": "Pass-14 Speed race retry",
-     "busy": false,
-     "updatedAt": 1796462392454
-    },
-    {
-     "title": "Pass-14 non-VIX Speed race",
-     "busy": false,
-     "updatedAt": 1796461603338
-    },
-    {
-     "title": "Pass-13 non-VIX Speed race",
-     "busy": false,
-     "updatedAt": 1796461543596
     }
    ],
-   "taskTotal": 55,
+   "taskTotal": 60,
    "openTasks": 0,
-   "lastUpdate": 1796568698671
+   "lastUpdate": 1796621501002
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
@@ -595,9 +758,14 @@
    "waitingForTeammates": false,
    "tasks": [
     {
-     "title": "Rung NQ daily research · Dec 6, 5:30 PM",
+     "title": "Rung signal watcher · Dec 7, 9:33 AM",
      "busy": true,
-     "updatedAt": 1796596200050
+     "updatedAt": 1796654038611
+    },
+    {
+     "title": "Rung NQ daily research · Dec 6, 5:30 PM",
+     "busy": false,
+     "updatedAt": 1796596405451
     },
     {
      "title": "Rung NQ daily research · Dec 5, 5:30 PM",
@@ -648,21 +816,16 @@
      "title": "Rung desk sprint — always on · Dec 5, 3:05 AM",
      "busy": false,
      "updatedAt": 1796462894275
-    },
-    {
-     "title": "Rung desk sprint — always on · Dec 5, 2:15 AM",
-     "busy": false,
-     "updatedAt": 1796463820535
     }
    ],
-   "taskTotal": 277,
+   "taskTotal": 278,
    "openTasks": 1,
-   "lastUpdate": 1796596200050
+   "lastUpdate": 1796654038611
   }
  ],
  "signals": {
-  "asOf": "2026-12-06",
-  "dataThrough": "2026-12-04 16:55 ET",
+  "asOf": "2026-12-07",
+  "dataThrough": "2026-12-07 09:20 ET",
   "vixSkip": false,
   "vixPrevClose": 21.67,
   "trailGate": false,
@@ -694,7 +857,7 @@
    }
   },
   "signals": [],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 16:55 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-06 as of 2026-12-04 16:55 ET. vixSkip=False (prior VIX close 21.67 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts — warming up, needs 20 logged book-days to arm).",
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-07 09:20 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-07 as of 2026-12-07 09:20 ET. vixSkip=False (prior VIX close 21.67 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts — warming up, needs 20 logged book-days to arm).",
   "xsym": {
    "YM": {
     "g5PassToday": null,
