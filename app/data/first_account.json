@@ -1,42 +1,42 @@
 {
- "title": "First account — what to buy and how to run it",
- "source": "results/CASHIER_FIRST_FUNDED_20261207.md (Cashier cost model) + results/SCALE_MTM_DIAG_20261206.md Pass-4 sweep + results/SCALE_HF_MTM_20261208.md. Supersedes the 2026-12-04 LucidDaily recommendation — that pick was measured on a superseded book; on the current book Lucid's face fails every cell.",
- "buy": "Topstep → Trading Combine 50K → XFA funded account",
+ "title": "First account - what to buy and how to run it",
+ "source": "results/CASHIER_FIRST_FUNDED_20261207.md (Cashier cost model) + results/SCALE_MTM_DIAG_20261206.md Pass-4 sweep + results/SCALE_HF_MTM_20261208.md. Supersedes the 2026-12-04 LucidDaily recommendation - that pick was measured on a superseded book; on the current book Lucid's face fails every cell.",
+ "buy": "Topstep -> Trading Combine 50K -> XFA funded account",
  "picks": [
   [
    "Eval size",
-   "~2x book size — the sweet spot: ~44% first-try pass at the honest cost model; 4x passes faster (~53%) but the ticket costs more per try"
+   "~2x book size - the sweet spot: ~44% first-try pass at the honest cost model; 4x passes faster (~53%) but the ticket costs more per try"
   ],
   [
    "Ticket",
-   "~$24–55 per try depending on discounts — cheap enough that retries are the plan, not a disaster"
+   "~$24-55 per try depending on discounts - cheap enough that retries are the plan, not a disaster"
   ],
   [
    "Drawdown type",
-   "End-of-day — matches what the sims actually tested"
+   "End-of-day - matches what the sims actually tested"
   ],
   [
    "Consistency",
-   "Standard rules — the book's distribution already fits Topstep's consistency math (that is why it's the only face that clears)"
+   "Standard rules - the book's distribution already fits Topstep's consistency math (that is why it's the only face that clears)"
   ]
  ],
  "run": [
-  "Eval: ~2x book size → ~44% pass first try, ~66% by second, ~80% by third. Expect ~2 tries.",
-  "Funded: 0.40x–0.50x book size on XFA Standard → 45–53% of paths reach a payout standalone, 73.8% with the smt_div overlay; ~0.15–1.0% blow. 100K/150K faces look even safer (unverified).",
-  "The smt_div add-on is what moves the needle: joint Topstep cell 73.83% payout / 0.97% blow vs 45.5%/0.15% stack-only — the strongest joint addition ever measured. Still promotion-blocked by the two-firm rule.",
-  "Do NOT size past ~0.5x funded — payout odds peak there while blow risk stays ~0%; the fv20 conviction-size experiment pushed blow to ~10.6% and was rejected."
+  "Eval: ~2x book size -> ~44% pass first try, ~66% by second, ~80% by third. Expect ~2 tries.",
+  "Funded: 0.40x-0.50x book size on XFA Standard -> 45-53% of paths reach a payout standalone, 73.8% with the smt_div overlay; ~0.15-1.0% blow. 100K/150K faces look even safer (unverified).",
+  "The smt_div add-on is what moves the needle: joint Topstep cell 73.83% payout / 0.97% blow vs 45.5%/0.15% stack-only - the strongest joint addition ever measured. Still promotion-blocked by the two-firm rule.",
+  "Do NOT size past ~0.5x funded - payout odds peak there while blow risk stays ~0%; the fv20 conviction-size experiment pushed blow to ~10.6% and was rejected."
  ],
- "money": "Expected cost to FIRST FUNDED account ≈ $316 (Cashier's honest model: ~44–53% pass per try × ticket price × expected tries; earlier optimistic ~$185 superseded). Median time to first funded ≈ 104 days at 2x. Nothing earned until a funded account exists — the eval phase is spend-only.",
- "month1": "Month 1+ is spend-only: you're buying eval tries (~$24–55 each) while the book trades toward its pass target. Cashier's median: ~104 days to first funded at 2x — so month 1 is mostly still in the eval. This is normal for a ~44% pass rate; the math is priced into the ~$316 expected cost.",
- "ifBlown": "Eval blown → cheap retry (~$24–55), it's the plan (~44% pass means ~1 in 2 tries fails on purpose). Funded blown → it is done; do not chase. The two-firm rule still stands: smt_div's promotion is blocked until a second firm face clears — nothing here is adopted yet.",
- "fallbacks": "FundNext Rapid Pro (~24–26% payout odds — below the bar, backup only). TradeDay QP has the best measured odds (82–86%) but bans our kind of automation — unusable. Everything else (Lucid ≤13%, Tradeify ~0%, Apex banned) is dead on the current book.",
+ "money": "Expected cost to FIRST FUNDED account ~ $316 (Cashier's honest model: ~44-53% pass per try x ticket price x expected tries; earlier optimistic ~$185 superseded). Median time to first funded ~ 104 days at 2x. Nothing earned until a funded account exists - the eval phase is spend-only.",
+ "month1": "Month 1+ is spend-only: you're buying eval tries (~$24-55 each) while the book trades toward its pass target. Cashier's median: ~104 days to first funded at 2x - so month 1 is mostly still in the eval. This is normal for a ~44% pass rate; the math is priced into the ~$316 expected cost.",
+ "ifBlown": "Eval blown -> cheap retry (~$24-55), it's the plan (~44% pass means ~1 in 2 tries fails on purpose). Funded blown -> it is done; do not chase. The two-firm rule still stands: smt_div's promotion is blocked until a second firm face clears - nothing here is adopted yet.",
+ "fallbacks": "FundNext Rapid Pro (~24-26% payout odds - below the bar, backup only). TradeDay QP has the best measured odds (82-86%) but bans our kind of automation - unusable. Everything else (Lucid <=13%, Tradeify ~0%, Apex banned) is dead on the current book.",
  "recommended": {
-  "title": "Recommended setup — current best answer (2026-12-08)",
-  "eval": "Topstep 50K Combine at ~2x book size — ~44% first-try pass, ~$24–55/ticket, ~$316 expected total to funded, ~104 days median. Gate: do not buy until Friday's sealed holdout (2026-12-12) scores green.",
-  "funded": "Topstep XFA Standard at 0.40x–0.50x — 45–53% payout odds / ~0.15–0.5% blow standalone; 73.8%/0.97% with smt_div overlay. 100K/150K faces look safer still — unverified.",
-  "own": "Own cash book unchanged: thin 136-day evidence, $5k at half size sims ~$1,040–1,570/mo at ~0% wipe; never full size on $5k.",
-  "note": "Blocked by the two-firm rule until a second face clears — tested estimates, not promises; your call."
+  "title": "Recommended setup - current best answer (2026-12-08)",
+  "eval": "Topstep 50K Combine at ~2x book size - ~44% first-try pass, ~$24-55/ticket, ~$316 expected total to funded, ~104 days median. Gate: do not buy until Friday's sealed holdout (2026-12-12) scores green.",
+  "funded": "Topstep XFA Standard at 0.40x-0.50x - 45-53% payout odds / ~0.15-0.5% blow standalone; 73.8%/0.97% with smt_div overlay. 100K/150K faces look safer still - unverified.",
+  "own": "Own cash book unchanged: thin 136-day evidence, $5k at half size sims ~$1,040-1,570/mo at ~0% wipe; never full size on $5k.",
+  "note": "Blocked by the two-firm rule until a second face clears - tested estimates, not promises; your call."
  },
- "caveat": "Tested estimates, not promises. Nothing here is adopted or proven live — the sealed holdout scores Friday 2026-12-12. The old LucidDaily/$95 plan on this page was measured on a superseded book — do not use it.",
+ "caveat": "Tested estimates, not promises. Nothing here is adopted or proven live - the sealed holdout scores Friday 2026-12-12. The old LucidDaily/$95 plan on this page was measured on a superseded book - do not use it.",
  "asOf": "2026-12-08 ~09:15 ET"
 }
