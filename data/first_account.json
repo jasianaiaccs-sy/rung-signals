@@ -1,41 +1,42 @@
 {
- "title": "First account — what to buy and how to run it",
- "source": "rung/FIRST_ACCOUNT.md (risk desk, updated 2026-12-04 ~12:24 ET — incl. month-1 reality, batch 336 eval news deltas, b339 G5-gate funded check) + results/SCALE_FUNDGRID_20261204.md (funded-path grid) + results/SCALE_EVALGRID_20261204.md (eval-speed grid)",
- "buy": "LucidTrading → LucidDaily test → $50K account",
+ "title": "First account â€” what to buy and how to run it",
+ "source": "results/CASHIER_FIRST_FUNDED_20261207.md (Cashier cost model) + results/SCALE_MTM_DIAG_20261206.md Pass-4 sweep + results/SCALE_HF_MTM_20261208.md. Supersedes the 2026-12-04 LucidDaily recommendation â€” that pick was measured on a superseded book; on the current book Lucid's face fails every cell.",
+ "buy": "Topstep â†’ Trading Combine 50K â†’ XFA funded account",
  "picks": [
   [
-   "Daily loss limit",
-   "ON ($1,200) — a soft pause if you lose too much in one day; the sims never hit it"
+   "Eval size",
+   "~2x book size â€” the sweet spot: ~44% first-try pass at the honest cost model; 4x passes faster (~53%) but the ticket costs more per try"
   ],
   [
-   "How the 'too much lost' line is measured",
-   "End of day — same as the sims; the cheaper intraday option is stricter than what we tested"
+   "Ticket",
+   "~$24â€“55 per try depending on discounts â€” cheap enough that retries are the plan, not a disaster"
   ],
   [
-   "Consistency rule",
-   "50% add-on (+$9.80) — lets you pass in as few as 2 good days"
+   "Drawdown type",
+   "End-of-day â€” matches what the sims actually tested"
   ],
   [
-   "The pricier bundle option",
-   "Skip it — $235 vs $85 (~2.75x) for the same tested safety, and it removes on-demand payouts"
+   "Consistency",
+   "Standard rules â€” the book's distribution already fits Topstep's consistency math (that is why it's the only face that clears)"
   ]
  ],
  "run": [
-  "Trade at half size (0.5x the tested book). Full size blew up ~51% of the time on the funded drawdown test; half size ~1% blown funded-only, ~4% if the own-book overlay also runs on the account",
-  "Skip big-news minutes from day one — LucidDaily bans trading ±1 min around 8:30 and 14:00 ET US news; on a funded account it is a hard breach that kills the account; costs ~2% of profit",
-  "Risk per trade in the test: $250 aggressive (~92% pass with the news overlay on, ~13–14 trading days / ~3 weeks) or $225 safer (~97% pass, ~19 days). Do NOT use $275 — with the news overlay it drops to ~89% pass, below the ~90% line"
+  "Eval: ~2x book size â†’ ~44% pass first try, ~66% by second, ~80% by third. Expect ~2 tries.",
+  "Funded: 0.40xâ€“0.50x book size on XFA Standard â†’ 45â€“53% of paths reach a payout standalone, 73.8% with the smt_div overlay; ~0.15â€“1.0% blow. 100K/150K faces look even safer (unverified).",
+  "The smt_div add-on is what moves the needle: joint Topstep cell 73.83% payout / 0.97% blow vs 45.5%/0.15% stack-only â€” the strongest joint addition ever measured. Still promotion-blocked by the two-firm rule.",
+  "Do NOT size past ~0.5x funded â€” payout odds peak there while blow risk stays ~0%; the fv20 conviction-size experiment pushed blow to ~10.6% and was rejected."
  ],
- "money": "Test cost: ~$95 for the eval with the 50% add-on and code VAULT (30% off; ~$122 without); the eval-speed grid says expect ~$91 per try at $250 risk (93.8% pass, ~3 weeks typical, ~1.07 tries). A reset costs ~$95 if you blow it. Budget ~$100–200 total to reach a funded account. Simulated monthly once payouts flow: funded book alone ~$550/month; combined stream (with own-book overlay) at the recommended safe sizes ~$670–680/month — plain 0.4x ~$669/mo with ~0.5% blow risk (~17 weeks to first payout) or skip-big-news-days 0.5x ~$681/mo with ~2.3% (~14 weeks); plain 0.5x ~$853/mo with ~3.5% is faster but riskier. The news skip applies to funded-book signals ONLY — the own book keeps macro days (skipping on the whole account sims worse: 4.5% blown, ~$591/mo). And news-skipping is for the FUNDED side only — never skip macro days during the eval (pass drops to ~90%). Honest caveat: the funded phase is weaker than early sims suggested — first payout ~14–21 weeks is a best-path estimate, re-shuffled test paths are harsher, and the day filter does NOT make funded safer (72% of re-shuffled paths blow at half size on the filtered stream, ~$55/mo — the filter makes funded poorer, not safer). You can request payouts daily, no consistency rule, $500 minimum, keep 90% — but payouts don't start right away.",
- "month1": "Month 1 is spend-only: for the first ~3 weeks you are paying for test tries, not earning. Expected cost to pass ~$91–190 (eval grid: 93.8% pass per try at $250 risk, ~6% blow chance — about 1 in 16 tries; typical pass ≈3 weeks). Around week 3–4 the funded account starts, and your first ~$2,100 of profit is a locked cushion you can't withdraw — the first payout needs ~$2,600 total profit above the starting balance. Month-1 cash: likely −$95 to −$285, payout $0. First payout realistically ~14–21 weeks after funding depending on setup (skip-news 0.5x ~14wk, plain 0.5x ~13wk but ~3.5% blow risk, plain 0.4x ~17wk) — best-path estimates; re-shuffled test paths are harsher. The funded-path grid gives tested options: plain 0.4x ~$669/mo @0.5% blow risk or skip-news 0.5x ~$681/mo @2.3% (plain 0.5x ~$853/mo @3.5%); the day filter does not make funded safe. Then it turns monthly-ish: ~$550/month funded-only, ~$670–680/month combined at the recommended safe sizes, requestable daily once eligible — filtered versions pay far less. Plain version: month 1 is spend-only — the payout engine starts around month 3–4. Passing in 3 weeks gets you funded; it does not get you paid yet.",
- "ifBlown": "Test blown → reset or buy a fresh eval ~$95 (~24% chance of one blown eval in three tries at $250 risk). Funded account blown → it is done; do not add money to save it. Funded-path grid: half size combined ~3.5% of re-shuffled paths blow (~$853/mo); 0.4x ~0.5% (~$669/mo); or keep 0.5x but skip scheduled big-news days ~2.3% (~$681/mo) — the best single safety change found. Never raise size to chase losses.",
- "fallbacks": "MFF Rapid 50K at half size — same tested risk and payout speed, automation allowed with conditions. Tradeify Growth passes the eval marginally faster (~2.8 weeks at $250 risk) but its payouts are capped — LucidDaily stays the pick; Tradeify Growth 50K at ~0.3x is the safest tested funded backup, slower payouts. Avoid: Topstep (only safe at quarter size), the Option-4 bundle, full-size books, Apex/TPT/E8 (automation banned).",
+ "money": "Expected cost to FIRST FUNDED account â‰ˆ $316 (Cashier's honest model: ~44â€“53% pass per try Ã— ticket price Ã— expected tries; earlier optimistic ~$185 superseded). Median time to first funded â‰ˆ 104 days at 2x. Nothing earned until a funded account exists â€” the eval phase is spend-only.",
+ "month1": "Month 1+ is spend-only: you're buying eval tries (~$24â€“55 each) while the book trades toward its pass target. Cashier's median: ~104 days to first funded at 2x â€” so month 1 is mostly still in the eval. This is normal for a ~44% pass rate; the math is priced into the ~$316 expected cost.",
+ "ifBlown": "Eval blown â†’ cheap retry (~$24â€“55), it's the plan (~44% pass means ~1 in 2 tries fails on purpose). Funded blown â†’ it is done; do not chase. The two-firm rule still stands: smt_div's promotion is blocked until a second firm face clears â€” nothing here is adopted yet.",
+ "fallbacks": "FundNext Rapid Pro (~24â€“26% payout odds â€” below the bar, backup only). TradeDay QP has the best measured odds (82â€“86%) but bans our kind of automation â€” unusable. Everything else (Lucid â‰¤13%, Tradeify ~0%, Apex banned) is dead on the current book.",
  "recommended": {
-  "title": "Recommended setup — current best answer (risk desk, 2026-12-04)",
-  "eval": "LucidDaily 50K eval — daily loss limit ON ($1,200), end-of-day drawdown, 50% consistency add-on, code VAULT ≈ $95 (~$91 expected per try at $250 risk: 93.8% pass, ~3 weeks typical). Risk $250/trade: ~94% pass with news overlay, ~$100–200 total to funded. $225 is safer (~97%, ~19 days). Never $275 (~89%). Skipping big-news days hurts the eval (pass drops to ~90%) — funded side only.",
-  "funded": "Two tested-safe setups on the combined book (one straight path through history + 1,000 re-shuffled runs): PLAIN 0.4x — ~$669/mo, ~0.5% blow risk, first payout ~17wk, simplest; or SKIP-NEWS 0.5x — ~$681/mo, ~2.3% blow risk, ~14wk — skip scheduled big-news days for funded-book signals ONLY (the own book keeps them; skipping on the whole account sims worse: 4.5% blown, ~$591/mo).",
-  "own": "Own cash (136-day thin sample): $5k at half size ~$1,040–1,570/mo, ~0% wipe; $5k supports up to ~$3,600/mo at under 5% wipe risk. Ladder: ~$700→$500/mo, ~$1,400→$1,000/mo, ~$2,800→$2,000/mo. Never full size on $5k — 29% chance of a 50%+ drawdown.",
-  "note": "Tested estimates, not promises — your call; nothing adopted or proven live."
+  "title": "Recommended setup â€” current best answer (2026-12-08)",
+  "eval": "Topstep 50K Combine at ~2x book size â€” ~44% first-try pass, ~$24â€“55/ticket, ~$316 expected total to funded, ~104 days median. Gate: do not buy until Friday's sealed holdout (2026-12-12) scores green.",
+  "funded": "Topstep XFA Standard at 0.40xâ€“0.50x â€” 45â€“53% payout odds / ~0.15â€“0.5% blow standalone; 73.8%/0.97% with smt_div overlay. 100K/150K faces look safer still â€” unverified.",
+  "own": "Own cash book unchanged: thin 136-day evidence, $5k at half size sims ~$1,040â€“1,570/mo at ~0% wipe; never full size on $5k.",
+  "note": "Blocked by the two-firm rule until a second face clears â€” tested estimates, not promises; your call."
  },
- "caveat": "Tested estimates, not promises. Nothing here is adopted or proven live — your call.",
- "asOf": "2026-12-04 ~17:25 ET"
+ "caveat": "Tested estimates, not promises. Nothing here is adopted or proven live â€” the sealed holdout scores Friday 2026-12-12. The old LucidDaily/$95 plan on this page was measured on a superseded book â€” do not use it.",
+ "asOf": "2026-12-08 ~09:15 ET"
 }
