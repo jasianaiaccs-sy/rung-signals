@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T15:49:22.390275+00:00",
+ "updated": "2026-12-07T15:53:22.255081+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -39,14 +39,14 @@
    "id": "e3f9b08b-7497-42fd-9550-3532243b0aa9",
    "name": "Forge",
    "title": "Engine Care (Rung)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "@MausBot · First job — engine health check + one known req…",
-     "busy": false,
-     "updatedAt": 1796656067330
+     "busy": true,
+     "updatedAt": 1796658794783
     },
     {
      "title": "Main",
@@ -55,8 +55,8 @@
     }
    ],
    "taskTotal": 2,
-   "openTasks": 0,
-   "lastUpdate": 1796656067330
+   "openTasks": 1,
+   "lastUpdate": 1796658794783
   },
   {
    "id": "088ca8a3-cea2-4580-896d-9fbcdb734854",
@@ -758,14 +758,14 @@
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": true,
    "tasks": [
     {
      "title": "Rung signal watcher · Dec 7, 10:48 AM",
-     "busy": true,
-     "updatedAt": 1796658538612
+     "busy": false,
+     "updatedAt": 1796658716167
     },
     {
      "title": "Rung signal watcher · Dec 7, 10:43 AM",
@@ -824,8 +824,8 @@
     }
    ],
    "taskTotal": 291,
-   "openTasks": 1,
-   "lastUpdate": 1796658538612
+   "openTasks": 0,
+   "lastUpdate": 1796658716167
   }
  ],
  "signals": {
