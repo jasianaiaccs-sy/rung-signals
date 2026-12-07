@@ -181,7 +181,7 @@
    "pf": 1.63,
    "tpw": 3.0,
    "trades": 2073,
-   "note": "New research line: full AMT stack — POST22 net +6,005 pts over ~3yr, 52.6% win rate. Funded replays: 45–53% payout odds on Topstep. Still in-sample."
+   "note": "New research line: full AMT stack - POST22 net +6,005 pts over ~3yr, 52.6% win rate. Funded replays: 45-53% payout odds on Topstep. Still in-sample."
   },
   {
    "round": "smt_div overlay",
@@ -191,7 +191,7 @@
    "pf": null,
    "tpw": 3.0,
    "trades": null,
-   "note": "NQ/ES divergence overlay — joint Topstep cell 73.8% payout odds / 1.0% blow vs 45.5%/0.15% stack-only. Strongest joint addition ever measured; ~3mo of data, fails second firm — promotion blocked, needs more OOS time."
+   "note": "NQ/ES divergence overlay - joint Topstep cell 73.8% payout odds / 1.0% blow vs 45.5%/0.15% stack-only. Strongest joint addition ever measured; ~3mo of data, fails second firm - promotion blocked, needs more OOS time."
   },
   {
    "round": "conviction sizing",
@@ -201,7 +201,7 @@
    "pf": null,
    "tpw": null,
    "trades": null,
-   "note": "REJECTED both lanes: fv15 wash, fv20 hurts Topstep and pushes Lucid blow 2.6%→10.6%. The confirmed-trade signal itself (+13.1 vs +2.8 EV) survives as the app's A/B/C grade — not a sizing lever."
+   "note": "REJECTED both lanes: fv15 wash, fv20 hurts Topstep and pushes Lucid blow 2.6%->10.6%. The confirmed-trade signal itself (+13.1 vs +2.8 EV) survives as the app's A/B/C grade - not a sizing lever."
   }
  ]
 }
