@@ -20,5 +20,5 @@
    "inCell": 2
   }
  },
- "note": "Forward paper log row counts by market. In-cell = passed the day filters (G5 + VIX + book gates), flagged not removed. Testing only â€” NQ is the only live signal."
+ "note": "Forward paper log row counts by market. In-cell = passed the day filters (G5 + VIX + book gates), flagged not removed. Testing only — NQ is the only live signal."
 }
