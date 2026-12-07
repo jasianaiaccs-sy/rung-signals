@@ -173,7 +173,7 @@ function loadHolo(){
   }
   requestAnimationFrame(t=>draw(t-t0));
  }
- J('../data/progression.json').then(p=>{if(p&&Array.isArray(p.points)){pts=p.points.map(x=>+x.exp).filter(v=>isFinite(v));if(pts.length)fit();}});
+ J('../data/progression.json').then(p=>{if(p&&Array.isArray(p.points)){pts=p.points.map(x=>x.exp==null?null:+x.exp).filter(v=>v!=null&&isFinite(v));if(pts.length)fit();}});
  window.addEventListener('resize',()=>{if(pts.length)fit()});
  if(!pts.length)draw(0);
 }
