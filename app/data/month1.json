@@ -1,0 +1,40 @@
+{
+ "title": "First month reality - what month 1 looks like",
+ "headline": "Month 1 is spend-only. The payout engine starts around month 3-4.",
+ "chips": [
+  [
+   "Cost to a funded account",
+   "~$91 fee / ~$100-190 total"
+  ],
+  [
+   "Median eval pass",
+   "~3 weeks"
+  ],
+  [
+   "Month-1 cash",
+   "-$95 to -$285"
+  ],
+  [
+   "Month-1 payout",
+   "$0"
+  ],
+  [
+   "First payout",
+   "~14-21 wks after funding"
+  ],
+  [
+   "Then monthly",
+   "~$550 funded / ~$670-850 combined"
+  ]
+ ],
+ "lines": [
+  "Weeks 1-3: you're in the eval, not getting paid. ~94% pass chance per attempt at recommended risk (~6% fail - about 1 in 16 attempts, ~$91 expected fee); median pass ~3 weeks.",
+  "Weeks 3-4: the funded account starts - and your first ~$2,100 of profit is locked away; you can't withdraw it. The first payout needs ~$2,600 total profit above the starting balance.",
+  "Even a fast week-3 pass leaves only days of funded trading - nowhere near the first-payout cushion.",
+  "Once payouts flow: you can request daily, $500 minimum, you keep 90%. ~$550/month funded book alone; combined book per the funded-path tests: plain 0.4x ~$669/mo (~0.5% blown), skip-news-days 0.5x ~$681/mo (~2.3%), plain 0.5x ~$853/mo (~3.5%).",
+  "Honest caveat: the ~14-21 week first-payout figure depends on setup and is a best-path estimate - re-randomized tests are harsher. The 'only trade in the right kind of day' filter does NOT make LucidDaily funded safe (72% of re-randomized paths still blow at half size, paying only ~$55/mo). The tested funded paths are the unfiltered combined book at smaller size or with news days dropped - and news-skip is funding-side ONLY: it hurts the eval (pass drops to ~90%), so never skip news days during the eval."
+ ],
+ "note": "Source: FIRST_ACCOUNT.md month-1 section (risk desk, 2026-12-04 ~12:24 ET) + results/SCALE_FUNDGRID_20261204.md + results/SCALE_EVALGRID_20261204.md. Simulated at reduced size on LucidDaily 50K.",
+ "caveat": "Tested on past data - estimates, not promises. The day-filter is still being validated - nothing is paper-ready yet.",
+ "asOf": "2026-12-04 ~17:10 ET"
+}
