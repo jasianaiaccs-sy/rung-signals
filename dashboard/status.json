@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T14:50:13.129681+00:00",
+ "updated": "2026-12-07T14:51:06.421223+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -46,7 +46,7 @@
     {
      "title": "@MausBot · First job — engine health check + one known req…",
      "busy": true,
-     "updatedAt": 1796655008843
+     "updatedAt": 1796655059078
     },
     {
      "title": "Main",
@@ -56,20 +56,20 @@
    ],
    "taskTotal": 2,
    "openTasks": 1,
-   "lastUpdate": 1796655008843
+   "lastUpdate": 1796655059078
   },
   {
    "id": "088ca8a3-cea2-4580-896d-9fbcdb734854",
    "name": "Crank",
    "title": "Parameter Mutation Lab (Rung)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Q6 frozen trend day rider",
-     "busy": true,
-     "updatedAt": 1796655006731
+     "busy": false,
+     "updatedAt": 1796655044078
     },
     {
      "title": "@MausBot · First job — first pass of the mutation lab. Rea…",
@@ -83,8 +83,8 @@
     }
    ],
    "taskTotal": 3,
-   "openTasks": 1,
-   "lastUpdate": 1796655006731
+   "openTasks": 0,
+   "lastUpdate": 1796655044078
   },
   {
    "id": "2321ca95-883c-4ab1-b168-211dd85ebd84",
@@ -174,14 +174,14 @@
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
    "name": "Flux",
    "title": "Market Data & Microstructure",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Q1 frozen order-flow tests",
-     "busy": true,
-     "updatedAt": 1796655006203
+     "busy": false,
+     "updatedAt": 1796655019904
     },
     {
      "title": "Pull NQ trades tick data",
@@ -240,8 +240,8 @@
     }
    ],
    "taskTotal": 58,
-   "openTasks": 1,
-   "lastUpdate": 1796655006203
+   "openTasks": 0,
+   "lastUpdate": 1796655019904
   },
   {
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
@@ -765,7 +765,7 @@
     {
      "title": "Rung signal watcher · Dec 7, 9:48 AM",
      "busy": true,
-     "updatedAt": 1796654938679
+     "updatedAt": 1796655062803
     },
     {
      "title": "Rung signal watcher · Dec 7, 9:38 AM",
@@ -825,7 +825,7 @@
    ],
    "taskTotal": 280,
    "openTasks": 1,
-   "lastUpdate": 1796654938679
+   "lastUpdate": 1796655062803
   }
  ],
  "signals": {
