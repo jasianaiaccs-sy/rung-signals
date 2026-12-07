@@ -1,0 +1,44 @@
+{
+ "title": "Your own account - trading your own cash",
+ "headline": "Trade it with your own cash - no prop-firm rules, you keep 100% of profits.",
+ "chips": [
+  [
+   "Small size (0.25x), $5k+",
+   "~$654/mo"
+  ],
+  [
+   "Half size (0.5x), $5k+",
+   "~$1,308/mo"
+  ],
+  [
+   "Full size (1.0x), $10k+",
+   "~$2,616/mo"
+  ],
+  [
+   "Months positive",
+   "88.5% (23 of 26)"
+  ],
+  [
+   "Min capital for $500/mo",
+   "~$686"
+  ],
+  [
+   "Min capital for $1,000/mo",
+   "~$1,373"
+  ],
+  [
+   "Min capital for $2,000/mo",
+   "~$2,745"
+  ]
+ ],
+ "lines": [
+  "No eval, no drawdown rules, no payout caps - every loss is real, every dollar is yours.",
+  "Tested on the own book (latest version, news days skipped) over 136 trading days / ~26 months - THIN evidence, treat as early research not proof.",
+  "Monthly at full size: average $2,616, median $2,151, worst month -$760, best $7,922. Never two losing months in a row.",
+  "The capital ladder is a risk limit, not a guarantee: at ~$686 you can target ~$500/mo with under 5% chance of losing it all; $10k at half size is the tested-safe setting (~0% wipe).",
+  "Head-to-head done: the 'only trade in the right kind of day' filter HURTS your own book - it cut income ~20% ($2,086 vs $2,616/mo at full size) for barely less drawdown. Verdict: run your own book WITHOUT the filter; the filter's home is the funded book."
+ ],
+ "note": "Sources: results/OWNCAP_20261204.md + OWNCAP2_20261204.md + OWNCAP_GATE_CMP_20261204.md (Scale, 2026-12-04). 'Straight path' = trading the days in order; 're-randomized' = shuffling the days to test luck.",
+ "caveat": "26 months is thin evidence - same caveat as everything else: the edge only showed up after 2020. Tested on past data, not proven live.",
+ "asOf": "2026-12-04 ~17:10 ET"
+}
