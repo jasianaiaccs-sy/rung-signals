@@ -1,49 +1,49 @@
 {
  "title": "Go-live checklist",
- "asOf": "2026-12-04 · v2",
- "source": "results/SCALE_GOLIVE_CHECKLIST_20261204.md (v2) · SCALE_TRAIL_VERIFY_20261204.md · BATCH364_20261204.md · BATCH365_20261204.md",
- "statusTag": "ACCUMULATING — not a green light",
- "pickIntro": "Funded-account decision table — trail/lock/payout mechanics verified from the firms' own pages today. Ranked by verification, then income.",
+ "asOf": "2026-12-04 Â· v2",
+ "source": "results/SCALE_GOLIVE_CHECKLIST_20261204.md (v2) Â· SCALE_TRAIL_VERIFY_20261204.md Â· BATCH364_20261204.md Â· BATCH365_20261204.md",
+ "statusTag": "ACCUMULATING â€” not a green light",
+ "pickIntro": "Funded-account decision table â€” trail/lock/payout mechanics verified from the firms' own pages today. Ranked by verification, then income.",
  "picks": [
   {
-   "name": "tradeify_daily — Select Daily 50K",
+   "name": "tradeify_daily â€” Select Daily 50K",
    "income": "~$1,403/mo sim",
-   "blowRisk": "~37.6% blown at full-book size — too hot; ~7.7% at α0.15 size, still marginal",
-   "note": "Clean pick. Fully verified — trail, lock and payouts confirmed on Tradeify's pages; no funded news ban; 90/10. Needs reduced size to be run responsibly — a size sweep is running (Vega, batch 366)."
+   "blowRisk": "~37.6% blown at full-book size â€” too hot; ~7.7% at Î±0.15 size, still marginal",
+   "note": "Clean pick. Fully verified â€” trail, lock and payouts confirmed on Tradeify's pages; no funded news ban; 90/10. Needs reduced size to be run responsibly â€” a size sweep is running (Vega, batch 366)."
   },
   {
-   "name": "mff_rapid + funded news-flat ±2 min",
-   "income": "~$1,570/mo det (was ~$1,811 ungated — −13%)",
-   "blowRisk": "~98% iid-boot blown at full book — highest income, highest risk",
-   "note": "Only legal WITH the overlay — the T1 funded news ban (flat ±2 min around every release) was verified today. LucidDaily is the same class at ±1 min. Not tradable as constructed without it."
+   "name": "mff_rapid + funded news-flat Â±2 min",
+   "income": "~$1,570/mo det (was ~$1,811 ungated â€” âˆ’13%)",
+   "blowRisk": "~98% iid-boot blown at full book â€” highest income, highest risk",
+   "note": "Only legal WITH the overlay â€” the T1 funded news ban (flat Â±2 min around every release) was verified today. LucidDaily is the same class at Â±1 min. Not tradable as constructed without it."
   }
  ],
  "ruledOut": [
-  "mff_builder — Builder 50K: RULED OUT on verified mechanics — re-sim under the real EOD-trail spec lands ~$610/mo det with ~100% boot blown. The killer is the verified post-payout $100 MLL reset: the account is fragile after payout 1 no matter how the peak ratchets."
+  "mff_builder â€” Builder 50K: RULED OUT on verified mechanics â€” re-sim under the real EOD-trail spec lands ~$610/mo det with ~100% boot blown. The killer is the verified post-payout $100 MLL reset: the account is fragile after payout 1 no matter how the peak ratchets."
  ],
  "alt": {
-  "label": "Lower-risk alternative — Path B (gated book)",
-  "text": "wide_only + vix_skip @ 0.4x — ~$830/mo det, ~1–2% boot blown, the best income-per-blow cell on the board. Clean firms under the gate: Lucid (all plans — LucidDaily recommended), Topstep, FN Rapid, Tradeify, TradeDay, UProfit."
+  "label": "Lower-risk alternative â€” Path B (gated book)",
+  "text": "wide_only + vix_skip @ 0.4x â€” ~$830/mo det, ~1â€“2% boot blown, the best income-per-blow cell on the board. Clean firms under the gate: Lucid (all plans â€” LucidDaily recommended), Topstep, FN Rapid, Tradeify, TradeDay, UProfit."
  },
  "excluded": "Under the pause gate: FundedNext Direct (1-trade/week clause) and all MFF plans (7 days no trade = closure + profit forfeiture). Apex excluded anyway (no automation); TradeDay is platform-native only (Tradovate API blocked).",
  "morning": [
   "VIX day-skip: if yesterday's VIX close was under 14.0, skip funded trading that day (free to check)",
-  "Trail gate: if the trailing-20-book-day PnL drops below −$2,000 it pauses until it recovers above −$500",
+  "Trail gate: if the trailing-20-book-day PnL drops below âˆ’$2,000 it pauses until it recovers above âˆ’$500",
   "Member watch: all member-level flags stay 'watch', not 'act', until forward windows fill",
   "Fridays: no trades at all (book convention, frozen)",
-  "News days: funded sits flat only where the firm requires it — LucidDaily ±1 min high-impact USD; MFF Rapid/Pro ±2 min T1 and all releases; Builder/Tradeify have no ban. Evals trade unfiltered."
+  "News days: funded sits flat only where the firm requires it â€” LucidDaily Â±1 min high-impact USD; MFF Rapid/Pro Â±2 min T1 and all releases; Builder/Tradeify have no ban. Evals trade unfiltered."
  ],
  "pending": [
-  "Funded pick decision (owner) — the table above is verified; which account to buy is the owner's call",
-  "tradeify size sweep (Vega, batch 366) — tradeify_daily is ~37.6% blown at full book; the sweep prices the size where it's safe (~7.7% at α0.15, still marginal)",
-  "Everything is in-sample simulation — the forward log is still thin",
-  "vixSkip: skipped days must keep being losers; 2–3 winning skipped days kills it",
-  "Trail gate: on the canonical book it has never tripped — if live frequency differs wildly, re-review",
-  "Member watch: not enough forward rows yet — all member flags are 'watch', not 'act'",
-  "RTY: needs ~20 real-cost fills before it counts in the union — paper only until then",
-  "If real drawdown tracks the bad-path sims, step down size rather than stop (0.4x → 0.3x on Path B)"
+  "Funded pick decision (owner) â€” the table above is verified; which account to buy is the owner's call",
+  "tradeify size sweep (Vega, batch 366) â€” tradeify_daily is ~37.6% blown at full book; the sweep prices the size where it's safe (~7.7% at Î±0.15, still marginal)",
+  "Everything is in-sample simulation â€” the forward log is still thin",
+  "vixSkip: skipped days must keep being losers; 2â€“3 winning skipped days kills it",
+  "Trail gate: on the canonical book it has never tripped â€” if live frequency differs wildly, re-review",
+  "Member watch: not enough forward rows yet â€” all member flags are 'watch', not 'act'",
+  "RTY: needs ~20 real-cost fills before it counts in the union â€” paper only until then",
+  "If real drawdown tracks the bad-path sims, step down size rather than stop (0.4x â†’ 0.3x on Path B)"
  ],
- "eval": "Eval phase (either path): LucidDaily ru250 preferred — ~3.0 weeks median to pass at ~94%, expected fee ~$91. Run evals unfiltered — the news-day skip hurts pass rate. Tradeify Select payout requests stall in gate-OFF weeks (~24%) — a stall, not a breach.",
- "ownCapital": "Own-capital path: under ~$4.4k accumulated stay all-prop. $4.4k–15k runs union units (1 NQ-book + 1 MYM + 1 MES per ~$4.4k). Runs ungated — the gate protects funded accounts, not yours.",
+ "eval": "Eval phase (either path): LucidDaily ru250 preferred â€” ~3.0 weeks median to pass at ~94%, expected fee ~$91. Run evals unfiltered â€” the news-day skip hurts pass rate. Tradeify Select payout requests stall in gate-OFF weeks (~24%) â€” a stall, not a breach.",
+ "ownCapital": "Own-capital path: under ~$4.4k accumulated stay all-prop. $4.4kâ€“15k runs union units (1 NQ-book + 1 MYM + 1 MES per ~$4.4k). Runs ungated â€” the gate protects funded accounts, not yours.",
  "caveat": "Not a green light. All sim, all in-sample, and the edge is a 2023+ regime artifact. Nothing is paper-ready by the desk's own standard until the forward log covers a few weeks of every flag above."
 }
