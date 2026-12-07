@@ -1,83 +1,83 @@
 {
  "asOf": "2026-12-05",
  "batches": "156-438 (latest batch 438)",
- "statusLabel": "RESEARCH — NOT ADOPTED · IN-SAMPLE · PENDING OWNER DECISION — not proven live",
- "summary": "Overnight research run through batch 333 — campaign capstone landed at b250 with a final stack, then b311-322 corrected the firm sims against verified payout rules and drawdown mechanics. Surgical (member,weekday) drops produced the new best funnel and funded book. MAJOR CORRECTION b311-315: the combined-stream overlay candidate is NOT viable on most eligible firms once real payout rules and trailing drawdown are modeled — only tradeify_growth stays near-viable, and b321-322 tightened it further: uprofit_day VERIFIED mechanics (EOD trail + hard $1,100 DLL breach) rescore to 67.3% blown — effectively disqualified alongside tradeday_qp; tradeify_growth honest range is ~2-3.5% blown with the DLL pause modeled (~0.2-1.3% without), ~$950-960/mo mean. Candidate stays NOT adopted. All in-sample on the design window; holdout sealed until about Dec 11-12. Source: results/OVERNIGHT_20261203.md + MORNING_SUMMARY_20261204.md (Vega's logs). Later batches 323-332 mapped the survivor frontier: tradeify_growth ~1% blown at a0.30-0.32, lucid_daily and mff_rapid viable only at half book size. MAJOR REVISION b331: on 16y Databento NQ 1m the surgical edge is regime-bound (positive only 2015/2020/2022-2026; eval pass 26.4% full history) — all stack numbers are short-window in-sample; regime-gated rebuild is the make-or-break test.",
+ "statusLabel": "RESEARCH â€” NOT ADOPTED Â· IN-SAMPLE Â· PENDING OWNER DECISION â€” not proven live",
+ "summary": "Overnight research run through batch 333 â€” campaign capstone landed at b250 with a final stack, then b311-322 corrected the firm sims against verified payout rules and drawdown mechanics. Surgical (member,weekday) drops produced the new best funnel and funded book. MAJOR CORRECTION b311-315: the combined-stream overlay candidate is NOT viable on most eligible firms once real payout rules and trailing drawdown are modeled â€” only tradeify_growth stays near-viable, and b321-322 tightened it further: uprofit_day VERIFIED mechanics (EOD trail + hard $1,100 DLL breach) rescore to 67.3% blown â€” effectively disqualified alongside tradeday_qp; tradeify_growth honest range is ~2-3.5% blown with the DLL pause modeled (~0.2-1.3% without), ~$950-960/mo mean. Candidate stays NOT adopted. All in-sample on the design window; holdout sealed until about Dec 11-12. Source: results/OVERNIGHT_20261203.md + MORNING_SUMMARY_20261204.md (Vega's logs). Later batches 323-332 mapped the survivor frontier: tradeify_growth ~1% blown at a0.30-0.32, lucid_daily and mff_rapid viable only at half book size. MAJOR REVISION b331: on 16y Databento NQ 1m the surgical edge is regime-bound (positive only 2015/2020/2022-2026; eval pass 26.4% full history) â€” all stack numbers are short-window in-sample; regime-gated rebuild is the make-or-break test.",
  "stack": [
   {
-   "phase": "⚠ LONG-HISTORY REVISION (b331, Databento 2010-2026) — read before the stack below",
+   "phase": "âš  LONG-HISTORY REVISION (b331, Databento 2010-2026) â€” read before the stack below",
    "book": "surg4-noSWP9 eval + surgCons funded re-tested on 16y NQ 1m",
-   "stats": "eval MC pass 26.4% full history (vs 99.1% on 2.4y window) · funded_surgCons -$8,371 full span · edge positive only 2015/2020/2022-2026",
+   "stats": "eval MC pass 26.4% full history (vs 99.1% on 2.4y window) Â· funded_surgCons -$8,371 full span Â· edge positive only 2015/2020/2022-2026",
    "note": "The surgical edge is REGIME-BOUND, not permanent. Edge localizes to RTH/NY hours on choppy, wide-range, busy days (b332-DB splits). b335 found the first positive regime gate (G5: RTH+rangeRankHi+volZ>0 -> +$26,776 / 13-17 pos yrs on funded_surgCons). b336 ON-VA fade/follow post-2022 only; b337 ON-VA gate on eval book rejected. Regime-gated rebuild is the make-or-break test before any paper trading. All stack numbers below are short-window in-sample."
   },
   {
-   "phase": "★ FINAL BEST FUNNEL — eval → funded (b250 capstone)",
-   "book": "eval surg4-noSWP9 → funded surgCons",
-   "stats": "$1,293.88/mo · first pass 11.1 wk · 0 blown (deterministic single path — optimistic)",
-   "note": "surg4-noSWP9 = ECFG ru225 monskip + be45b minus SWP9 member and 4 toxic cells (ARB-Thu, V17-Wed, V22-Tue, NEWSSP5-Tue): 99.1% pass / 4.0 wk, 2.70 trades/wk, ds-robust 9/9 all cells ≥98.9%. surgCons = funded FULL minus only the 3 cells that were bad in BOTH sample halves {(V17,Mon),(ARB,Thu),(NEWSSP5,Tue)} — preferred over surgV17x because b245 showed V17-Wed/V22-Tue flipped profitable in H2 (regime-fit, not stable toxicity). Caveat: cells selected on same data (selection bias); owner sign-off required."
+   "phase": "â˜… FINAL BEST FUNNEL â€” eval â†’ funded (b250 capstone)",
+   "book": "eval surg4-noSWP9 â†’ funded surgCons",
+   "stats": "$1,293.88/mo Â· first pass 11.1 wk Â· 0 blown (deterministic single path â€” optimistic)",
+   "note": "surg4-noSWP9 = ECFG ru225 monskip + be45b minus SWP9 member and 4 toxic cells (ARB-Thu, V17-Wed, V22-Tue, NEWSSP5-Tue): 99.1% pass / 4.0 wk, 2.70 trades/wk, ds-robust 9/9 all cells â‰¥98.9%. surgCons = funded FULL minus only the 3 cells that were bad in BOTH sample halves {(V17,Mon),(ARB,Thu),(NEWSSP5,Tue)} â€” preferred over surgV17x because b245 showed V17-Wed/V22-Tue flipped profitable in H2 (regime-fit, not stable toxicity). Caveat: cells selected on same data (selection bias); owner sign-off required."
   },
   {
-   "phase": "⚠ CORRECTED — combined stream FAILS under corrected-mechanics sim (was \"biggest $/mo\")",
+   "phase": "âš  CORRECTED â€” combined stream FAILS under corrected-mechanics sim (was \"biggest $/mo\")",
    "book": "COMBINED-STREAM-ru225-a0.30: funded ru225 be45b (Mon-skip off) + 30% of own v21 be45b day P&L",
-   "stats": "NOT adoptable on 7/8 firms (b316/b317 corrected sim) · b321-322 verified-mechanics rescore: uprofit_day 67.3% blown + tradeday_qp ~100% — effectively disqualified · tradeify_growth FINAL: only viable firm — ~2-3.5% blown with DLL pause (~0.2-1.3% without), ~$950-960/mo mean",
-   "note": "b311-315 correction: verified payout rules (MFF Builder $100 post-payout MLL reset, UProfit fee changes) plus intra-day trailing drawdown modeling flipped the picture — deterministic/static-floor '0 blown, ~$1,880/mo funnel' did NOT survive real rules. b316 applied Scale's verified per-firm drawdown mechanics and b317 re-ran the bootstrap: mff_builder 100% blown, tradeday_qp 100%, mff_rapid 81.3%, rapid_daily 18.8%, tradeify_daily 16.1%, uprofit_day 13.7%, fn_rapid_pro 11.0%, tradeify_growth 1.3% (~$962/mo). b318-320 tradeify_growth deep-dive: alpha flat, ~$950/mo at a=0.30-0.32; DLL $1,250 pause modeled is net-negative; wick-risk bound immaterial. b321 verified UProfit DAY = EOD trail + HARD $1,100 DLL breach and rescored: 67.3% blown — effectively disqualified; TradeDay lock $50k VERIFIED (still ~100% blown). b322 cross-seed check: the DLL-pause penalty on tradeify_growth is seed-stable (~2-3.5% blown with pause vs ~0.2-1.3% without, 5 seeds) — honest range ~2-3.5% blown / ~$950-960/mo. Verdict unchanged: candidate NOT adoptable on 7 of 8 eligible firms; adoption is owner's call. Survivor frontier b323-332: tradeify_growth best verified config = a0.30-0.32 no_dll (~1% blown, ~$950-990/mo) or a0.20 for max margin (0.5%); DLL pause rejected (blown 2.5-3.5% AND $-8%). lucid_daily viable ONLY at ~0.5x book size under real trailing DD (funded-only 0.5% blown ~$560/mo; combined 3.4% ~$853/mo; b327, b332 intraday-trail tied with EOD). mff_rapid revived at 0.5x (0.1% blown funded-only, 3.9% combined; b332). uprofit_day + tradeday_qp effectively disqualified. All still pending owner decision."
+   "stats": "NOT adoptable on 7/8 firms (b316/b317 corrected sim) Â· b321-322 verified-mechanics rescore: uprofit_day 67.3% blown + tradeday_qp ~100% â€” effectively disqualified Â· tradeify_growth FINAL: only viable firm â€” ~2-3.5% blown with DLL pause (~0.2-1.3% without), ~$950-960/mo mean",
+   "note": "b311-315 correction: verified payout rules (MFF Builder $100 post-payout MLL reset, UProfit fee changes) plus intra-day trailing drawdown modeling flipped the picture â€” deterministic/static-floor '0 blown, ~$1,880/mo funnel' did NOT survive real rules. b316 applied Scale's verified per-firm drawdown mechanics and b317 re-ran the bootstrap: mff_builder 100% blown, tradeday_qp 100%, mff_rapid 81.3%, rapid_daily 18.8%, tradeify_daily 16.1%, uprofit_day 13.7%, fn_rapid_pro 11.0%, tradeify_growth 1.3% (~$962/mo). b318-320 tradeify_growth deep-dive: alpha flat, ~$950/mo at a=0.30-0.32; DLL $1,250 pause modeled is net-negative; wick-risk bound immaterial. b321 verified UProfit DAY = EOD trail + HARD $1,100 DLL breach and rescored: 67.3% blown â€” effectively disqualified; TradeDay lock $50k VERIFIED (still ~100% blown). b322 cross-seed check: the DLL-pause penalty on tradeify_growth is seed-stable (~2-3.5% blown with pause vs ~0.2-1.3% without, 5 seeds) â€” honest range ~2-3.5% blown / ~$950-960/mo. Verdict unchanged: candidate NOT adoptable on 7 of 8 eligible firms; adoption is owner's call. Survivor frontier b323-332: tradeify_growth best verified config = a0.30-0.32 no_dll (~1% blown, ~$950-990/mo) or a0.20 for max margin (0.5%); DLL pause rejected (blown 2.5-3.5% AND $-8%). lucid_daily viable ONLY at ~0.5x book size under real trailing DD (funded-only 0.5% blown ~$560/mo; combined 3.4% ~$853/mo; b327, b332 intraday-trail tied with EOD). mff_rapid revived at 0.5x (0.1% blown funded-only, 3.9% combined; b332). uprofit_day + tradeday_qp effectively disqualified. All still pending owner decision."
   },
   {
-   "phase": "1 · Eval — get funded (surgical variants)",
-   "book": "ECFG ru225 monskip + be45b — surg4-noSWP9 (best) · surg3+noTue (fast 99.2%/3.4wk) · surg4 (high-freq 98.2%/3.6wk, 3.22 tpw)",
-   "stats": "Best: 99.1% pass · 4.0 wk median · 2.70 trades/wk · exp +18.53 · PF 2.22",
-   "note": "Prior valid candidates: minus SWP9 = 97.9%/4.4wk 9/9; minus V17+SWP9 = 99.3%/5.2wk. Adopted ru175 be45b: 97.7%/4.6. Surgical cells picked on same data — selection bias."
+   "phase": "1 Â· Eval â€” get funded (surgical variants)",
+   "book": "ECFG ru225 monskip + be45b â€” surg4-noSWP9 (best) Â· surg3+noTue (fast 99.2%/3.4wk) Â· surg4 (high-freq 98.2%/3.6wk, 3.22 tpw)",
+   "stats": "Best: 99.1% pass Â· 4.0 wk median Â· 2.70 trades/wk Â· exp +18.53 Â· PF 2.22",
+   "note": "Prior valid candidates: minus SWP9 = 97.9%/4.4wk 9/9; minus V17+SWP9 = 99.3%/5.2wk. Adopted ru175 be45b: 97.7%/4.6. Surgical cells picked on same data â€” selection bias."
   },
   {
-   "phase": "2 · Funded — daily-payout firms (PREFERRED: surgCons)",
+   "phase": "2 Â· Funded â€” daily-payout firms (PREFERRED: surgCons)",
    "book": "surgCons = FULL minus stable-toxic cells {(V17,Mon),(ARB,Thu),(NEWSSP5,Tue)}",
-   "stats": "4.45 trades/wk · ~2.25 payouts/mo Tradeify · bootstrap blown 0.7% Tradeify · ds-grid 9/9",
-   "note": "511 trades, exp +15.52, PF 1.93. surgV17x (adds V17-Wed+V22-Tue drops) = higher in-sample exp, 0.6%/2.27 — less defensible after regime-fit check. NOV17 = simple member-drop fallback (~2.28/mo, 0.5% blown). Under hardened payout-cap sim, Tradeify stays the best daily firm; FundedNext Rapid models near-worthless. CAUTION b326: the earlier lucid 0.7% was static-floor sim — real trailing drawdown blows funded-surgCons 51-53% at full size on lucid_daily; viable only at ~0.5x book size (0.5% blown, ~$560/mo). Tradeify specs carry half-size scaling which is why they survive; treat Tradeify numbers as the firm-verified ones."
+   "stats": "4.45 trades/wk Â· ~2.25 payouts/mo Tradeify Â· bootstrap blown 0.7% Tradeify Â· ds-grid 9/9",
+   "note": "511 trades, exp +15.52, PF 1.93. surgV17x (adds V17-Wed+V22-Tue drops) = higher in-sample exp, 0.6%/2.27 â€” less defensible after regime-fit check. NOV17 = simple member-drop fallback (~2.28/mo, 0.5% blown). Under hardened payout-cap sim, Tradeify stays the best daily firm; FundedNext Rapid models near-worthless. CAUTION b326: the earlier lucid 0.7% was static-floor sim â€” real trailing drawdown blows funded-surgCons 51-53% at full size on lucid_daily; viable only at ~0.5x book size (0.5% blown, ~$560/mo). Tradeify specs carry half-size scaling which is why they survive; treat Tradeify numbers as the firm-verified ones."
   },
   {
-   "phase": "3 · Funded — consistency-gated firms",
+   "phase": "3 Â· Funded â€” consistency-gated firms",
    "book": "surgP3 = PAYOUT-DS ru200 + be30b minus {ARB-Thu, L2-Thu, SWP9-Tue}",
-   "stats": "p40=p50=100 · Tradeify 1.60 payouts/mo (+13.5%) · exp +15.62 · PF 2.00 · DD 363",
-   "note": "ds-robust 8/9 p40≥90 + 9/9 trades/wk within 15%, 0 blown. Alt ru175+be30b: same payout rate, better exp/PF in 8/9 cells."
+   "stats": "p40=p50=100 Â· Tradeify 1.60 payouts/mo (+13.5%) Â· exp +15.62 Â· PF 2.00 Â· DD 363",
+   "note": "ds-robust 8/9 p40â‰¥90 + 9/9 trades/wk within 15%, 0 blown. Alt ru175+be30b: same payout rate, better exp/PF in 8/9 cells."
   },
   {
    "phase": "Own-capital book",
    "book": "v21 candidate = v20 members minus NR8_VOLDN_DAY_P40 + be45b",
-   "stats": "+33.51 pts/trade · PF 3.84 · DD 146 pts · 1.49 trades/wk",
+   "stats": "+33.51 pts/trade Â· PF 3.84 Â· DD 146 pts Â· 1.49 trades/wk",
    "note": "Robust 9/9; keeps +31.5 pts/trade at +2 pt slippage stress; weekday map clean (no toxic cells). Caveat: dropped member picked on same data (selection bias)."
   }
  ],
  "pending": [
   {
-   "name": "Final stack — eval surg4-noSWP9 → funded surgCons",
-   "stats": "funnel $1,293.88/mo deterministic · first pass ~11.1 wk · 0 blown · eval 99.1% pass / 4.0 wk",
-   "note": "CAMPAIGN CAPSTONE (b250). Eval: ECFG ru225 monskip+be45b minus 4 toxic member-weekday cells (ARB-Thu, V17-Wed, V22-Tue, NEWSSP5-Tue) + SWP9 member — ds-robust 9/9, all cells ≥98.9%. Funded: surgCons = FULL minus only STABLE-toxic cells {(V17,Mon),(ARB,Thu),(NEWSSP5,Tue)} — 511 trades, tpw 4.45, exp +15.52, PF 1.93; bootstrap 0.7% blown, $2.25/mo mean Tradeify, ds-grid 9/9 0 blown. surgCons preferred over surgV17x because b245 showed V17-Wed/V22-Tue were regime-fit (flipped profitable in H2). Caveat: surgical cells selected on same data — selection bias; 2026 edge decay noted (b239)."
+   "name": "Final stack â€” eval surg4-noSWP9 â†’ funded surgCons",
+   "stats": "funnel $1,293.88/mo deterministic Â· first pass ~11.1 wk Â· 0 blown Â· eval 99.1% pass / 4.0 wk",
+   "note": "CAMPAIGN CAPSTONE (b250). Eval: ECFG ru225 monskip+be45b minus 4 toxic member-weekday cells (ARB-Thu, V17-Wed, V22-Tue, NEWSSP5-Tue) + SWP9 member â€” ds-robust 9/9, all cells â‰¥98.9%. Funded: surgCons = FULL minus only STABLE-toxic cells {(V17,Mon),(ARB,Thu),(NEWSSP5,Tue)} â€” 511 trades, tpw 4.45, exp +15.52, PF 1.93; bootstrap 0.7% blown, $2.25/mo mean Tradeify, ds-grid 9/9 0 blown. surgCons preferred over surgV17x because b245 showed V17-Wed/V22-Tue were regime-fit (flipped profitable in H2). Caveat: surgical cells selected on same data â€” selection bias; 2026 edge decay noted (b239)."
   },
   {
-   "name": "Combined-stream overlay (CORRECTED — fails on 7/8 firms)",
-   "stats": "NOT adoptable on 7/8 firms (b316/b317 corrected sim) · b321-322 verified rescore: uprofit_day 67.3% blown + tradeday_qp ~100% — effectively disqualified · tradeify_growth FINAL: only viable firm — ~2-3.5% blown with DLL pause (~0.2-1.3% without), ~$950-960/mo mean",
-   "note": "b311-315 correction: verified payout rules (MFF Builder $100 post-payout MLL reset, UProfit fee changes) plus intra-day trailing drawdown modeling flipped the picture — deterministic/static-floor '0 blown, ~$1,880/mo funnel' did NOT survive real rules. b316 applied Scale's verified per-firm drawdown mechanics and b317 re-ran the bootstrap: mff_builder 100% blown, tradeday_qp 100%, mff_rapid 81.3%, rapid_daily 18.8%, tradeify_daily 16.1%, uprofit_day 13.7%, fn_rapid_pro 11.0%, tradeify_growth 1.3% (~$962/mo). b318-320 tradeify_growth deep-dive: alpha flat, ~$950/mo at a=0.30-0.32; DLL $1,250 pause modeled is net-negative; wick-risk bound immaterial. b321 verified UProfit DAY = EOD trail + HARD $1,100 DLL breach → rescore 67.3% blown — effectively disqualified; TradeDay lock $50k VERIFIED (still ~100% blown). b322 cross-seed check: DLL-pause penalty on tradeify_growth is seed-stable (~2-3.5% blown with pause vs ~0.2-1.3% without, 5 seeds) — honest range ~2-3.5% blown / ~$950-960/mo. Verdict unchanged: candidate NOT adoptable on 7 of 8 eligible firms; adoption is owner's call."
+   "name": "Combined-stream overlay (CORRECTED â€” fails on 7/8 firms)",
+   "stats": "NOT adoptable on 7/8 firms (b316/b317 corrected sim) Â· b321-322 verified rescore: uprofit_day 67.3% blown + tradeday_qp ~100% â€” effectively disqualified Â· tradeify_growth FINAL: only viable firm â€” ~2-3.5% blown with DLL pause (~0.2-1.3% without), ~$950-960/mo mean",
+   "note": "b311-315 correction: verified payout rules (MFF Builder $100 post-payout MLL reset, UProfit fee changes) plus intra-day trailing drawdown modeling flipped the picture â€” deterministic/static-floor '0 blown, ~$1,880/mo funnel' did NOT survive real rules. b316 applied Scale's verified per-firm drawdown mechanics and b317 re-ran the bootstrap: mff_builder 100% blown, tradeday_qp 100%, mff_rapid 81.3%, rapid_daily 18.8%, tradeify_daily 16.1%, uprofit_day 13.7%, fn_rapid_pro 11.0%, tradeify_growth 1.3% (~$962/mo). b318-320 tradeify_growth deep-dive: alpha flat, ~$950/mo at a=0.30-0.32; DLL $1,250 pause modeled is net-negative; wick-risk bound immaterial. b321 verified UProfit DAY = EOD trail + HARD $1,100 DLL breach â†’ rescore 67.3% blown â€” effectively disqualified; TradeDay lock $50k VERIFIED (still ~100% blown). b322 cross-seed check: DLL-pause penalty on tradeify_growth is seed-stable (~2-3.5% blown with pause vs ~0.2-1.3% without, 5 seeds) â€” honest range ~2-3.5% blown / ~$950-960/mo. Verdict unchanged: candidate NOT adoptable on 7 of 8 eligible firms; adoption is owner's call."
   },
   {
-   "name": "Gated-firm payout book — surgP3",
-   "stats": "p40=p50=100% consistency · 1.60 payouts/mo (+13.5%) · ds-robust",
+   "name": "Gated-firm payout book â€” surgP3",
+   "stats": "p40=p50=100% consistency Â· 1.60 payouts/mo (+13.5%) Â· ds-robust",
    "note": "surgP3 = PAYOUT-DS ru200+be30b minus cells {ARB-Thu, L2-Thu, SWP9-Tue} (b234-237): tradeify 1.60/mo, exp +15.62, PF 2.00. Fallback if a daily-payout firm is not used; combined-stream overlay also helps gated firms at 0 blown (b301)."
   },
   {
    "name": "Own-capital book v21",
-   "stats": "+33.51 pts/trade · PF 3.84 · DD 146 pts · 1.49 trades/wk",
-   "note": "v20 members minus NR8_VOLDN_DAY_P40 + be45b, ds-robust 9/9 (b190); keeps +31.5 at +2pt slippage; zero toxic member×weekday cells (b238). Caveat: dropped member picked on same data — selection-bias risk; 2026 edge decay noted."
+   "stats": "+33.51 pts/trade Â· PF 3.84 Â· DD 146 pts Â· 1.49 trades/wk",
+   "note": "v20 members minus NR8_VOLDN_DAY_P40 + be45b, ds-robust 9/9 (b190); keeps +31.5 at +2pt slippage; zero toxic memberÃ—weekday cells (b238). Caveat: dropped member picked on same data â€” selection-bias risk; 2026 edge decay noted."
   },
   {
    "name": "Breakeven stops be30b / be45b",
    "stats": "improve all adopted books in simulation",
-   "note": "be45b is the sweet spot across every book tested; timing sweep closed. Still adopted-candidates — owner confirmation needed before books.json or rules change."
+   "note": "be45b is the sweet spot across every book tested; timing sweep closed. Still adopted-candidates â€” owner confirmation needed before books.json or rules change."
   }
  ],
  "funnel": {
-  "label": "Funnel estimate — deterministic path is OPTIMISTIC; bootstrap is the honest range",
-  "value": "$1,293.88/mo new best funnel (surg4noSWP9 → surgCons) · first pass ~11.1 wk",
-  "detail": "Campaign capstone (b250): eval surg4-noSWP9 → funded surgCons = $1,293.88/mo, 15 cycles med 4.9wk, firstPass 11.1wk, 0 blown. Surgical bootstrap (b240): FULL→surgV17x mean $1,199/mo @0.6% blown. Combined-stream overlay — CORRECTED b311-315: fails under corrected-mechanics sim on 7/8 eligible firms; b321-322 verified rescore leaves only tradeify_growth viable — ~2-3.5% blown with DLL pause (~0.2-1.3% without), ~$950-960/mo mean; uprofit_day 67.3% blown and tradeday_qp ~100% effectively disqualified; candidate stays NOT adopted."
+  "label": "Funnel estimate â€” deterministic path is OPTIMISTIC; bootstrap is the honest range",
+  "value": "$1,293.88/mo new best funnel (surg4noSWP9 â†’ surgCons) Â· first pass ~11.1 wk",
+  "detail": "Campaign capstone (b250): eval surg4-noSWP9 â†’ funded surgCons = $1,293.88/mo, 15 cycles med 4.9wk, firstPass 11.1wk, 0 blown. Surgical bootstrap (b240): FULLâ†’surgV17x mean $1,199/mo @0.6% blown. Combined-stream overlay â€” CORRECTED b311-315: fails under corrected-mechanics sim on 7/8 eligible firms; b321-322 verified rescore leaves only tradeify_growth viable â€” ~2-3.5% blown with DLL pause (~0.2-1.3% without), ~$950-960/mo mean; uprofit_day 67.3% blown and tradeday_qp ~100% effectively disqualified; candidate stays NOT adopted."
  },
  "source": "results/OVERNIGHT_20261203.md + MORNING_SUMMARY_20261204.md + results/BATCH311-322_20261204.md (through batch 322)"
 }
