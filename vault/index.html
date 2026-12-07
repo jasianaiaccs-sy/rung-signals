@@ -64,6 +64,12 @@
     <div class="row"><button id="unlockBtn">Unlock</button></div>
     <div class="err" id="gateErr"></div>
     <div class="ok hidden" id="gateOk"></div>
+    <details style="margin-top:14px">
+      <summary style="color:var(--dim);font-size:12.5px;cursor:pointer">Password works on another device but not here?</summary>
+      <div class="sub" style="margin:10px 0 8px">On the device that opens: scroll to <b>Move to another device</b> → <b>Show vault blob</b> → copy the whole blob. Paste it below, then type your password and Unlock.</div>
+      <textarea id="impBlob" placeholder='Paste the vault blob here — it starts with {"v":1' style="min-height:70px"></textarea>
+      <div class="row"><button class="ghost small" id="impBtn">Import vault to this device</button></div>
+    </details>
   </div>
 
   <!-- VAULT -->
@@ -100,7 +106,7 @@
 
     <div class="card">
       <h2>Move to another device</h2>
-      <div class="sub" style="margin-bottom:8px">The shared vault opens on every device with the same password. Items you add are saved on <b>this</b> device only — to share them everywhere, export the blob and send it to Pocket to republish, or import a blob from another device below.</div>
+      <div class="sub" style="margin-bottom:8px"><b>Make this password work on every device:</b> tap <b>Show vault blob</b>, copy it, and send it to MausBot or Pocket — they'll bake it into the page so the same password opens everywhere. (The blob is still encrypted — nobody can read it without your password.) Or paste it straight into the import box on the locked device's sign-in screen.</div>
       <div class="row">
         <button class="ghost" id="expBtn">Show vault blob (to copy)</button>
       </div>
@@ -258,8 +264,14 @@ const _al=$('#autoLock');if(_al){try{_al.checked=localStorage.getItem('rung_vaul
 const _sp=$('#showPw');if(_sp)_sp.addEventListener('change',()=>{const pw=$('#pw');if(pw)pw.type=_sp.checked?'text':'password'});
 window.addEventListener('pagehide',()=>{/* key lives only in memory; ciphertext stays in localStorage */});
 
+$('#impBtn').addEventListener('click',()=>{
+  const t=$('#impBlob').value.trim();err('#gateErr','');
+  if(!t){err('#gateErr','Paste the blob from your other device first.');return}
+  try{const b=JSON.parse(t);if(!b||!b.salt||!b.iv||!b.ct)throw 0;putBlob(b);BLOBS=[b,SEED].filter(Boolean);ok('#gateOk','Vault imported — type your password and hit Unlock.');const g=$('#gateOk');if(g)g.classList.remove('hidden')}catch(e){err('#gateErr','That blob did not look right — copy the whole thing on the other device.')}
+});
+
 $('#expBtn').addEventListener('click',async()=>{
-  const blob=getBlob();if(!blob){err('#listErr','No vault found.');return}
+  const blob=ACTIVE||getBlob();if(!blob){err('#listErr','No vault found.');return}
   $('#expBlob').value=JSON.stringify(blob);
   show('#expBox');$('#expBlob').focus();$('#expBlob').select();
 });
