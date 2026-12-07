@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T14:49:27.077759+00:00",
+ "updated": "2026-12-07T14:50:13.129681+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -46,7 +46,7 @@
     {
      "title": "@MausBot · First job — engine health check + one known req…",
      "busy": true,
-     "updatedAt": 1796654949702
+     "updatedAt": 1796655008843
     },
     {
      "title": "Main",
@@ -56,7 +56,7 @@
    ],
    "taskTotal": 2,
    "openTasks": 1,
-   "lastUpdate": 1796654949702
+   "lastUpdate": 1796655008843
   },
   {
    "id": "088ca8a3-cea2-4580-896d-9fbcdb734854",
@@ -69,7 +69,7 @@
     {
      "title": "Q6 frozen trend day rider",
      "busy": true,
-     "updatedAt": 1796654956048
+     "updatedAt": 1796655006731
     },
     {
      "title": "@MausBot · First job — first pass of the mutation lab. Rea…",
@@ -84,7 +84,7 @@
    ],
    "taskTotal": 3,
    "openTasks": 1,
-   "lastUpdate": 1796654956048
+   "lastUpdate": 1796655006731
   },
   {
    "id": "2321ca95-883c-4ab1-b168-211dd85ebd84",
@@ -181,7 +181,7 @@
     {
      "title": "Q1 frozen order-flow tests",
      "busy": true,
-     "updatedAt": 1796654946190
+     "updatedAt": 1796655006203
     },
     {
      "title": "Pull NQ trades tick data",
@@ -241,7 +241,7 @@
    ],
    "taskTotal": 58,
    "openTasks": 1,
-   "lastUpdate": 1796654946190
+   "lastUpdate": 1796655006203
   },
   {
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
