@@ -1,0 +1,207 @@
+{
+ "generatedAt": "2026-12-03 02:00 ET",
+ "source": "rung/RECORD.md campaign ledger + results/YEAR_SIM_V15/V16_20261203.md (in-sample backtests and sims)",
+ "note": "How the own-capital book improved across the whole campaign \u2014 60 batches, ~1,000 variants. Trades/wk = average frequency; pts/trade = avg points after 1-point cost. All in-sample \u2014 nothing proven.",
+ "points": [
+  {
+   "round": "v5 rules",
+   "name": "L20_Q70",
+   "date": "2026-12-01",
+   "exp": 29.04,
+   "pf": 2.89,
+   "tpw": 0.9,
+   "trades": 25,
+   "note": "First frozen setup: break of an unusually wide opening range, NY mornings."
+  },
+  {
+   "round": "v13 ensemble",
+   "name": "E_ALL3",
+   "date": "2026-12-01",
+   "exp": 4.74,
+   "pf": 1.95,
+   "tpw": 2.2,
+   "trades": 57,
+   "note": "Three-setup union \u2014 trades ~2x more often, wins 82% of the time, thinner edge per trade."
+  },
+  {
+   "round": "v15 ensemble",
+   "name": "E_LQ70_IDB",
+   "date": "2026-12-01",
+   "exp": 26.32,
+   "pf": 2.62,
+   "tpw": 1.3,
+   "trades": 34,
+   "note": "Deduplicated L20_Q70 plus an inside-day break setup."
+  },
+  {
+   "round": "v17 overlays",
+   "name": "V17_SCRATCH8_NOFRI",
+   "date": "2026-12-01",
+   "exp": 30.18,
+   "pf": 2.96,
+   "tpw": 1.1,
+   "trades": 29,
+   "note": "8-bar scratch exit + no Fridays \u2014 best per-trade result of the signal era."
+  },
+  {
+   "round": "book v6",
+   "name": "v6",
+   "date": "2026-12-02",
+   "exp": 9.44,
+   "pf": 1.48,
+   "tpw": 7.9,
+   "trades": null,
+   "note": "First combined book \u2014 most trades, thinnest edge."
+  },
+  {
+   "round": "book v7",
+   "name": "v7 mgLeaders60",
+   "date": "2026-12-02",
+   "exp": 14.27,
+   "pf": 1.76,
+   "tpw": 4.0,
+   "trades": null,
+   "note": "Volume gate on 6 fade sleeves \u2014 edge doubled, frequency halved."
+  },
+  {
+   "round": "book v8",
+   "name": "v8",
+   "date": "2026-12-02",
+   "exp": 12.25,
+   "pf": 1.65,
+   "tpw": 5.6,
+   "trades": 537,
+   "note": "Top-2 gated sleeves + 4 ungated \u2014 most trades of the book era; still the eval/payout base."
+  },
+  {
+   "round": "book v9",
+   "name": "v9",
+   "date": "2026-12-02",
+   "exp": 12.87,
+   "pf": 1.69,
+   "tpw": 4.9,
+   "trades": null,
+   "note": "v8 minus the V17 sleeve."
+  },
+  {
+   "round": "book v10",
+   "name": "v10",
+   "date": "2026-12-02",
+   "exp": 13.34,
+   "pf": 1.72,
+   "tpw": 4.5,
+   "trades": null,
+   "note": "v8 minus the wide-calm London sleeve."
+  },
+  {
+   "round": "book v11",
+   "name": "v11",
+   "date": "2026-12-03",
+   "exp": 14.11,
+   "pf": 1.77,
+   "tpw": 4.1,
+   "trades": 486,
+   "note": "v10 minus London late-session trades."
+  },
+  {
+   "round": "book v12",
+   "name": "v12",
+   "date": "2026-12-03",
+   "exp": 14.66,
+   "pf": 1.81,
+   "tpw": 4.1,
+   "trades": 476,
+   "note": "v11 minus the 14:30-15:00 ET dead bin."
+  },
+  {
+   "round": "book v13",
+   "name": "v13",
+   "date": "2026-12-03",
+   "exp": 15.96,
+   "pf": 1.88,
+   "tpw": 3.1,
+   "trades": 357,
+   "note": "v12 minus Monday entries \u2014 Mondays were the weakest day."
+  },
+  {
+   "round": "book v14",
+   "name": "v14",
+   "date": "2026-12-03",
+   "exp": 18.7,
+   "pf": 2.11,
+   "tpw": 3.4,
+   "trades": 388,
+   "note": "Member x weekday surgery \u2014 cut only the losing member/day cells."
+  },
+  {
+   "round": "book v15",
+   "name": "v15",
+   "date": "2026-12-03",
+   "exp": 22.16,
+   "pf": 2.46,
+   "tpw": 2.9,
+   "trades": 328,
+   "note": "v14 minus 9 losing weekday-member cells \u2014 more total profit, kept as frequency alternative."
+  },
+  {
+   "round": "book v16",
+   "name": "v16",
+   "date": "2026-12-03",
+   "exp": 27.29,
+   "pf": 2.98,
+   "tpw": 2.1,
+   "trades": 241,
+   "note": "v15 minus VWAP-stretch > +40pt trades \u2014 campaign champion, best quality."
+  },
+  {
+   "round": "year sim",
+   "name": "v16 @1% $100k",
+   "date": "2026-12-03",
+   "exp": 27.29,
+   "pf": 3.05,
+   "tpw": 2.1,
+   "trades": 241,
+   "note": "115-week sim: MNQ +$166.9k, NQ +$123.5k, max DD $4.5k \u2014 in-sample only."
+  },
+  {
+   "round": "book v20",
+   "name": "v20 own book",
+   "date": "2026-12-03",
+   "exp": 30.24,
+   "pf": 3.47,
+   "tpw": 2.0,
+   "trades": 229,
+   "note": "Adopted own-capital book: v16 plus the ds-drop stretch filter; causal re-score about +30.4 pts/trade. In-sample only."
+  },
+  {
+   "round": "asia25 stack",
+   "name": "b448 working book",
+   "date": "2026-12-05",
+   "exp": null,
+   "pf": 1.63,
+   "tpw": 3.0,
+   "trades": 2073,
+   "note": "New research line: full AMT stack — POST22 net +6,005 pts over ~3yr, 52.6% win rate. Funded replays: 45–53% payout odds on Topstep. Still in-sample."
+  },
+  {
+   "round": "smt_div overlay",
+   "name": "stack + smt_div",
+   "date": "2026-12-08",
+   "exp": null,
+   "pf": null,
+   "tpw": 3.0,
+   "trades": null,
+   "note": "NQ/ES divergence overlay — joint Topstep cell 73.8% payout odds / 1.0% blow vs 45.5%/0.15% stack-only. Strongest joint addition ever measured; ~3mo of data, fails second firm — promotion blocked, needs more OOS time."
+  },
+  {
+   "round": "conviction sizing",
+   "name": "family_vote test",
+   "date": "2026-12-07",
+   "exp": null,
+   "pf": null,
+   "tpw": null,
+   "trades": null,
+   "note": "REJECTED both lanes: fv15 wash, fv20 hurts Topstep and pushes Lucid blow 2.6%→10.6%. The confirmed-trade signal itself (+13.1 vs +2.8 EV) survives as the app's A/B/C grade — not a sizing lever."
+  }
+ ]
+}
