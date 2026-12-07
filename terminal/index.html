@@ -48,10 +48,11 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--cy)}
 <canvas id="c"></canvas>
 <div class="read" id="read"></div>
 <div class="bar"><span class="sub">REPLAY</span><input type="range" id="scrub" min="1" value="1"></div>
-<p class="note">1-minute NQ bars. Days marked <b>ticks</b> are built from real trade prints (exchange aggressor flags): <b>Δ</b> = buy vol − sell vol per bar, <b>CVD</b> = running total, <b>footprint</b> = sell × buy volume per price at the cursor bar. Shaded band = New York session 9:30–16:00 ET. Replay of stored prints — nothing live.</p>
+<p class="note">1-minute NQ bars. Days marked <b>ticks</b> are built from real trade prints (exchange aggressor flags): <b>Δ</b> = buy vol − sell vol per bar, <b>CVD</b> = running total, <b>footprint</b> = sell × buy volume per price at the cursor bar. Shaded band = New York session 9:30–16:00 ET. <b>▲/▼ markers</b> = actual book trades that day (long/short, green won / red lost, points shown). Replay of stored prints — nothing live.</p>
 <script>
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
-let day=null,pos=0,timer=null,cvd=null,IDX=null;
+let day=null,pos=0,timer=null,cvd=null,IDX=null,TR=null;
+fetch('data/trades.json').then(r=>r.json()).then(t=>{TR=t;if(day)draw();}).catch(()=>{});
 const $=id=>document.getElementById(id);
 function fit(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=Math.min(innerHeight*.62,560)*d;ctx.setTransform(d,0,0,d,0,0);draw();}
 function prep(dy){
@@ -101,6 +102,20 @@ function draw(){
   const cs=Math.max(mx-mn,1);ctx.strokeStyle='#38e1ff';ctx.lineWidth=1.4;ctx.shadowColor='#38e1ff';ctx.shadowBlur=6;ctx.beginPath();
   for(let i=0;i<n;i++){const x=i*bw+bw/2,yy=dy+dH-2-(cvd[i]-mn)/cs*(dH-4);i?ctx.lineTo(x,yy):ctx.moveTo(x,yy);}
   ctx.stroke();ctx.shadowBlur=0;ctx.lineWidth=1;ctx.fillStyle='#38e1ff';ctx.fillText('CVD '+cvd[n-1],4,dy+10);}
+ // book trade markers — the buys/sells the desk took that day
+ if(TR&&day.date&&TR[day.date]){ctx.font='9px monospace';
+  for(const t of TR[day.date]){const[side,et,en,ex,pnl,mem]=t,em=(+et.slice(0,2))*60+ +et.slice(3,5);
+   let bi=-1;for(let i=0;i<n;i++){if(day._m[i]>=em){bi=i;break;}}
+   if(bi<0)continue;
+   const x=bi*bw+bw/2,yy=Math.min(Math.max(y(en),8),prH-8),win=pnl>0,col=win?'#2fe6a7':'#ff5d5d';
+   ctx.fillStyle=col;ctx.strokeStyle='#04070c';
+   ctx.beginPath();
+   if(side==='long'){ctx.moveTo(x,yy-7);ctx.lineTo(x-4,yy-1);ctx.lineTo(x+4,yy-1);}
+   else{ctx.moveTo(x,yy+7);ctx.lineTo(x-4,yy+1);ctx.lineTo(x+4,yy+1);}
+   ctx.closePath();ctx.fill();ctx.stroke();
+   ctx.fillStyle=col;ctx.textAlign='center';
+   ctx.fillText((pnl>=0?'+':'')+pnl, x, side==='long'?yy+13:yy-10);}
+  ctx.textAlign='left';}
  // right rail: footprint ladder or volume profile
  if(hasFP){const[t0,flat]=day.fp[n-1],tick=day.tick||.25,lv=flat.length/2,x0=W-railW;
   let mv2=0,poc=0;for(let k=0;k<flat.length;k+=2){const s=flat[k]+flat[k+1];if(s>mv2){mv2=s;poc=k/2;}}
