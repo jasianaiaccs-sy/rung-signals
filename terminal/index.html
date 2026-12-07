@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rung Terminal — NQ replay prototype</title>
+<style>
+:root{--bg:#0b0e13;--panel:#12161d;--line:#1e2632;--ink:#e6ecf3;--dim:#7d8aa0;--up:#2fbf71;--dn:#e5484d;--acc:#4f8ff7}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,sans-serif;padding:12px;max-width:960px;margin:0 auto}
+h1{font-size:16px;font-weight:600}
+.sub{color:var(--dim);font-size:12px;margin-bottom:10px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+select,button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit}
+button{cursor:pointer}
+button.on{border-color:var(--acc);color:var(--acc)}
+canvas{display:block;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+input[type=range]{flex:1;min-width:120px;accent-color:var(--acc)}
+.read{font-variant-numeric:tabular-nums;color:var(--dim);font-size:12px;min-height:18px;margin:6px 0}
+.note{color:var(--dim);font-size:11px;margin-top:10px}
+</style>
+</head>
+<body>
+<h1>Rung Terminal <span class="sub" style="display:inline">— NQ replay prototype · research only, not live</span></h1>
+<div class="bar">
+ <label>Day <select id="day"></select></label>
+ <button id="play">Play</button>
+ <label>Speed <select id="speed"><option value="1">1x</option><option value="5" selected>5x</option><option value="20">20x</option></select></label>
+ <button id="prof" class="on">Volume profile</button>
+ <button id="fpt" class="on" style="display:none">Footprint</button>
+</div>
+<canvas id="c"></canvas>
+<div class="read" id="read"></div>
+<div class="bar"><span class="sub" style="margin:0">Replay</span><input type="range" id="scrub" min="1" value="1"></div>
+<p class="note">Bars are 1-minute NQ. Days marked “ticks” are built from real trade prints (Databento, exchange aggressor flags): Δ = buy vol − sell vol per bar, CVD = running total, footprint = sell×buy volume per price for the last visible bar. Other days are plain OHLCV. Shaded band = New York session 9:30–16:00 ET. Research only — replay of stored prints, nothing live.</p>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+let day=null,pos=0,timer=null,cvd=null;
+const $=id=>document.getElementById(id);
+function fit(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=Math.min(innerHeight*.62,560)*d;ctx.setTransform(d,0,0,d,0,0);draw();}
+function etMin(t){const d=new Date(t*1000);const s=d.toLocaleString('en-US',{timeZone:'America/New_York',hour12:false,hour:'2-digit',minute:'2-digit'});const[a,b]=s.split(':');return(+a%24)*60+ +b;}
+function draw(){
+ const W=cv.getBoundingClientRect().width,H=cv.height/(devicePixelRatio||1);
+ ctx.clearRect(0,0,W,H);
+ if(!day){ctx.fillStyle='#7d8aa0';ctx.fillText('Loading…',12,20);return;}
+ const n=Math.max(1,pos),bars=day.bars.slice(0,n);
+ const hasD=!!day.d,hasFP=!!day.fp&&$('fpt').classList.contains('on');
+ const vH=H*.11,dH=hasD?H*.15:0;
+ const railW=hasFP?Math.min(170,W*.34):($('prof').classList.contains('on')?Math.min(140,W*.22):0);
+ const chW=W-railW,pad=6;
+ const prH=H-vH-dH-16;
+ let lo=1/0,hi=-1/0,mv=0;
+ for(const b of bars){if(b[3]<lo)lo=b[3];if(b[2]>hi)hi=b[2];if(b[5]>mv)mv=b[5];}
+ const span=Math.max(hi-lo,1e-9);
+ const y=p=>pad+(hi-p)/span*(prH-2*pad);
+ // session shading (9:30–16:00 ET)
+ ctx.fillStyle='rgba(79,143,247,.07)';
+ const bw=chW/Math.max(day.bars.length,1);
+ bars.forEach((b,i)=>{const m=etMin(b[0]);if(m>=570&&m<960)ctx.fillRect(i*bw,0,bw,H);});
+ // grid + price labels
+ ctx.strokeStyle='#1e2632';ctx.fillStyle='#7d8aa0';ctx.font='10px system-ui';ctx.textAlign='left';
+ for(let i=1;i<6;i++){const p=lo+span*i/6,yy=y(p);ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(chW,yy);ctx.stroke();ctx.fillText(p.toFixed(0),4,yy-2);}
+ // candles + volume strip
+ const bwEff=Math.max(bw*.7,1);
+ bars.forEach((b,i)=>{const up=b[4]>=b[1],x=i*bw+bw*.15;ctx.strokeStyle=ctx.fillStyle=up?'#2fbf71':'#e5484d';
+  ctx.beginPath();ctx.moveTo(x+bwEff/2,y(b[2]));ctx.lineTo(x+bwEff/2,y(b[3]));ctx.stroke();
+  ctx.fillRect(x,Math.min(y(b[1]),y(b[4])),bwEff,Math.max(Math.abs(y(b[4])-y(b[1])),.6));
+  ctx.fillRect(x,prH+6+vH*(1-(b[5]/mv||0)),bwEff,vH*(b[5]/mv||0));});
+ // delta histogram + CVD line
+ if(hasD){const dy=prH+vH+12,dz=dy+dH/2;let md=1;
+  for(let i=0;i<n;i++){const a=Math.abs(day.d[i]);if(a>md)md=a;}
+  ctx.strokeStyle='#1e2632';ctx.beginPath();ctx.moveTo(0,dz);ctx.lineTo(chW,dz);ctx.stroke();
+  for(let i=0;i<n;i++){const dv=day.d[i],x=i*bw+bw*.15,hh=dv/md*(dH/2-2);
+   ctx.fillStyle=dv>=0?'#2fbf71':'#e5484d';ctx.fillRect(x,dv>=0?dz-hh:dz,bwEff,Math.max(Math.abs(hh),.6));}
+  let mn=1/0,mx=-1/0;for(let i=0;i<n;i++){if(cvd[i]<mn)mn=cvd[i];if(cvd[i]>mx)mx=cvd[i];}
+  const cs=Math.max(mx-mn,1);ctx.strokeStyle='#4f8ff7';ctx.lineWidth=1.2;ctx.beginPath();
+  for(let i=0;i<n;i++){const x=i*bw+bw/2,yy=dy+dH-2-(cvd[i]-mn)/cs*(dH-4);i?ctx.lineTo(x,yy):ctx.moveTo(x,yy);}
+  ctx.stroke();ctx.lineWidth=1;ctx.fillStyle='#7d8aa0';ctx.fillText('CVD '+cvd[n-1],4,dy+10);}
+ // right rail: footprint ladder or volume profile
+ if(hasFP){const[t0,flat]=day.fp[n-1],tick=day.tick||.25,lv=flat.length/2,x0=W-railW;
+  let mv2=0,poc=0;for(let k=0;k<flat.length;k+=2){const s=flat[k]+flat[k+1];if(s>mv2){mv2=s;poc=k/2;}}
+  mv2=Math.max(mv2,1);
+  const rows=Math.min(lv,Math.floor((H-22)/11)),lo_i=Math.max(0,Math.min(poc-(rows>>1),lv-rows));
+  const rh=(H-22)/rows,numW=(railW-52)/2,lx=x0+48;
+  ctx.font='9px system-ui';
+  ctx.fillStyle='#7d8aa0';ctx.textAlign='center';
+  ctx.fillText(`sell × buy${rows<lv?` · ${rows}/${lv} lvls`:''}`,lx+numW+1,10);ctx.textAlign='left';
+  for(let i=0;i<rows;i++){const li=lo_i+rows-1-i,p=(t0+li)*tick,s=flat[2*li],b=flat[2*li+1],yy=16+i*rh;
+   if(s){ctx.fillStyle=`rgba(229,72,77,${.14+.5*s/mv2})`;ctx.fillRect(lx,yy,numW,Math.max(rh-1,1));}
+   if(b){ctx.fillStyle=`rgba(47,191,113,${.14+.5*b/mv2})`;ctx.fillRect(lx+numW+2,yy,numW,Math.max(rh-1,1));}
+   ctx.fillStyle='#e6ecf3';ctx.textAlign='right';ctx.fillText(s||'',lx+numW-3,yy+rh-2);
+   ctx.textAlign='left';ctx.fillText(b||'',lx+numW+5,yy+rh-2);
+   ctx.fillStyle='#7d8aa0';ctx.fillText(p.toFixed(2),x0+2,yy+rh-2);}
+  ctx.textAlign='left';}
+ else if(railW){const B=24,prof=new Array(B).fill(0);
+  bars.forEach(b=>{const mid=(b[2]+b[3])/2,k=Math.min(B-1,Math.floor((mid-lo)/span*B));prof[k]+=b[5];});
+  const pm=Math.max(...prof,1);
+  ctx.fillStyle='rgba(79,143,247,.25)';
+  prof.forEach((v,k)=>{if(!v)return;const p=lo+span*(k+.5)/B,w=v/pm*railW*.9;ctx.fillRect(W-w,y(p)-3,w,6);});}
+ // crosshair readout
+ const last=bars[bars.length-1];
+ if(last){const t=new Date(last[0]*1000).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+  let r=`${t} ET  ·  O ${last[1]}  H ${last[2]}  L ${last[3]}  C ${last[4]}  Vol ${last[5]}`;
+  if(hasD)r+=`  Δ ${day.d[n-1]>=0?'+':''}${day.d[n-1]}`;
+  if(day.flag)r+=`  ·  ⚠ ${day.flag} day (thin prints)`;
+  $('read').textContent=r;}
+}
+async function load(ent){const r=await fetch(ent.ticks||ent.file,{cache:'no-store'});day=await r.json();pos=day.bars.length;
+ if(!day.d&&day.bars[0]&&day.bars[0].length>7)day.d=day.bars.map(b=>b[6]-b[7]);
+ cvd=null;if(day.d){cvd=new Array(day.d.length);let s=0;for(let i=0;i<day.d.length;i++){s+=day.d[i];cvd[i]=s;}}
+ $('fpt').style.display=day.fp?'':'none';$('scrub').max=day.bars.length;$('scrub').value=pos;draw();}
+let IDX=null;
+(async()=>{try{const idx=await (await fetch('data/days.json',{cache:'no-store'})).json();IDX=idx;
+ idx.forEach((d,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${d.date} (${d.bars} bars${d.ticks?' · ticks':''})`;$('day').appendChild(o);});
+ $('day').value=idx.length-1;await load(idx[idx.length-1]);}catch(e){$('read').textContent='No data. Serve this folder over HTTP (e.g. python -m http.server) — file:// cannot read the data files.';}})();
+$('day').onchange=e=>{stop();if(IDX)load(IDX[+e.target.value]);};
+$('scrub').oninput=e=>{pos=+e.target.value;draw();};
+$('prof').onclick=e=>{e.target.classList.toggle('on');draw();};
+$('fpt').onclick=e=>{e.target.classList.toggle('on');draw();};
+function stop(){if(timer){clearInterval(timer);timer=null;$('play').textContent='Play';}}
+$('play').onclick=()=>{if(timer)return stop();if(!day)return;if(pos>=day.bars.length)pos=0;
+ timer=setInterval(()=>{pos=Math.min(day.bars.length,pos+ +$('speed').value);$('scrub').value=pos;draw();if(pos>=day.bars.length)stop();},100);$('play').textContent='Pause';};
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>
