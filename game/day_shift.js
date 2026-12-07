@@ -1,134 +1,126 @@
 window.RUNG_DAY_SHIFT = {
-    "generated":  "2026-12-06T17:30:38-05:00",
-    "date":  "2026-12-06",
+    "generated":  "2026-12-07T14:00:14-05:00",
+    "date":  "2026-12-07",
     "latest":  {
-                   "id":  439,
-                   "title":  "dol_risk / crowded trade skips on asia25+gap",
-                   "date":  "",
-                   "file":  "results/BATCH439_20261206.md",
-                   "modified":  "2026-12-06T09:46:09-05:00",
-                   "spec":  "RULES_mine_batch439.md",
+                   "id":  456,
+                   "title":  "CLOSED_OTE",
+                   "date":  "aval_ote_companchor (b456)",
+                   "file":  "results/BATCH456_20261207.md",
+                   "modified":  "2026-12-07T00:22:31-05:00",
+                   "spec":  "RULES_mine_ict7.md",
                    "focus":  [
-                                 "Arms",
-                                 "Verdict"
+                                 "Read"
                              ],
                    "plain":  null
                },
     "batches":  [
                     {
-                        "id":  439,
-                        "title":  "dol_risk / crowded trade skips on asia25+gap",
-                        "date":  "",
-                        "file":  "results/BATCH439_20261206.md",
-                        "modified":  "2026-12-06T09:46:09-05:00",
-                        "spec":  "RULES_mine_batch439.md",
+                        "id":  456,
+                        "title":  "CLOSED_OTE",
+                        "date":  "aval_ote_companchor (b456)",
+                        "file":  "results/BATCH456_20261207.md",
+                        "modified":  "2026-12-07T00:22:31-05:00",
+                        "spec":  "RULES_mine_ict7.md",
                         "focus":  [
-                                      "Arms",
-                                      "Verdict"
+                                      "Read"
                                   ],
                         "plain":  null
                     },
                     {
-                        "id":  438,
-                        "title":  "BATCH430-432 — last unraced CLEAR joins on dlc40 + asia25+gap",
+                        "id":  455,
+                        "title":  "aval_ote_transcript (b455)",
                         "date":  "",
-                        "file":  "results/BATCH438_20261205.md",
-                        "modified":  "2026-12-05T04:43:39-05:00",
-                        "spec":  "RULES_mine_batch438.md",
+                        "file":  "results/BATCH455_20261207.md",
+                        "modified":  "2026-12-07T00:18:38-05:00",
+                        "spec":  "RULES_mine_ict6.md",
                         "focus":  [
-                                      "Arms",
-                                      "Verdict",
-                                      "PLS-1 exports"
+                                      "Why zero fills (diagnostic, results/b455_diag_seqs.csv)",
+                                      "Vs failed base (b454, RULES_mine_ict5.md, same 738d)"
                                   ],
                         "plain":  null
                     },
                     {
-                        "id":  437,
-                        "title":  "BATCH437 SKEW + MOVE joins, inventory endgame (Pass-22)",
+                        "id":  454,
+                        "title":  "aval_ote first-test (b454)",
                         "date":  "",
-                        "file":  "results/BATCH437_20261205.md",
-                        "modified":  "2026-12-05T04:42:44-05:00",
-                        "spec":  "RULES_mine_batch437.md",
+                        "file":  "results/BATCH454_20261207.md",
+                        "modified":  "2026-12-07T00:07:23-05:00",
+                        "spec":  "RULES_mine_ict5.md",
                         "focus":  [
-                                      "Arms",
-                                      "Verdict",
-                                      "PLS-1 exports"
+
                                   ],
                         "plain":  null
                     },
                     {
-                        "id":  436,
-                        "title":  "BATCH436-437 repaired COT + xidx + VIX-slope joins (Pass-21)",
+                        "id":  453,
+                        "title":  "adverse-fill stress on crt_d10 (b453)",
                         "date":  "",
-                        "file":  "results/BATCH436_20261205.md",
-                        "modified":  "2026-12-05T04:39:20-05:00",
-                        "spec":  "RULES_mine_batch436.md",
+                        "file":  "results/BATCH453_20261207.md",
+                        "modified":  "2026-12-06T23:15:44-05:00",
+                        "spec":  "RULES_mine_ict4.md",
                         "focus":  [
-                                      "Arms",
-                                      "Verdict",
-                                      "PLS-1 exports"
+                                      "EV@3R under entry slippage"
                                   ],
                         "plain":  null
                     },
                     {
-                        "id":  435,
-                        "title":  "on_open_gap_up_atr_ge_1_skip on dlc40 + asia25+gap",
+                        "id":  452,
+                        "title":  "displacement-relax first-stats (b452)",
                         "date":  "",
-                        "file":  "results/BATCH435_20261205.md",
-                        "modified":  "2026-12-05T04:36:51-05:00",
-                        "spec":  "RULES_mine_batch435.md",
+                        "file":  "results/BATCH452_20261207.md",
+                        "modified":  "2026-12-06T23:13:47-05:00",
+                        "spec":  "RULES_mine_ict3.md",
                         "focus":  [
-                                      "Arms",
-                                      "Verdict",
-                                      "PLS-1 exports"
+                                      "Frontier (best-count arm if ≥150)",
+                                      "Read"
                                   ],
                         "plain":  null
                     },
                     {
-                        "id":  433,
-                        "title":  "BATCH433-434 — down-gap join + exploratory timed-blackout stack",
+                        "id":  451,
+                        "title":  "fill-model arms first-stats (b451)",
                         "date":  "",
-                        "file":  "results/BATCH433_20261205.md",
-                        "modified":  "2026-12-05T04:36:06-05:00",
-                        "spec":  "RULES_mine_batch433.md",
+                        "file":  "results/BATCH451_20261207.md",
+                        "modified":  "2026-12-06T23:11:46-05:00",
+                        "spec":  "RULES_mine_ict2.md",
                         "focus":  [
-                                      "Arms",
-                                      "Verdict",
-                                      "PLS-1 exports"
+                                      "Read"
                                   ],
                         "plain":  null
                     },
                     {
-                        "id":  430,
-                        "title":  "BATCH430-432 — last unraced CLEAR joins on dlc40 + asia25+gap",
+                        "id":  450,
+                        "title":  "ICT sweep-\u003eMSS-\u003eFVG first-stats (b450)",
                         "date":  "",
-                        "file":  "results/BATCH430_20261205.md",
-                        "modified":  "2026-12-05T04:34:17-05:00",
-                        "spec":  "RULES_mine_batch430.md",
+                        "file":  "results/BATCH450_20261207.md",
+                        "modified":  "2026-12-06T23:04:44-05:00",
+                        "spec":  "RULES_mine_ict1.md",
                         "focus":  [
-                                      "Arms",
-                                      "Verdict",
-                                      "PLS-1 exports"
+                                      "e2a",
+                                      "e2b",
+                                      "e2c",
+                                      "e2d_sweep_tilt: 718 days flagged",
+                                      "Read"
                                   ],
                         "plain":  null
                     },
                     {
-                        "id":  429,
-                        "title":  "vp44 corrected gap join on dlc40 + asia25 (Pass-17)",
+                        "id":  449,
+                        "title":  "ORB break+retest first-stats (b449)",
                         "date":  "",
-                        "file":  "results/BATCH429_20261205.md",
-                        "modified":  "2026-12-05T04:31:28-05:00",
-                        "spec":  "RULES_mine_batch429.md",
+                        "file":  "results/BATCH449_20261207.md",
+                        "modified":  "2026-12-06T22:57:02-05:00",
+                        "spec":  "RULES_mine_orb1.md",
                         "focus":  [
-                                      "Arms",
-                                      "Verdict",
-                                      "PLS-1 exports"
+                                      "Entry stats",
+                                      "R:R feasibility frontier",
+                                      "Read"
                                   ],
                         "plain":  null
                     }
                 ],
-    "batchCount":  284,
-    "latestBatchId":  439,
+    "batchCount":  301,
+    "latestBatchId":  456,
     "campaign":  {
                      "updated":  "2026-12-04T04:05:00-04:00",
                      "batchesDone":  322,
@@ -180,22 +172,22 @@ window.RUNG_DAY_SHIFT = {
                              ]
                },
     "today":  {
-                  "signals":  0,
-                  "asOf":  "2026-12-06",
-                  "dataThrough":  "2026-12-04 16:55 ET",
-                  "note":  "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 16:55 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-06 as of 2026-12-04 16:55 ET. vixSkip=False (prior VIX close 21.67 \u003c 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts — warming up, needs 20 logged book-days to arm).",
-                  "sessionDate":  "2026-12-04",
-                  "marketThrough":  "2026-12-04 16:55 ET",
-                  "practiceRows":  789,
-                  "practiceClosed":  789,
-                  "journalRows":  789,
-                  "journalClosed":  789
+                  "signals":  1,
+                  "asOf":  "2026-12-07",
+                  "dataThrough":  "2026-12-07 13:50 ET",
+                  "note":  "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-07 13:50 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. 1 setup(s) for 2026-12-07. vixSkip=False (prior VIX close 21.67 \u003c 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts — warming up, needs 20 logged book-days to arm).",
+                  "sessionDate":  "2026-12-07",
+                  "marketThrough":  "2026-12-07 13:50 ET",
+                  "practiceRows":  791,
+                  "practiceClosed":  790,
+                  "journalRows":  791,
+                  "journalClosed":  790
               },
     "pending":  {
-                    "funnelLabel":  "Funnel estimate — deterministic path is OPTIMISTIC; bootstrap is the honest range",
-                    "funnelValue":  "$1,293.88/mo new best funnel (surg4noSWP9 → surgCons) · first pass ~11.1 wk",
-                    "combinedName":  "Combined-stream overlay (CORRECTED — fails on 7/8 firms)",
-                    "combinedStats":  "NOT adoptable on 7/8 firms (b316/b317 corrected sim) · b321-322 verified rescore: uprofit_day 67.3% blown + tradeday_qp ~100% — effectively disqualified · tradeify_growth FINAL: only viable firm — ~2-3.5% blown with DLL pause (~0.2-1.3% without), ~$950-960/mo mean"
+                    "funnelLabel":  "Funnel estimate - deterministic path is OPTIMISTIC; bootstrap is the honest range",
+                    "funnelValue":  "$1,293.88/mo new best funnel (surg4noSWP9 -\u003e surgCons) - first pass ~11.1 wk",
+                    "combinedName":  "Combined-stream overlay (CORRECTED - fails on 7/8 firms)",
+                    "combinedStats":  "NOT adoptable on 7/8 firms (b316/b317 corrected sim) - b321-322 verified rescore: uprofit_day 67.3% blown + tradeday_qp ~100% - effectively disqualified - tradeify_growth FINAL: only viable firm - ~2-3.5% blown with DLL pause (~0.2-1.3% without), ~$950-960/mo mean"
                 },
     "recordNote":  "",
     "sources":  [
