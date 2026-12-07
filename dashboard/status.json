@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T14:35:30.084350+00:00",
+ "updated": "2026-12-07T14:39:30.860428+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -758,9 +758,14 @@
    "waitingForTeammates": false,
    "tasks": [
     {
-     "title": "Rung signal watcher · Dec 7, 9:33 AM",
+     "title": "Rung signal watcher · Dec 7, 9:38 AM",
      "busy": true,
-     "updatedAt": 1796654038611
+     "updatedAt": 1796654338618
+    },
+    {
+     "title": "Rung signal watcher · Dec 7, 9:33 AM",
+     "busy": false,
+     "updatedAt": 1796654282460
     },
     {
      "title": "Rung NQ daily research · Dec 6, 5:30 PM",
@@ -811,21 +816,16 @@
      "title": "Rung desk sprint — always on · Dec 5, 4:45 AM",
      "busy": false,
      "updatedAt": 1796463901479
-    },
-    {
-     "title": "Rung desk sprint — always on · Dec 5, 3:05 AM",
-     "busy": false,
-     "updatedAt": 1796462894275
     }
    ],
-   "taskTotal": 278,
+   "taskTotal": 279,
    "openTasks": 1,
-   "lastUpdate": 1796654038611
+   "lastUpdate": 1796654338618
   }
  ],
  "signals": {
   "asOf": "2026-12-07",
-  "dataThrough": "2026-12-07 09:20 ET",
+  "dataThrough": "2026-12-07 09:25 ET",
   "vixSkip": false,
   "vixPrevClose": 21.67,
   "trailGate": false,
@@ -857,7 +857,7 @@
    }
   },
   "signals": [],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-07 09:20 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-07 as of 2026-12-07 09:20 ET. vixSkip=False (prior VIX close 21.67 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts — warming up, needs 20 logged book-days to arm).",
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-07 09:25 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-07 as of 2026-12-07 09:25 ET. vixSkip=False (prior VIX close 21.67 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts — warming up, needs 20 logged book-days to arm).",
   "xsym": {
    "YM": {
     "g5PassToday": null,
