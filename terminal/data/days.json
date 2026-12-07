@@ -1,0 +1,562 @@
+[
+ {
+  "date": "2026-08-31",
+  "file": "data/nq_2026-08-31.json",
+  "fp": "data/nq_2026-08-31_fp.json",
+  "ticks": "data/nq_ticks_2026-08-31.json",
+  "bars": 240
+ },
+ {
+  "date": "2026-09-01",
+  "file": "data/nq_2026-09-01.json",
+  "fp": "data/nq_2026-09-01_fp.json",
+  "ticks": "data/nq_ticks_2026-09-01.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-09-02",
+  "file": "data/nq_2026-09-02.json",
+  "fp": "data/nq_2026-09-02_fp.json",
+  "ticks": "data/nq_ticks_2026-09-02.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-09-03",
+  "file": "data/nq_2026-09-03.json",
+  "fp": "data/nq_2026-09-03_fp.json",
+  "ticks": "data/nq_ticks_2026-09-03.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-09-04",
+  "file": "data/nq_2026-09-04.json",
+  "fp": "data/nq_2026-09-04_fp.json",
+  "ticks": "data/nq_ticks_2026-09-04.json",
+  "bars": 1020
+ },
+ {
+  "date": "2026-09-06",
+  "file": "data/nq_2026-09-06.json",
+  "fp": "data/nq_2026-09-06_fp.json",
+  "ticks": "data/nq_ticks_2026-09-06.json",
+  "bars": 360
+ },
+ {
+  "date": "2026-09-07",
+  "file": "data/nq_2026-09-07.json",
+  "fp": "data/nq_2026-09-07_fp.json",
+  "ticks": "data/nq_ticks_2026-09-07.json",
+  "bars": 1140
+ },
+ {
+  "date": "2026-09-08",
+  "file": "data/nq_2026-09-08.json",
+  "fp": "data/nq_2026-09-08_fp.json",
+  "ticks": "data/nq_ticks_2026-09-08.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-09-09",
+  "file": "data/nq_2026-09-09.json",
+  "fp": "data/nq_2026-09-09_fp.json",
+  "ticks": "data/nq_ticks_2026-09-09.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-09-10",
+  "file": "data/nq_2026-09-10.json",
+  "fp": "data/nq_2026-09-10_fp.json",
+  "ticks": "data/nq_ticks_2026-09-10.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-09-11",
+  "file": "data/nq_2026-09-11.json",
+  "fp": "data/nq_2026-09-11_fp.json",
+  "ticks": "data/nq_ticks_2026-09-11.json",
+  "bars": 1020
+ },
+ {
+  "date": "2026-09-13",
+  "file": "data/nq_2026-09-13.json",
+  "fp": "data/nq_2026-09-13_fp.json",
+  "ticks": "data/nq_ticks_2026-09-13.json",
+  "bars": 360
+ },
+ {
+  "date": "2026-09-14",
+  "file": "data/nq_2026-09-14.json",
+  "fp": "data/nq_2026-09-14_fp.json",
+  "ticks": "data/nq_ticks_2026-09-14.json",
+  "bars": 1373
+ },
+ {
+  "date": "2026-09-15",
+  "file": "data/nq_2026-09-15.json",
+  "fp": "data/nq_2026-09-15_fp.json",
+  "ticks": "data/nq_ticks_2026-09-15.json",
+  "bars": 1368
+ },
+ {
+  "date": "2026-09-16 \u26a0",
+  "file": "data/nq_2026-09-16.json",
+  "fp": "data/nq_2026-09-16_fp.json",
+  "ticks": "data/nq_ticks_2026-09-16.json",
+  "bars": 1348,
+  "flag": "roll"
+ },
+ {
+  "date": "2026-09-17 \u26a0",
+  "file": "data/nq_2026-09-17.json",
+  "fp": "data/nq_2026-09-17_fp.json",
+  "ticks": "data/nq_ticks_2026-09-17.json",
+  "bars": 1151,
+  "flag": "roll"
+ },
+ {
+  "date": "2026-09-18 \u26a0",
+  "file": "data/nq_2026-09-18.json",
+  "fp": "data/nq_2026-09-18_fp.json",
+  "ticks": "data/nq_ticks_2026-09-18.json",
+  "bars": 419,
+  "flag": "roll"
+ },
+ {
+  "date": "2026-09-20",
+  "file": "data/nq_2026-09-20.json",
+  "fp": "data/nq_2026-09-20_fp.json",
+  "ticks": "data/nq_ticks_2026-09-20.json",
+  "bars": 360
+ },
+ {
+  "date": "2026-09-21",
+  "file": "data/nq_2026-09-21.json",
+  "fp": "data/nq_2026-09-21_fp.json",
+  "ticks": "data/nq_ticks_2026-09-21.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-09-22",
+  "file": "data/nq_2026-09-22.json",
+  "fp": "data/nq_2026-09-22_fp.json",
+  "ticks": "data/nq_ticks_2026-09-22.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-09-23",
+  "file": "data/nq_2026-09-23.json",
+  "fp": "data/nq_2026-09-23_fp.json",
+  "ticks": "data/nq_ticks_2026-09-23.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-09-24",
+  "file": "data/nq_2026-09-24.json",
+  "fp": "data/nq_2026-09-24_fp.json",
+  "ticks": "data/nq_ticks_2026-09-24.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-09-25",
+  "file": "data/nq_2026-09-25.json",
+  "fp": "data/nq_2026-09-25_fp.json",
+  "ticks": "data/nq_ticks_2026-09-25.json",
+  "bars": 1020
+ },
+ {
+  "date": "2026-09-27",
+  "file": "data/nq_2026-09-27.json",
+  "fp": "data/nq_2026-09-27_fp.json",
+  "ticks": "data/nq_ticks_2026-09-27.json",
+  "bars": 360
+ },
+ {
+  "date": "2026-09-28",
+  "file": "data/nq_2026-09-28.json",
+  "fp": "data/nq_2026-09-28_fp.json",
+  "ticks": "data/nq_ticks_2026-09-28.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-09-29",
+  "file": "data/nq_2026-09-29.json",
+  "fp": "data/nq_2026-09-29_fp.json",
+  "ticks": "data/nq_ticks_2026-09-29.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-09-30",
+  "file": "data/nq_2026-09-30.json",
+  "fp": "data/nq_2026-09-30_fp.json",
+  "ticks": "data/nq_ticks_2026-09-30.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-10-01",
+  "file": "data/nq_2026-10-01.json",
+  "fp": "data/nq_2026-10-01_fp.json",
+  "ticks": "data/nq_ticks_2026-10-01.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-10-02",
+  "file": "data/nq_2026-10-02.json",
+  "fp": "data/nq_2026-10-02_fp.json",
+  "ticks": "data/nq_ticks_2026-10-02.json",
+  "bars": 1020
+ },
+ {
+  "date": "2026-10-04",
+  "file": "data/nq_2026-10-04.json",
+  "fp": "data/nq_2026-10-04_fp.json",
+  "ticks": "data/nq_ticks_2026-10-04.json",
+  "bars": 360
+ },
+ {
+  "date": "2026-10-05",
+  "file": "data/nq_2026-10-05.json",
+  "fp": "data/nq_2026-10-05_fp.json",
+  "ticks": "data/nq_ticks_2026-10-05.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-10-06",
+  "file": "data/nq_2026-10-06.json",
+  "fp": "data/nq_2026-10-06_fp.json",
+  "ticks": "data/nq_ticks_2026-10-06.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-10-07",
+  "file": "data/nq_2026-10-07.json",
+  "fp": "data/nq_2026-10-07_fp.json",
+  "ticks": "data/nq_ticks_2026-10-07.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-10-08",
+  "file": "data/nq_2026-10-08.json",
+  "fp": "data/nq_2026-10-08_fp.json",
+  "ticks": "data/nq_ticks_2026-10-08.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-10-09",
+  "file": "data/nq_2026-10-09.json",
+  "fp": "data/nq_2026-10-09_fp.json",
+  "ticks": "data/nq_ticks_2026-10-09.json",
+  "bars": 1020
+ },
+ {
+  "date": "2026-10-11",
+  "file": "data/nq_2026-10-11.json",
+  "fp": "data/nq_2026-10-11_fp.json",
+  "ticks": "data/nq_ticks_2026-10-11.json",
+  "bars": 360
+ },
+ {
+  "date": "2026-10-12",
+  "file": "data/nq_2026-10-12.json",
+  "fp": "data/nq_2026-10-12_fp.json",
+  "ticks": "data/nq_ticks_2026-10-12.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-10-13",
+  "file": "data/nq_2026-10-13.json",
+  "fp": "data/nq_2026-10-13_fp.json",
+  "ticks": "data/nq_ticks_2026-10-13.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-10-14",
+  "file": "data/nq_2026-10-14.json",
+  "fp": "data/nq_2026-10-14_fp.json",
+  "ticks": "data/nq_ticks_2026-10-14.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-10-15",
+  "file": "data/nq_2026-10-15.json",
+  "fp": "data/nq_2026-10-15_fp.json",
+  "ticks": "data/nq_ticks_2026-10-15.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-10-16",
+  "file": "data/nq_2026-10-16.json",
+  "fp": "data/nq_2026-10-16_fp.json",
+  "ticks": "data/nq_ticks_2026-10-16.json",
+  "bars": 1020
+ },
+ {
+  "date": "2026-10-18",
+  "file": "data/nq_2026-10-18.json",
+  "fp": "data/nq_2026-10-18_fp.json",
+  "ticks": "data/nq_ticks_2026-10-18.json",
+  "bars": 360
+ },
+ {
+  "date": "2026-10-19",
+  "file": "data/nq_2026-10-19.json",
+  "fp": "data/nq_2026-10-19_fp.json",
+  "ticks": "data/nq_ticks_2026-10-19.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-10-20",
+  "file": "data/nq_2026-10-20.json",
+  "fp": "data/nq_2026-10-20_fp.json",
+  "ticks": "data/nq_ticks_2026-10-20.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-10-21",
+  "file": "data/nq_2026-10-21.json",
+  "fp": "data/nq_2026-10-21_fp.json",
+  "ticks": "data/nq_ticks_2026-10-21.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-10-22",
+  "file": "data/nq_2026-10-22.json",
+  "fp": "data/nq_2026-10-22_fp.json",
+  "ticks": "data/nq_ticks_2026-10-22.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-10-23",
+  "file": "data/nq_2026-10-23.json",
+  "fp": "data/nq_2026-10-23_fp.json",
+  "ticks": "data/nq_ticks_2026-10-23.json",
+  "bars": 1020
+ },
+ {
+  "date": "2026-10-25",
+  "file": "data/nq_2026-10-25.json",
+  "fp": "data/nq_2026-10-25_fp.json",
+  "ticks": "data/nq_ticks_2026-10-25.json",
+  "bars": 360
+ },
+ {
+  "date": "2026-10-26",
+  "file": "data/nq_2026-10-26.json",
+  "fp": "data/nq_2026-10-26_fp.json",
+  "ticks": "data/nq_ticks_2026-10-26.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-10-27",
+  "file": "data/nq_2026-10-27.json",
+  "fp": "data/nq_2026-10-27_fp.json",
+  "ticks": "data/nq_ticks_2026-10-27.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-10-28",
+  "file": "data/nq_2026-10-28.json",
+  "fp": "data/nq_2026-10-28_fp.json",
+  "ticks": "data/nq_ticks_2026-10-28.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-10-29",
+  "file": "data/nq_2026-10-29.json",
+  "fp": "data/nq_2026-10-29_fp.json",
+  "ticks": "data/nq_ticks_2026-10-29.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-10-30",
+  "file": "data/nq_2026-10-30.json",
+  "fp": "data/nq_2026-10-30_fp.json",
+  "ticks": "data/nq_ticks_2026-10-30.json",
+  "bars": 1020
+ },
+ {
+  "date": "2026-11-01 \u26a0",
+  "file": "data/nq_2026-11-01.json",
+  "fp": "data/nq_2026-11-01_fp.json",
+  "ticks": "data/nq_ticks_2026-11-01.json",
+  "bars": 360,
+  "flag": "degraded"
+ },
+ {
+  "date": "2026-11-02",
+  "file": "data/nq_2026-11-02.json",
+  "fp": "data/nq_2026-11-02_fp.json",
+  "ticks": "data/nq_ticks_2026-11-02.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-11-03",
+  "file": "data/nq_2026-11-03.json",
+  "fp": "data/nq_2026-11-03_fp.json",
+  "ticks": "data/nq_ticks_2026-11-03.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-11-04",
+  "file": "data/nq_2026-11-04.json",
+  "fp": "data/nq_2026-11-04_fp.json",
+  "ticks": "data/nq_ticks_2026-11-04.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-11-05",
+  "file": "data/nq_2026-11-05.json",
+  "fp": "data/nq_2026-11-05_fp.json",
+  "ticks": "data/nq_ticks_2026-11-05.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-11-06",
+  "file": "data/nq_2026-11-06.json",
+  "fp": "data/nq_2026-11-06_fp.json",
+  "ticks": "data/nq_ticks_2026-11-06.json",
+  "bars": 1020
+ },
+ {
+  "date": "2026-11-08 \u26a0",
+  "file": "data/nq_2026-11-08.json",
+  "fp": "data/nq_2026-11-08_fp.json",
+  "ticks": "data/nq_ticks_2026-11-08.json",
+  "bars": 360,
+  "flag": "degraded"
+ },
+ {
+  "date": "2026-11-09",
+  "file": "data/nq_2026-11-09.json",
+  "fp": "data/nq_2026-11-09_fp.json",
+  "ticks": "data/nq_ticks_2026-11-09.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-11-10",
+  "file": "data/nq_2026-11-10.json",
+  "fp": "data/nq_2026-11-10_fp.json",
+  "ticks": "data/nq_ticks_2026-11-10.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-11-11",
+  "file": "data/nq_2026-11-11.json",
+  "fp": "data/nq_2026-11-11_fp.json",
+  "ticks": "data/nq_ticks_2026-11-11.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-11-12",
+  "file": "data/nq_2026-11-12.json",
+  "fp": "data/nq_2026-11-12_fp.json",
+  "ticks": "data/nq_ticks_2026-11-12.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-11-13",
+  "file": "data/nq_2026-11-13.json",
+  "fp": "data/nq_2026-11-13_fp.json",
+  "ticks": "data/nq_ticks_2026-11-13.json",
+  "bars": 1020
+ },
+ {
+  "date": "2026-11-15 \u26a0",
+  "file": "data/nq_2026-11-15.json",
+  "fp": "data/nq_2026-11-15_fp.json",
+  "ticks": "data/nq_ticks_2026-11-15.json",
+  "bars": 360,
+  "flag": "degraded"
+ },
+ {
+  "date": "2026-11-16",
+  "file": "data/nq_2026-11-16.json",
+  "fp": "data/nq_2026-11-16_fp.json",
+  "ticks": "data/nq_ticks_2026-11-16.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-11-17",
+  "file": "data/nq_2026-11-17.json",
+  "fp": "data/nq_2026-11-17_fp.json",
+  "ticks": "data/nq_ticks_2026-11-17.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-11-18",
+  "file": "data/nq_2026-11-18.json",
+  "fp": "data/nq_2026-11-18_fp.json",
+  "ticks": "data/nq_ticks_2026-11-18.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-11-19",
+  "file": "data/nq_2026-11-19.json",
+  "fp": "data/nq_2026-11-19_fp.json",
+  "ticks": "data/nq_ticks_2026-11-19.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-11-20",
+  "file": "data/nq_2026-11-20.json",
+  "fp": "data/nq_2026-11-20_fp.json",
+  "ticks": "data/nq_ticks_2026-11-20.json",
+  "bars": 1020
+ },
+ {
+  "date": "2026-11-22 \u26a0",
+  "file": "data/nq_2026-11-22.json",
+  "fp": "data/nq_2026-11-22_fp.json",
+  "ticks": "data/nq_ticks_2026-11-22.json",
+  "bars": 360,
+  "flag": "degraded"
+ },
+ {
+  "date": "2026-11-23",
+  "file": "data/nq_2026-11-23.json",
+  "fp": "data/nq_2026-11-23_fp.json",
+  "ticks": "data/nq_ticks_2026-11-23.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-11-24",
+  "file": "data/nq_2026-11-24.json",
+  "fp": "data/nq_2026-11-24_fp.json",
+  "ticks": "data/nq_ticks_2026-11-24.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-11-25",
+  "file": "data/nq_2026-11-25.json",
+  "fp": "data/nq_2026-11-25_fp.json",
+  "ticks": "data/nq_ticks_2026-11-25.json",
+  "bars": 1380
+ },
+ {
+  "date": "2026-11-26",
+  "file": "data/nq_2026-11-26.json",
+  "fp": "data/nq_2026-11-26_fp.json",
+  "ticks": "data/nq_ticks_2026-11-26.json",
+  "bars": 1140
+ },
+ {
+  "date": "2026-11-27",
+  "file": "data/nq_2026-11-27.json",
+  "fp": "data/nq_2026-11-27_fp.json",
+  "ticks": "data/nq_ticks_2026-11-27.json",
+  "bars": 795
+ },
+ {
+  "date": "2026-11-29",
+  "file": "data/nq_2026-11-29.json",
+  "fp": "data/nq_2026-11-29_fp.json",
+  "ticks": "data/nq_ticks_2026-11-29.json",
+  "bars": 360
+ },
+ {
+  "date": "2026-11-30",
+  "file": "data/nq_2026-11-30.json",
+  "fp": "data/nq_2026-11-30_fp.json",
+  "ticks": "data/nq_ticks_2026-11-30.json",
+  "bars": 1080
+ }
+]
