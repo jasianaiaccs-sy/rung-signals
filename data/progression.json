@@ -172,6 +172,36 @@
    "tpw": 2.0,
    "trades": 229,
    "note": "Adopted own-capital book: v16 plus the ds-drop stretch filter; causal re-score about +30.4 pts/trade. In-sample only."
+  },
+  {
+   "round": "asia25 stack",
+   "name": "b448 working book",
+   "date": "2026-12-05",
+   "exp": null,
+   "pf": 1.63,
+   "tpw": 3.0,
+   "trades": 2073,
+   "note": "New research line: full AMT stack â€” POST22 net +6,005 pts over ~3yr, 52.6% win rate. Funded replays: 45â€“53% payout odds on Topstep. Still in-sample."
+  },
+  {
+   "round": "smt_div overlay",
+   "name": "stack + smt_div",
+   "date": "2026-12-08",
+   "exp": null,
+   "pf": null,
+   "tpw": 3.0,
+   "trades": null,
+   "note": "NQ/ES divergence overlay â€” joint Topstep cell 73.8% payout odds / 1.0% blow vs 45.5%/0.15% stack-only. Strongest joint addition ever measured; ~3mo of data, fails second firm â€” promotion blocked, needs more OOS time."
+  },
+  {
+   "round": "conviction sizing",
+   "name": "family_vote test",
+   "date": "2026-12-07",
+   "exp": null,
+   "pf": null,
+   "tpw": null,
+   "trades": null,
+   "note": "REJECTED both lanes: fv15 wash, fv20 hurts Topstep and pushes Lucid blow 2.6%â†’10.6%. The confirmed-trade signal itself (+13.1 vs +2.8 EV) survives as the app's A/B/C grade â€” not a sizing lever."
   }
  ]
 }
