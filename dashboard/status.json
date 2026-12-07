@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T18:50:04.916639+00:00",
+ "updated": "2026-12-07T19:09:21.965609+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -46,7 +46,7 @@
     {
      "title": "@MausBot · First job — engine health check + one known req…",
      "busy": false,
-     "updatedAt": 1796658849446
+     "updatedAt": 1796670246049
     },
     {
      "title": "Main",
@@ -56,14 +56,14 @@
    ],
    "taskTotal": 2,
    "openTasks": 0,
-   "lastUpdate": 1796658849446
+   "lastUpdate": 1796670246049
   },
   {
    "id": "088ca8a3-cea2-4580-896d-9fbcdb734854",
    "name": "Crank",
    "title": "Parameter Mutation Lab (Rung)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -73,8 +73,8 @@
     },
     {
      "title": "@MausBot · First job — first pass of the mutation lab. Rea…",
-     "busy": false,
-     "updatedAt": 1796656176298
+     "busy": true,
+     "updatedAt": 1796670433858
     },
     {
      "title": "Main",
@@ -83,8 +83,8 @@
     }
    ],
    "taskTotal": 3,
-   "openTasks": 0,
-   "lastUpdate": 1796656176298
+   "openTasks": 1,
+   "lastUpdate": 1796670433858
   },
   {
    "id": "2321ca95-883c-4ab1-b168-211dd85ebd84",
@@ -135,7 +135,7 @@
     {
      "title": "@MausBot · First hunt. The book: NQ intraday mean-reversio…",
      "busy": false,
-     "updatedAt": 1796660311761
+     "updatedAt": 1796670135958
     },
     {
      "title": "Main",
@@ -145,7 +145,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1796660311761
+   "lastUpdate": 1796670135958
   },
   {
    "id": "f3424976-a3d4-465b-8b96-ec149ae6d6ff",
@@ -158,7 +158,7 @@
     {
      "title": "@MausBot · First job. Source: results\\asia25_on_open_gap_s…",
      "busy": false,
-     "updatedAt": 1796655751997
+     "updatedAt": 1796670098259
     },
     {
      "title": "Main",
@@ -168,7 +168,7 @@
    ],
    "taskTotal": 2,
    "openTasks": 0,
-   "lastUpdate": 1796655751997
+   "lastUpdate": 1796670098259
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
@@ -247,8 +247,8 @@
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
    "name": "Scale",
    "title": "Risk (Rung): prop-firm rulebooks (Lucid, Topstep, Apex, FundNext) and the paper-ready gate",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -685,8 +685,8 @@
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -758,14 +758,24 @@
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "working",
-   "busy": true,
-   "waitingForTeammates": false,
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": true,
    "tasks": [
     {
+     "title": "Rung signal watcher · Dec 7, 2:08 PM",
+     "busy": false,
+     "updatedAt": 1796670554652
+    },
+    {
+     "title": "Rung signal watcher · Dec 7, 1:58 PM",
+     "busy": false,
+     "updatedAt": 1796670240028
+    },
+    {
      "title": "Rung signal watcher · Dec 7, 1:48 PM",
-     "busy": true,
-     "updatedAt": 1796669364698
+     "busy": false,
+     "updatedAt": 1796669660654
     },
     {
      "title": "Rung signal watcher · Dec 7, 1:43 PM",
@@ -811,26 +821,16 @@
      "title": "Rung signal watcher · Dec 7, 1:03 PM",
      "busy": false,
      "updatedAt": 1796666862313
-    },
-    {
-     "title": "Rung signal watcher · Dec 7, 12:58 PM",
-     "busy": false,
-     "updatedAt": 1796666539529
-    },
-    {
-     "title": "Rung signal watcher · Dec 7, 12:53 PM",
-     "busy": false,
-     "updatedAt": 1796666237674
     }
    ],
-   "taskTotal": 326,
-   "openTasks": 1,
-   "lastUpdate": 1796669364698
+   "taskTotal": 328,
+   "openTasks": 0,
+   "lastUpdate": 1796670554652
   }
  ],
  "signals": {
   "asOf": "2026-12-07",
-  "dataThrough": "2026-12-07 13:35 ET",
+  "dataThrough": "2026-12-07 13:55 ET",
   "vixSkip": false,
   "vixPrevClose": 21.67,
   "trailGate": false,
@@ -887,7 +887,7 @@
     "primary": false
    }
   ],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-07 13:35 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. 1 setup(s) for 2026-12-07. vixSkip=False (prior VIX close 21.67 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts — warming up, needs 20 logged book-days to arm).",
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-07 13:55 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. 1 setup(s) for 2026-12-07. vixSkip=False (prior VIX close 21.67 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts — warming up, needs 20 logged book-days to arm).",
   "xsym": {
    "YM": {
     "g5PassToday": false,
