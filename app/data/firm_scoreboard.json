@@ -1,0 +1,17 @@
+{
+ "title": "Prop firm scoreboard — which firms our tests say are safe",
+ "asOf": "2026-12-08 ~09:15 ET",
+ "source": "results/SCALE_MTM_DIAG_20261206.md Pass-4 firm-face sweep (15 funded faces, N=20k + firmx bootstrap) + results/CASHIER_FIRST_FUNDED_20261207.md + SCALE_HF_MTM_20261208.md. Supersedes the 2026-12-04 scoreboard — the book changed underneath it (b448 asia25 stack).",
+ "note": "Pay% = share of 20,000 simulated funded paths reaching a payout on the real trade stream. Blow% = paths that died. These are honest replay numbers on the current book — earlier scoreboard ran on a different, older book.",
+ "takeaway": "One door is open — Topstep XFA Standard is the only face that clears our safety bar on the current book, and the smt_div overlay pushes it to 73.8% payout odds. Lucid's daily-loss face is structurally closed on this stream (sizing cannot lift it past ~13%). Everything else is dead or automation-banned. Still blocked: our own rule wants a second firm face to clear too.",
+ "rows": [
+  {"firm": "Topstep XFA Standard 50K", "status": "OPEN", "bestSize": "0.40x–0.50x book size", "usdMo": "45–53% payout odds alone · 73.8% with smt_div overlay", "daysToPass": "~104 median to first funded at ~2x eval (~$316 expected)", "why": "ONLY face clearing the dual bar on the current book: 45.50%/0.15% @0.40x, 53.16%/0.52% @0.50x standalone; smt_div joint 73.83%/0.97% — strongest cell ever measured. 100K/150K faces look even safer. Book fits Topstep"},
+  {"firm": "TradeDay QP", "status": "BLOCKED by platform", "bestSize": "—", "usdMo": "82–86% payout odds", "daysToPass": "—", "why": "Highest payout odds measured BUT automation is platform-native only — our signals can't run there. Dead for our use"},
+  {"firm": "FundNext Rapid Pro", "status": "MARGINAL", "bestSize": "—", "usdMo": "~24–26% payout odds", "daysToPass": "—", "why": "Below the safety bar — keeps as backup only"},
+  {"firm": "Lucid (all faces)", "status": "DEAD on this book", "bestSize": "—", "usdMo": "≤13% payout odds", "daysToPass": "—", "why": "Sizing lever exhausted: payout crosses 20% only near 0.70x where blow is already 15–19% — no setting hits both bars. Face declared CLOSED on this stream"},
+  {"firm": "Tradeify", "status": "DEAD", "bestSize": "—", "usdMo": "~0% payout", "daysToPass": "—", "why": "Near-zero payout odds on the marked-trade replay"},
+  {"firm": "Apex PA", "status": "DEAD", "bestSize": "—", "usdMo": "3–6%", "daysToPass": "—", "why": "Fails the bar AND bans automated trading outright"},
+  {"firm": "MFF / uProfit / E8 / TPT", "status": "DEAD", "bestSize": "—", "usdMo": "—", "daysToPass": "—", "why": "Dead drawdown tails or automation banned — can't run our signals there"}
+ ],
+ "caveat": "Research estimates on past trades — not promises. The two-firm promotion rule is still unmet (Topstep clears, no second face does), so paper BLOCKED stands. The 2026-12-04 scoreboard that showed Tradeify/LucidDaily/MFF alive was measured on a superseded book — do not use those numbers."
+}
