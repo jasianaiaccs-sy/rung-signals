@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T14:51:06.421223+00:00",
+ "updated": "2026-12-07T14:51:37.315655+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -46,7 +46,7 @@
     {
      "title": "@MausBot · First job — engine health check + one known req…",
      "busy": true,
-     "updatedAt": 1796655059078
+     "updatedAt": 1796655089201
     },
     {
      "title": "Main",
@@ -56,7 +56,7 @@
    ],
    "taskTotal": 2,
    "openTasks": 1,
-   "lastUpdate": 1796655059078
+   "lastUpdate": 1796655089201
   },
   {
    "id": "088ca8a3-cea2-4580-896d-9fbcdb734854",
@@ -254,7 +254,7 @@
     {
      "title": "Q5 frozen trailing exit tests",
      "busy": true,
-     "updatedAt": 1796654916693
+     "updatedAt": 1796655088542
     },
     {
      "title": "family_vote funded gate",
@@ -314,7 +314,7 @@
    ],
    "taskTotal": 53,
    "openTasks": 1,
-   "lastUpdate": 1796654916693
+   "lastUpdate": 1796655088542
   },
   {
    "id": "d32970ee-7dbc-44f7-9d5f-660fba108ebd",
@@ -765,7 +765,7 @@
     {
      "title": "Rung signal watcher · Dec 7, 9:48 AM",
      "busy": true,
-     "updatedAt": 1796655062803
+     "updatedAt": 1796655073696
     },
     {
      "title": "Rung signal watcher · Dec 7, 9:38 AM",
@@ -825,7 +825,7 @@
    ],
    "taskTotal": 280,
    "openTasks": 1,
-   "lastUpdate": 1796655062803
+   "lastUpdate": 1796655073696
   }
  ],
  "signals": {
