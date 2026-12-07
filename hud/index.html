@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RUNG // DESK HUD</title>
+<style>
+:root{--bg:#04070c;--panel:#0a1119;--panel2:#0d1620;--line:#12303f;--ink:#d7f4f8;--dim:#4e7d8c;--cy:#38e1ff;--cy2:#0f8aa8;--am:#ffb454;--up:#2fe6a7;--dn:#ff5d5d}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(1200px 600px at 50% -10%,#071823 0%,var(--bg) 60%);color:var(--ink);font:13px/1.45 "SF Mono",Consolas,monospace;padding:14px;max-width:1100px;margin:0 auto;letter-spacing:.02em}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(56,225,255,.015) 2px 3px)}
+.hud{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.ring{width:38px;height:38px;border-radius:50%;flex:none;position:relative;background:conic-gradient(var(--cy) 0 70deg,transparent 70deg 110deg,var(--cy) 110deg 200deg,transparent 200deg 250deg,var(--cy) 250deg 340deg,transparent 340deg);animation:spin 9s linear infinite;box-shadow:0 0 18px rgba(56,225,255,.35)}
+.ring::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid var(--cy2);background:radial-gradient(circle,#0a1a24 40%,#061018)}
+.ring::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--cy);opacity:.85;box-shadow:0 0 10px var(--cy);animation:pulse 2.4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
+h1{font-size:15px;font-weight:700;letter-spacing:.28em;color:var(--cy);text-shadow:0 0 14px rgba(56,225,255,.5)}
+.sub{color:var(--dim);font-size:11px;letter-spacing:.06em}
+.clock{margin-left:auto;text-align:right}
+.clock b{color:var(--cy);font-size:15px;font-variant-numeric:tabular-nums;text-shadow:0 0 10px rgba(56,225,255,.4)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);border-radius:6px;padding:4px 9px;font-size:10.5px;color:var(--dim);background:var(--panel)}
+.chip b{color:var(--cy);font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.panel{background:linear-gradient(180deg,var(--panel) 0%,#081018 100%);border:1px solid var(--line);border-radius:10px;padding:12px;box-shadow:0 0 24px rgba(56,225,255,.06),inset 0 0 40px rgba(0,0,0,.35);position:relative;overflow:hidden}
+.panel::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--cy2),transparent);opacity:.6}
+.ptitle{font-size:10.5px;letter-spacing:.22em;color:var(--cy2);text-transform:uppercase;margin-bottom:10px}
+.ptitle .rt{float:right;color:var(--dim);letter-spacing:.05em;text-transform:none}
+/* stat rings */
+.rings{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:760px){.rings{grid-template-columns:repeat(2,1fr)}}
+.sring{text-align:center}
+.sring svg{width:100%;max-width:120px;display:block;margin:0 auto}
+.sring .val{font-size:17px;font-weight:700;color:var(--cy);font-variant-numeric:tabular-nums;text-shadow:0 0 10px rgba(56,225,255,.45)}
+.sring .lbl{font-size:9.5px;color:var(--dim);letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+.sring .src{font-size:9px;color:#35606e;margin-top:1px}
+/* hologram canvas */
+canvas{display:block;width:100%;background:transparent}
+.holo-wrap{position:relative}
+.holo-tag{position:absolute;top:8px;left:10px;font-size:9.5px;color:var(--cy2);letter-spacing:.2em}
+.holo-tag.r{right:10px;left:auto;color:var(--dim)}
+/* bot wall */
+.bots{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.bot{border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:var(--panel2);position:relative;transition:border-color .2s,box-shadow .2s}
+.bot.on{border-color:var(--cy2);box-shadow:0 0 14px rgba(56,225,255,.18),inset 0 0 12px rgba(56,225,255,.05)}
+.bot .bn{font-size:12px;font-weight:700;color:var(--ink);letter-spacing:.08em}
+.bot .bt{font-size:9.5px;color:var(--dim);margin:2px 0 6px;line-height:1.3;min-height:26px}
+.bot .st{display:inline-block;font-size:9px;letter-spacing:.14em;padding:2px 7px;border-radius:4px;border:1px solid var(--line);color:var(--dim)}
+.bot.on .st{color:var(--up);border-color:var(--up);box-shadow:0 0 8px rgba(47,230,167,.3)}
+.bot .task{font-size:9.5px;color:var(--cy2);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bot .age{position:absolute;top:8px;right:9px;font-size:9px;color:#35606e;font-variant-numeric:tabular-nums}
+.ticker{margin-top:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:9px 12px;font-size:11px;color:var(--dim);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ticker b{color:var(--am);font-weight:600}
+.note{color:var(--dim);font-size:10.5px;margin-top:10px;line-height:1.5}
+.note b{color:var(--am);font-weight:600}
+.err{color:var(--am)}
+a{color:var(--cy);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="hud"><div class="ring"></div><div><h1>RUNG // DESK HUD</h1><div class="sub">MODEL TELEMETRY · RESEARCH ONLY · NOT LIVE</div></div><div class="clock"><b id="clk">--:--:--</b><div class="sub" id="clkz">ET</div></div></div>
+<div class="chips" id="chips"><span class="chip">LOADING…</span></div>
+
+<div class="grid2">
+  <div class="panel">
+    <div class="ptitle">Book equity — hologram<span class="rt">in-sample · not proven</span></div>
+    <div class="holo-wrap"><canvas id="holo" height="230"></canvas>
+      <div class="holo-tag">EQ TRACE // EXP POINTS</div><div class="holo-tag r" id="holoVal">—</div>
+    </div>
+    <div class="note">Expectancy path across the campaign's research rounds (points per trade after cost). <b>In-sample</b> — the sealed hold-out has never been scored.</div>
+  </div>
+  <div class="panel">
+    <div class="ptitle">Stat rings<span class="rt">current book</span></div>
+    <div class="rings" id="rings"><div class="sring"><div class="val">—</div><div class="lbl">loading</div></div></div>
+    <div class="note" id="ringNote">Rings fill with the book's own numbers — payout odds, eval pass, trade rate, profit factor. Sources: record + firm scoreboard feeds.</div>
+  </div>
+</div>
+
+<div class="panel" style="margin-top:12px">
+  <div class="ptitle">Bot status wall<span class="rt" id="botCount"></span></div>
+  <div class="bots" id="bots"><div class="sub">LOADING…</div></div>
+</div>
+
+<div class="ticker" id="ticker">AWAITING FEED…</div>
+<p class="note">Static telemetry page — pulls the same JSON feeds as the dashboard (<code>../data/</code>, <code>../dashboard/status.json</code>). Nothing here is a trade order or a promise. <a href="../dashboard/">← desktop dashboard</a> · <a href="../links/">links</a></p>
+
+<script>
+const $=id=>document.getElementById(id);
+const J=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=(s,re)=>{const m=String(s||'').match(re);return m?parseFloat(m[1]):null};
+
+/* clock */
+function tick(){const d=new Date();$('clk').textContent=d.toLocaleTimeString('en-US',{timeZone:'America/New_York',hour12:false})+' ET';}
+tick();setInterval(tick,1000);
+
+/* ---- stat rings ---- */
+function ring(pct,color){const r=34,C=2*Math.PI*r,off=C*(1-Math.min(Math.max(pct,0),100)/100);
+ return '<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="'+r+'" fill="none" stroke="#12303f" stroke-width="7"/>'+
+ '<circle cx="42" cy="42" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 42 42)" style="filter:drop-shadow(0 0 5px '+color+')"/>'+
+ '<text x="42" y="40" text-anchor="middle" fill="'+color+'" font-size="15" font-weight="700" font-family="Consolas,monospace">'+(pct==null?'—':pct+'%')+'</text>'+
+ '<text x="42" y="52" text-anchor="middle" fill="#4e7d8c" font-size="7" font-family="Consolas,monospace">OF SCALE</text></svg>';}
+
+async function loadRings(){
+ const [rec,fs]=await Promise.all([J('../data/record.json'),J('../data/firm_scoreboard.json')]);
+ const sec=(rec&&rec.candidates&&rec.candidates.secondary)||[];
+ const ev=sec.find(c=>c.id==='eval_ds_ru175')||{}, po=sec.find(c=>c.id==='payout_ds_ru200')||{};
+ const evPct=num(ev.stats&&ev.stats.simPass,/([\d.]+)%/);
+ const tpw=num(po.stats&&po.stats.tradesPerWeek,/([\d.]+)/);
+ const pf=num(po.stats&&po.stats.profitFactor,/([\d.]+)/);
+ let payPct=null,paySrc='firm scoreboard';
+ const rows=(fs&&fs.rows)||[];
+ const top=rows.find(r=>/Topstep/i.test(r.firm||''))||rows[0]||{};
+ payPct=num(top.usdMo,/([\d.]+)% with smt_div/)||num(top.usdMo,/([\d.]+)%/);
+ const items=[
+  {v:payPct,l:'Payout odds',s:paySrc,c:'#2fe6a7'},
+  {v:evPct,l:'Eval pass (sim)',s:'EVAL-DS @ $175',c:'#38e1ff'},
+  {v:tpw,l:'Trades / week',s:'payout book',c:'#ffb454',raw:true},
+  {v:pf,l:'Profit factor',s:'payout book',c:'#c58bff',raw:true,d:2}
+ ];
+ $('rings').innerHTML=items.map(it=>{
+  const pct=it.raw?(it.v==null?null:Math.min(it.v/5*100,100)):it.v;
+  const shown=it.v==null?'—':(it.raw?it.v.toFixed(2):(it.v+'%'));
+  const svg=ring(pct,it.c).replace('>'+ (pct==null?'—':pct+'%')+'<','>'+shown+'<').replace('OF SCALE','');
+  return '<div class="sring">'+svg+'<div class="lbl">'+esc(it.l)+'</div><div class="src">'+esc(it.s)+'</div></div>';
+ }).join('');
+ $('ringNote').innerHTML='Topstep XFA face is the only firm currently clearing the safety bar on this book — <b>still needs a second face</b> before any real eval. All simulated.';
+}
+
+/* ---- equity hologram ---- */
+function loadHolo(){
+ const cv=$('holo'),ctx=cv.getContext('2d');
+ let pts=[],t0=performance.now();
+ function fit(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=230*d;ctx.setTransform(d,0,0,d,0,0);draw(performance.now()-t0);}
+ function draw(ms){
+  const W=cv.getBoundingClientRect().width,H=230;ctx.clearRect(0,0,W,H);
+  const cx=W/2,cy=H/2+6,R=Math.min(W,H)/2-30;
+  // rotating dashed outer ring
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(ms/4000);
+  ctx.strokeStyle='rgba(56,225,255,.5)';ctx.setLineDash([6,10]);ctx.lineWidth=1;
+  ctx.beginPath();ctx.arc(0,0,R+14,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+  ctx.strokeStyle='rgba(15,138,168,.35)';ctx.beginPath();ctx.arc(0,0,R+24,0,Math.PI*2);ctx.stroke();
+  // tick ring
+  for(let i=0;i<36;i++){const a=i/36*Math.PI*2;ctx.strokeStyle=i%9?'rgba(56,225,255,.25)':'rgba(56,225,255,.7)';
+   ctx.beginPath();ctx.moveTo(Math.cos(a)*(R+8),Math.sin(a)*(R+8));ctx.lineTo(Math.cos(a)*(R+14),Math.sin(a)*(R+14));ctx.stroke();}
+  ctx.restore();
+  // inner ring
+  ctx.strokeStyle='rgba(56,225,255,.18)';ctx.beginPath();ctx.arc(cx,cy,R-8,0,Math.PI*2);ctx.stroke();
+  // equity sparkline (progression expectancy)
+  if(pts.length>1){
+   let lo=Math.min(...pts),hi=Math.max(...pts),sp=Math.max(hi-lo,1e-9);
+   const px=i=>30+i/(pts.length-1)*(W-60), py=v=>cy+30-(v-lo)/sp*(H-70);
+   // glow fill
+   ctx.beginPath();ctx.moveTo(px(0),cy+34);
+   pts.forEach((v,i)=>ctx.lineTo(px(i),py(v)));
+   ctx.lineTo(px(pts.length-1),cy+34);ctx.closePath();
+   const g=ctx.createLinearGradient(0,cy-40,0,cy+40);g.addColorStop(0,'rgba(56,225,255,.25)');g.addColorStop(1,'rgba(56,225,255,0)');
+   ctx.fillStyle=g;ctx.fill();
+   // line
+   ctx.strokeStyle='#38e1ff';ctx.lineWidth=1.6;ctx.shadowColor='#38e1ff';ctx.shadowBlur=8;ctx.beginPath();
+   pts.forEach((v,i)=>i?ctx.lineTo(px(i),py(v)):ctx.moveTo(px(i),py(v)));ctx.stroke();ctx.shadowBlur=0;
+   // nodes
+   pts.forEach((v,i)=>{ctx.fillStyle=i===pts.length-1?'#2fe6a7':'#38e1ff';ctx.beginPath();ctx.arc(px(i),py(v),i===pts.length-1?3.4:1.8,0,Math.PI*2);ctx.fill();});
+   const last=pts[pts.length-1];
+   $('holoVal').textContent='EXP '+last.toFixed(1)+' pts/tr';
+   ctx.fillStyle='#4e7d8c';ctx.font='9px Consolas,monospace';ctx.textAlign='left';
+   ctx.fillText('LO '+lo.toFixed(1),8,H-8);ctx.textAlign='right';ctx.fillText('HI '+hi.toFixed(1),W-8,H-8);ctx.textAlign='left';
+  }else{
+   ctx.fillStyle='#4e7d8c';ctx.font='11px Consolas,monospace';ctx.textAlign='center';
+   ctx.fillText('AWAITING PROGRESSION FEED',cx,cy);ctx.textAlign='left';
+  }
+  requestAnimationFrame(t=>draw(t-t0));
+ }
+ J('../data/progression.json').then(p=>{if(p&&Array.isArray(p.points)){pts=p.points.map(x=>+x.exp).filter(v=>isFinite(v));if(pts.length)fit();}});
+ window.addEventListener('resize',()=>{if(pts.length)fit()});
+ if(!pts.length)draw(0);
+}
+
+/* ---- bot wall ---- */
+function ageTxt(ms){if(!ms)return'—';const h=(Date.now()-ms)/3600000;if(h<1)return Math.max(1,Math.round(h*60))+'m ago';if(h<48)return Math.round(h)+'h ago';return Math.round(h/24)+'d ago'}
+async function loadBots(){
+ const st=await J('../dashboard/status.json');
+ const bots=(st&&st.bots)||[];
+ $('botCount').textContent=bots.length?bots.length+' UNITS':'—';
+ if(!bots.length){$('bots').innerHTML='<div class="sub">NO BOT DATA</div>';return}
+ $('bots').innerHTML=bots.map(b=>{
+  const on=!!(b.busy||/work/i.test(b.activity||''));
+  const task=(b.tasks&&b.tasks[0]&&b.tasks[0].title)||'';
+  return '<div class="bot'+(on?' on':'')+'"><span class="age">'+esc(ageTxt(b.lastUpdate))+'</span>'+
+   '<div class="bn">'+esc(b.name||b.id||'?')+'</div>'+
+   '<div class="bt">'+esc(b.title||'')+'</div>'+
+   '<span class="st">'+(on?'WORKING':'IDLE')+'</span>'+
+   (task?'<div class="task">▸ '+esc(task)+'</div>':'')+'</div>';
+ }).join('');
+}
+
+/* ---- ticker ---- */
+async function loadTicker(){
+ const [ds,pd,mkt]=await Promise.all([J('../data/day_shift.json'),J('../data/pending.json'),J('../data/market.json')]);
+ const bits=[];
+ if(ds&&ds.latest){const l=ds.latest;bits.push('LATEST BATCH <b>'+esc(l.id!=null?'b'+l.id:l.title)+'</b> — '+esc(l.plain||l.title||''))}
+ if(pd&&Array.isArray(pd.decisions)&&pd.decisions.length)bits.push('AWAITING OWNER CALL: '+pd.decisions.length+' decision'+(pd.decisions.length>1?'s':''));
+ if(mkt&&mkt.dataThrough)bits.push('DATA THROUGH '+esc(mkt.dataThrough));
+ if(mkt&&mkt.vixPrevClose!=null)bits.push('VIX PREV '+esc(mkt.vixPrevClose));
+ $('ticker').innerHTML=bits.length?bits.join(' &nbsp;│&nbsp; '):'FEED OFFLINE';
+}
+
+(async()=>{const chips=await Promise.all([J('../data/version.json'),J('../data/market.json')]);
+const ver=chips[0],mkt=chips[1];
+const chipHtml=[];
+if(mkt&&mkt.sessionDate)chipHtml.push('SESSION <b>'+esc(mkt.sessionDate)+'</b>');
+if(mkt&&mkt.dataThrough)chipHtml.push('DATA <b>'+esc(mkt.dataThrough)+'</b>');
+if(ver&&ver.v)chipHtml.push('APP <b>v'+esc(ver.v)+'</b>');
+if(chipHtml.length)$('chips').innerHTML=chipHtml.join('');})();
+
+loadRings();loadHolo();loadBots();loadTicker();
+setInterval(loadBots,60000);
+</script>
+</body>
+</html>
