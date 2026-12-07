@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T09:59:25-05:00",
+ "generated": "2026-12-07T10:04:23-05:00",
  "date": "2026-12-07",
  "latest": {
   "id": 456,
@@ -172,10 +172,10 @@
  "today": {
   "signals": 0,
   "asOf": "2026-12-07",
-  "dataThrough": "2026-12-07 09:45 ET",
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) â€” tracking only, Yahoo NQ=F/ES=F 1m feed. Yahoo NQ=F 5m delayed feed; bars through 2026-12-07 09:45 ET. B5 signals are intraday events â€” this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-07 as of 2026-12-07 09:45 ET. vixSkip=False (prior VIX close 21.67 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts â€” warming up, needs 20 logged book-days to arm).",
+  "dataThrough": "2026-12-07 09:50 ET",
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) â€” tracking only, Yahoo NQ=F/ES=F 1m feed. Yahoo NQ=F 5m delayed feed; bars through 2026-12-07 09:50 ET. B5 signals are intraday events â€” this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-07 as of 2026-12-07 09:50 ET. vixSkip=False (prior VIX close 21.67 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts â€” warming up, needs 20 logged book-days to arm).",
   "sessionDate": "2026-12-07",
-  "marketThrough": "2026-12-07 09:45 ET",
+  "marketThrough": "2026-12-07 09:50 ET",
   "practiceRows": 794,
   "practiceClosed": 790,
   "journalRows": 794,
