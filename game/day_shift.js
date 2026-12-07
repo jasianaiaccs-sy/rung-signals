@@ -1,131 +1,134 @@
 window.RUNG_DAY_SHIFT = {
-    "generated":  "2026-12-05T00:10:39-05:00",
-    "date":  "2026-12-05",
+    "generated":  "2026-12-06T17:30:38-05:00",
+    "date":  "2026-12-06",
     "latest":  {
-                   "id":  393,
-                   "title":  "timing-safe confluence batch (post-hoc in-sample)",
+                   "id":  439,
+                   "title":  "dol_risk / crowded trade skips on asia25+gap",
                    "date":  "",
-                   "file":  "results/BATCH393_20261205.md",
-                   "modified":  "2026-12-05T00:03:43-05:00",
-                   "spec":  "RULES_mine_batch393.md",
+                   "file":  "results/BATCH439_20261206.md",
+                   "modified":  "2026-12-06T09:46:09-05:00",
+                   "spec":  "RULES_mine_batch439.md",
                    "focus":  [
-                                 "funded (n=3080)",
-                                 "eval (n=1609)"
+                                 "Arms",
+                                 "Verdict"
                              ],
                    "plain":  null
                },
     "batches":  [
                     {
-                        "id":  393,
-                        "title":  "timing-safe confluence batch (post-hoc in-sample)",
+                        "id":  439,
+                        "title":  "dol_risk / crowded trade skips on asia25+gap",
                         "date":  "",
-                        "file":  "results/BATCH393_20261205.md",
-                        "modified":  "2026-12-05T00:03:43-05:00",
-                        "spec":  "RULES_mine_batch393.md",
+                        "file":  "results/BATCH439_20261206.md",
+                        "modified":  "2026-12-06T09:46:09-05:00",
+                        "spec":  "RULES_mine_batch439.md",
                         "focus":  [
-                                      "funded (n=3080)",
-                                      "eval (n=1609)"
+                                      "Arms",
+                                      "Verdict"
                                   ],
                         "plain":  null
                     },
                     {
-                        "id":  392,
-                        "title":  "lag1 xidx family screen (post-hoc in-sample)",
+                        "id":  438,
+                        "title":  "BATCH430-432 — last unraced CLEAR joins on dlc40 + asia25+gap",
                         "date":  "",
-                        "file":  "results/BATCH392_20261204.md",
-                        "modified":  "2026-12-04T23:57:07-05:00",
-                        "spec":  "RULES_mine_batch392.md",
+                        "file":  "results/BATCH438_20261205.md",
+                        "modified":  "2026-12-05T04:43:39-05:00",
+                        "spec":  "RULES_mine_batch438.md",
                         "focus":  [
-                                      "funded (n=3080)",
-                                      "eval (n=1609)"
-                                  ],
-                        "plain":  null
-                    },
-                    {
-                        "id":  391,
-                        "title":  "causal at-entry ONVA variant (NEW HYPOTHESIS)",
-                        "date":  "2026-12-04 23:31 ET",
-                        "file":  "results/BATCH391_20261204.md",
-                        "modified":  "2026-12-04T23:31:41-05:00",
-                        "spec":  "RULES_mine_batch391.md",
-                        "focus":  [
-                                      "funded book (n=3080, low-coverage n=0)",
-                                      "eval book (n=1609, low-coverage n=0)"
-                                  ],
-                        "plain":  null
-                    },
-                    {
-                        "id":  390,
-                        "title":  "causal re-screen of b388 12-gate screen",
-                        "date":  "2026-12-04 23:30 ET",
-                        "file":  "results/BATCH390_20261204.md",
-                        "modified":  "2026-12-04T23:30:15-05:00",
-                        "spec":  "RULES_mine_batch390.md",
-                        "focus":  [
-                                      "funded book — `combo_ge_rr_funded_nol_lag1_20261204` (n=3080)",
-                                      "eval book — `combo_ge_rr_eval_nol_lag1_20261204` (n=1609)",
-                                      "Verdict (funded book, causal universes)"
-                                  ],
-                        "plain":  null
-                    },
-                    {
-                        "id":  389,
-                        "title":  "onva_wide on the corrected eval book",
-                        "date":  "2026-12-04 22:51 ET",
-                        "file":  "results/BATCH389_20261204.md",
-                        "modified":  "2026-12-04T23:17:47-05:00",
-                        "spec":  "RULES_mine_batch389.md",
-                        "focus":  [
+                                      "Arms",
                                       "Verdict",
-                                      "⚠ WITHDRAWN — timing artifact (added 2026-12-04 ~23:20 ET)"
+                                      "PLS-1 exports"
                                   ],
                         "plain":  null
                     },
                     {
-                        "id":  388,
-                        "title":  "funded-leg confluence screen on untested local features",
-                        "date":  "2026-12-04 22:36 ET",
-                        "file":  "results/BATCH388_20261204.md",
-                        "modified":  "2026-12-04T23:17:47-05:00",
-                        "spec":  "RULES_mine_batch388.md",
+                        "id":  437,
+                        "title":  "BATCH437 SKEW + MOVE joins, inventory endgame (Pass-22)",
+                        "date":  "",
+                        "file":  "results/BATCH437_20261205.md",
+                        "modified":  "2026-12-05T04:42:44-05:00",
+                        "spec":  "RULES_mine_batch437.md",
                         "focus":  [
-                                      "Removed-stream detail (all-era, net pts)",
+                                      "Arms",
                                       "Verdict",
-                                      "⚠ WITHDRAWN — timing artifact (added 2026-12-04 ~23:20 ET)"
+                                      "PLS-1 exports"
                                   ],
                         "plain":  null
                     },
                     {
-                        "id":  387,
-                        "title":  "first-ever RTY g5 cell screen, lag1 (POST-HOC record), scored 2026-12-04 ~22:30 ET",
+                        "id":  436,
+                        "title":  "BATCH436-437 repaired COT + xidx + VIX-slope joins (Pass-21)",
                         "date":  "",
-                        "file":  "results/BATCH387_20261204.md",
-                        "modified":  "2026-12-04T21:38:08-05:00",
-                        "spec":  "RULES_mine_batch387.md",
+                        "file":  "results/BATCH436_20261205.md",
+                        "modified":  "2026-12-05T04:39:20-05:00",
+                        "spec":  "RULES_mine_batch436.md",
                         "focus":  [
-                                      "Cell screen (day-$, M2K $5/pt)",
-                                      "Union seat test (b384-recommended NQ+YM base, day-$ + boot)",
-                                      "Verdict (pre-declared bar — same one ES failed)"
+                                      "Arms",
+                                      "Verdict",
+                                      "PLS-1 exports"
                                   ],
                         "plain":  null
                     },
                     {
-                        "id":  386,
-                        "title":  "YM own-cap cell keep/drop (POST-HOC record), scored 2026-12-04 ~21:55 ET",
+                        "id":  435,
+                        "title":  "on_open_gap_up_atr_ge_1_skip on dlc40 + asia25+gap",
                         "date":  "",
-                        "file":  "results/BATCH386_20261204.md",
-                        "modified":  "2026-12-04T21:19:16-05:00",
-                        "spec":  "RULES_mine_batch386.md",
+                        "file":  "results/BATCH435_20261205.md",
+                        "modified":  "2026-12-05T04:36:51-05:00",
+                        "spec":  "RULES_mine_batch435.md",
                         "focus":  [
-                                      "Union-level results (all-era det + boot, day-$)",
-                                      "YM marginal (V0 − V1, and on the ES-dropped base)",
-                                      "Verdict (pre-declared rule)"
+                                      "Arms",
+                                      "Verdict",
+                                      "PLS-1 exports"
+                                  ],
+                        "plain":  null
+                    },
+                    {
+                        "id":  433,
+                        "title":  "BATCH433-434 — down-gap join + exploratory timed-blackout stack",
+                        "date":  "",
+                        "file":  "results/BATCH433_20261205.md",
+                        "modified":  "2026-12-05T04:36:06-05:00",
+                        "spec":  "RULES_mine_batch433.md",
+                        "focus":  [
+                                      "Arms",
+                                      "Verdict",
+                                      "PLS-1 exports"
+                                  ],
+                        "plain":  null
+                    },
+                    {
+                        "id":  430,
+                        "title":  "BATCH430-432 — last unraced CLEAR joins on dlc40 + asia25+gap",
+                        "date":  "",
+                        "file":  "results/BATCH430_20261205.md",
+                        "modified":  "2026-12-05T04:34:17-05:00",
+                        "spec":  "RULES_mine_batch430.md",
+                        "focus":  [
+                                      "Arms",
+                                      "Verdict",
+                                      "PLS-1 exports"
+                                  ],
+                        "plain":  null
+                    },
+                    {
+                        "id":  429,
+                        "title":  "vp44 corrected gap join on dlc40 + asia25 (Pass-17)",
+                        "date":  "",
+                        "file":  "results/BATCH429_20261205.md",
+                        "modified":  "2026-12-05T04:31:28-05:00",
+                        "spec":  "RULES_mine_batch429.md",
+                        "focus":  [
+                                      "Arms",
+                                      "Verdict",
+                                      "PLS-1 exports"
                                   ],
                         "plain":  null
                     }
                 ],
-    "batchCount":  243,
-    "latestBatchId":  393,
+    "batchCount":  284,
+    "latestBatchId":  439,
     "campaign":  {
                      "updated":  "2026-12-04T04:05:00-04:00",
                      "batchesDone":  322,
@@ -178,9 +181,9 @@ window.RUNG_DAY_SHIFT = {
                },
     "today":  {
                   "signals":  0,
-                  "asOf":  "2026-12-05",
+                  "asOf":  "2026-12-06",
                   "dataThrough":  "2026-12-04 16:55 ET",
-                  "note":  "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 16:55 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-05 as of 2026-12-04 16:55 ET. vixSkip=False (prior VIX close 21.67 \u003c 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts — warming up, needs 20 logged book-days to arm).",
+                  "note":  "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). Yahoo NQ=F 5m delayed feed; bars through 2026-12-04 16:55 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-06 as of 2026-12-04 16:55 ET. vixSkip=False (prior VIX close 21.67 \u003c 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts — warming up, needs 20 logged book-days to arm).",
                   "sessionDate":  "2026-12-04",
                   "marketThrough":  "2026-12-04 16:55 ET",
                   "practiceRows":  789,
@@ -194,7 +197,7 @@ window.RUNG_DAY_SHIFT = {
                     "combinedName":  "Combined-stream overlay (CORRECTED — fails on 7/8 firms)",
                     "combinedStats":  "NOT adoptable on 7/8 firms (b316/b317 corrected sim) · b321-322 verified rescore: uprofit_day 67.3% blown + tradeday_qp ~100% — effectively disqualified · tradeify_growth FINAL: only viable firm — ~2-3.5% blown with DLL pause (~0.2-1.3% without), ~$950-960/mo mean"
                 },
-    "recordNote":  "Day update ~10:20 ET (overnight corrections + morning sprint): the firm-sim numbers in the candidate paragraphs below are SUPERSEDED. After real firm rules and real trailing drawdowns were modeled (b311-b322), the combined-stream candidate survives on only ONE firm: tradeify_growth, roughly 1-3.6% of resampled paths blown, about $950-960/month mean. uprofit_day, tradeday_qp and mff_builder are disqualified by verified rules; mff_rapid, fn_rapid_pro and rapid_daily fail the tails; tradeify_daily is marginal (~16% blown). Separately, LucidDaily (the user\u0027s first account type) only works at about HALF book size: funded-only ~0.5% blown / ~$560/mo, combined stream ~3.4% blown / ~$853/mo at 0.5x (b325-b327). New...",
+    "recordNote":  "",
     "sources":  [
                     "results/BATCH*.md",
                     "results/SPRINT_*.md",
