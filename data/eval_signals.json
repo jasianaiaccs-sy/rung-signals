@@ -1,32 +1,10 @@
 {
-  "asOf": "2026-12-08",
-  "dataThrough": "2026-12-08 09:30 ET",
-  "vixSkip": false,
-  "vixPrevClose": null,
-  "trailGate": false,
-  "trailPnl20": null,
-  "member_watch": {},
-  "signals": [
-    {
-      "date": "2026-12-08",
-      "side": "long",
-      "entry": 26600.0,
-      "stop": 26540.0,
-      "target": 26720.0,
-      "session": "DEMO",
-      "candidate": "EVAL_TEST",
-      "member": "EVAL_TEST",
-      "entryBarTime": "10:00",
-      "riskPts": 60.0,
-      "sizing": "TEST - 1 MNQ, not real",
-      "exitRule": "test row - ignore",
-      "vixSkip": false,
-      "trailGate": false,
-      "memberWatch": false,
-      "primary": false,
-      "test": true
-    }
-  ],
-  "note": "TEST feed for the eval lane - one clearly-marked demo signal so the owner can check how an eval signal card and alert look. Not a real trade. The real eval signal file lands here when the eval lane's research run publishes it.",
-  "xsym": {}
+ "asOf": "2026-12-08",
+ "dataThrough": "2026-12-08 09:20 ET",
+ "book": "eval_ds_ru175_stack4_4mnq",
+ "vixSkip": false,
+ "vixPrevClose": 23.26,
+ "trailGate": false,
+ "signals": [],
+ "note": "Eval book forward paper tracking (stack4 @4MNQ, EVAL-DS-ru175 gates). Members: ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, NEWSSP5_AM_K7_R25, NR8_VOLDN_DAY_P40, SWP12_WC2_BAL, V17_SCRATCH8_NOFRI, V22_SLOT_UNION. Eval gates applied as filters: no-Monday (monskip), SURG4 weekday-member cells, hi50 on V17_SCRATCH8_NOFRI, LONDRV_L2_D8, ds-stretch drops; entry window 03:00-15:00 ET. Retired members (MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL \u2014 suppressed from 2026-12-07 on eval too. Eval trades days the funded book skips: no barred-date or news-day filter in this feed. Yahoo NQ=F 5m delayed feed; bars through 2026-12-08 09:20 ET. Signals are intraday events \u2014 rerun after each refresh. No eval setup for 2026-12-08 as of 2026-12-08 09:20 ET. 0 row(s) dropped by eval gates, 0 outside the entry window. vixSkip=False (informational \u2014 not an eval gate)."
 }
