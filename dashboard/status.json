@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T14:45:11.982282+00:00",
+ "updated": "2026-12-08T15:00:09.776939+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -330,8 +330,8 @@
    "id": "d32970ee-7dbc-44f7-9d5f-660fba108ebd",
    "name": "Pocket",
    "title": "Mobile (Rung): private phone app for the user's NQ signals",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -695,8 +695,8 @@
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -768,14 +768,24 @@
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "working",
-   "busy": true,
-   "waitingForTeammates": true,
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Rung signal watcher · Dec 8, 9:58 AM",
+     "busy": false,
+     "updatedAt": 1796741983785
+    },
+    {
+     "title": "Rung signal watcher · Dec 8, 9:48 AM",
+     "busy": false,
+     "updatedAt": 1796741826277
+    },
+    {
      "title": "Rung signal watcher · Dec 8, 9:43 AM",
-     "busy": true,
-     "updatedAt": 1796741068277
+     "busy": false,
+     "updatedAt": 1796741319305
     },
     {
      "title": "Rung signal watcher · Dec 8, 9:33 AM",
@@ -821,26 +831,16 @@
      "title": "Rung signal watcher · Dec 7, 2:28 PM",
      "busy": false,
      "updatedAt": 1796671795491
-    },
-    {
-     "title": "Rung signal watcher · Dec 7, 2:18 PM",
-     "busy": false,
-     "updatedAt": 1796671460703
-    },
-    {
-     "title": "Rung signal watcher · Dec 7, 2:13 PM",
-     "busy": false,
-     "updatedAt": 1796670881905
     }
    ],
-   "taskTotal": 340,
-   "openTasks": 1,
-   "lastUpdate": 1796741068277
+   "taskTotal": 342,
+   "openTasks": 0,
+   "lastUpdate": 1796741983785
   }
  ],
  "signals": {
   "asOf": "2026-12-08",
-  "dataThrough": "2026-12-08 09:30 ET",
+  "dataThrough": "2026-12-08 09:50 ET",
   "vixSkip": false,
   "vixPrevClose": 23.26,
   "trailGate": false,
@@ -871,8 +871,33 @@
     "winPct": null
    }
   },
-  "signals": [],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-08 09:30 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-08 as of 2026-12-08 09:30 ET. vixSkip=False (prior VIX close 23.26 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts — warming up, needs 20 logged book-days to arm).",
+  "signals": [
+   {
+    "date": "2026-12-08",
+    "side": "short",
+    "entry": 26674.0,
+    "stop": 26693.0,
+    "target": 26567.75,
+    "session": "RTH",
+    "candidate": "SMT_DIV",
+    "member": "SMT_DIV",
+    "entryBarTime": "09:37",
+    "riskPts": 19.0,
+    "sizing": "2 contract(s) at 1% risk on $100k: risk $760 ($19.0 pts), target ~$4250 (106.2 pts). Scale contracts to your account size.",
+    "dsBucket": 1,
+    "bookMember": "",
+    "bookDrops": {},
+    "hi50Lag1": "fail",
+    "bookDrop": "",
+    "exitRule": null,
+    "experimental": true,
+    "vixSkip": false,
+    "trailGate": false,
+    "memberWatch": null,
+    "primary": false
+   }
+  ],
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-08 09:50 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. 1 setup(s) for 2026-12-08. vixSkip=False (prior VIX close 23.26 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts — warming up, needs 20 logged book-days to arm).",
   "xsym": {
    "YM": {
     "g5PassToday": false,
