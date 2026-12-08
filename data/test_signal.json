@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "description": "Demo signal rows injected by the app on top of each lane's real feed so the owner can check how a signal card looks. The app stamps today's date and a TEST banner. Delete this file (or empty the lane) to remove the demo.",
+    "generated": "2026-12-08",
+    "generatedBy": "Pocket"
+  },
+  "eval": {
+    "side": "long",
+    "entry": 26600.0,
+    "stop": 26540.0,
+    "target": 26720.0,
+    "session": "DEMO",
+    "candidate": "EVAL_TEST",
+    "member": "EVAL_TEST",
+    "entryBarTime": "10:00",
+    "riskPts": 60.0,
+    "sizing": "TEST - 1 MNQ, not real",
+    "exitRule": "test row - ignore",
+    "vixSkip": false,
+    "trailGate": false,
+    "memberWatch": false,
+    "primary": false,
+    "test": true,
+    "note": "TEST signal - look-and-feel check only, not a real trade."
+  },
+  "funded": {
+    "side": "long",
+    "entry": 26600.0,
+    "stop": 26540.0,
+    "target": 26720.0,
+    "session": "DEMO",
+    "candidate": "FUNDED_TEST",
+    "member": "FUNDED_TEST",
+    "entryBarTime": "10:00",
+    "riskPts": 60.0,
+    "sizing": "TEST - 1 MNQ, not real",
+    "exitRule": "test row - ignore",
+    "vixSkip": false,
+    "trailGate": false,
+    "memberWatch": false,
+    "primary": false,
+    "test": true,
+    "note": "TEST signal - look-and-feel check only, not a real trade."
+  }
+}
