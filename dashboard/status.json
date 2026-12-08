@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T14:30:11.049493+00:00",
+ "updated": "2026-12-08T14:35:09.199034+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -330,8 +330,8 @@
    "id": "d32970ee-7dbc-44f7-9d5f-660fba108ebd",
    "name": "Pocket",
    "title": "Mobile (Rung): private phone app for the user's NQ signals",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -768,10 +768,15 @@
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": true,
    "tasks": [
+    {
+     "title": "Rung signal watcher · Dec 8, 9:33 AM",
+     "busy": true,
+     "updatedAt": 1796740438650
+    },
     {
      "title": "Rung NQ daily research · Dec 7, 5:30 PM",
      "busy": false,
@@ -826,16 +831,11 @@
      "title": "Rung signal watcher · Dec 7, 2:08 PM",
      "busy": false,
      "updatedAt": 1796670837886
-    },
-    {
-     "title": "Rung signal watcher · Dec 7, 1:58 PM",
-     "busy": false,
-     "updatedAt": 1796670240028
     }
    ],
-   "taskTotal": 338,
-   "openTasks": 0,
-   "lastUpdate": 1796683407241
+   "taskTotal": 339,
+   "openTasks": 1,
+   "lastUpdate": 1796740438650
   }
  ],
  "signals": {
