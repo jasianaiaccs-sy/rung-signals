@@ -1,7 +1,7 @@
 {
  "generatedAt": "2026-12-03 02:00 ET",
  "source": "rung/RECORD.md campaign ledger + results/YEAR_SIM_V15/V16_20261203.md (in-sample backtests and sims)",
- "note": "How the own-capital book improved across the whole campaign \u2014 60 batches, ~1,000 variants. Trades/wk = average frequency; pts/trade = avg points after 1-point cost. All in-sample \u2014 nothing proven.",
+ "note": "How the own-capital book improved across the whole campaign — 60 batches, ~1,000 variants. Trades/wk = average frequency; pts/trade = avg points after 1-point cost. All in-sample — nothing proven.",
  "points": [
   {
    "round": "v5 rules",
@@ -21,7 +21,7 @@
    "pf": 1.95,
    "tpw": 2.2,
    "trades": 57,
-   "note": "Three-setup union \u2014 trades ~2x more often, wins 82% of the time, thinner edge per trade."
+   "note": "Three-setup union — trades ~2x more often, wins 82% of the time, thinner edge per trade."
   },
   {
    "round": "v15 ensemble",
@@ -41,7 +41,7 @@
    "pf": 2.96,
    "tpw": 1.1,
    "trades": 29,
-   "note": "8-bar scratch exit + no Fridays \u2014 best per-trade result of the signal era."
+   "note": "8-bar scratch exit + no Fridays — best per-trade result of the signal era."
   },
   {
    "round": "book v6",
@@ -50,8 +50,8 @@
    "exp": 9.44,
    "pf": 1.48,
    "tpw": 7.9,
-   "trades": null,
-   "note": "First combined book \u2014 most trades, thinnest edge."
+   "trades": 851,
+   "note": "First combined book — most trades, thinnest edge."
   },
   {
    "round": "book v7",
@@ -60,8 +60,8 @@
    "exp": 14.27,
    "pf": 1.76,
    "tpw": 4.0,
-   "trades": null,
-   "note": "Volume gate on 6 fade sleeves \u2014 edge doubled, frequency halved."
+   "trades": 473,
+   "note": "Volume gate on 6 fade sleeves — edge doubled, frequency halved."
   },
   {
    "round": "book v8",
@@ -71,7 +71,7 @@
    "pf": 1.65,
    "tpw": 5.6,
    "trades": 537,
-   "note": "Top-2 gated sleeves + 4 ungated \u2014 most trades of the book era; still the eval/payout base."
+   "note": "Top-2 gated sleeves + 4 ungated — most trades of the book era; still the eval/payout base."
   },
   {
    "round": "book v9",
@@ -80,7 +80,7 @@
    "exp": 12.87,
    "pf": 1.69,
    "tpw": 4.9,
-   "trades": null,
+   "trades": 585,
    "note": "v8 minus the V17 sleeve."
   },
   {
@@ -90,7 +90,7 @@
    "exp": 13.34,
    "pf": 1.72,
    "tpw": 4.5,
-   "trades": null,
+   "trades": 535,
    "note": "v8 minus the wide-calm London sleeve."
   },
   {
@@ -121,7 +121,7 @@
    "pf": 1.88,
    "tpw": 3.1,
    "trades": 357,
-   "note": "v12 minus Monday entries \u2014 Mondays were the weakest day."
+   "note": "v12 minus Monday entries — Mondays were the weakest day."
   },
   {
    "round": "book v14",
@@ -131,7 +131,7 @@
    "pf": 2.11,
    "tpw": 3.4,
    "trades": 388,
-   "note": "Member x weekday surgery \u2014 cut only the losing member/day cells."
+   "note": "Member x weekday surgery — cut only the losing member/day cells."
   },
   {
    "round": "book v15",
@@ -141,7 +141,7 @@
    "pf": 2.46,
    "tpw": 2.9,
    "trades": 328,
-   "note": "v14 minus 9 losing weekday-member cells \u2014 more total profit, kept as frequency alternative."
+   "note": "v14 minus 9 losing weekday-member cells — more total profit, kept as frequency alternative."
   },
   {
    "round": "book v16",
@@ -151,7 +151,7 @@
    "pf": 2.98,
    "tpw": 2.1,
    "trades": 241,
-   "note": "v15 minus VWAP-stretch > +40pt trades \u2014 campaign champion, best quality."
+   "note": "v15 minus VWAP-stretch > +40pt trades — campaign champion, best quality."
   },
   {
    "round": "year sim",
@@ -161,7 +161,7 @@
    "pf": 3.05,
    "tpw": 2.1,
    "trades": 241,
-   "note": "115-week sim: MNQ +$166.9k, NQ +$123.5k, max DD $4.5k \u2014 in-sample only."
+   "note": "115-week sim: MNQ +$166.9k, NQ +$123.5k, max DD $4.5k — in-sample only."
   },
   {
    "round": "book v20",
