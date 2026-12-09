@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T16:35:48.771357+00:00",
+ "updated": "2026-12-09T16:39:28.308664+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -848,9 +848,14 @@
    "waitingForTeammates": false,
    "tasks": [
     {
-     "title": "Rung signal watcher · Dec 9, 11:33 AM",
+     "title": "Rung signal watcher · Dec 9, 11:38 AM",
      "busy": true,
-     "updatedAt": 1796834142030
+     "updatedAt": 1796834361430
+    },
+    {
+     "title": "Rung signal watcher · Dec 9, 11:33 AM",
+     "busy": false,
+     "updatedAt": 1796834179982
     },
     {
      "title": "Rung signal watcher · Dec 9, 11:28 AM",
@@ -901,16 +906,11 @@
      "title": "Rung signal watcher · Dec 9, 10:43 AM",
      "busy": false,
      "updatedAt": 1796831115468
-    },
-    {
-     "title": "Rung signal watcher · Dec 9, 10:39 AM",
-     "busy": false,
-     "updatedAt": 1796830840855
     }
    ],
-   "taskTotal": 439,
+   "taskTotal": 440,
    "openTasks": 1,
-   "lastUpdate": 1796834142030
+   "lastUpdate": 1796834361430
   }
  ],
  "signals": {
