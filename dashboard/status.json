@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T14:30:10.638316+00:00",
+ "updated": "2026-12-09T14:35:57.813840+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -105,10 +105,15 @@
    "id": "2321ca95-883c-4ab1-b168-211dd85ebd84",
    "name": "Audit",
    "title": "Verification (Rung)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Audit — R4 speed sweep",
+     "busy": true,
+     "updatedAt": 1796826871586
+    },
     {
      "title": "Mega sweep audit Dec 9",
      "busy": false,
@@ -135,18 +140,23 @@
      "updatedAt": 1796617975386
     }
    ],
-   "taskTotal": 5,
-   "openTasks": 0,
-   "lastUpdate": 1796796718905
+   "taskTotal": 6,
+   "openTasks": 1,
+   "lastUpdate": 1796826871586
   },
   {
    "id": "ac395fb1-0202-4f4b-a044-efc52b8877d3",
    "name": "Scout",
    "title": "Edge Hunter (Rung)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Scout — R5 1000-idea sweep",
+     "busy": true,
+     "updatedAt": 1796826907006
+    },
     {
      "title": "Speed sweep scout Dec 9",
      "busy": false,
@@ -198,9 +208,9 @@
      "updatedAt": 1796608758004
     }
    ],
-   "taskTotal": 10,
-   "openTasks": 0,
-   "lastUpdate": 1796824714734
+   "taskTotal": 11,
+   "openTasks": 1,
+   "lastUpdate": 1796826907006
   },
   {
    "id": "f3424976-a3d4-465b-8b96-ec149ae6d6ff",
@@ -825,8 +835,13 @@
    "title": "",
    "activity": "working",
    "busy": true,
-   "waitingForTeammates": false,
+   "waitingForTeammates": true,
    "tasks": [
+    {
+     "title": "Rung signal watcher · Dec 9, 9:33 AM",
+     "busy": true,
+     "updatedAt": 1796826950948
+    },
     {
      "title": "Rung NQ daily research · Dec 8, 5:30 PM",
      "busy": false,
@@ -881,16 +896,11 @@
      "title": "Rung signal watcher · Dec 8, 3:13 PM",
      "busy": false,
      "updatedAt": 1796760906977
-    },
-    {
-     "title": "Rung signal watcher · Dec 8, 3:08 PM",
-     "busy": false,
-     "updatedAt": 1796760598392
     }
    ],
-   "taskTotal": 414,
-   "openTasks": 0,
-   "lastUpdate": 1796769053731
+   "taskTotal": 415,
+   "openTasks": 1,
+   "lastUpdate": 1796826950948
   }
  ],
  "signals": {
