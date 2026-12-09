@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-09T20:24:28.909153+00:00",
- "totalRows": 958,
- "dataThrough": "2026-12-09 15:10 ET",
+ "generated": "2026-12-09T20:29:32.418762+00:00",
+ "totalRows": 959,
+ "dataThrough": "2026-12-09 15:15 ET",
  "symbols": {
   "NQ": {
    "rows": 751,
@@ -12,7 +12,7 @@
    "inCell": 0
   },
   "ES": {
-   "rows": 72,
+   "rows": 73,
    "inCell": 3
   },
   "RTY": {
