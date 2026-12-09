@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T14:41:28.962778+00:00",
+ "updated": "2026-12-09T14:44:35.151013+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -105,14 +105,14 @@
    "id": "2321ca95-883c-4ab1-b168-211dd85ebd84",
    "name": "Audit",
    "title": "Verification (Rung)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Audit — R4 speed sweep",
-     "busy": true,
-     "updatedAt": 1796827265808
+     "busy": false,
+     "updatedAt": 1796827414986
     },
     {
      "title": "Mega sweep audit Dec 9",
@@ -141,8 +141,8 @@
     }
    ],
    "taskTotal": 6,
-   "openTasks": 1,
-   "lastUpdate": 1796827265808
+   "openTasks": 0,
+   "lastUpdate": 1796827414986
   },
   {
    "id": "ac395fb1-0202-4f4b-a044-efc52b8877d3",
@@ -835,12 +835,17 @@
    "title": "",
    "activity": "working",
    "busy": true,
-   "waitingForTeammates": true,
+   "waitingForTeammates": false,
    "tasks": [
     {
-     "title": "Rung signal watcher · Dec 9, 9:38 AM",
+     "title": "Rung signal watcher · Dec 9, 9:43 AM",
      "busy": true,
-     "updatedAt": 1796827281095
+     "updatedAt": 1796827467950
+    },
+    {
+     "title": "Rung signal watcher · Dec 9, 9:38 AM",
+     "busy": false,
+     "updatedAt": 1796827326942
     },
     {
      "title": "Rung signal watcher · Dec 9, 9:33 AM",
@@ -891,16 +896,11 @@
      "title": "Rung signal watcher · Dec 8, 3:23 PM",
      "busy": false,
      "updatedAt": 1796761506919
-    },
-    {
-     "title": "Rung signal watcher · Dec 8, 3:18 PM",
-     "busy": false,
-     "updatedAt": 1796761210761
     }
    ],
-   "taskTotal": 416,
+   "taskTotal": 417,
    "openTasks": 1,
-   "lastUpdate": 1796827281095
+   "lastUpdate": 1796827467950
   }
  ],
  "signals": {
