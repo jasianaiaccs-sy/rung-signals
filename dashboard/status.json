@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T20:59:23.524749+00:00",
+ "updated": "2026-12-09T21:00:16.312272+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -427,7 +427,7 @@
     {
      "title": "Pocket — own-capital lane",
      "busy": true,
-     "updatedAt": 1796849920172
+     "updatedAt": 1796850013751
     },
     {
      "title": "Pocket — two code jobs pulled forward from the weekend agend",
@@ -487,7 +487,7 @@
    ],
    "taskTotal": 25,
    "openTasks": 1,
-   "lastUpdate": 1796849920172
+   "lastUpdate": 1796850013751
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
@@ -858,14 +858,14 @@
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": true,
    "tasks": [
     {
      "title": "Rung signal watcher · Dec 9, 3:58 PM",
-     "busy": true,
-     "updatedAt": 1796849961770
+     "busy": false,
+     "updatedAt": 1796849999210
     },
     {
      "title": "Rung signal watcher · Dec 9, 3:53 PM",
@@ -924,8 +924,8 @@
     }
    ],
    "taskTotal": 492,
-   "openTasks": 1,
-   "lastUpdate": 1796849961770
+   "openTasks": 0,
+   "lastUpdate": 1796849999210
   }
  ],
  "signals": {
