@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T21:05:08.877430+00:00",
+ "updated": "2026-12-09T14:16:44.386013+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -10,6 +10,11 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Topstep buy verification",
+     "busy": false,
+     "updatedAt": 1796783592787
+    },
     {
      "title": "family_vote eval-lane test",
      "busy": false,
@@ -31,9 +36,9 @@
      "updatedAt": 1796609896558
     }
    ],
-   "taskTotal": 4,
+   "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1796739516215
+   "lastUpdate": 1796783592787
   },
   {
    "id": "e3f9b08b-7497-42fd-9550-3532243b0aa9",
@@ -43,6 +48,11 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Forge — weekend wiring pulled forward. Wire `rung\\engine\\top",
+     "busy": false,
+     "updatedAt": 1796784812713
+    },
     {
      "title": "@Vega · MausBot assignment81e22d47 requests Forge rebui…",
      "busy": false,
@@ -56,12 +66,12 @@
     {
      "title": "Main",
      "busy": false,
-     "updatedAt": 1796702732635
+     "updatedAt": 1796783945383
     }
    ],
-   "taskTotal": 3,
+   "taskTotal": 4,
    "openTasks": 0,
-   "lastUpdate": 1796704145259
+   "lastUpdate": 1796784812713
   },
   {
    "id": "088ca8a3-cea2-4580-896d-9fbcdb734854",
@@ -100,6 +110,21 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Mega sweep audit Dec 9",
+     "busy": false,
+     "updatedAt": 1796796718905
+    },
+    {
+     "title": "Verify wide sweep keepers Dec 8",
+     "busy": false,
+     "updatedAt": 1796791080824
+    },
+    {
+     "title": "Verify outside sweep keepers Dec 8",
+     "busy": false,
+     "updatedAt": 1796788610933
+    },
+    {
      "title": "@MausBot · New job: parameter-robustness sweep on crt_d10 …",
      "busy": false,
      "updatedAt": 1796673689899
@@ -110,9 +135,9 @@
      "updatedAt": 1796617975386
     }
    ],
-   "taskTotal": 2,
+   "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1796673689899
+   "lastUpdate": 1796796718905
   },
   {
    "id": "ac395fb1-0202-4f4b-a044-efc52b8877d3",
@@ -122,6 +147,26 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Speed sweep scout Dec 9",
+     "busy": false,
+     "updatedAt": 1796824714734
+    },
+    {
+     "title": "Mega research sweep Dec 8",
+     "busy": false,
+     "updatedAt": 1796791479797
+    },
+    {
+     "title": "Wide research sweep Dec 8",
+     "busy": false,
+     "updatedAt": 1796788510397
+    },
+    {
+     "title": "Outside research sweep Dec 8",
+     "busy": false,
+     "updatedAt": 1796786975180
+    },
     {
      "title": "Scalping edge hunt",
      "busy": false,
@@ -153,9 +198,9 @@
      "updatedAt": 1796608758004
     }
    ],
-   "taskTotal": 6,
+   "taskTotal": 10,
    "openTasks": 0,
-   "lastUpdate": 1796751111451
+   "lastUpdate": 1796824714734
   },
   {
    "id": "f3424976-a3d4-465b-8b96-ec149ae6d6ff",
@@ -165,6 +210,11 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "PM sweep stop-out postmortem",
+     "busy": false,
+     "updatedAt": 1796770454924
+    },
     {
      "title": "@Vega · Exit-verify request (same standard as your LEDG…",
      "busy": false,
@@ -178,12 +228,12 @@
     {
      "title": "Main",
      "busy": false,
-     "updatedAt": 1796685991872
+     "updatedAt": 1796770228404
     }
    ],
-   "taskTotal": 3,
+   "taskTotal": 4,
    "openTasks": 0,
-   "lastUpdate": 1796704221854
+   "lastUpdate": 1796770454924
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
@@ -267,6 +317,26 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Mega sweep account scoring Dec 9",
+     "busy": false,
+     "updatedAt": 1796795312959
+    },
+    {
+     "title": "Wide sweep account scoring Dec 8",
+     "busy": false,
+     "updatedAt": 1796790581984
+    },
+    {
+     "title": "Outside sweep account scoring Dec 8",
+     "busy": false,
+     "updatedAt": 1796787922686
+    },
+    {
+     "title": "golive.json refresh",
+     "busy": false,
+     "updatedAt": 1796783720547
+    },
+    {
      "title": "Q5 frozen trailing exit tests",
      "busy": false,
      "updatedAt": 1796657071106
@@ -305,31 +375,11 @@
      "title": "Pass-23 Grok — prop firm",
      "busy": false,
      "updatedAt": 1796477441072
-    },
-    {
-     "title": "Pass-23 Devin retry",
-     "busy": false,
-     "updatedAt": 1796477156768
-    },
-    {
-     "title": "Pass-23 Grok restart",
-     "busy": false,
-     "updatedAt": 1796477126554
-    },
-    {
-     "title": "@MausBot · Pass-16 — paper-gate ledger + standby for Vega'…",
-     "busy": false,
-     "updatedAt": 1796463820168
-    },
-    {
-     "title": "Bound cost and fill optimism",
-     "busy": false,
-     "updatedAt": 1796462853214
     }
    ],
-   "taskTotal": 53,
+   "taskTotal": 57,
    "openTasks": 0,
-   "lastUpdate": 1796657071106
+   "lastUpdate": 1796795312959
   },
   {
    "id": "d32970ee-7dbc-44f7-9d5f-660fba108ebd",
@@ -339,6 +389,16 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Pocket — two code jobs pulled forward from the weekend agend",
+     "busy": false,
+     "updatedAt": 1796784741564
+    },
+    {
+     "title": "Faster alert options",
+     "busy": false,
+     "updatedAt": 1796783682464
+    },
     {
      "title": "Order-flow panels v1",
      "busy": false,
@@ -388,21 +448,11 @@
      "title": "@MausBot · Overnight watchdog round (~2:45 AM ET; owner wa…",
      "busy": false,
      "updatedAt": 1796372823672
-    },
-    {
-     "title": "App round: new candidate + links",
-     "busy": false,
-     "updatedAt": 1796366972014
-    },
-    {
-     "title": "@MausBot · Next app round. Two lanes, keep it light: (1) S…",
-     "busy": false,
-     "updatedAt": 1796364544017
     }
    ],
-   "taskTotal": 22,
+   "taskTotal": 24,
    "openTasks": 0,
-   "lastUpdate": 1796622276160
+   "lastUpdate": 1796784741564
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
@@ -700,10 +750,40 @@
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Speed sweep scoring Dec 9",
+     "busy": true,
+     "updatedAt": 1796825676346
+    },
+    {
+     "title": "Mega sweep backtests Dec 8",
+     "busy": false,
+     "updatedAt": 1796794173268
+    },
+    {
+     "title": "Wide sweep backtests Dec 8",
+     "busy": false,
+     "updatedAt": 1796789828155
+    },
+    {
+     "title": "Vega — pulling the weekend's one research item forward; it's",
+     "busy": false,
+     "updatedAt": 1796785027794
+    },
+    {
+     "title": "PM sweep cell re-score",
+     "busy": false,
+     "updatedAt": 1796771320958
+    },
+    {
+     "title": "S1-mirror frozen test",
+     "busy": false,
+     "updatedAt": 1796770371325
+    },
     {
      "title": "Scalping backtest battery",
      "busy": false,
@@ -733,41 +813,11 @@
      "title": "Old champion — proper retest",
      "busy": false,
      "updatedAt": 1796620790057
-    },
-    {
-     "title": "Aval spec — Silver Bullet backtest",
-     "busy": false,
-     "updatedAt": 1796620057547
-    },
-    {
-     "title": "Backtest dol_risk skip on KEEP book",
-     "busy": false,
-     "updatedAt": 1796611273326
-    },
-    {
-     "title": "Pass-23 Grok retry",
-     "busy": false,
-     "updatedAt": 1796477518488
-    },
-    {
-     "title": "Pass-23 Grok — prop firm",
-     "busy": false,
-     "updatedAt": 1796477441156
-    },
-    {
-     "title": "Pass-23 Devin retry",
-     "busy": false,
-     "updatedAt": 1796477156896
-    },
-    {
-     "title": "Pass-23 Grok restart",
-     "busy": false,
-     "updatedAt": 1796477126639
     }
    ],
-   "taskTotal": 62,
-   "openTasks": 0,
-   "lastUpdate": 1796751617311
+   "taskTotal": 68,
+   "openTasks": 1,
+   "lastUpdate": 1796825676346
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
@@ -775,8 +825,13 @@
    "title": "",
    "activity": "idle",
    "busy": false,
-   "waitingForTeammates": false,
+   "waitingForTeammates": true,
    "tasks": [
+    {
+     "title": "Rung NQ daily research · Dec 8, 5:30 PM",
+     "busy": false,
+     "updatedAt": 1796769053731
+    },
     {
      "title": "Rung signal watcher · Dec 8, 3:58 PM",
      "busy": false,
@@ -831,23 +886,18 @@
      "title": "Rung signal watcher · Dec 8, 3:08 PM",
      "busy": false,
      "updatedAt": 1796760598392
-    },
-    {
-     "title": "Rung signal watcher · Dec 8, 3:03 PM",
-     "busy": false,
-     "updatedAt": 1796760290737
     }
    ],
-   "taskTotal": 413,
+   "taskTotal": 414,
    "openTasks": 0,
-   "lastUpdate": 1796763632323
+   "lastUpdate": 1796769053731
   }
  ],
  "signals": {
-  "asOf": "2026-12-08",
-  "dataThrough": "2026-12-08 15:50 ET",
+  "asOf": "2026-12-09",
+  "dataThrough": "2026-12-09 09:05 ET",
   "vixSkip": false,
-  "vixPrevClose": 23.26,
+  "vixPrevClose": 21.83,
   "trailGate": false,
   "trailPnl20": 1235.53,
   "member_watch": {
@@ -876,39 +926,14 @@
     "winPct": null
    }
   },
-  "signals": [
-   {
-    "date": "2026-12-08",
-    "side": "short",
-    "entry": 26674.0,
-    "stop": 26693.0,
-    "target": 26567.75,
-    "session": "RTH",
-    "candidate": "SMT_DIV",
-    "member": "SMT_DIV",
-    "entryBarTime": "09:37",
-    "riskPts": 19.0,
-    "sizing": "2 contract(s) at 1% risk on $100k: risk $760 ($19.0 pts), target ~$4250 (106.2 pts). Scale contracts to your account size.",
-    "dsBucket": 1,
-    "bookMember": "",
-    "bookDrops": {},
-    "hi50Lag1": "fail",
-    "bookDrop": "",
-    "exitRule": null,
-    "experimental": true,
-    "vixSkip": false,
-    "trailGate": false,
-    "memberWatch": null,
-    "primary": false
-   }
-  ],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-08 15:50 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. 1 setup(s) for 2026-12-08. vixSkip=False (prior VIX close 23.26 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts — warming up, needs 20 logged book-days to arm).",
+  "signals": [],
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-09 09:05 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-09 as of 2026-12-09 09:05 ET. vixSkip=False (prior VIX close 21.83 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts — warming up, needs 20 logged book-days to arm).",
   "xsym": {
    "YM": {
-    "g5PassToday": false,
+    "g5PassToday": null,
     "hi50Today": false,
     "vixSkip": false,
-    "signalsToday": 1,
+    "signalsToday": 0,
     "cellSignalsToday": 0,
     "memberWatch": {
      "V17_SCRATCH8_NOFRI": {
@@ -960,32 +985,11 @@
       "winPct": null
      }
     },
-    "signals": [
-     {
-      "member": "NR8_VOLDN_DAY_P40",
-      "side": "long",
-      "entryBarTime": "11:10",
-      "entry": 50400.0,
-      "stop": 50360.0,
-      "target": 50460.0,
-      "xsymCell": false,
-      "memberWatch": null,
-      "experimental": true,
-      "gates": {
-       "rthWin": true,
-       "notMon": true,
-       "hi50": true,
-       "notSurg": true,
-       "notNeg": true,
-       "notDropped": true,
-       "g5": false
-      }
-     }
-    ],
+    "signals": [],
     "note": "YM funded-book member specs on YM Yahoo 5m bars — pts space, NQ-fitted thresholds. Cell = G5+vix>=14+book gates, flagged not removed."
    },
    "ES": {
-    "g5PassToday": false,
+    "g5PassToday": null,
     "hi50Today": false,
     "vixSkip": false,
     "signalsToday": 0,
@@ -1036,7 +1040,7 @@
     "note": "ES funded-book member specs on ES Yahoo 5m bars — pts space, NQ-fitted thresholds. Cell = G5+vix>=14+book gates, flagged not removed."
    },
    "RTY": {
-    "g5PassToday": false,
+    "g5PassToday": null,
     "hi50Today": false,
     "vixSkip": false,
     "signalsToday": 0,
