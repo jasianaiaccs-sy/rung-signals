@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T15:10:15.218398+00:00",
+ "updated": "2026-12-09T15:14:25.298301+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -767,7 +767,7 @@
     {
      "title": "Vega — R5 sweep score",
      "busy": true,
-     "updatedAt": 1796829004553
+     "updatedAt": 1796829133279
     },
     {
      "title": "Speed sweep scoring Dec 9",
@@ -827,7 +827,7 @@
    ],
    "taskTotal": 69,
    "openTasks": 1,
-   "lastUpdate": 1796829004553
+   "lastUpdate": 1796829133279
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
@@ -838,9 +838,14 @@
    "waitingForTeammates": true,
    "tasks": [
     {
-     "title": "Rung signal watcher · Dec 9, 10:08 AM",
+     "title": "Rung signal watcher · Dec 9, 10:13 AM",
      "busy": true,
-     "updatedAt": 1796829008350
+     "updatedAt": 1796829258476
+    },
+    {
+     "title": "Rung signal watcher · Dec 9, 10:08 AM",
+     "busy": false,
+     "updatedAt": 1796829051230
     },
     {
      "title": "Rung signal watcher · Dec 9, 10:03 AM",
@@ -891,16 +896,11 @@
      "title": "Rung signal watcher · Dec 8, 3:53 PM",
      "busy": false,
      "updatedAt": 1796763319781
-    },
-    {
-     "title": "Rung signal watcher · Dec 8, 3:48 PM",
-     "busy": false,
-     "updatedAt": 1796762997094
     }
    ],
-   "taskTotal": 422,
+   "taskTotal": 423,
    "openTasks": 1,
-   "lastUpdate": 1796829008350
+   "lastUpdate": 1796829258476
   }
  ],
  "signals": {
