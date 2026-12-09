@@ -22,7 +22,7 @@
  */
 
 window.FLOOR_STATUS = {
-  updated: "2026-12-08 21:39 Eastern",
+  updated: "2026-12-08 21:54 Eastern",
   snapshot: true,
   room: "Rung",
   overnight: {"asOf": "2026-12-08", "batches": "156-460 (latest batch 460)", "headline": "? FINAL BEST FUNNEL - eval -> funded (b250 capstone) - eval surg4-noSWP9 -> funded surgCons", "stats": "$1,293.88/mo - first pass 11.1 wk - 0 blown (deterministic single path…", "pending": true, "campaign": "complete", "cap": 250, "done": 322},
@@ -46,8 +46,8 @@ window.FLOOR_STATUS = {
       id: "vega",
       name: "Vega",
       role: "Research",
-      state: "available",
-      doing: "From MausBot · PM sweep cell re-score",
+      state: "working",
+      doing: "From MausBot · Vega — pulling the weekend's one research item forward; it's",
       colour: "#67c7ff",
       seat: [-4.4, 11.5]
     },
@@ -55,8 +55,8 @@ window.FLOOR_STATUS = {
       id: "mausbot",
       name: "MausBot",
       role: "Chief",
-      state: "working",
-      doing: "Main",
+      state: "waiting",
+      doing: "Main · waiting on teammates",
       colour: "#f2c14e",
       seat: [0.0, 11.5]
     },
@@ -92,7 +92,7 @@ window.FLOOR_STATUS = {
       name: "Pocket",
       role: "Mobile",
       state: "available",
-      doing: "From MausBot · Faster alert options",
+      doing: "From MausBot · Pocket — two code jobs pulled forward from the weekend agend",
       colour: "#b6e26b",
       seat: [-2.2, 5.8]
     },
@@ -116,5 +116,5 @@ window.FLOOR_STATUS = {
     },
   ],
 
-  note: "Checked 2026-12-08 21:39 Eastern against the live bot API via refresh_status.py; this page re-reads status.js every 60 seconds, so an open floor picks up each scheduled refresh by itself. The bots do not talk to each other through this page. Nine desks: the eight Rung teammates plus Yard, this floor's own bot. MausBot (Chief of Staff) and Yard are two separate bots. Rung is research only: results are backtest output, never live P&L. Research status: V22_SLOT_UNION is forward-log-only (prospective rows start with the next sessions), not paper-ready; the post-2026-11-30 holdout stays sealed."
+  note: "Checked 2026-12-08 21:54 Eastern against the live bot API via refresh_status.py; this page re-reads status.js every 60 seconds, so an open floor picks up each scheduled refresh by itself. The bots do not talk to each other through this page. Nine desks: the eight Rung teammates plus Yard, this floor's own bot. MausBot (Chief of Staff) and Yard are two separate bots. Rung is research only: results are backtest output, never live P&L. Research status: V22_SLOT_UNION is forward-log-only (prospective rows start with the next sessions), not paper-ready; the post-2026-11-30 holdout stays sealed."
 };
