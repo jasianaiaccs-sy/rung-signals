@@ -1,49 +1,56 @@
-{
+﻿{
  "title": "Go-live checklist",
- "asOf": "2026-12-04 - v2",
- "source": "results/SCALE_GOLIVE_CHECKLIST_20261204.md (v2) - SCALE_TRAIL_VERIFY_20261204.md - BATCH364_20261204.md - BATCH365_20261204.md",
+ "asOf": "2026-12-08 - v3",
+ "source": "CHECKPOINT_20261208_NIGHT.md - SCALE_STACK5_REPLAY_20261208.md - SCALE_EVAL_FINAL_20261208.md - SCALE_EVAL_SLIP_MC_20261208.md - CASHIER_FINAL_BOARD_20261208 - CASHIER_TOPSTEP_VERIFY_20261208 - FIRMS.md (Topstep verified 2026-12-08)",
  "statusTag": "ACCUMULATING - not a green light",
- "pickIntro": "Funded-account decision table - trail/lock/payout mechanics verified from the firms' own pages today. Ranked by verification, then income.",
+ "pickIntro": "Locked board on the extended calendar (to 2026-11-30); every mark below re-verified bit-exact by the risk desk. One eval lane + one funded lane, both on Topstep. The Friday holdout decides whether money moves.",
  "picks": [
   {
-   "name": "tradeify_daily - Select Daily 50K",
-   "income": "~$1,403/mo sim",
-   "blowRisk": "~37.6% blown at full-book size - too hot; ~7.7% at ?0.15 size, still marginal",
-   "note": "Clean pick. Fully verified - trail, lock and payouts confirmed on Tradeify's pages; no funded news ban; 90/10. Needs reduced size to be run responsibly - a size sweep is running (Vega, batch 366)."
+   "name": "EVAL - stack4 @ 4 MNQ (Topstep 50K Combine)",
+   "income": "E[ticket] +$2,456 free / +$2,243 parity floor - ~$312 to ~$442 expected, ~2.1-3.6 months to funded",
+   "blowRisk": "pass/blow: 83.40/13.30 post-24 (free marks), 67.33/13.82 all-era - parity floor 74.55/6.85 post-24, med63d",
+   "note": "LOCKED eval pick - the only cell robust under both news rulings. Owner ruling: eval TRADES news days (free marks = deploy target). Slip stress: pass holds at +1tk (82.39 post-24) and +2tk (81.34) - 3.1x breakeven, no cliff. ONE rule conflict: inside Tier-1 +/-5-min windows Topstep caps MNQ opens at 3 on a 50K - deploy throttles to 3 or delays entry there (sim does not model the cap; window-bound, not a blocker)."
   },
   {
-   "name": "mff_rapid + funded news-flat +/-2 min",
-   "income": "~$1,570/mo det (was ~$1,811 ungated - ?13%)",
-   "blowRisk": "~98% iid-boot blown at full book - highest income, highest risk",
-   "note": "Only legal WITH the overlay - the T1 funded news ban (flat +/-2 min around every release) was verified today. LucidDaily is the same class at +/-1 min. Not tradable as constructed without it."
+   "name": "FUNDED - comb_tophours_be50_ty020 (Topstep XFA 50K)",
+   "income": "~$315-330/mo on 1 XFA (E1 $813; post-24 $993, recent $1,092) - breakeven ~5 months from first ticket buy",
+   "blowRisk": "pay/blow: 90.865/7.580 med50 all-era - 89.55/8.46 post-24 - 89.94/9.26 recent",
+   "note": "New champion after the extended-cal rescore: TRAIL_Y 0.40->0.20, 387 runner legs exit earlier, broad-based. Ledger verified bit-exact. Deploy plumbing built (topstep_api.py TrailState ty020 ratchet + OCO brackets) - dormant until creds. NOTE: the free DLL checkbox at checkout CARRIES INTO the XFA - worst sim day ~-$1,155 at 5MNQ vs the $1,000 DLL, so it occasionally soft-pauses a bad day mid-session (pause, not breach - protective). Worth one re-sim later, not a buy blocker."
   }
  ],
  "ruledOut": [
-  "mff_builder - Builder 50K: RULED OUT on verified mechanics - re-sim under the real EOD-trail spec lands ~$610/mo det with ~100% boot blown. The killer is the verified post-payout $100 MLL reset: the account is fragile after payout 1 no matter how the peak ratchets."
+  "top4mem_q5 - demoted: its edge was carried by funded-barred/news days; under the parity ruling stack4_parity dominates it in every era",
+  "top5_q4 and stack3_parity - dead under parity ruling (stack3 dies all-era at 49.63)",
+  "All smt/signal-stream eval cells - 0.0% pass in the recent era; the smt eval edge was a pre-Apr-2025 artifact",
+  "Topstep Consistency payout path - 73-86% blown at usable size (b333); XFA Standard path only",
+  "Back2Funded $599 reactivation - never buy; a fresh Combine costs ~$49-316 in expectation"
  ],
  "alt": {
-  "label": "Lower-risk alternative - Path B (gated book)",
-  "text": "wide_only + vix_skip @ 0.4x - ~$830/mo det, ~1-2% boot blown, the best income-per-blow cell on the board. Clean firms under the gate: Lucid (all plans - LucidDaily recommended), Topstep, FN Rapid, Tradeify, TradeDay, UProfit."
+  "label": "Conservative read - parity floor",
+  "text": "If the firm enforces its own news policy on the eval book, the same picks still hold: stack4 74.55/6.85 post-24 (med63d), funded unchanged. Next-best funded paths by sim: LucidPro/LucidFlex (safest, <=0.9% blown, ~$97-210/mo - low lifetime $). Clone tier for later expansion = FN Rapid Pro, LucidPro, Tradeify, MFF Rapid; E2T/ETF carry a hard DLL flag."
  },
- "excluded": "Under the pause gate: FundedNext Direct (1-trade/week clause) and all MFF plans (7 days no trade = closure + profit forfeiture). Apex excluded anyway (no automation); TradeDay is platform-native only (Tradovate API blocked).",
+ "excluded": "Apex and Take Profit Trader: automation prohibited. TradeDay: API blocked, platform-native only. LucidDaily funded: news-disqualified for this book (flat +/-1 min ban). MFF Rapid/Pro funded: verified T1 flat +/-2 min ban. LucidDirect: no-buffer trap (~100% boot blown at any size). FN Direct: 1-trade/week clause + perpetual 20% consistency. Topstep LFA: no API access - automation lives on Combine + XFA only.",
  "morning": [
-  "VIX day-skip: if yesterday's VIX close was under 14.0, skip funded trading that day (free to check)",
-  "Trail gate: if the trailing-20-book-day PnL drops below ?$2,000 it pauses until it recovers above ?$500",
-  "Member watch: all member-level flags stay 'watch', not 'act', until forward windows fill",
+  "Book is FROZEN - no parameter changes; refinement declared exhausted pending weekend review",
   "Fridays: no trades at all (book convention, frozen)",
-  "News days: funded sits flat only where the firm requires it - LucidDaily +/-1 min high-impact USD; MFF Rapid/Pro +/-2 min T1 and all releases; Builder/Tradeify have no ban. Evals trade unfiltered."
+  "Eval lane trades news days (owner ruling) - but inside Tier-1 +/-5-min windows, throttle to 3 MNQ or delay the entry (Topstep 50K cap); do NOT just send flat 4",
+  "Funded lane: inherited $1,000 DLL can soft-pause a bad day mid-session - honor it, do not re-enter that day",
+  "Funded flat by 3:10 PM CT; trail updates on bar close only (deploy rule), not intra-bar",
+  "Order flow runs from the MacBook - Topstep bans VPS/VPN order transmission; a server may watch but cannot trade",
+  "Data ops only: daily signal refresh + holdout session logging for Dec 08-10 (5/8 sessions done, zero slack)"
  ],
  "pending": [
-  "Funded pick decision (owner) - the table above is verified; which account to buy is the owner's call",
-  "tradeify size sweep (Vega, batch 366) - tradeify_daily is ~37.6% blown at full book; the sweep prices the size where it's safe (~7.7% at ?0.15, still marginal)",
-  "Everything is in-sample simulation - the forward log is still thin",
-  "vixSkip: skipped days must keep being losers; 2-3 winning skipped days kills it",
-  "Trail gate: on the canonical book it has never tripped - if live frequency differs wildly, re-review",
-  "Member watch: not enough forward rows yet - all member flags are 'watch', not 'act'",
-  "RTY: needs ~20 real-cost fills before it counts in the union - paper only until then",
-  "If real drawdown tracks the bad-path sims, step down size rather than stop (0.4x -> 0.3x on Path B)"
+  "Fri 12/12 sealed holdout unseal (automation set 14:00 UTC) - decides whether the owner buys",
+  "Owner buy pick (Cashier-verified): No-Activation 50K + free DLL checkbox + API w/ code topstep - ~$100 first month (~$68 if a first-purchase affiliate code applies), ~$281 expected to funded; API $14.50/mo. Standard+DLL ~$311 if no affiliate code - within ~$30",
+  "Weekend live wiring: answer Forge day-1 broker questions (modify vs cancelReplace, native OCO, flatten endpoint) once key/docs exist - target Mon auto-trades",
+  "Tier-1 3-MNQ throttle + inherited-DLL soft-pause: worth one funded re-sim each after the buy - neither is a blocker",
+  "Tophours deploy-face UTC-vs-ET semantics pin (open since be45 - must be pinned before live wiring)",
+  "news_daily_status.csv rebuild (last built 12-04) before forward work",
+  "IDB member-level OOS review still owed (champ retest flag)",
+  "Everything is in-sample simulation - the forward log is still thin; edge is post-2022 concentrated",
+  "Eval member check pending: if the 4 survivors don't carry the stack4 result, re-pick or drop dead weight (owner standing order)"
  ],
- "eval": "Eval phase (either path): LucidDaily ru250 preferred - ~3.0 weeks median to pass at ~94%, expected fee ~$91. Run evals unfiltered - the news-day skip hurts pass rate. Tradeify Select payout requests stall in gate-OFF weeks (~24%) - a stall, not a breach.",
- "ownCapital": "Own-capital path: under ~$4.4k accumulated stay all-prop. $4.4k-15k runs union units (1 NQ-book + 1 MYM + 1 MES per ~$4.4k). Runs ungated - the gate protects funded accounts, not yours.",
- "caveat": "Not a green light. All sim, all in-sample, and the edge is a 2023+ regime artifact. Nothing is paper-ready by the desk's own standard until the forward log covers a few weeks of every flag above."
+ "eval": "Eval lane is DONE testing - stack4 @ 4 MNQ locked, shown in the app as the proven lane, not 'in testing'. Deploy = free marks (83.40/13.30 post-24, med43d); parity marks (74.55/6.85, med63d) are the floor scenario. Buy = No-Activation path ($85/mo w/ free DLL, no $149 activation) unless a first-purchase affiliate code makes Standard cheaper - Cashier's math: No-Act ~$30 cheaper in expectation at ~1.5 tickets. Monthly carry: $49 Combine + $14.50 API = $63.50/mo on the Standard path.",
+ "ownCapital": "Own-capital path: declared at ceiling on the current book. Under ~$4.4k accumulated stay all-prop; $4.4k-15k runs union units. Runs ungated - firm-rule gates protect funded accounts, not yours. No live money until the same holdout + paper gate clears.",
+ "caveat": "Not a green light. All sim, all in-sample, edge concentrated post-2022. Paper stays BLOCKED until the Friday holdout unseals and the forward log covers a few weeks of every flag above. The Monday auto-trade target assumes the holdout holds."
 }
