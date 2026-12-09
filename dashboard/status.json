@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T19:04:35.192906+00:00",
+ "updated": "2026-12-09T19:09:53.526869+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -44,14 +44,19 @@
    "id": "e3f9b08b-7497-42fd-9550-3532243b0aa9",
    "name": "Forge",
    "title": "Engine Care (Rung)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "@MausBot · Heads-up from the signal watcher: rung\\engine\\r…",
+     "busy": false,
+     "updatedAt": 1796843278311
+    },
+    {
      "title": "Forge — intraday TP/SL pings",
-     "busy": true,
-     "updatedAt": 1796843072524
+     "busy": false,
+     "updatedAt": 1796843257654
     },
     {
      "title": "Forge — weekend wiring pulled forward. Wire `rung\\engine\\top",
@@ -74,9 +79,9 @@
      "updatedAt": 1796783945383
     }
    ],
-   "taskTotal": 5,
-   "openTasks": 1,
-   "lastUpdate": 1796843072524
+   "taskTotal": 6,
+   "openTasks": 0,
+   "lastUpdate": 1796843278311
   },
   {
    "id": "088ca8a3-cea2-4580-896d-9fbcdb734854",
@@ -850,12 +855,17 @@
    "title": "",
    "activity": "working",
    "busy": true,
-   "waitingForTeammates": true,
+   "waitingForTeammates": false,
    "tasks": [
     {
-     "title": "Rung signal watcher · Dec 9, 2:03 PM",
+     "title": "Rung signal watcher · Dec 9, 2:08 PM",
      "busy": true,
-     "updatedAt": 1796843068064
+     "updatedAt": 1796843385806
+    },
+    {
+     "title": "Rung signal watcher · Dec 9, 2:03 PM",
+     "busy": false,
+     "updatedAt": 1796843205093
     },
     {
      "title": "Rung signal watcher · Dec 9, 1:58 PM",
@@ -906,21 +916,16 @@
      "title": "Rung signal watcher · Dec 9, 1:13 PM",
      "busy": false,
      "updatedAt": 1796840113252
-    },
-    {
-     "title": "Rung signal watcher · Dec 9, 1:08 PM",
-     "busy": false,
-     "updatedAt": 1796839801480
     }
    ],
-   "taskTotal": 469,
+   "taskTotal": 470,
    "openTasks": 1,
-   "lastUpdate": 1796843068064
+   "lastUpdate": 1796843385806
   }
  ],
  "signals": {
   "asOf": "2026-12-09",
-  "dataThrough": "2026-12-09 13:50 ET",
+  "dataThrough": "2026-12-09 13:55 ET",
   "vixSkip": false,
   "vixPrevClose": 21.83,
   "trailGate": false,
@@ -952,7 +957,7 @@
    }
   },
   "signals": [],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-09 13:50 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-09 as of 2026-12-09 13:50 ET. vixSkip=False (prior VIX close 21.83 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts — warming up, needs 20 logged book-days to arm).",
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-09 13:55 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-09 as of 2026-12-09 13:55 ET. vixSkip=False (prior VIX close 21.83 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1235.5 pts — warming up, needs 20 logged book-days to arm).",
   "xsym": {
    "YM": {
     "g5PassToday": false,
