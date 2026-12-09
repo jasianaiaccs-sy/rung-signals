@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T21:05:14.965070+00:00",
+ "updated": "2026-12-09T21:12:14.639217+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -44,10 +44,15 @@
    "id": "e3f9b08b-7497-42fd-9550-3532243b0aa9",
    "name": "Forge",
    "title": "Engine Care (Rung)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Forge — plain alert format",
+     "busy": true,
+     "updatedAt": 1796850727082
+    },
     {
      "title": "Forge — go-live ops build",
      "busy": false,
@@ -84,9 +89,9 @@
      "updatedAt": 1796783945383
     }
    ],
-   "taskTotal": 7,
-   "openTasks": 0,
-   "lastUpdate": 1796844786353
+   "taskTotal": 8,
+   "openTasks": 1,
+   "lastUpdate": 1796850727082
   },
   {
    "id": "088ca8a3-cea2-4580-896d-9fbcdb734854",
@@ -420,10 +425,15 @@
    "id": "d32970ee-7dbc-44f7-9d5f-660fba108ebd",
    "name": "Pocket",
    "title": "Mobile (Rung): private phone app for the user's NQ signals",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Pocket — simple signal card",
+     "busy": true,
+     "updatedAt": 1796850703250
+    },
     {
      "title": "Pocket — own-capital lane",
      "busy": false,
@@ -478,16 +488,11 @@
      "title": "#Day shift — phone app check",
      "busy": false,
      "updatedAt": 1796398527981
-    },
-    {
-     "title": "@MausBot · Watchdog round (~3:45 AM ET). App round, keep i…",
-     "busy": false,
-     "updatedAt": 1796374278198
     }
    ],
-   "taskTotal": 25,
-   "openTasks": 0,
-   "lastUpdate": 1796850052963
+   "taskTotal": 26,
+   "openTasks": 1,
+   "lastUpdate": 1796850703250
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
@@ -860,7 +865,7 @@
    "title": "",
    "activity": "idle",
    "busy": false,
-   "waitingForTeammates": false,
+   "waitingForTeammates": true,
    "tasks": [
     {
      "title": "Rung signal watcher · Dec 9, 3:58 PM",
