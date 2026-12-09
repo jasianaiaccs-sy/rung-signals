@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T14:50:28.738781+00:00",
+ "updated": "2026-12-09T14:54:47.186461+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -148,14 +148,14 @@
    "id": "ac395fb1-0202-4f4b-a044-efc52b8877d3",
    "name": "Scout",
    "title": "Edge Hunter (Rung)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Scout — R5 1000-idea sweep",
-     "busy": true,
-     "updatedAt": 1796827809300
+     "busy": false,
+     "updatedAt": 1796828043557
     },
     {
      "title": "Speed sweep scout Dec 9",
@@ -209,8 +209,8 @@
     }
    ],
    "taskTotal": 11,
-   "openTasks": 1,
-   "lastUpdate": 1796827809300
+   "openTasks": 0,
+   "lastUpdate": 1796828043557
   },
   {
    "id": "f3424976-a3d4-465b-8b96-ec149ae6d6ff",
@@ -760,10 +760,15 @@
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Vega — R5 sweep score",
+     "busy": true,
+     "updatedAt": 1796828085659
+    },
     {
      "title": "Speed sweep scoring Dec 9",
      "busy": false,
@@ -818,16 +823,11 @@
      "title": "OTE transcript spec test",
      "busy": false,
      "updatedAt": 1796620954460
-    },
-    {
-     "title": "Old champion — proper retest",
-     "busy": false,
-     "updatedAt": 1796620790057
     }
    ],
-   "taskTotal": 68,
-   "openTasks": 0,
-   "lastUpdate": 1796826175899
+   "taskTotal": 69,
+   "openTasks": 1,
+   "lastUpdate": 1796828085659
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
@@ -838,9 +838,14 @@
    "waitingForTeammates": true,
    "tasks": [
     {
-     "title": "Rung signal watcher · Dec 9, 9:48 AM",
+     "title": "Rung signal watcher · Dec 9, 9:53 AM",
      "busy": true,
-     "updatedAt": 1796827821647
+     "updatedAt": 1796828080016
+    },
+    {
+     "title": "Rung signal watcher · Dec 9, 9:48 AM",
+     "busy": false,
+     "updatedAt": 1796827866458
     },
     {
      "title": "Rung signal watcher · Dec 9, 9:43 AM",
@@ -891,16 +896,11 @@
      "title": "Rung signal watcher · Dec 8, 3:33 PM",
      "busy": false,
      "updatedAt": 1796762103619
-    },
-    {
-     "title": "Rung signal watcher · Dec 8, 3:28 PM",
-     "busy": false,
-     "updatedAt": 1796761908827
     }
    ],
-   "taskTotal": 418,
+   "taskTotal": 419,
    "openTasks": 1,
-   "lastUpdate": 1796827821647
+   "lastUpdate": 1796828080016
   }
  ],
  "signals": {
