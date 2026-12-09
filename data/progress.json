@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09 14:00 ET",
+ "generatedAt": "2026-12-09 14:04 ET",
  "source": "results/forward_paper_log.csv",
  "trackingStart": "2026-12-01",
  "definitions": {
@@ -1654,5 +1654,5 @@
    "net": -3565.4
   }
  ],
- "note": "Forward paper tracking only \u2014 delayed Yahoo NQ=F feed, frozen rules, 1-point cost model. Not live trading, not a profitability claim."
+ "note": "Forward paper tracking only \u00e2\u20ac\u201d delayed Yahoo NQ=F feed, frozen rules, 1-point cost model. Not live trading, not a profitability claim."
 }
