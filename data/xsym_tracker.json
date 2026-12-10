@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-10T15:49:35.319784+00:00",
- "totalRows": 965,
- "dataThrough": "2026-12-10 10:35 ET",
+ "generated": "2026-12-10T15:54:31.977562+00:00",
+ "totalRows": 970,
+ "dataThrough": "2026-12-10 10:40 ET",
  "symbols": {
   "NQ": {
-   "rows": 754,
+   "rows": 757,
    "inCell": 0
   },
   "YM": {
@@ -12,11 +12,11 @@
    "inCell": 0
   },
   "ES": {
-   "rows": 74,
+   "rows": 75,
    "inCell": 3
   },
   "RTY": {
-   "rows": 69,
+   "rows": 70,
    "inCell": 2
   }
  },
