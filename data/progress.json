@@ -1,16 +1,16 @@
 {
- "generatedAt": "2026-12-10 10:49 ET",
+ "generatedAt": "2026-12-10 10:54 ET",
  "source": "results/forward_paper_log.csv",
  "trackingStart": "2026-12-01",
  "definitions": {
   "prospective": "firstSeenAt inside the signal's own RTH session (same ET date, >= entry bar time, <=16:00 ET)",
   "backfilled": "signal computed on sessions already loaded in the CSV when tracking began"
  },
- "totalRows": 965,
+ "totalRows": 970,
  "closedRows": 961,
- "openRows": 4,
+ "openRows": 9,
  "backfilledRows": 704,
- "prospectiveRows": 261,
+ "prospectiveRows": 266,
  "latestSignalDate": "2026-12-10",
  "byCandidate": {
   "MINE_LONDRV12_L2_S4": {
@@ -59,19 +59,19 @@
    "wins": 9
   },
   "MINE_SWP2_S20_R15_DAY_W0": {
-   "rows": 13,
+   "rows": 14,
    "closed": 13,
-   "open": 0,
-   "prospective": 3,
+   "open": 1,
+   "prospective": 4,
    "backfilled": 10,
    "netPtsSum": -229.36,
    "wins": 3
   },
   "MINE_SWP3_W0_S25_R150": {
-   "rows": 13,
+   "rows": 14,
    "closed": 13,
-   "open": 0,
-   "prospective": 3,
+   "open": 1,
+   "prospective": 4,
    "backfilled": 10,
    "netPtsSum": -233.0,
    "wins": 3
@@ -95,10 +95,10 @@
    "wins": 2
   },
   "MINE_SWP_PD_FADE_W0_DAY": {
-   "rows": 13,
+   "rows": 14,
    "closed": 13,
-   "open": 0,
-   "prospective": 3,
+   "open": 1,
+   "prospective": 4,
    "backfilled": 10,
    "netPtsSum": -220.27,
    "wins": 3
@@ -149,19 +149,19 @@
    "wins": 3
   },
   "XSYM_RTY": {
-   "rows": 69,
+   "rows": 70,
    "closed": 69,
-   "open": 0,
-   "prospective": 2,
+   "open": 1,
+   "prospective": 3,
    "backfilled": 67,
    "netPtsSum": -144.53,
    "wins": 25
   },
   "XSYM_ES": {
-   "rows": 74,
+   "rows": 75,
    "closed": 73,
-   "open": 1,
-   "prospective": 3,
+   "open": 2,
+   "prospective": 4,
    "backfilled": 71,
    "netPtsSum": -373.95,
    "wins": 21
