@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T20:59:30.707389+00:00",
+ "updated": "2026-12-10T21:00:10.370714+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -868,14 +868,14 @@
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Rung signal watcher · Dec 10, 3:58 PM",
-     "busy": true,
-     "updatedAt": 1796936359761
+     "busy": false,
+     "updatedAt": 1796936404303
     },
     {
      "title": "Rung signal watcher · Dec 10, 3:53 PM",
@@ -934,8 +934,8 @@
     }
    ],
    "taskTotal": 571,
-   "openTasks": 1,
-   "lastUpdate": 1796936359761
+   "openTasks": 0,
+   "lastUpdate": 1796936404303
   }
  ],
  "signals": {
@@ -965,7 +965,7 @@
    "NEWSSP5_AM_K7_R25": {
     "flag": false,
     "state": "INSUFFICIENT",
-    "n": 1,
+    "n": 2,
     "sum": null,
     "mean": null,
     "winPct": null
