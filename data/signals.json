@@ -25,7 +25,7 @@
   "NEWSSP5_AM_K7_R25": {
    "flag": false,
    "state": "INSUFFICIENT",
-   "n": 1,
+   "n": 2,
    "sum": null,
    "mean": null,
    "winPct": null
