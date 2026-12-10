@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-10",
- "dataThrough": "2026-12-10 13:15 ET",
+ "dataThrough": "2026-12-10 13:20 ET",
  "book": "eval_ds_ru175_stack4_4mnq",
  "vixSkip": false,
  "vixPrevClose": 20.73,
@@ -34,5 +34,5 @@
    "book": "eval"
   }
  ],
- "note": "Eval book forward paper tracking (stack4 @4MNQ, EVAL-DS-ru175 gates). Members: ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, NEWSSP5_AM_K7_R25, NR8_VOLDN_DAY_P40, SWP12_WC2_BAL, V17_SCRATCH8_NOFRI, V22_SLOT_UNION. Eval gates applied as filters: no-Monday (monskip), SURG4 weekday-member cells, hi50 on V17_SCRATCH8_NOFRI, LONDRV_L2_D8, ds-stretch drops; entry window 03:00-15:00 ET. Retired members (MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL \u00e2\u20ac\u201d suppressed from 2026-12-07 on eval too. Eval trades days the funded book skips: no barred-date or news-day filter in this feed. Yahoo NQ=F 5m delayed feed; bars through 2026-12-10 13:15 ET. Signals are intraday events \u00e2\u20ac\u201d rerun after each refresh. 1 eval setup(s) for 2026-12-10. 0 row(s) dropped by eval gates, 0 outside the entry window. vixSkip=False (informational \u00e2\u20ac\u201d not an eval gate)."
+ "note": "Eval book forward paper tracking (stack4 @4MNQ, EVAL-DS-ru175 gates). Members: ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, NEWSSP5_AM_K7_R25, NR8_VOLDN_DAY_P40, SWP12_WC2_BAL, V17_SCRATCH8_NOFRI, V22_SLOT_UNION. Eval gates applied as filters: no-Monday (monskip), SURG4 weekday-member cells, hi50 on V17_SCRATCH8_NOFRI, LONDRV_L2_D8, ds-stretch drops; entry window 03:00-15:00 ET. Retired members (MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL \u00e2\u20ac\u201d suppressed from 2026-12-07 on eval too. Eval trades days the funded book skips: no barred-date or news-day filter in this feed. Yahoo NQ=F 5m delayed feed; bars through 2026-12-10 13:20 ET. Signals are intraday events \u00e2\u20ac\u201d rerun after each refresh. 1 eval setup(s) for 2026-12-10. 0 row(s) dropped by eval gates, 0 outside the entry window. vixSkip=False (informational \u00e2\u20ac\u201d not an eval gate)."
 }
