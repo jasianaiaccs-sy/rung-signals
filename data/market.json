@@ -1,6 +1,6 @@
 {
  "sessionDate": "2026-12-10",
- "dataThrough": "2026-12-10 15:40 ET",
+ "dataThrough": "2026-12-10 15:45 ET",
  "isFriday": false,
  "dow": 4,
  "onExp": true,
@@ -41,7 +41,7 @@
   "NEWSSP5_AM_K7_R25": {
    "flag": false,
    "state": "INSUFFICIENT",
-   "n": 1,
+   "n": 2,
    "mean": null,
    "winPct": null
   }
