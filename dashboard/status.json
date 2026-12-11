@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T15:30:14.949100+00:00",
+ "updated": "2026-12-11T15:34:47.098866+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -91,7 +91,7 @@
     {
      "title": "@MausBot · First job — engine health check + one known req…",
      "busy": true,
-     "updatedAt": 1797002996041
+     "updatedAt": 1797003261737
     },
     {
      "title": "Main",
@@ -101,7 +101,7 @@
    ],
    "taskTotal": 10,
    "openTasks": 1,
-   "lastUpdate": 1797002996041
+   "lastUpdate": 1797003261737
   },
   {
    "id": "088ca8a3-cea2-4580-896d-9fbcdb734854",
@@ -135,14 +135,14 @@
    "id": "2321ca95-883c-4ab1-b168-211dd85ebd84",
    "name": "Audit",
    "title": "Verification (Rung)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Verify promoted freeze",
-     "busy": true,
-     "updatedAt": 1797002938274
+     "busy": false,
+     "updatedAt": 1797003179091
     },
     {
      "title": "Audit — R5 sweep verify",
@@ -181,8 +181,8 @@
     }
    ],
    "taskTotal": 8,
-   "openTasks": 1,
-   "lastUpdate": 1797002938274
+   "openTasks": 0,
+   "lastUpdate": 1797003179091
   },
   {
    "id": "ac395fb1-0202-4f4b-a044-efc52b8877d3",
@@ -883,9 +883,14 @@
    "waitingForTeammates": true,
    "tasks": [
     {
-     "title": "Rung signal watcher · Dec 11, 10:28 AM",
+     "title": "Rung signal watcher · Dec 11, 10:33 AM",
      "busy": true,
-     "updatedAt": 1797003004235
+     "updatedAt": 1797003280181
+    },
+    {
+     "title": "Rung signal watcher · Dec 11, 10:28 AM",
+     "busy": false,
+     "updatedAt": 1797003015403
     },
     {
      "title": "Rung signal watcher · Dec 11, 10:23 AM",
@@ -936,16 +941,11 @@
      "title": "Rung signal watcher · Dec 11, 9:38 AM",
      "busy": false,
      "updatedAt": 1797000028910
-    },
-    {
-     "title": "Rung signal watcher · Dec 11, 9:33 AM",
-     "busy": false,
-     "updatedAt": 1796999790444
     }
    ],
-   "taskTotal": 584,
+   "taskTotal": 585,
    "openTasks": 1,
-   "lastUpdate": 1797003004235
+   "lastUpdate": 1797003280181
   }
  ],
  "signals": {
