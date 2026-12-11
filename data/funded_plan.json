@@ -10,7 +10,7 @@
   "ok": true,
   "why": "ok",
   "version": "2026-12-11.r2",
-  "computed_at": "2026-12-11T15:30:04-05:00",
+  "computed_at": "2026-12-11T16:00:04-05:00",
   "fired": [
    "w12c_shock2",
    "m9b_vix3m_backward"
