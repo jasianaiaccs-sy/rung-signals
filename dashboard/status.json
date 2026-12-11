@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T14:55:39.125330+00:00",
+ "updated": "2026-12-11T14:59:26.467640+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -795,10 +795,15 @@
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Apply promotions + re-freeze book",
+     "busy": true,
+     "updatedAt": 1797001163206
+    },
     {
      "title": "Vega — R5 sweep score",
      "busy": false,
@@ -853,16 +858,11 @@
      "title": "HF edge battery b456",
      "busy": false,
      "updatedAt": 1796621038932
-    },
-    {
-     "title": "OTE transcript spec test",
-     "busy": false,
-     "updatedAt": 1796620954460
     }
    ],
-   "taskTotal": 69,
-   "openTasks": 0,
-   "lastUpdate": 1796829302390
+   "taskTotal": 70,
+   "openTasks": 1,
+   "lastUpdate": 1797001163206
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
@@ -873,9 +873,14 @@
    "waitingForTeammates": false,
    "tasks": [
     {
-     "title": "Rung signal watcher · Dec 11, 9:54 AM",
+     "title": "Rung signal watcher · Dec 11, 9:58 AM",
      "busy": true,
-     "updatedAt": 1797000932160
+     "updatedAt": 1797001158351
+    },
+    {
+     "title": "Rung signal watcher · Dec 11, 9:54 AM",
+     "busy": false,
+     "updatedAt": 1797001040384
     },
     {
      "title": "Rung signal watcher · Dec 11, 9:48 AM",
@@ -926,16 +931,11 @@
      "title": "Rung signal watcher · Dec 10, 3:38 PM",
      "busy": false,
      "updatedAt": 1796935214536
-    },
-    {
-     "title": "Rung signal watcher · Dec 10, 3:34 PM",
-     "busy": false,
-     "updatedAt": 1796934903604
     }
    ],
-   "taskTotal": 577,
+   "taskTotal": 578,
    "openTasks": 1,
-   "lastUpdate": 1797000932160
+   "lastUpdate": 1797001158351
   }
  ],
  "signals": {
