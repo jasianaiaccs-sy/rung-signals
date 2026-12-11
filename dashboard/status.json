@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T15:15:28.059581+00:00",
+ "updated": "2026-12-11T15:19:37.386832+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -51,7 +51,7 @@
     {
      "title": "Live gate-flags module",
      "busy": true,
-     "updatedAt": 1797002023967
+     "updatedAt": 1797002364299
     },
     {
      "title": "Forge — drift watch",
@@ -101,7 +101,7 @@
    ],
    "taskTotal": 10,
    "openTasks": 1,
-   "lastUpdate": 1797002023967
+   "lastUpdate": 1797002364299
   },
   {
    "id": "088ca8a3-cea2-4580-896d-9fbcdb734854",
@@ -878,9 +878,14 @@
    "waitingForTeammates": true,
    "tasks": [
     {
-     "title": "Rung signal watcher · Dec 11, 10:13 AM",
+     "title": "Rung signal watcher · Dec 11, 10:18 AM",
      "busy": true,
-     "updatedAt": 1797002120505
+     "updatedAt": 1797002370493
+    },
+    {
+     "title": "Rung signal watcher · Dec 11, 10:13 AM",
+     "busy": false,
+     "updatedAt": 1797002171195
     },
     {
      "title": "Rung signal watcher · Dec 11, 10:08 AM",
@@ -931,16 +936,11 @@
      "title": "Rung signal watcher · Dec 10, 3:58 PM",
      "busy": false,
      "updatedAt": 1796936404303
-    },
-    {
-     "title": "Rung signal watcher · Dec 10, 3:53 PM",
-     "busy": false,
-     "updatedAt": 1796936123848
     }
    ],
-   "taskTotal": 581,
+   "taskTotal": 582,
    "openTasks": 1,
-   "lastUpdate": 1797002120505
+   "lastUpdate": 1797002370493
   }
  ],
  "signals": {
