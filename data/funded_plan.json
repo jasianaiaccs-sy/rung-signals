@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-11",
- "dataThrough": "2026-12-11 11:20 ET",
+ "dataThrough": "2026-12-11 11:25 ET",
  "book": "funded_champ_c1ac5a_w14a_m14b_m9b",
  "lane": "funded-practice",
  "account": "PRAC-V2 (30768245) \u2014 rehearsal only",
@@ -21,5 +21,5 @@
  "gateDrops": [],
  "signals": [],
  "watch": [],
- "note": "Funded lane rehearsal plan (PRAC-V2 only \u2014 lane 'funded-practice'). Book: fund_champ_c1ac5a_w14a_m14b_m9b \u2014 champion comb_tophours_be50_ty020 @scale1.0 + C1A/C5A @1MNQ + W14A/M14B/M9B drop-gates on champion legs. Frozen skips: Fridays, Tier-1 news days (fail-closed on feed outage), V22 legs outside 14:00/15:00 ET (deploy pin open), entries 03:00-15:00 ET, flat by 16:00 ET. Barred-date flags (roll/half-day) are not live-derivable in v1 \u2014 flagged gap. Sizing: ledger ladder mnqC at m_combo=1.0 (live tilt not derivable \u2014 rehearsal measures mechanics, not exact qty). Runner legs: be50 trail arms at +50 pts MFE, give-back 0.20, bar-close updates. Yahoo NQ=F 5m delayed feed; bars through 2026-12-11 11:20 ET. Signals are intraday events \u2014 rerun after each refresh. DAY BLOCKED: friday (frozen book convention: no trades). No funded setup for 2026-12-11 as of 2026-12-11 11:20 ET. 0 row(s) outside the entry window, 0 V22 leg(s) outside tophours. 0 row(s) suppressed by promoted gate flags. Promoted gates fired: w12c_shock2, m9b_vix3m_backward"
+ "note": "Funded lane rehearsal plan (PRAC-V2 only \u2014 lane 'funded-practice'). Book: fund_champ_c1ac5a_w14a_m14b_m9b \u2014 champion comb_tophours_be50_ty020 @scale1.0 + C1A/C5A @1MNQ + W14A/M14B/M9B drop-gates on champion legs. Frozen skips: Fridays, Tier-1 news days (fail-closed on feed outage), V22 legs outside 14:00/15:00 ET (deploy pin open), entries 03:00-15:00 ET, flat by 16:00 ET. Barred-date flags (roll/half-day) are not live-derivable in v1 \u2014 flagged gap. Sizing: ledger ladder mnqC at m_combo=1.0 (live tilt not derivable \u2014 rehearsal measures mechanics, not exact qty). Runner legs: be50 trail arms at +50 pts MFE, give-back 0.20, bar-close updates. Yahoo NQ=F 5m delayed feed; bars through 2026-12-11 11:25 ET. Signals are intraday events \u2014 rerun after each refresh. DAY BLOCKED: friday (frozen book convention: no trades). No funded setup for 2026-12-11 as of 2026-12-11 11:25 ET. 0 row(s) outside the entry window, 0 V22 leg(s) outside tophours. 0 row(s) suppressed by promoted gate flags. Promoted gates fired: w12c_shock2, m9b_vix3m_backward"
 }
