@@ -141,15 +141,24 @@ footer{text-align:center;font-size:.8rem;padding:18px 0}
 <main id="app" class="hidden">
 <div class="brand">Rung · Mission Control</div>
 <div class="head"><h1>Mission Control</h1><div class="date"><a href="./index.html" style="color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:6px 11px;font-size:.78rem;font-weight:650">← Signals</a><button type="button" class="iconbtn" id="refreshBtn" title="Refresh" aria-label="Refresh data" style="width:auto;margin:0;padding:6px 11px;font-size:15px;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:10px;line-height:1">⟳</button></div></div>
-<nav class="tabs" id="tabs"><button class="tab active" data-tab="calendar">Calendar</button><button class="tab" data-tab="todo">To-do</button><button class="tab" data-tab="roadmap">Roadmap</button></nav>
+<nav class="tabs" id="tabs"><button class="tab active" data-tab="calendar">Calendar</button><button class="tab" data-tab="backtest">Backtest</button><button class="tab" data-tab="todo">To-do</button><button class="tab" data-tab="roadmap">Roadmap</button></nav>
 <section class="tabpane" id="tab-calendar">
-<div class="card"><p class="eyebrow">Trades taken</p>
+<div class="card"><p class="eyebrow">Live trades — real fills only</p>
 <div class="calhead"><button type="button" class="calnav" id="calPrev" aria-label="Previous month">‹</button><h2 id="calTitle">—</h2><button type="button" class="calnav" id="calNext" aria-label="Next month">›</button></div>
 <div class="calgrid" id="calGrid"></div>
 <div class="monthsum" id="monthSum"></div>
 <div class="daydetail" id="dayDetail"><p class="sub" style="text-align:center;margin:14px 0 4px">Tap a day to see its trades.</p></div>
 </div>
-<p class="sub" style="text-align:center">Paper trades come from the frozen rules on delayed data — practice only. Live trades will show a <b style="color:var(--warn)">LIVE</b> tag when real orders exist.</p>
+<p class="sub" style="text-align:center">Real orders only — fills land here when the engine trades the live account. Practice trades moved to the Backtest tab.</p>
+</section>
+<section class="tabpane hidden" id="tab-backtest">
+<div class="card"><p class="eyebrow">Backtest — the paper book</p>
+<div class="calhead"><button type="button" class="calnav" id="btPrev" aria-label="Previous month">‹</button><h2 id="btTitle">—</h2><button type="button" class="calnav" id="btNext" aria-label="Next month">›</button></div>
+<div class="calgrid" id="btGrid"></div>
+<div class="monthsum" id="btMonthSum"></div>
+<div class="daydetail" id="btDayDetail"><p class="sub" style="text-align:center;margin:14px 0 4px">Tap a day to see its trades.</p></div>
+</div>
+<p class="sub" style="text-align:center">The sim book's practice trades from the frozen rules on delayed data — the research that got us here, kept for reference.</p>
 </section>
 <section class="tabpane hidden" id="tab-todo">
 <div class="card"><p class="eyebrow">Desk to-do</p>
