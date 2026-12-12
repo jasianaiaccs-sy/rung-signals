@@ -389,7 +389,7 @@ statusPill(null);renderChecklist();initAccents();initSurfaces();initMotion();ini
   function beep(){try{const ctx=window.__ac||(window.__ac=new (window.AudioContext||window.webkitAudioContext)());const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;o.type='sine';g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.6);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.6)}catch(e){}}
   let lastId=localStorage.getItem('nq_alert_id')||'';
   try{
-    const es=new EventSource('https://ntfy.sh/JasianTrading/json');
+    const es=new EventSource('https://ntfy.sh/JasianTrading/sse');
     es.addEventListener('message',ev=>{
       try{
         const m=JSON.parse(ev.data);
