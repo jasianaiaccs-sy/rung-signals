@@ -139,7 +139,7 @@
       "automation": "unverified",
       "tier": "different",
       "flag": "hard-dll",
-      "note": "Rules look like Topstep but the $1,100 daily loss is a HARD breach â€” our book's worst day was -$1,300, so this kills paths Topstep survives. Needs a re-score before use.",
+      "note": "Rules look like Topstep but the $1,100 daily loss is a HARD breach — our book's worst day was -$1,300, so this kills paths Topstep survives. Needs a re-score before use.",
       "seed": false
     },
     {
@@ -156,7 +156,7 @@
       "automation": "approved list only",
       "tier": "different",
       "flag": "hard-dll",
-      "note": "Same hard-DLL caveat as Earn2Trade â€” worst-day -$1,300 breaks the $1,100 limit. Cost ~$347/mo unverified.",
+      "note": "Same hard-DLL caveat as Earn2Trade — worst-day -$1,300 breaks the $1,100 limit. Cost ~$347/mo unverified.",
       "seed": false
     },
     {
@@ -173,7 +173,7 @@
       "automation": "BANNED",
       "tier": "dq",
       "flag": "automation",
-      "note": "Easiest rules on paper but automation is banned and there is a 30-day limit â€” disqualified for the signals app.",
+      "note": "Easiest rules on paper but automation is banned and there is a 30-day limit — disqualified for the signals app.",
       "seed": false
     },
     {
@@ -241,7 +241,7 @@
       "automation": "varies",
       "tier": "different",
       "flag": null,
-      "note": "Different product class â€” no eval to pass, but funded rules are harsher (e.g. FundedNext Direct needs a trade every week + 20% consistency).",
+      "note": "Different product class — no eval to pass, but funded rules are harsher (e.g. FundedNext Direct needs a trade every week + 20% consistency).",
       "seed": false
     }
   ]
