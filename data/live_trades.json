@@ -1,5 +1,5 @@
 {
  "generatedAt": "2026-12-11 21:33 ET",
- "note": "Live-trade feed for Mission Control's Calendar tab. Written by engine/live_trades_publish.py from the trade-loop logs (+ broker trades() on --reconcile). Schema per entry: {id, date 'YYYY-MM-DD', side 'long|short', time 'HH:MM', entry, stop, target, exit, exitReason, size, status 'open|closed', netPts, netUsd, lane 'which account e.g. Topstep eval #1'}. feesEst=true marks commission estimates when the broker reconcile didn't run. Anything else is ignored.",
+ "note": "Live-trade feed for Mission Control's Calendar tab. Written by engine/live_trades_publish.py from the trade-loop logs (+ broker trades() on --reconcile). Schema per entry: {id, date 'YYYY-MM-DD', side 'long|short', time 'HH:MM', entry, stop, target, exit, exitReason, size, status 'open|closed', netPts, netUsd, lane 'which account e.g. funded book (PRAC-V2)'}. One entry per plan — combine bracket+runner legs into a single entry with weighted-avg exit and combined exitReason like 'target+trail'. feesEst=true marks commission estimates when the broker reconcile didn't run. Extras like member and feesEst are ignored by the renderer; anything else is ignored.",
  "entries": []
 }
