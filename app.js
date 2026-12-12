@@ -371,3 +371,36 @@ document.addEventListener('click',e=>{const b=e.target.closest('.jcopy');if(!b)r
 
 function bindDevice(){const b=$('#resetTaken');if(!b||b._bound)return;b._bound=true;b.addEventListener('click',()=>{if(!confirm('Clear all "I took this signal" marks on this device?'))return;try{localStorage.removeItem('nq_taken')}catch(e){}const o=$('#resetOut');if(o)o.textContent='Cleared.';if(LAST)signal(LAST)})}
 statusPill(null);renderChecklist();initAccents();initSurfaces();initMotion();initAcct();bindWhatIf();bindPace();bindNtfy();bindPlan();bindStack();bindDevice();
+
+/* ===== live alert feed — ntfy SSE stream =====
+   The app listens to the same push channel the phone texts use, so an
+   alert appears in-app at push speed (no polling, no publish lag).
+   Only banners messages under ~10 min old; dedupes by message id. */
+(function(){
+  if(location.protocol==='file:')return;
+  function banner(t,m){
+    let el=document.getElementById('liveAlertBanner');
+    if(!el){el=document.createElement('div');el.id='liveAlertBanner';
+      el.style.cssText='position:fixed;top:12px;left:12px;right:12px;z-index:9999;background:var(--accent,#5eead4);color:#04121a;border-radius:14px;padding:14px 16px;font:700 .95rem/1.4 system-ui;box-shadow:0 12px 40px #000c;white-space:pre-line;cursor:pointer';
+      el.addEventListener('click',()=>el.remove());document.body.appendChild(el)}
+    el.textContent=(t?t+'\n':'')+m;
+    clearTimeout(el._t);el._t=setTimeout(()=>{if(el.parentNode)el.remove()},25000);
+  }
+  function beep(){try{const ctx=window.__ac||(window.__ac=new (window.AudioContext||window.webkitAudioContext)());const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;o.type='sine';g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.6);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.6)}catch(e){}}
+  let lastId=localStorage.getItem('nq_alert_id')||'';
+  try{
+    const es=new EventSource('https://ntfy.sh/JasianTrading/json');
+    es.addEventListener('message',ev=>{
+      try{
+        const m=JSON.parse(ev.data);
+        if(!m||m.event!=='message')return;
+        if(m.id&&m.id!==lastId){lastId=m.id;try{localStorage.setItem('nq_alert_id',lastId)}catch(e){}}
+        const fresh=!m.time||m.time>(Date.now()/1000-600);
+        if(!fresh)return;
+        banner(m.title||'Rung alert',m.message||'');
+        if(navigator.vibrate)navigator.vibrate([200,80,200]);
+        beep();
+      }catch(e){}
+    });
+  }catch(e){}
+})();
