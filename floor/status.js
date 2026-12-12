@@ -22,10 +22,10 @@
  */
 
 window.FLOOR_STATUS = {
-  updated: "2026-12-11 21:09 Eastern",
+  updated: "2026-12-11 21:24 Eastern",
   snapshot: true,
   room: "Rung",
-  overnight: {"asOf": "2026-12-08", "batches": "156-460 (latest batch 460)", "headline": "? FINAL BEST FUNNEL - eval -> funded (b250 capstone) - eval surg4-noSWP9 -> funded surgCons", "stats": "$1,293.88/mo - first pass 11.1 wk - 0 blown (deterministic single path…", "pending": true, "campaign": "complete", "cap": 250, "done": 322},
+  overnight: {"asOf": "2026-12-11", "batches": "156-460 (latest batch 460)", "headline": "? FINAL BEST FUNNEL - eval -> funded (b250 capstone) - eval surg4-noSWP9 -> funded surgCons", "stats": "$1,293.88/mo - first pass 11.1 wk - 0 blown (deterministic single path…", "pending": true, "campaign": "complete", "cap": 250, "done": 322},
   dayShift: {"batch": 456, "title": "CLOSED_OTE", "count": 301, "at": "12:22 AM", "recent": [{"id": 456, "title": "CLOSED_OTE"}, {"id": 455, "title": "aval_ote_transcript (b455)"}, {"id": 454, "title": "aval_ote first-test (b454)"}]},
   firstAccount: {"buy": "Topstep -> Trading Combine 50K -> XFA funded account", "money": "Expected cost to FIRST FUNDED account ~ $316 (Cashier's honest model: ~44-53% pass per try…"},
   scoreboard: {"takeaway": "One door is open - Topstep XFA Standard is the only face that clears our safety bar on the current book, and the smt_div overlay pushes it t…"},
@@ -55,8 +55,8 @@ window.FLOOR_STATUS = {
       id: "mausbot",
       name: "MausBot",
       role: "Chief",
-      state: "waiting",
-      doing: "Main · waiting on teammates",
+      state: "working",
+      doing: "Main",
       colour: "#f2c14e",
       seat: [0.0, 11.5]
     },
@@ -116,5 +116,5 @@ window.FLOOR_STATUS = {
     },
   ],
 
-  note: "Checked 2026-12-11 21:09 Eastern against the live bot API via refresh_status.py; this page re-reads status.js every 60 seconds, so an open floor picks up each scheduled refresh by itself. The bots do not talk to each other through this page. Nine desks: the eight Rung teammates plus Yard, this floor's own bot. MausBot (Chief of Staff) and Yard are two separate bots. Rung is research only: results are backtest output, never live P&L. Research status: V22_SLOT_UNION is forward-log-only (prospective rows start with the next sessions), not paper-ready; the sealed holdout passed CLEAN 2026-12-11 and the promoted book is frozen; live trading starts Mon 2026-12-14."
+  note: "Checked 2026-12-11 21:24 Eastern against the live bot API via refresh_status.py; this page re-reads status.js every 60 seconds, so an open floor picks up each scheduled refresh by itself. The bots do not talk to each other through this page. Nine desks: the eight Rung teammates plus Yard, this floor's own bot. MausBot (Chief of Staff) and Yard are two separate bots. Rung is research only: results are backtest output, never live P&L. Research status: V22_SLOT_UNION is forward-log-only (prospective rows start with the next sessions), not paper-ready; the sealed holdout passed CLEAN 2026-12-11 and the promoted book is frozen; live trading starts Mon 2026-12-14."
 };
