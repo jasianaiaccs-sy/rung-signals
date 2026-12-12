@@ -1,4 +1,4 @@
-const CACHE='nq-desk-v12112143';
+const CACHE='nq-desk-v12112154';
 // Cache only the static shell. Signal and record JSON stay out of persistent
 // service-worker storage and are fetched by the app with cache: 'no-store'.
 const FILES=['./','./index.html','./mission.html','./manifest.webmanifest','./app.js','./mission.js','./icon.png','./icon-512.png'];
