@@ -1,0 +1,163 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="description" content="Private mission control: trades calendar, desk to-do, account-stacking roadmap"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><title>Mission Control · NQ Desk</title><style>
+:root{color-scheme:dark;--bg:#04060a;--panel:rgba(13,18,26,.72);--line:#1d2733;--muted:#7d8b9c;--text:#eef3f8;--accent:#5eead4;--good:#4ade80;--bad:#f87171;--warn:#f2c078}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 500px at 50% -10%,#0e2233 0%,transparent 60%),radial-gradient(900px 420px at 85% 110%,#0c1a2e 0%,transparent 55%),linear-gradient(#04060a,#04060a);background-attachment:fixed;color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(#ffffff05 1px,transparent 1px),linear-gradient(90deg,#ffffff05 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+main{max-width:760px;margin:auto;padding:22px 0 34px;position:relative;z-index:1}
+.brand,.eyebrow{color:var(--accent);font-weight:700;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase}
+.head{display:flex;align-items:center;justify-content:space-between;margin:5px 0 14px;gap:10px}
+h1{font-size:1.75rem;margin:0;letter-spacing:-.05em}
+h2{font-size:1.05rem;margin:0 0 10px;letter-spacing:-.02em}
+.date,.sub,footer{color:var(--muted)}
+.date{font-size:.85rem;display:flex;align-items:center;gap:8px}
+.card,.gatebox{background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #243044;border-radius:22px;padding:22px;margin:14px 0;box-shadow:0 24px 60px #000a,inset 0 1px 0 #ffffff10,0 0 0 1px #00000055}
+.gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px}
+.gatebox{width:min(100%,420px);padding:28px;background:rgba(10,15,22,.9);animation:fadeUp .5s ease}
+.gatebox h1{font-size:1.5rem}
+.gatebox p{color:var(--muted)}
+input[type=password]{width:100%;background:#070b11;color:var(--text);border:1px solid #243044;border-radius:12px;padding:14px;font:inherit;margin:8px 0}
+input[type=password]:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 13%, transparent)}
+button{border:0;border-radius:12px;padding:13px 18px;background:var(--accent);color:#04120c;font:700 .95rem system-ui;cursor:pointer;transition:transform .12s,filter .2s}
+button:hover{filter:brightness(1.12)}
+button:active{transform:scale(.98)}
+.error{color:var(--bad);min-height:1.5em;font-size:.9rem}
+.hidden{display:none!important}
+.checkrow{display:flex;gap:10px;align-items:flex-start;margin:12px 0}
+.checkrow input{width:auto;margin-top:4px}
+p{margin:.5em 0}
+footer{text-align:center;font-size:.8rem;padding:18px 0}
+.eq{display:inline-flex;gap:3px;align-items:flex-end;height:14px;vertical-align:middle;margin-left:8px}
+.eq i{width:3px;background:var(--accent);border-radius:2px;height:5px;animation:eq 1.3s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.18s}.eq i:nth-child(3){animation-delay:.36s}.eq i:nth-child(4){animation-delay:.54s}.eq i:nth-child(5){animation-delay:.72s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+.tabs{display:flex;gap:4px;margin:10px 0 16px;position:sticky;top:10px;z-index:4;background:rgba(4,6,10,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:0 10px 30px #0008}
+.tab{flex:1;border-radius:999px;padding:11px 8px;font-weight:650;font-size:.88rem;letter-spacing:.01em;background:transparent;color:var(--muted);border:0;transition:all .2s ease}
+.tab.active{background:linear-gradient(135deg,var(--accent),color-mix(in srgb, var(--accent) 75%, #ffffff));color:#04120c;box-shadow:0 4px 18px color-mix(in srgb, var(--accent) 25%, transparent)}
+.tabpane{animation:tabIn .32s cubic-bezier(.2,.7,.3,1)}
+@keyframes tabIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(125,211,168,.35)}50%{box-shadow:0 0 0 5px rgba(125,211,168,0)}}
+.skel{position:relative;overflow:hidden;background:#161f2b;border-radius:8px;min-height:14px;margin:9px 0}
+.skel::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 25%,#ffffff14 50%,transparent 75%);animation:shim 1.5s ease-in-out infinite}
+.skel.w30{width:30%}.skel.w45{width:45%}.skel.w60{width:60%}.skel.w75{width:75%}
+@keyframes shim{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.badge{display:inline-block;border:1px solid color-mix(in srgb, var(--warn) 33%, transparent);color:var(--warn);background:color-mix(in srgb, var(--warn) 7%, transparent);border-radius:999px;padding:3px 12px;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+/* ===== calendar ===== */
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.calhead h2{margin:0;font-size:1.15rem;min-width:0;text-align:center;flex:1}
+.calnav{background:#0d131a;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:9px 14px;font-size:1.05rem;font-weight:700;line-height:1}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.dow{text-align:center;color:var(--muted);font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 0}
+.day{position:relative;min-height:56px;border:1px solid #17202c;border-radius:11px;background:#0a0e14;padding:5px 6px;cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .2s;overflow:hidden}
+.day.blank{background:transparent;border-color:transparent;cursor:default}
+.day:not(.blank):hover{border-color:#2b3a4c;transform:translateY(-1px)}
+.day.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 16px color-mix(in srgb, var(--accent) 18%, transparent)}
+.day.today .dnum{color:var(--accent)}
+.day.today::after{content:'';position:absolute;top:5px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px var(--accent)}
+.dnum{font-size:.78rem;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.dcnt{position:absolute;bottom:16px;left:6px;font-size:.58rem;color:var(--muted);font-weight:600}
+.dnet{position:absolute;bottom:4px;left:6px;right:4px;font-size:.66rem;font-weight:800;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dnet.up{color:var(--good)}.dnet.dn{color:var(--bad)}.dnet.flat{color:var(--muted)}
+.day .dlive{position:absolute;top:5px;right:6px;font-size:.5rem;font-weight:800;letter-spacing:.06em;color:var(--warn)}
+.day.haslive::after{content:none}
+.daydetail{margin-top:14px}
+.trade{border:1px solid #1d2733;border-radius:14px;padding:12px 14px;margin:9px 0;background:linear-gradient(180deg,#0e1520,#0a0e14);animation:fadeUp .35s ease both}
+.trade .ttop{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.trade .tside{font-weight:800;font-size:.92rem}
+.trade.long .tside{color:var(--good)}.trade.short .tside{color:var(--bad)}
+.trade .ttime{color:var(--muted);font-size:.78rem;font-variant-numeric:tabular-nums}
+.trade .tlane{margin-left:auto;color:var(--muted);font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;text-align:right}
+.trade .tmain{margin-top:7px;display:flex;flex-wrap:wrap;gap:12px;font-size:.83rem;color:var(--muted)}
+.trade .tmain b{color:var(--text);font-variant-numeric:tabular-nums}
+.trade .tnet{margin-top:7px;font-weight:800;font-variant-numeric:tabular-nums;font-size:.95rem}
+.trade .tnet.up{color:var(--good)}.trade .tnet.dn{color:var(--bad)}.trade .tnet.flat{color:var(--muted)}
+.tchip{border-radius:999px;padding:1px 9px;font-size:.64rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;border:1px solid var(--line);color:var(--muted)}
+.tchip.paper{color:#8ea3b8}
+.tchip.live{color:var(--warn);border-color:color-mix(in srgb, var(--warn) 45%, transparent);background:color-mix(in srgb, var(--warn) 8%, transparent)}
+.tchip.win{color:var(--good);border-color:color-mix(in srgb, var(--good) 40%, transparent)}
+.tchip.loss{color:var(--bad);border-color:color-mix(in srgb, var(--bad) 40%, transparent)}
+.tchip.open{color:var(--warn);border-color:color-mix(in srgb, var(--warn) 40%, transparent)}
+.monthsum{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.mchip{background:#0d131a;border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:.7rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.mchip b{display:block;font-size:1.05rem;color:var(--text);font-variant-numeric:tabular-nums;text-transform:none;letter-spacing:0;margin-top:1px}
+.mchip b.up{color:var(--good)}.mchip b.dn{color:var(--bad)}
+/* ===== todo ===== */
+.tditem{border:1px solid #1d2733;border-radius:14px;background:linear-gradient(180deg,#0e1520,#0a0e14);margin:9px 0;overflow:hidden;animation:fadeUp .4s ease both}
+.tditem>summary{list-style:none;cursor:pointer;padding:13px 14px;display:flex;gap:10px;align-items:center}
+.tditem>summary::-webkit-details-marker{display:none}
+.tditem .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.tditem.prog .dot{background:var(--warn);box-shadow:0 0 8px color-mix(in srgb, var(--warn) 60%, transparent);animation:pulse 2.6s ease-in-out infinite}
+.tditem.queued .dot{background:#4a5a6c}
+.tditem.done .dot{background:var(--good)}
+.tditem .tt{flex:1;font-weight:650;font-size:.93rem;min-width:0}
+.tditem.done .tt{color:var(--muted);text-decoration:line-through}
+.tditem .tstatus{font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.tditem.prog .tstatus{color:var(--warn)}
+.tditem .tnote{padding:0 14px 13px 33px;color:var(--muted);font-size:.85rem}
+.tditem .tarrow{color:var(--muted);font-size:1rem;transition:transform .2s}
+.tditem[open] .tarrow{transform:rotate(90deg)}
+.tdgrp{margin-top:16px}
+.tdgrp .gt{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+/* ===== roadmap ===== */
+.tl{position:relative;margin-top:8px;padding-left:34px}
+.tl::before{content:'';position:absolute;left:13px;top:8px;bottom:8px;width:2px;background:#17202c;border-radius:2px}
+.tlbar{position:absolute;left:13px;top:8px;width:2px;background:linear-gradient(var(--accent),color-mix(in srgb, var(--accent) 60%, transparent));border-radius:2px;transition:height 1.2s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 10px color-mix(in srgb, var(--accent) 40%, transparent)}
+.step{position:relative;margin:0 0 12px;animation:fadeUp .45s ease both}
+.step .node{position:absolute;left:-34px;top:16px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:800;background:#0a0e14;border:2px solid #2b3a4c;color:var(--muted);z-index:1}
+.step.done .node{border-color:var(--good);color:var(--good);background:color-mix(in srgb, var(--good) 10%, #0a0e14)}
+.step.now .node{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent),0 0 18px color-mix(in srgb, var(--accent) 30%, transparent);animation:pulse 2.6s ease-in-out infinite}
+.stepcard{border:1px solid #1d2733;border-radius:16px;background:linear-gradient(180deg,#0e1520,#0a0e14);overflow:hidden;transition:border-color .2s}
+.step.now .stepcard{border-color:color-mix(in srgb, var(--accent) 40%, #1d2733)}
+.stepcard>summary{list-style:none;cursor:pointer;padding:14px 16px}
+.stepcard>summary::-webkit-details-marker{display:none}
+.stepcard .stitle{font-weight:750;font-size:.98rem;letter-spacing:-.01em}
+.stepcard .ssub{color:var(--muted);font-size:.8rem;margin-top:2px}
+.stepcard .spill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.62rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;border:1px solid var(--line);color:var(--muted);margin-top:8px}
+.spill.now{color:var(--accent);border-color:color-mix(in srgb, var(--accent) 45%, transparent);background:color-mix(in srgb, var(--accent) 8%, transparent)}
+.spill.done{color:var(--good);border-color:color-mix(in srgb, var(--good) 45%, transparent);background:color-mix(in srgb, var(--good) 8%, transparent)}
+.stepcard .sarrow{float:right;color:var(--muted);font-size:1.1rem;line-height:1.2;transition:transform .2s}
+.stepcard[open] .sarrow{transform:rotate(90deg)}
+.stepbody{padding:0 16px 15px;border-top:1px solid #17202c}
+.stepbody .bh{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+.stepbody p,.stepbody li{font-size:.87rem;color:#c3cddb}
+.stepbody ul{margin:4px 0;padding-left:18px}
+.stepbody li{margin:5px 0}
+.stepbody .linked{font-size:.8rem;color:var(--muted);border:1px dashed #2b3a4c;border-radius:10px;padding:8px 10px;margin:6px 0}
+.stepbody .linked b{color:var(--text)}
+@media(max-width:430px){h1{font-size:1.45rem}.day{min-height:50px}.dcnt{bottom:15px}.dnet{font-size:.6rem}.tab{font-size:.8rem;padding:10px 6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+::selection{background:color-mix(in srgb, var(--accent) 20%, transparent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style></head><body>
+<div id="gate" class="gate"><form class="gatebox" id="gateForm"><p class="eyebrow">Private research desk<span class="eq"><i></i><i></i><i></i><i></i><i></i></span></p><h1>Enter access token</h1><p>Paste your 64-character token to unlock this page.</p><label class="checkrow"><input type="checkbox" id="rememberMe" checked><span>Remember me on this device</span></label><input id="tokenInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" minlength="64" aria-label="64-character access token" required><button type="submit">Log in</button><div class="error" id="gateError" role="alert"></div></form></div>
+<script>(function(){var SHA='20a7ab4d43cdd2499fe95382973cf32eca556517f726d4f0f569e37824ee5927';async function dig(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0')}).join('')}function show(){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',show);return}document.getElementById('gate').classList.add('hidden');document.getElementById('app').classList.remove('hidden');if(window.mcBoot)window.mcBoot()}function bad(){document.getElementById('gateError').textContent='That code did not unlock this desk.'}async function go(t){t=(t||'').trim().toLowerCase();if(!/^[0-9a-f]{64}$/.test(t)){bad();return}if(await dig(t)!==SHA){bad();return}localStorage.setItem('nq_remember','1');localStorage.setItem('nq_token',t);sessionStorage.setItem('nq_unlocked','1');show()}document.getElementById('gateForm').addEventListener('submit',function(e){e.preventDefault();go(document.getElementById('tokenInput').value)});var h=(location.hash||'').slice(1);var tok=(h.indexOf('=')>=0?h.split('=').pop():h).trim();if(/^[0-9a-f]{64}$/i.test(tok)){go(tok.toLowerCase());return}var saved=localStorage.getItem('nq_token');if(localStorage.getItem('nq_remember')!=='0'&&saved&&/^[0-9a-f]{64}$/i.test(saved))go(saved.toLowerCase())})();</script>
+<main id="app" class="hidden">
+<div class="brand">Rung · Mission Control</div>
+<div class="head"><h1>Mission Control</h1><div class="date"><a href="./index.html" style="color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:6px 11px;font-size:.78rem;font-weight:650">← Signals</a><button type="button" class="iconbtn" id="refreshBtn" title="Refresh" aria-label="Refresh data" style="width:auto;margin:0;padding:6px 11px;font-size:15px;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:10px;line-height:1">⟳</button></div></div>
+<nav class="tabs" id="tabs"><button class="tab active" data-tab="calendar">Calendar</button><button class="tab" data-tab="todo">To-do</button><button class="tab" data-tab="roadmap">Roadmap</button></nav>
+<section class="tabpane" id="tab-calendar">
+<div class="card"><p class="eyebrow">Trades taken</p>
+<div class="calhead"><button type="button" class="calnav" id="calPrev" aria-label="Previous month">‹</button><h2 id="calTitle">—</h2><button type="button" class="calnav" id="calNext" aria-label="Next month">›</button></div>
+<div class="calgrid" id="calGrid"></div>
+<div class="monthsum" id="monthSum"></div>
+<div class="daydetail" id="dayDetail"><p class="sub" style="text-align:center;margin:14px 0 4px">Tap a day to see its trades.</p></div>
+</div>
+<p class="sub" style="text-align:center">Paper trades come from the frozen rules on delayed data — practice only. Live trades will show a <b style="color:var(--warn)">LIVE</b> tag when real orders exist.</p>
+</section>
+<section class="tabpane hidden" id="tab-todo">
+<div class="card"><p class="eyebrow">Desk to-do</p>
+<div class="monthsum" id="todoSum"></div>
+<div id="todoList"><div class="skel w75"></div><div class="skel"></div><div class="skel w60"></div></div>
+</div>
+<p class="sub" style="text-align:center">The desk keeps this list. Tap an item for its note. There is always something queued to make the model better.</p>
+</section>
+<section class="tabpane hidden" id="tab-roadmap">
+<div class="card"><p class="eyebrow">The plan — stacking accounts</p>
+<p class="sub" style="margin-top:0">One engine, many accounts. Each step unlocks the next. Tap a step to open it.</p>
+<div class="tl" id="tl"><div class="tlbar" id="tlbar" style="height:0"></div></div>
+</div>
+<p class="sub" style="text-align:center">Status updates from real desk data. Nothing here is live trading yet — research only.</p>
+</section>
+<footer>Research only. Not financial advice. Not live trading.</footer>
+</main>
+<script src="mission.js?v=20261211a"></script></body></html>
