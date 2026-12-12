@@ -211,7 +211,7 @@ async function loadAll(){
     fetchJson('./data/desk_todo.json'),
     fetchJson('./data/golive.json')
   ]);
-  PAPER=(j&&Array.isArray(j.entries))?j.entries:[];
+  PAPER=[];/* calendar shows real fills only (owner 2026-12-11) — sim journal stays in data for research */
   LIVE=(live&&Array.isArray(live.entries))?live.entries:[];
   TODO=Array.isArray(todo)?todo:[];
   GOLIVE=go;
