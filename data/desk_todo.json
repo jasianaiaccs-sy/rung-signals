@@ -1,0 +1,11 @@
+[
+  {"id": "t1", "title": "Pass the first Topstep eval live", "note": "Eval lane auto-trades the frozen book from Mon Dec 14. Watch first real fills.", "phase": "topstep-stack", "status": "in_progress", "added": "2026-12-11"},
+  {"id": "t2", "title": "Phone-check Topstep: pending-request rules + order lag", "note": "Optional call to Topstep — confirm API order rules don't bite the runner. Not a blocker.", "phase": "topstep-stack", "status": "queued", "added": "2026-12-11"},
+  {"id": "t3", "title": "Check if TopstepX trade copier mirrors API orders", "note": "If yes, copier path gets cheaper later. Test after first real trades exist.", "phase": "copier", "status": "queued", "added": "2026-12-11"},
+  {"id": "t4", "title": "Verify MNQ contract roll Z26→H27 resolves", "note": "Contract resolves dynamically via feed.mnq_contract_id. Confirm it picks H27 when Z26 expires this week.", "phase": "topstep-stack", "status": "queued", "added": "2026-12-11"},
+  {"id": "t5", "title": "Fast-signal pre-alerts on phone", "note": "Ping 1-3 min before a setup might fire, then GO at price X or 'setup didn't form'. Forge owns, lands after Monday launch.", "phase": "manual-signals", "status": "queued", "added": "2026-12-11"},
+  {"id": "t6", "title": "Fund Tradovate with real money → real-time data API", "note": "Needed for copy trading across all prop firms — can't rely on Topstep's feed for that. Future, when bankroll allows.", "phase": "copier", "status": "queued", "added": "2026-12-11"},
+  {"id": "t7", "title": "Trade copier: one signal fills every account", "note": "After data feed exists (t6) and TopstepX mirroring is known (t3). Copier multiplies every signal across accounts.", "phase": "copier", "status": "queued", "added": "2026-12-11"},
+  {"id": "t8", "title": "Expand to more prop firms", "note": "Apex, Lucid, FundNext — Scale's FIRMS.md has the rulebook menu. After Topstep stack works.", "phase": "all-firms", "status": "queued", "added": "2026-12-11"},
+  {"id": "t9", "title": "JARVIS voice on the dashboard", "note": "Postponed to ~March 2027 (reminder set). Steps in dashboard/JARVIS_VOICE.md.", "phase": "polish", "status": "queued", "added": "2026-12-11"}
+]
