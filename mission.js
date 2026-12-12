@@ -39,27 +39,35 @@ const MONTHS=['January','February','March','April','May','June','July','August',
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 
 let PAPER=[],LIVE=[],TODO=[],GOLIVE=null;
-let calY,calM,selDay=null;
 const byDate={};
+/* two calendars: Calendar tab = real fills only; Backtest tab = the sim paper book */
+const CALV={
+  live:{grid:'#calGrid',title:'#calTitle',msum:'#monthSum',detail:'#dayDetail',prev:'#calPrev',next:'#calNext',y:null,m:null,sel:null,src:'live'},
+  paper:{grid:'#btGrid',title:'#btTitle',msum:'#btMonthSum',detail:'#btDayDetail',prev:'#btPrev',next:'#btNext',y:null,m:null,sel:null,src:'paper'}
+};
 
 function rebuildIndex(){
   for(const k in byDate)delete byDate[k];
   for(const e of PAPER){if(!e||!e.date)continue;(byDate[e.date]=byDate[e.date]||{paper:[],live:[]}).paper.push(e)}
   for(const e of LIVE){if(!e||!e.date)continue;(byDate[e.date]=byDate[e.date]||{paper:[],live:[]}).live.push(e)}
 }
-function dayStats(k){
+function dayStats(k,src){
   const d=byDate[k];if(!d)return null;
+  const list=src==='live'?d.live:d.paper;
+  if(!list.length)return null;
   let pts=0,usd=0,n=0;
-  for(const e of d.paper){const p=+e.netPts||0;pts+=p;usd+=p*usdPerPt(e);n++}
-  for(const e of d.live){const p=+(e.netPts!=null?e.netPts:(e.netUsd!=null?e.netUsd/USD_PER_PT.NQ:0));pts+=p;usd+=(e.netUsd!=null?+e.netUsd:p*usdPerPt(e));n++}
-  return{pts,usd,n,live:d.live.length>0}
+  for(const e of list){
+    const p=src==='live'?+(e.netPts!=null?e.netPts:(e.netUsd!=null?e.netUsd/USD_PER_PT.NQ:0)):(+e.netPts||0);
+    pts+=p;usd+=(src==='live'&&e.netUsd!=null?+e.netUsd:p*usdPerPt(e));n++;
+  }
+  return{pts,usd,n,live:src==='live'&&d.live.length>0}
 }
 
 /* ---------- calendar ---------- */
-function renderCal(){
-  const grid=$('#calGrid');if(!grid)return;
-  $('#calTitle').textContent=MONTHS[calM]+' '+calY;
-  const first=new Date(calY,calM,1),startDow=first.getDay(),daysIn=new Date(calY,calM+1,0).getDate();
+function renderCal(v){
+  const grid=$(v.grid);if(!grid)return;
+  $(v.title).textContent=MONTHS[v.m]+' '+v.y;
+  const first=new Date(v.y,v.m,1),startDow=first.getDay(),daysIn=new Date(v.y,v.m+1,0).getDate();
   const td=todayStr();
   let h='';
   for(const d of['S','M','T','W','T','F','S'])h+='<div class="dow">'+d+'</div>';
@@ -69,10 +77,10 @@ function renderCal(){
   const weekCell=()=>'<div class="wsum"><div class="wlab">This week</div>'+
     (wN?'<div class="wnet '+(wPts>0?'up':wPts<0?'dn':'flat')+'">'+fmtPts(wPts)+'</div><div class="wusd">'+wN+' trade'+(wN===1?'':'s')+' · ≈'+fmtUsd(wUsd)+'</div>':'<div class="wnet flat">—</div>')+'</div>';
   for(let d=1;d<=daysIn;d++){
-    const k=calY+'-'+String(calM+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
-    const s=dayStats(k);
+    const k=v.y+'-'+String(v.m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const s=dayStats(k,v.src);
     if(s){mN+=s.n;mPts+=s.pts;mUsd+=s.usd;wN+=s.n;wPts+=s.pts;wUsd+=s.usd;if(s.pts>0)mW++}
-    const cls='day'+(k===td?' today':'')+(k===selDay?' sel':'');
+    const cls='day'+(k===td?' today':'')+(k===v.sel?' sel':'');
     h+='<div class="'+cls+'" data-day="'+k+'"><div class="dnum">'+d+'</div>';
     if(s){
       h+='<div class="dcnt">'+s.n+' trade'+(s.n===1?'':'s')+'</div>';
@@ -84,14 +92,14 @@ function renderCal(){
   }
   if((startDow+daysIn)%7!==0)h+=weekCell();
   grid.innerHTML=h;
-  const ms=$('#monthSum');
+  const ms=$(v.msum);
   ms.innerHTML=mN?(
     '<div class="mchip">Trades<b>'+mN+'</b></div>'+
     '<div class="mchip">Green days<b>'+mW+'</b></div>'+
     '<div class="mchip">Net<b class="'+(mPts>0?'up':mPts<0?'dn':'')+'">'+fmtPts(mPts)+'</b></div>'+
     '<div class="mchip">≈ on micros<b class="'+(mUsd>0?'up':mUsd<0?'dn':'')+'">'+fmtUsd(mUsd)+'</b></div>'
   ):'<div class="mchip">Trades<b>0</b></div>';
-  renderDayDetail();
+  renderDayDetail(v);
 }
 function tradeCard(e,live){
   const pts=+(e.netPts!=null?e.netPts:0);
@@ -111,25 +119,26 @@ function tradeCard(e,live){
     '<span>Out <b>'+esc(e.exit!=null?e.exit:(res==='open'?'still in':'—'))+'</b></span>'+size+reason+'</div>'+
     '<div class="tnet '+(pts>0?'up':pts<0?'dn':'flat')+'">'+fmtPts(pts)+(usd?' · ≈ '+fmtUsd(usd):'')+'</div></div>';
 }
-function renderDayDetail(){
-  const el=$('#dayDetail');if(!el)return;
-  if(!selDay||!byDate[selDay]){
-    const keys=Object.keys(byDate).sort();
-    if(!keys.length){el.innerHTML='<p class="sub" style="text-align:center;margin:14px 0 4px">No trades logged yet. When the desk logs one, it lands here.</p>';return}
+function renderDayDetail(v){
+  const el=$(v.detail);if(!el)return;
+  if(!v.sel||!byDate[v.sel]||!dayStats(v.sel,v.src)){
+    const keys=Object.keys(byDate).filter(k=>dayStats(k,v.src)).sort();
+    if(!keys.length){el.innerHTML='<p class="sub" style="text-align:center;margin:14px 0 4px">'+(v.src==='live'?'No live trades yet. Real fills land here once orders fire.':'No backtest trades logged yet.')+'</p>';return}
     el.innerHTML='<p class="sub" style="text-align:center;margin:14px 0 4px">Tap a day with trades to open it.</p>';return;
   }
-  const d=byDate[selDay],s=dayStats(selDay);
-  const nice=new Date(selDay+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  const d=byDate[v.sel],s=dayStats(v.sel,v.src);
+  const nice=new Date(v.sel+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
   let h='<h2 style="margin-top:6px">'+esc(nice)+'</h2>';
   h+='<p class="sub" style="margin-top:0">'+s.n+' trade'+(s.n===1?'':'s')+' · <b style="color:'+(s.pts>0?'var(--good)':s.pts<0?'var(--bad)':'var(--muted)')+'">'+fmtPts(s.pts)+' · ≈ '+fmtUsd(s.usd)+'</b></p>';
-  for(const e of d.live)h+=tradeCard(e,true);
-  const paper=[...d.paper].sort((a,b)=>String(a.time||'').localeCompare(String(b.time||'')));
-  for(const e of paper)h+=tradeCard(e,false);
+  const list=v.src==='live'?d.live:[...d.paper].sort((a,b)=>String(a.time||'').localeCompare(String(b.time||'')));
+  for(const e of list)h+=tradeCard(e,v.src==='live');
   el.innerHTML=h;
 }
-$('#calPrev').addEventListener('click',()=>{calM--;if(calM<0){calM=11;calY--}renderCal()});
-$('#calNext').addEventListener('click',()=>{calM++;if(calM>11){calM=0;calY++}renderCal()});
-$('#calGrid').addEventListener('click',e=>{const c=e.target.closest('.day[data-day]');if(!c)return;selDay=c.dataset.day;document.querySelectorAll('.day.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');renderDayDetail()});
+for(const v of [CALV.live,CALV.paper]){
+  $(v.prev).addEventListener('click',()=>{v.m--;if(v.m<0){v.m=11;v.y--}renderCal(v)});
+  $(v.next).addEventListener('click',()=>{v.m++;if(v.m>11){v.m=0;v.y++}renderCal(v)});
+  $(v.grid).addEventListener('click',e=>{const c=e.target.closest('.day[data-day]');if(!c)return;v.sel=c.dataset.day;$(v.grid).querySelectorAll('.day.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');renderDayDetail(v)});
+}
 
 /* ---------- to-do ---------- */
 const TD_ORDER={in_progress:0,queued:1,done:2};
@@ -211,19 +220,22 @@ async function loadAll(){
     fetchJson('./data/desk_todo.json'),
     fetchJson('./data/golive.json')
   ]);
-  PAPER=[];/* calendar shows real fills only (owner 2026-12-11) — sim journal stays in data for research */
+  PAPER=(j&&Array.isArray(j.entries))?j.entries:[];
   LIVE=(live&&Array.isArray(live.entries))?live.entries:[];
   TODO=Array.isArray(todo)?todo:[];
   GOLIVE=go;
   rebuildIndex();
-  /* default calendar month = month of latest trade, else today */
-  if(selDay===null&&calY==null){
-    const keys=Object.keys(byDate).sort();
-    const ref=keys.length?keys[keys.length-1]:todayStr();
-    calY=+ref.slice(0,4);calM=+ref.slice(5,7)-1;
-    selDay=byDate[todayStr()]?todayStr():(keys.length?keys[keys.length-1]:null);
+  /* each calendar opens on the month of its latest trade, else today */
+  for(const v of [CALV.live,CALV.paper]){
+    if(v.sel===null&&v.y==null){
+      const keys=Object.keys(byDate).filter(k=>dayStats(k,v.src)).sort();
+      const ref=keys.length?keys[keys.length-1]:todayStr();
+      v.y=+ref.slice(0,4);v.m=+ref.slice(5,7)-1;
+      v.sel=(byDate[todayStr()]&&dayStats(todayStr(),v.src))?todayStr():(keys.length?keys[keys.length-1]:null);
+    }
+    renderCal(v);
   }
-  renderCal();renderTodo();renderRoad();
+  renderTodo();renderRoad();
 }
 let booted=false;
 window.mcBoot=function(){if(booted)return;booted=true;loadAll()};
