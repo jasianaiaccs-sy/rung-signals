@@ -6,6 +6,9 @@ Static, token-gated research PWA.
 
 - `index.html` — mobile-first interface and phone-install instructions.
 - `app.js` — token verifier, embedded file-open fallback, and rendering.
+- `mission.html`, `mission.js` — Mission Control page (trades calendar, desk to-do, account-stacking roadmap). Same token gate; opens from the Mission link in the nav.
+- `data/desk_todo.json` — the desk to-do list shown on Mission Control; bots append items here.
+- `data/live_trades.json` — live-trade feed for the calendar (empty until real orders exist).
 - `manifest.webmanifest` — PWA metadata and icon declarations.
 - `sw.js` — same-origin offline app-shell cache.
 - `icon.png`, `icon-512.png` — install icons.
