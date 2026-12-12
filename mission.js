@@ -63,12 +63,15 @@ function renderCal(){
   const td=todayStr();
   let h='';
   for(const d of['S','M','T','W','T','F','S'])h+='<div class="dow">'+d+'</div>';
+  h+='<div class="dow">Week</div>';
   for(let i=0;i<startDow;i++)h+='<div class="day blank"></div>';
-  let mN=0,mPts=0,mUsd=0,mW=0;
+  let mN=0,mPts=0,mUsd=0,mW=0,wN=0,wPts=0,wUsd=0;
+  const weekCell=()=>'<div class="wsum"><div class="wlab">This week</div>'+
+    (wN?'<div class="wnet '+(wPts>0?'up':wPts<0?'dn':'flat')+'">'+fmtPts(wPts)+'</div><div class="wusd">'+wN+' trade'+(wN===1?'':'s')+' · ≈'+fmtUsd(wUsd)+'</div>':'<div class="wnet flat">—</div>')+'</div>';
   for(let d=1;d<=daysIn;d++){
     const k=calY+'-'+String(calM+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
     const s=dayStats(k);
-    if(s){mN+=s.n;mPts+=s.pts;mUsd+=s.usd;if(s.pts>0)mW++}
+    if(s){mN+=s.n;mPts+=s.pts;mUsd+=s.usd;wN+=s.n;wPts+=s.pts;wUsd+=s.usd;if(s.pts>0)mW++}
     const cls='day'+(k===td?' today':'')+(k===selDay?' sel':'');
     h+='<div class="'+cls+'" data-day="'+k+'"><div class="dnum">'+d+'</div>';
     if(s){
@@ -77,7 +80,9 @@ function renderCal(){
       if(s.live)h+='<div class="dlive">LIVE</div>';
     }
     h+='</div>';
+    if((startDow+d)%7===0){h+=weekCell();wN=wPts=wUsd=0}
   }
+  if((startDow+daysIn)%7!==0)h+=weekCell();
   grid.innerHTML=h;
   const ms=$('#monthSum');
   ms.innerHTML=mN?(
