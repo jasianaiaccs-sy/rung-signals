@@ -1,5 +1,5 @@
 /* HQ service worker — caches the shell so the app opens instantly and works offline. */
-const CACHE='hq-v12121935';
+const CACHE='hq-v12121952';
 const SHELL=['./','./index.html','./manifest.json','./icon.png','./icon-512.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));
