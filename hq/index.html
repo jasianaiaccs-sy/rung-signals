@@ -145,6 +145,13 @@
            placeholder="your one password" spellcheck="false">
     <div id="gateErr"></div>
     <div class="gatehint">One password for everything — same as the vault</div>
+    <div class="gatehint" id="syncToggle" style="margin-top:10px;text-decoration:underline;cursor:pointer">password not working? link your vault</div>
+    <div id="syncBox" style="display:none;margin-top:14px;width:min(320px,80vw)">
+      <div class="gatehint" style="margin:0 0 8px">open your vault page, tap "Show vault blob", copy it, paste here once</div>
+      <textarea id="syncBlob" rows="3" spellcheck="false" placeholder='{"v":1,"salt":"...","iv":"...","ct":"..."}' style="width:100%;background:#000;border:1px solid #333;border-radius:10px;color:#fff;font:11px/1.4 ui-monospace,monospace;padding:10px;resize:vertical;outline:none"></textarea>
+      <button id="syncBtn" type="button" style="margin-top:8px;background:#fff;color:#000;border:0;border-radius:10px;padding:9px 18px;font:600 13px/1 inherit;cursor:pointer">link vault</button>
+      <div id="syncMsg" style="margin-top:8px;font-size:12px;color:#ff7777"></div>
+    </div>
   </div>
 </div>
 
@@ -235,6 +242,13 @@ async function tryVaultPass(pw){
   }
   return false;
 }
+
+function setVaultBlob(t){
+  let b=null;try{b=JSON.parse(t)}catch(e){}
+  if(!b||!b.salt||!b.iv||!b.ct)return null;
+  localStorage.setItem('rung_vault_v1',JSON.stringify({v:1,salt:b.salt,iv:b.iv,ct:b.ct}));
+  return b;
+}
 function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
   $(id).classList.add('on');
@@ -288,6 +302,13 @@ $('#codeInput').addEventListener('keydown',async e=>{
   }
 });
 $('#codeInput').addEventListener('input',()=>{$('#gateErr').textContent=''});
+$('#syncToggle').addEventListener('click',()=>{const b=$('#syncBox');b.style.display=b.style.display==='none'?'block':'none'});
+$('#syncBtn').addEventListener('click',async()=>{
+  if(!setVaultBlob($('#syncBlob').value.trim())){$('#syncMsg').textContent='That did not look like a vault blob - copy the whole thing.';return}
+  $('#syncBox').style.display='none';$('#syncToggle').textContent='vault linked - type your password above';
+  const v=$('#codeInput').value;if(v&&await unlock(v)){$('#codeInput').value=''}
+});
+
 
 /* ---------- main ---------- */
 let built=false;
@@ -339,6 +360,9 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
 (async function(){
   setTimeout(toGate,1500);
   const rawHash=(location.hash||'').slice(1);
+  const vm=rawHash.match(/^vault=(.+)$/);
+  if(vm){try{if(setVaultBlob(decodeURIComponent(vm[1])))history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+
   const hashTok=(rawHash.includes('=')?rawHash.split('=').pop():rawHash).trim().toLowerCase();
   if(/^[0-9a-f]{64}$/.test(hashTok)){
     if(await unlock(hashTok)){history.replaceState(null,'',location.pathname+location.search)}
