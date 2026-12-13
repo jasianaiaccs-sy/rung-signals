@@ -140,11 +140,11 @@
       <rect x="27.5" y="24" width="9" height="30" rx="2" fill="#fff"/>
       <rect x="42" y="12" width="9"  height="42" rx="2" fill="#fff"/>
     </svg>
-    <div class="label">Access code</div>
+    <div class="label">Password</div>
     <input id="codeInput" type="password" inputmode="text" autocomplete="off"
-           placeholder="64-character code" maxlength="64" spellcheck="false">
+           placeholder="your one password" spellcheck="false">
     <div id="gateErr"></div>
-    <div class="gatehint">Same code as the signals app</div>
+    <div class="gatehint">One password for everything — same as the vault</div>
   </div>
 </div>
 
@@ -171,8 +171,11 @@
 
 <script>
 'use strict';
-/* Same gate as the signals app — same access code, checked the same way. */
+/* One password for everything: the owner vault password (decrypts the shared
+   SEED blob baked into the vault page). The 64-char access token still works
+   as a stored credential. Same check everywhere: HQ, signals app, mission. */
 const ACCESS_SHA256='20a7ab4d43cdd2499fe95382973cf32eca556517f726d4f0f569e37824ee5927';
+const VAULT_SEED={v:1,salt:'irkmD2o5oymtGDvHRx9kxA==',iv:'BVFytv6dYXN+7eou',ct:'yV8r+eKgEcBhr3yAebYT8+vr'};
 const $=s=>document.querySelector(s);
 
 const ICONS={
@@ -212,14 +215,27 @@ async function sha256(t){
   const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));
   return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 }
+async function tryVaultPass(pw){
+  try{
+    const u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(VAULT_SEED.salt),iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(VAULT_SEED.iv)},key,u8(VAULT_SEED.ct));
+    return true;
+  }catch(e){return false}
+}
 function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
   $(id).classList.add('on');
 }
 async function unlock(token,quiet){
-  const t=(token||'').trim().toLowerCase();
-  if(!/^[0-9a-f]{64}$/.test(t)||await sha256(t)!==ACCESS_SHA256)return false;
-  localStorage.setItem('hq_token',t);
+  const raw=(token||'').trim();
+  let ok=false;
+  const hex=raw.toLowerCase();
+  if(/^[0-9a-f]{64}$/.test(hex))ok=await sha256(hex)===ACCESS_SHA256;
+  if(!ok)ok=await tryVaultPass(raw);
+  if(!ok)return false;
+  localStorage.setItem('hq_cred',raw);
   sessionStorage.setItem('hq_unlocked','1');
   if(quiet){show('#main');buildMain();return true}
   runWelcome();
@@ -317,7 +333,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
     return;
   }
   /* Same origin as the signals app — if it already unlocked here, walk straight in. */
-  const saved=localStorage.getItem('hq_token')||localStorage.getItem('nq_token');
+  const saved=localStorage.getItem('hq_cred')||localStorage.getItem('hq_token')||localStorage.getItem('nq_token');
   if(saved&&await unlock(saved,true))return;
   if(sessionStorage.getItem('hq_unlocked')==='1'){show('#main');buildMain()}
 })();
