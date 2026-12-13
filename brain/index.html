@@ -24,15 +24,9 @@ footer{text-align:center;font-size:.8rem;padding:18px 0}
 .eq i{width:3px;background:var(--accent);border-radius:2px;height:5px;animation:eq 1.3s ease-in-out infinite}
 .eq i:nth-child(2){animation-delay:.18s}.eq i:nth-child(3){animation-delay:.36s}.eq i:nth-child(4){animation-delay:.54s}.eq i:nth-child(5){animation-delay:.72s}
 @keyframes eq{0%,100%{height:4px}50%{height:14px}}
-.vtoggle{display:flex;gap:5px;margin:4px 0 10px}
-.vtoggle button{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 16px;font:700 .75rem system-ui;letter-spacing:.05em;cursor:pointer}
-.vtoggle button.on{color:var(--text);border-color:var(--line2)}
-#graph{width:100%;height:52vh;min-height:320px;border-radius:16px;border:1px solid var(--line);background:#070707;display:block;touch-action:none;cursor:grab}
+#graph{width:100%;height:62vh;min-height:380px;border-radius:16px;border:1px solid var(--line);background:#070707;display:block;touch-action:none;cursor:grab}
 #graph.grabbing{cursor:grabbing}
 #ghint{text-align:center;font-size:.72rem;color:var(--muted2);margin-top:6px}
-.srcchips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
-.schip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.7rem;font-weight:800;letter-spacing:.06em;color:var(--muted);background:var(--panel2);cursor:pointer;user-select:none}
-.schip.on{color:var(--text);border-color:var(--line2)}
 details.f{border:1px solid var(--line);border-radius:14px;background:var(--panel2);margin:9px 0;overflow:hidden;animation:fadeUp .35s ease both}
 details.f>summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:center}
 details.f>summary::-webkit-details-marker{display:none}
@@ -49,7 +43,7 @@ details.f .body code{background:#00000066;border-radius:5px;padding:1px 5px;font
 details.f .body b{color:var(--text)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .navbtn{color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:6px 11px;font-size:.78rem;font-weight:650}
-@media (prefers-reduced-motion:reduce){#graph,#ghint{display:none}}
+@media (prefers-reduced-motion:reduce){}
 </style></head><body>
 <div id="gate" class="gate"><form class="gatebox" id="gateForm"><p class="eyebrow">Private research desk<span class="eq"><i></i><i></i><i></i><i></i><i></i></span></p><h1>Enter your password</h1><p>Same password as the vault — the 64-character access token still works too.</p><input id="tokenInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="your password" required><button type="submit">Log in</button><div class="error" id="gateError" role="alert"></div></form></div>
 <script>(function(){var SHA='20a7ab4d43cdd2499fe95382973cf32eca556517f726d4f0f569e37824ee5927';async function dig(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0')}).join('')}const VAULT_SEED={v:1,salt:'irkmD2o5oymtGDvHRx9kxA==',iv:'BVFytv6dYXN+7eou',ct:'yV8r+eKgEcBhr3yAebYT8+vr'};function vaultBlobs(){const out=[];try{const b=JSON.parse(localStorage.getItem('rung_vault_v1')||'null');if(b&&b.salt&&b.iv&&b.ct)out.push(b)}catch(e){}if(VAULT_SEED)out.push(VAULT_SEED);return out}async function tryVaultPass(pw){const u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));for(const blob of vaultBlobs()){try{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(blob.salt),iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(blob.iv)},key,u8(blob.ct));return true}catch(e){}}return false}
@@ -59,12 +53,9 @@ function show(){if(document.readyState==='loading'){document.addEventListener('D
 <div class="head"><h1>Brain</h1><div class="date"><a class="navbtn" href="../hq/">← HQ</a></div></div>
 <div class="card">
 <p class="eyebrow">MausBot memory — graph</p>
-<div class="vtoggle"><button id="vGraph" class="on">Graph</button><button id="vList">List</button></div>
 <canvas id="graph"></canvas>
-<div id="ghint">drag to move · tap a node to read it · pinch/pan to explore</div>
+<div id="ghint">drag to move · tap a node to read it</div>
 <p class="sub" id="stamp" style="margin:8px 0 0">loading…</p>
-<input type="search" id="q" placeholder="Search memory…" aria-label="search memory">
-<div class="srcchips" id="srcchips"></div>
 <div id="feed"></div>
 </div>
 <footer>Snapshot, not live — refreshes when the desk publishes</footer>
@@ -115,21 +106,16 @@ function buildGraph(){
   }
 }
 function drawList(node){
-  const q=document.getElementById('q').value.trim().toLowerCase();
-  const base=node?node.files:FILES;
-  const list=base.filter(f=>(SRC==='*'||f.src===SRC)&&(!q||f.name.toLowerCase().includes(q)||f.text.toLowerCase().includes(q)));
   const feed=document.getElementById('feed');feed.innerHTML='';
-  if(node){const h=document.createElement('p');h.className='sub';h.innerHTML='Showing <b style="color:var(--text)">'+node.name+'</b> — <span id="clrSel" style="text-decoration:underline;cursor:pointer">clear</span>';feed.appendChild(h);
-   h.querySelector('#clrSel').addEventListener('click',()=>{SEL=null;drawList(null)})}
-  if(!list.length){const p=document.createElement('p');p.className='sub';p.textContent='Nothing matches.';feed.appendChild(p);return}
-  list.slice(0,120).forEach(f=>{
+  if(!node)return;
+  const h=document.createElement('p');h.className='sub';h.innerHTML='<b style="color:var(--text)">'+node.name+'</b> — <span id="clrSel" style="text-decoration:underline;cursor:pointer">close</span>';feed.appendChild(h);
+  h.querySelector('#clrSel').addEventListener('click',()=>{SEL=null;drawList(null)});
+  node.files.forEach(f=>{
     const d=document.createElement('details');d.className='f';
     const mt=f.mtime?f.mtime.slice(0,16).replace('T',' '):'';
     d.innerHTML='<summary><span class="fs">'+f.src+'</span><span class="fn">'+f.name+'</span><span class="fm">'+mt+'</span></summary><div class="body">'+md(f.text)+'</div>';
     feed.appendChild(d)});
-  if(list.length>120){const p=document.createElement('p');p.className='sub';p.textContent='+ '+(list.length-120)+' more — search to narrow';feed.appendChild(p)}
 }
-let SRC='*';
 function graph(){
   const cv=document.getElementById('graph');if(!cv||!NODES.length)return;
   const cx=cv.getContext('2d');let W,H,dpr=Math.min(devicePixelRatio||1,2);
@@ -141,55 +127,52 @@ function graph(){
   cv.addEventListener('pointerdown',e=>{const[x,y]=toXY(e);drag=hit(x,y);moved=0;if(drag){cv.classList.add('grabbing');cv.setPointerCapture(e.pointerId)}});
   cv.addEventListener('pointermove',e=>{const[x,y]=toXY(e);mx=x;my=y;moved++;
    if(drag){drag.x=x;drag.y=y;drag.vx=drag.vy=0}
-   else HOV=hit(x,y)});
-  const up=e=>{if(drag&&moved<6){SEL=SEL===drag?null:drag;drawList(SEL)}if(drag){drag.vx=(Math.random()-.5)*3;drag.vy=(Math.random()-.5)*3}drag=null;cv.classList.remove('grabbing')};
+   else HOV=hit(x,y);
+   if(reduced)render()});
+  const up=e=>{if(drag&&moved<6){SEL=SEL===drag?null:drag;drawList(SEL)}if(drag){drag.vx=(Math.random()-.5)*3;drag.vy=(Math.random()-.5)*3}drag=null;cv.classList.remove('grabbing');if(reduced)render()};
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-  cv.addEventListener('pointerleave',()=>{mx=my=-9e9;if(!drag)HOV=null});
-  function frame(){
-    if(!document.hidden){
-      const col=document.documentElement.getAttribute('data-theme')==='color'?'56,225,255':'255,255,255';
-      for(let i=0;i<NODES.length;i++){const a=NODES[i];
-        for(let j=0;j<NODES.length;j++){if(i===j)continue;const b=NODES[j];
-          let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy;if(d2<1)d2=1;if(d2>19600)continue;
-          const f=140/d2;a.vx+=dx*f;a.vy+=dy*f}
-        a.vx-=a.x*.0012;a.vy-=a.y*.0012;
-        const dx=mx-a.x,dy=my-a.y,dd=dx*dx+dy*dy;
-        if(dd<22500&&dd>1&&!drag){const f=.55/Math.sqrt(dd);a.vx-=dx*f;a.vy-=dy*f}
-      }
-      for(const[a,b]of EDGES){const dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)||1,f=(d-90)*.004;a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f}
-      for(const n of NODES){if(n===drag)continue;n.vx*=.92;n.vy*=.92;
-        const sp=Math.hypot(n.vx,n.vy);if(sp>6){n.vx*=6/sp;n.vy*=6/sp}
-        n.x+=n.vx;n.y+=n.vy}
-      cx.clearRect(0,0,W,H);cx.save();cx.translate(W/2,H/2);
-      const dim=HOV||SEL;
-      const isN=n=>!dim||n===dim||EDGES.some(([a,b])=>(a===dim&&b===n)||(b===dim&&a===n));
-      for(const[a,b]of EDGES){const hi=dim&&(a===dim||b===dim);
-        cx.strokeStyle='rgba('+col+','+(dim?(hi?.4:.03):.13)+')';cx.lineWidth=hi?1.4:1;
-        cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}
-      for(const n of NODES){const on=isN(n);
-        cx.beginPath();cx.arc(n.x,n.y,n.r,0,7);
-        cx.fillStyle='rgba('+col+','+(on?(n===SEL?1:n===HOV?.95:.75):.12)+')';cx.fill();
-        if(n===SEL||n===HOV){cx.strokeStyle='rgba('+col+',.9)';cx.lineWidth=1.2;cx.beginPath();cx.arc(n.x,n.y,n.r+3.5,0,7);cx.stroke()}
-        if(on&&(n.files.length>2||n===dim)){cx.fillStyle='rgba('+col+','+(n===dim?.85:.4)+')';cx.font='9px monospace';cx.textAlign='center';cx.fillText(n.name.slice(0,18),n.x,n.y+n.r+11)}}
-      cx.restore();
+  cv.addEventListener('pointerleave',()=>{mx=my=-9e9;if(!drag)HOV=null;if(reduced)render()});
+  function step(){
+    for(let i=0;i<NODES.length;i++){const a=NODES[i];
+      for(let j=0;j<NODES.length;j++){if(i===j)continue;const b=NODES[j];
+        let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy;if(d2<1)d2=1;if(d2>19600)continue;
+        const f=140/d2;a.vx+=dx*f;a.vy+=dy*f}
+      a.vx-=a.x*.0012;a.vy-=a.y*.0012;
+      const dx=mx-a.x,dy=my-a.y,dd=dx*dx+dy*dy;
+      if(dd<22500&&dd>1&&!drag){const f=.55/Math.sqrt(dd);a.vx-=dx*f;a.vy-=dy*f}
     }
+    for(const[a,b]of EDGES){const dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)||1,f=(d-90)*.004;a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f}
+    for(const n of NODES){if(n===drag)continue;n.vx*=.92;n.vy*=.92;
+      const sp=Math.hypot(n.vx,n.vy);if(sp>6){n.vx*=6/sp;n.vy*=6/sp}
+      n.x+=n.vx;n.y+=n.vy}
+  }
+  function render(){
+    const col=document.documentElement.getAttribute('data-theme')==='color'?'56,225,255':'255,255,255';
+    cx.clearRect(0,0,W,H);cx.save();cx.translate(W/2,H/2);
+    const dim=HOV||SEL;
+    const isN=n=>!dim||n===dim||EDGES.some(([a,b])=>(a===dim&&b===n)||(b===dim&&a===n));
+    for(const[a,b]of EDGES){const hi=dim&&(a===dim||b===dim);
+      cx.strokeStyle='rgba('+col+','+(dim?(hi?.4:.03):.13)+')';cx.lineWidth=hi?1.4:1;
+      cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}
+    for(const n of NODES){const on=isN(n);
+      cx.beginPath();cx.arc(n.x,n.y,n.r,0,7);
+      cx.fillStyle='rgba('+col+','+(on?(n===SEL?1:n===HOV?.95:.75):.12)+')';cx.fill();
+      if(n===SEL||n===HOV){cx.strokeStyle='rgba('+col+',.9)';cx.lineWidth=1.2;cx.beginPath();cx.arc(n.x,n.y,n.r+3.5,0,7);cx.stroke()}
+      if(on&&(n.files.length>2||n===dim)){cx.fillStyle='rgba('+col+','+(n===dim?.85:.4)+')';cx.font='9px monospace';cx.textAlign='center';cx.fillText(n.name.slice(0,18),n.x,n.y+n.r+11)}}
+    cx.restore();
+  }
+  if(reduced){for(let i=0;i<420;i++)step();render();return}
+  function frame(){
+    if(!document.hidden){step();render()}
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.getElementById('vGraph').addEventListener('click',()=>{SEL=null;document.getElementById('graph').classList.remove('hidden');document.getElementById('ghint').classList.remove('hidden');document.getElementById('vGraph').classList.add('on');document.getElementById('vList').classList.remove('on');drawList(null)});
-document.getElementById('vList').addEventListener('click',()=>{SEL=null;document.getElementById('graph').classList.add('hidden');document.getElementById('ghint').classList.add('hidden');document.getElementById('vList').classList.add('on');document.getElementById('vGraph').classList.remove('on');drawList(null)});
-if(reduced){document.getElementById('vList').click();document.getElementById('vGraph').style.display='none'}
 (async function(){
  const stamp=document.getElementById('stamp');
  let j;try{j=await(await fetch('../data/brain.json?t='+Date.now())).json()}catch(e){stamp.textContent='No snapshot yet — publishes with the next desk deploy.';return}
  FILES=j.files;
- const srcs=[...new Set(FILES.map(f=>f.src))];
- const chips=document.getElementById('srcchips');
- const mk=(lbl,v)=>{const d=document.createElement('span');d.className='schip'+(v==='*'?' on':'');d.textContent=lbl;d.addEventListener('click',()=>{SRC=v;[...chips.children].forEach(x=>x.classList.remove('on'));d.classList.add('on');SEL=null;drawList(null)});chips.appendChild(d)};
- mk('All','*');srcs.forEach(s=>mk(s,s));
- document.getElementById('q').addEventListener('input',()=>drawList(SEL));
  buildGraph();
  stamp.innerHTML='Updated '+(j.updated||j.generated||'—')+' · '+FILES.length+' entries · '+NODES.length+' nodes · '+EDGES.length+' links';
  drawList(null);graph();
