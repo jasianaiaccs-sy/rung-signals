@@ -190,7 +190,9 @@ const ICONS={
   chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V4m0 16h16" stroke-linecap="round"/><path d="M8 14l3-4 3 3 5-7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   ring :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3.5V8m8.5 4H16" stroke-linecap="round"/></svg>',
   link :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 14a4.5 4.5 0 0 0 6.4.4l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.7 1.7M14 10a4.5 4.5 0 0 0-6.4-.4l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.7-1.7" stroke-linecap="round"/></svg>',
-  bell :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z" stroke-linejoin="round"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0" stroke-linecap="round"/></svg>'
+  bell :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z" stroke-linejoin="round"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0" stroke-linecap="round"/></svg>',
+  rocket:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2c3.5 1.5 5.5 5 5.5 9l-3 3h-5l-3-3c0-4 2-7.5 5.5-9Z" stroke-linejoin="round"/><path d="M9 14c-2 .5-3.5 2-4 5 3-.5 4.5-2 5-4m5-1c2 .5 3.5 2 4 5-3-.5-4.5-2-5-4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="8" r="1.6"/></svg>',
+  target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>'
 };
 
 /* Every card below maps to a place listed in rung\MY_LINKS.md (plus the
@@ -208,7 +210,9 @@ const CARDS=[
   {ic:'cube', nm:'The Floor',    ds:'3D office — one desk per bot.',                                 url:BASE+'floor/'},
   {ic:'game', nm:'Office Game',  ds:'Walk the penthouse — WASD, E to talk.',                         url:BASE+'game/'},
   {ic:'bell', nm:'Alerts',       ds:'ntfy feed — signal pings on this phone.',                       url:'https://ntfy.sh/JasianTrading'},
-  {ic:'link', nm:'All Links',    ds:'Every place, one page.',                                        url:BASE+'links/'}
+  {ic:'link', nm:'All Links',    ds:'Every place, one page.',                                        url:BASE+'links/'},
+  {ic:'rocket',nm:'Launch',      ds:'Monday 09:20 — copier test countdown and checklist.',           url:BASE+'launch/'},
+  {ic:'target',nm:'Tracker',     ds:'Eval progress, payout log and the 30/20/50 split.',             url:BASE+'tracker/'}
 ];
 
 async function sha256(t){
