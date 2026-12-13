@@ -10,16 +10,21 @@ async function get(p) {
   catch (e) { return null; }
 }
 
-const launch = await get("data/launch_status.json");
-const tracker = await get("data/tracker.json");
-const brain = await get("data/brain.json");
+const [launch, tracker, sig, next, brain] = await Promise.all([
+  get("data/launch_status.json"),
+  get("data/tracker.json"),
+  get("data/signals.json"),
+  get("data/signals_next.json"),
+  get("data/brain.json"),
+]);
 
 const w = new ListWidget();
 w.backgroundColor = new Color("#060606");
 w.setPadding(14, 14, 12, 14);
 const W = Color.white(), GREY = new Color("#8a8a8a"), DIM = new Color("#555555");
+const AMBER = new Color("#f2c078"), GREEN = new Color("#4ade80");
 
-// header row
+// header: RUNG + engine
 const head = w.addStack();
 const rung = head.addText("RUNG");
 rung.font = Font.boldSystemFont(9); rung.textColor = DIM;
@@ -27,7 +32,7 @@ head.addSpacer();
 const ok = launch && launch.engine_ok === true;
 const dot = head.addText(ok ? "● ON" : "○ WAITING");
 dot.font = Font.boldSystemFont(9);
-dot.textColor = ok ? new Color("#4ade80") : new Color("#f2c078");
+dot.textColor = ok ? GREEN : AMBER;
 w.addSpacer(4);
 
 // countdown
@@ -43,18 +48,36 @@ const t = w.addText(big);
 t.font = Font.boldMonospacedSystemFont(32); t.textColor = W;
 const s = w.addText(sub);
 s.font = Font.systemFont(10); s.textColor = GREY;
-w.addSpacer(8);
+w.addSpacer(6);
 
-// eval day + account
+// signal row: live / forming / watching
+const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+const sigs = (sig && sig.signals) || [];
+const live = sigs.filter(x => x.date === today);
+const forming = (next && next.signals || []).filter(x => x.date === today || !x.date);
+const headsUp = sig && sig.member_watch && Object.values(sig.member_watch).some(m => m.flag);
+let sigTxt, sigCol = GREY;
+if (live.length) {
+  const x = live[0];
+  sigTxt = "⚡ " + x.side.toUpperCase() + " " + x.entry + " → " + x.target + " · stop " + x.stop;
+  sigCol = AMBER;
+} else if (forming.length) {
+  const x = forming[0];
+  sigTxt = "forming: " + (x.side || "") + " " + (x.entry || "");
+} else if (headsUp) { sigTxt = "heads-up — setup forming"; sigCol = AMBER; }
+else { sigTxt = "signal: watching"; }
+const st = w.addText(sigTxt);
+st.font = Font.systemFont(10); st.textColor = sigCol; st.lineLimit = 1;
+w.addSpacer(3);
+
+// eval day + account + pnl
 const ldate = tracker && tracker.launched ? tracker.launched : "2026-12-14";
 const day = Math.max(1, Math.floor((Date.now() - new Date(ldate + "T00:00:00")) / 864e5) + 1);
-const ev = w.addText("Eval day " + day + " · " + (tracker && tracker.account ? "acct " + tracker.account : "waiting for desk"));
-ev.font = Font.systemFont(11); ev.textColor = new Color("#d5d5d5");
-if (launch && launch.next_run) {
-  const nr = w.addText("next: " + launch.next_run);
-  nr.font = Font.systemFont(9); nr.textColor = DIM;
-}
-w.addSpacer(6);
+const size = tracker && tracker.firm ? (tracker.firm.match(/(\d+K|\$\d[\d,]*)/) || [""])[0] : "";
+const pnl = tracker && tracker.balance != null ? "$" + Number(tracker.balance).toLocaleString() : "—";
+const ev = w.addText("day " + day + " · " + (size || "eval") + " · PnL " + pnl);
+ev.font = Font.systemFont(10); ev.textColor = new Color("#d5d5d5");
+w.addSpacer(5);
 
 // today's thought from the brain
 let thought = "waiting for desk";
