@@ -8,9 +8,9 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 
 /* theme: reuse the signals app's saved colors */
 function paintVar(n,v){if(v)document.documentElement.style.setProperty(n,v)}
-paintVar('--accent',localStorage.getItem('nq_accent')||'#5eead4');
-paintVar('--good',localStorage.getItem('nq_good')||'#4ade80');
-paintVar('--bad',localStorage.getItem('nq_bad')||'#f87171');
+paintVar('--accent',localStorage.getItem('nq_accent')||'#cbcbcb');
+paintVar('--good',localStorage.getItem('nq_good')||'#b8b8b8');
+paintVar('--bad',localStorage.getItem('nq_bad')||'#8e8e8e');
 if(localStorage.getItem('nq_motion')==='calm')document.body.classList.add('motion-calm');
 if((localStorage.getItem('nq_surface')||'')==='flat')document.body.dataset.surface='flat';
 
