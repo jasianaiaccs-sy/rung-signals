@@ -60,16 +60,16 @@ a{color:var(--cy);text-decoration:none}
 </style>
 </head>
 <body>
-<div class="hud"><div class="ring"></div><div><h1>RUNG // DESK HUD</h1><div class="sub">MODEL TELEMETRY · RESEARCH ONLY · NOT LIVE</div></div><div class="clock"><b id="clk">--:--:--</b><div class="sub" id="clkz">ET</div></div></div>
+<div class="hud"><div class="ring"></div><div><h1>RUNG // DESK HUD</h1><div class="sub">MODEL TELEMETRY · GOES LIVE MON 12/14 09:20 ET</div></div><div class="clock"><b id="clk">--:--:--</b><div class="sub" id="clkz">ET</div></div></div>
 <div class="chips" id="chips"><span class="chip">LOADING…</span></div>
 
 <div class="grid2">
   <div class="panel">
-    <div class="ptitle">Book equity — hologram<span class="rt">in-sample · not proven</span></div>
+    <div class="ptitle">Book equity — hologram<span class="rt">holdout PASSED · frozen</span></div>
     <div class="holo-wrap"><canvas id="holo" height="230"></canvas>
       <div class="holo-tag">EQ TRACE // EXP POINTS</div><div class="holo-tag r" id="holoVal">—</div>
     </div>
-    <div class="note">Expectancy path across the campaign's research rounds (points per trade after cost). <b>In-sample</b> — the sealed hold-out has never been scored.</div>
+    <div class="note">Expectancy path across the campaign's research rounds (points per trade after cost). The sealed hold-out <b>passed clean Dec 11</b> (8/8 sessions) — the book is frozen and audit-verified. First live fills Monday.</div>
   </div>
   <div class="panel">
     <div class="ptitle">Stat rings<span class="rt">current book</span></div>
@@ -104,29 +104,25 @@ function ring(pct,color){const r=34,C=2*Math.PI*r,off=C*(1-Math.min(Math.max(pct
  '<text x="42" y="52" text-anchor="middle" fill="#4e7d8c" font-size="7" font-family="Consolas,monospace">OF SCALE</text></svg>';}
 
 async function loadRings(){
- const [rec,fs]=await Promise.all([J('../data/record.json'),J('../data/firm_scoreboard.json')]);
- const sec=(rec&&rec.candidates&&rec.candidates.secondary)||[];
- const ev=sec.find(c=>c.id==='eval_ds_ru175')||{}, po=sec.find(c=>c.id==='payout_ds_ru200')||{};
- const evPct=num(ev.stats&&ev.stats.simPass,/([\d.]+)%/);
- const tpw=num(po.stats&&po.stats.tradesPerWeek,/([\d.]+)/);
- const pf=num(po.stats&&po.stats.profitFactor,/([\d.]+)/);
- let payPct=null,paySrc='firm scoreboard';
- const rows=(fs&&fs.rows)||[];
- const top=rows.find(r=>/Topstep/i.test(r.firm||''))||rows[0]||{};
- payPct=num(top.usdMo,/([\d.]+)% with smt_div/)||num(top.usdMo,/([\d.]+)%/);
+ const gl=await J('../data/golive.json');
+ const picks=(gl&&gl.picks)||[];
+ const ev=picks.find(p=>/^EVAL/i.test(p.name||''))||{}, fu=picks.find(p=>/^FUNDED/i.test(p.name||''))||{};
+ const pair=s=>{const m=String(s||'').match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);return m?[+m[1],+m[2]]:null};
+ const evP=pair(ev.blowRisk),fuP=pair(fu.blowRisk);
+ const fmt=v=>v==null?'—':(v<10?v.toFixed(2):v.toFixed(1))+'%';
  const items=[
-  {v:payPct,l:'Payout odds',s:paySrc,c:'#2fe6a7'},
-  {v:evPct,l:'Eval pass (sim)',s:'EVAL-DS @ $175',c:'#38e1ff'},
-  {v:tpw,l:'Trades / week',s:'payout book',c:'#ffb454',raw:true},
-  {v:pf,l:'Profit factor',s:'payout book',c:'#c58bff',raw:true,d:2}
+  {v:evP&&evP[0],l:'Eval pass',s:'stack4 @4MNQ · post-24',c:'#38e1ff'},
+  {v:evP&&evP[1],l:'Eval blow',s:'stack4 @4MNQ · post-24',c:'#ff5d5d'},
+  {v:fuP&&fuP[0],l:'Funded pay',s:'champ be50 · post-24',c:'#2fe6a7'},
+  {v:fuP&&fuP[1],l:'Funded blow',s:'champ be50 · post-24',c:'#ffb454'}
  ];
  $('rings').innerHTML=items.map(it=>{
-  const pct=it.raw?(it.v==null?null:Math.min(it.v/5*100,100)):it.v;
-  const shown=it.v==null?'—':(it.raw?it.v.toFixed(2):(it.v+'%'));
+  const pct=it.v==null?null:Math.min(Math.max(it.v,0),100);
+  const shown=fmt(it.v);
   const svg=ring(pct,it.c).replace('>'+ (pct==null?'—':pct+'%')+'<','>'+shown+'<').replace('OF SCALE','');
   return '<div class="sring">'+svg+'<div class="lbl">'+esc(it.l)+'</div><div class="src">'+esc(it.s)+'</div></div>';
  }).join('');
- $('ringNote').innerHTML='Topstep XFA face is the only firm currently clearing the safety bar on this book — <b>still needs a second face</b> before any real eval. All simulated.';
+ $('ringNote').innerHTML='Odds for the two launch lanes, from the go-live feed — <b>post-24 sim on the frozen, holdout-verified book</b>. Eval lane trades the real 50K Combine Mon 09:20 ET; funded lane rehearses on PRAC-V2 until the copier test clears, then runs. Own-capital book V17_SCRATCH8_NOFRI joins on PRAC after the flag.';
 }
 
 /* ---- equity hologram ---- */
@@ -199,7 +195,7 @@ async function loadBots(){
 /* ---- ticker ---- */
 async function loadTicker(){
  const [ds,pd,mkt]=await Promise.all([J('../data/day_shift.json'),J('../data/pending.json'),J('../data/market.json')]);
- const bits=[];
+ const bits=['GO-LIVE <b>MON 12/14 09:20 ET</b> — eval on real Combine, funded on PRAC after copier flag'];
  if(ds&&ds.latest){const l=ds.latest;bits.push('LATEST BATCH <b>'+esc(l.id!=null?'b'+l.id:l.title)+'</b> — '+esc(l.plain||l.title||''))}
  if(pd&&Array.isArray(pd.decisions)&&pd.decisions.length)bits.push('AWAITING OWNER CALL: '+pd.decisions.length+' decision'+(pd.decisions.length>1?'s':''));
  if(mkt&&mkt.dataThrough)bits.push('DATA THROUGH '+esc(mkt.dataThrough));
