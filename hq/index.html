@@ -215,14 +215,25 @@ async function sha256(t){
   const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));
   return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 }
+/* Same blobs the vault page tries: the device's own vault blob first
+   (shared localStorage on this origin), then the baked-in shared SEED. */
+function vaultBlobs(){
+  const out=[];
+  try{const b=JSON.parse(localStorage.getItem('rung_vault_v1')||'null');if(b&&b.salt&&b.iv&&b.ct)out.push(b)}catch(e){}
+  if(VAULT_SEED)out.push(VAULT_SEED);
+  return out;
+}
 async function tryVaultPass(pw){
-  try{
-    const u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
-    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(VAULT_SEED.salt),iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
-    await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(VAULT_SEED.iv)},key,u8(VAULT_SEED.ct));
-    return true;
-  }catch(e){return false}
+  const u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  for(const blob of vaultBlobs()){
+    try{
+      const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+      const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(blob.salt),iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+      await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(blob.iv)},key,u8(blob.ct));
+      return true;
+    }catch(e){}
+  }
+  return false;
 }
 function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
@@ -234,6 +245,7 @@ async function unlock(token,quiet){
   const hex=raw.toLowerCase();
   if(/^[0-9a-f]{64}$/.test(hex))ok=await sha256(hex)===ACCESS_SHA256;
   if(!ok)ok=await tryVaultPass(raw);
+  if(!ok&&token!==raw)ok=await tryVaultPass(token);
   if(!ok)return false;
   localStorage.setItem('hq_cred',raw);
   sessionStorage.setItem('hq_unlocked','1');
