@@ -93,7 +93,7 @@ w.addSpacer(2);
 let thought = "waiting for desk";
 if (brain && brain.files && brain.files.length) {
   const f = brain.files[0];
-  const line = (f.text.split("\n").find(l => l.trim().length > 30) || f.name).replace(/[#*>`|]/g, "").trim();
+  const line = (f.text.split("\n").find(l => l.trim().length > 30 && !/\d{6,}/.test(l)) || f.name).replace(/[#*>`|]/g, "").trim();
   thought = "“" + (line.length > 95 ? line.slice(0, 92) + "…" : line) + "”";
 }
 const bt = w.addText(thought);
