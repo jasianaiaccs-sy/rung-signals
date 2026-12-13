@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="description" content="Private launch morning: copier test countdown and checklist"><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icon.png"><link rel="apple-touch-icon" href="../icon.png"><title>Launch · NQ Desk</title><style>
+:root{color-scheme:dark;--bg:#060606;--panel:rgba(18,18,18,.72);--panel2:#0e0e0e;--line:#2f2f2f;--line2:#383838;--muted:#898989;--muted2:#585858;--text:#f2f2f2;--accent:#ececec;--good:#4ade80;--bad:#f87171;--warn:#f2c078}
+html[data-theme="color"]{--accent:#5eead4}
+html[data-theme="mono"] body{filter:grayscale(1)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 500px at 50% -10%,#1f1f1f 0%,transparent 60%),linear-gradient(#060606,#060606);background-attachment:fixed;color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);-webkit-font-smoothing:antialiased}
+main{max-width:680px;margin:auto;padding:22px 0 34px}
+.brand,.eyebrow{color:var(--accent);font-weight:700;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase}
+.head{display:flex;align-items:center;justify-content:space-between;margin:5px 0 14px;gap:10px}
+h1{font-size:1.75rem;margin:0;letter-spacing:-.05em}
+h2{font-size:1.05rem;margin:0 0 10px;letter-spacing:-.02em}
+.date,.sub,footer{color:var(--muted)}
+.card,.gatebox{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;margin:14px 0;box-shadow:0 24px 60px #000a,inset 0 1px 0 #ffffff10}
+.gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px}
+.gatebox{width:min(100%,420px);padding:28px;background:rgba(14,14,14,.9)}
+.gatebox h1{font-size:1.5rem}
+.gatebox p{color:var(--muted)}
+input[type=password]{width:100%;background:#0b0b0b;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;margin:8px 0}
+input[type=password]:focus{border-color:var(--accent);outline:none}
+button{border:0;border-radius:12px;padding:13px 18px;background:var(--accent);color:#04120c;font:700 .95rem system-ui;cursor:pointer}
+.error{color:var(--bad);min-height:1.5em;font-size:.9rem}
+.hidden{display:none!important}
+.checkrow{display:flex;gap:10px;align-items:flex-start;margin:12px 0}
+.checkrow input{width:auto;margin-top:4px}
+footer{text-align:center;font-size:.8rem;padding:18px 0}
+.eq{display:inline-flex;gap:3px;align-items:flex-end;height:14px;vertical-align:middle;margin-left:8px}
+.eq i{width:3px;background:var(--accent);border-radius:2px;height:5px;animation:eq 1.3s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.18s}.eq i:nth-child(3){animation-delay:.36s}.eq i:nth-child(4){animation-delay:.54s}.eq i:nth-child(5){animation-delay:.72s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+/* countdown */
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.cd>div{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px 6px;text-align:center}
+.cd b{display:block;font-size:1.9rem;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.cd span{font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cdstate{margin-top:10px;text-align:center;font-size:.85rem;color:var(--muted)}
+.cdstate.live{color:var(--good);font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+/* checklist */
+.step{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:13px 14px;margin:9px 0;cursor:pointer;transition:border-color .15s}
+.step .box{width:22px;height:22px;border-radius:7px;border:2px solid var(--line2);flex:none;display:grid;place-items:center;font-size:.8rem;font-weight:800;color:transparent;margin-top:1px;transition:all .15s}
+.step.done .box{border-color:var(--good);background:var(--good);color:#04120c}
+.step.done .st{text-decoration:line-through;color:var(--muted)}
+.step .st{font-weight:650;font-size:.93rem}
+.step .ss{font-size:.78rem;color:var(--muted);margin-top:2px}
+.step.you{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 6%,var(--panel2))}
+.step .you-tag{margin-left:auto;flex:none;font-size:.6rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);border-radius:999px;padding:2px 9px}
+.prog{height:6px;background:var(--panel2);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:12px 0 2px}
+.prog i{display:block;height:100%;background:var(--good);border-radius:99px;transition:width .4s ease}
+/* heartbeat */
+.hb{display:grid;gap:7px;font-size:.88rem}
+.hb .r{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:7px}
+.hb .r:last-child{border:0;padding-bottom:0}
+.hb .k{color:var(--muted)}
+.dotok,.dotwait{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.dotok{background:var(--good);box-shadow:0 0 6px var(--good)}
+.dotwait{background:var(--muted2)}
+.navbtn{color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:6px 11px;font-size:.78rem;font-weight:650}
+</style></head><body>
+<div id="gate" class="gate"><form class="gatebox" id="gateForm"><p class="eyebrow">Private research desk<span class="eq"><i></i><i></i><i></i><i></i><i></i></span></p><h1>Enter your password</h1><p>Same password as the vault — the 64-character access token still works too.</p><input id="tokenInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="your password" required><button type="submit">Log in</button><div class="error" id="gateError" role="alert"></div></form></div>
+<script>(function(){var SHA='20a7ab4d43cdd2499fe95382973cf32eca556517f726d4f0f569e37824ee5927';async function dig(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0')}).join('')}const VAULT_SEED={v:1,salt:'irkmD2o5oymtGDvHRx9kxA==',iv:'BVFytv6dYXN+7eou',ct:'yV8r+eKgEcBhr3yAebYT8+vr'};function vaultBlobs(){const out=[];try{const b=JSON.parse(localStorage.getItem('rung_vault_v1')||'null');if(b&&b.salt&&b.iv&&b.ct)out.push(b)}catch(e){}if(VAULT_SEED)out.push(VAULT_SEED);return out}async function tryVaultPass(pw){const u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));for(const blob of vaultBlobs()){try{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(blob.salt),iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(blob.iv)},key,u8(blob.ct));return true}catch(e){}}return false}
+function show(){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',show);return}document.getElementById('gate').classList.add('hidden');document.getElementById('app').classList.remove('hidden')}function bad(){document.getElementById('gateError').textContent='That code did not unlock this desk.'}async function go(t){var raw=(t||'').trim();var hex=raw.toLowerCase();var ok=false;if(/^[0-9a-f]{64}$/.test(hex))ok=await dig(hex)===SHA;if(!ok)ok=await tryVaultPass(raw);if(!ok&&t!==raw)ok=await tryVaultPass(t);if(!ok){bad();return}localStorage.setItem('nq_token',raw);sessionStorage.setItem('nq_unlocked','1');show()}document.getElementById('gateForm').addEventListener('submit',function(e){e.preventDefault();go(document.getElementById('tokenInput').value)});function setVaultBlob(t){var b=null;try{b=JSON.parse(t)}catch(e){}if(!b||!b.salt||!b.iv||!b.ct)return null;localStorage.setItem('rung_vault_v1',JSON.stringify({v:1,salt:b.salt,iv:b.iv,ct:b.ct}));return b}var h=(location.hash||'').slice(1);var vm=h.match(/^vault=(.+)$/);if(vm){try{if(setVaultBlob(decodeURIComponent(vm[1])))history.replaceState(null,'',location.pathname)}catch(e){}}var tok=(h.indexOf('=')>=0?h.split('=').pop():h).trim();if(/^[0-9a-f]{64}$/i.test(tok)){go(tok.toLowerCase());return}var saved=localStorage.getItem('nq_token');if(saved)go(saved)})();</script>
+<main id="app" class="hidden">
+<div class="brand">Rung · Launch</div>
+<div class="head"><h1>Launch morning</h1><div class="date"><a class="navbtn" href="../hq/">← HQ</a><a class="navbtn" href="../tracker/">Tracker</a></div></div>
+<div class="card">
+<p class="eyebrow">Copier test · Mon Dec 14 · 09:20 ET</p>
+<div class="cd" id="cd"><div><b id="dD">–</b><span>days</span></div><div><b id="dH">–</b><span>hrs</span></div><div><b id="dM">–</b><span>min</span></div><div><b id="dS">–</b><span>sec</span></div></div>
+<div class="cdstate" id="cdState">until first eval trade fires</div>
+</div>
+<div class="card">
+<p class="eyebrow">Copier test — tap a step when it is done</p>
+<div class="prog"><i id="progBar" style="width:0%"></i></div>
+<div id="steps"></div>
+<p class="sub">Steps land in order — each one unlocks the next. Your only hands-on step is the unfollow.</p>
+</div>
+<div class="card">
+<p class="eyebrow">Desk heartbeat</p>
+<div class="hb" id="hb"><div class="r"><span class="k">Status</span><span><span class="dotwait"></span>waiting for desk — scripts publish here Monday</span></div></div>
+</div>
+<footer>Research only · nothing here is trading advice</footer>
+</main>
+<script>
+const T0=new Date('2026-12-14T09:20:00-05:00').getTime();
+function tick(){const n=Date.now(),d=T0-n;
+ if(d<=0){document.getElementById('cdState').className='cdstate live';document.getElementById('cdState').textContent='LIVE — copier test window is open';['dD','dH','dM','dS'].forEach(i=>document.getElementById(i).textContent='0');return}
+ const s=Math.floor(d/1000);document.getElementById('dD').textContent=Math.floor(s/86400);document.getElementById('dH').textContent=String(Math.floor(s%86400/3600)).padStart(2,'0');document.getElementById('dM').textContent=String(Math.floor(s%3600/60)).padStart(2,'0');document.getElementById('dS').textContent=String(s%60).padStart(2,'0')}
+setInterval(tick,1000);tick();
+const STEPS=[
+ {t:'Eval fill on 30768230',s:'Engine fires the first real eval trade at 09:20 ET'},
+ {t:'Mirror verified on PRAC-V2 30768245',s:'Copier echoes the fill on the practice account'},
+ {t:'PRAC copy flattened',s:'Only the PRAC position is closed — the eval position stays untouched'},
+ {t:'You unfollow the copier',s:'Your one manual step — disconnect PRAC from the leader',you:true},
+ {t:'copier_done.flag → funded book launches',s:'Desk script writes the flag; the funded lane goes live on PRAC'}
+];
+let checks=[];try{checks=JSON.parse(localStorage.getItem('rung_launch_v1')||'[]')}catch(e){}
+const box=document.getElementById('steps');
+STEPS.forEach((st,i)=>{const el=document.createElement('div');el.className='step'+(st.you?' you':'')+(checks[i]?' done':'');
+ el.innerHTML='<div class="box">✓</div><div style="flex:1"><div class="st">'+(i+1)+'. '+st.t+'</div><div class="ss">'+st.s+'</div></div>'+(st.you?'<div class="you-tag">your step</div>':'');
+ el.addEventListener('click',()=>{checks[i]=!checks[i];el.classList.toggle('done',!!checks[i]);localStorage.setItem('rung_launch_v1',JSON.stringify(checks));prog()});box.appendChild(el)});
+function prog(){const n=checks.filter(Boolean).length;document.getElementById('progBar').style.width=(n/STEPS.length*100)+'%'}prog();
+(async function(){const hb=document.getElementById('hb');
+ try{const r=await fetch('../data/launch_status.json?t='+Date.now());if(!r.ok)throw 0;const j=await r.json();
+  const ok=j.engine_ok===true||j.engine_ok==='ok';
+  hb.innerHTML='<div class="r"><span class="k">Engine</span><span>'+(ok?'<span class="dotok"></span>ok':'<span class="dotwait"></span>'+(j.engine_ok||'unknown'))+'</span></div>'+
+   (j.last_signal_run?'<div class="r"><span class="k">Last signal run</span><span>'+j.last_signal_run+'</span></div>':'')+
+   (j.next_run?'<div class="r"><span class="k">Next run</span><span>'+j.next_run+'</span></div>':'')+
+   (j.note?'<div class="r"><span class="k">Note</span><span>'+j.note+'</span></div>':'');
+ }catch(e){/* keep waiting state */}
+})();
+</script>
+<div id="rungThemeBox" style="position:fixed;right:10px;bottom:10px;z-index:999;opacity:.55"><select id="rungTheme" title="Colors" style="background:#111;color:#fff;border:1px solid #333;border-radius:8px;font:11px system-ui;padding:4px 8px"><option value="dark">Black</option><option value="color">Original</option><option value="mono">Mono</option></select></div><script>(function(){var d=document.documentElement,s=document.getElementById('rungTheme'),v=localStorage.getItem('rung_theme')||'dark';d.setAttribute('data-theme',v);s.value=v;s.addEventListener('change',function(){d.setAttribute('data-theme',s.value);localStorage.setItem('rung_theme',s.value)})})();</script></body></html>
