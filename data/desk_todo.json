@@ -1,4 +1,4 @@
-﻿[
+[
     {
         "id":  "t1",
         "title":  "Pass the first Topstep eval live",
@@ -10,7 +10,7 @@
     {
         "id":  "t2",
         "title":  "Phone-check Topstep: pending-request rules + order lag",
-        "note":  "Optional call to Topstep â€” confirm API order rules don\u0027t bite the runner. Not a blocker.",
+        "note":  "Optional call to Topstep — confirm API order rules don\u0027t bite the runner. Not a blocker.",
         "phase":  "topstep-stack",
         "status":  "queued",
         "added":  "2026-12-11"
@@ -25,8 +25,8 @@
     },
     {
         "id":  "t4",
-        "title":  "Verify MNQ contract roll Z26â†’H27 resolves",
-        "note":  "VERIFIED 2026-12-11 evening: live contract search already returns MNQH27 only — roll resolved automatically, no code change needed.",
+        "title":  "Verify MNQ contract roll Z26→H27 resolves",
+        "note":  "VERIFIED 2026-12-11 evening: live contract search already returns MNQH27 only � roll resolved automatically, no code change needed.",
         "phase":  "topstep-stack",
         "status":  "done",
         "added":  "2026-12-11"
@@ -41,8 +41,8 @@
     },
     {
         "id":  "t6",
-        "title":  "Fund Tradovate with real money â†’ real-time data API",
-        "note":  "Needed for copy trading across all prop firms â€” can\u0027t rely on Topstep\u0027s feed for that. Future, when bankroll allows.",
+        "title":  "Fund Tradovate with real money → real-time data API",
+        "note":  "Needed for copy trading across all prop firms — can\u0027t rely on Topstep\u0027s feed for that. Future, when bankroll allows.",
         "phase":  "copier",
         "status":  "queued",
         "added":  "2026-12-11"
@@ -58,7 +58,7 @@
     {
         "id":  "t8",
         "title":  "Expand to more prop firms",
-        "note":  "Apex, Lucid, FundNext â€” Scale\u0027s FIRMS.md has the rulebook menu. After Topstep stack works.",
+        "note":  "Apex, Lucid, FundNext — Scale\u0027s FIRMS.md has the rulebook menu. After Topstep stack works.",
         "phase":  "all-firms",
         "status":  "queued",
         "added":  "2026-12-11"
@@ -70,5 +70,21 @@
         "phase":  "polish",
         "status":  "queued",
         "added":  "2026-12-11"
+    },
+    {
+        "id":  "t10",
+        "title":  "Obsidian Sync � vault on phone",
+        "note":  "After first payout: buy Obsidian Sync (~-8/mo) and put RungVault on the phone. Vault lives at C:\\Users\\jasia\\RungVault.",
+        "phase":  "tools",
+        "status":  "queued",
+        "added":  "2026-12-12"
+    },
+    {
+        "id":  "t11",
+        "title":  "Payout split rule � taxes / scaling / monthly costs",
+        "note":  "Framework in rung\\PAYOUT_SPLIT.md (copy in RungVault\\Plans). Confirm real numbers after first payout lands.",
+        "phase":  "money",
+        "status":  "queued",
+        "added":  "2026-12-12"
     }
 ]
