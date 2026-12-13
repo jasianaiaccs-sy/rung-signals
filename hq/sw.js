@@ -1,6 +1,6 @@
 /* HQ service worker — network-first so gate updates reach installed phones
    immediately; cache only as offline fallback. */
-const CACHE='hq-v12122005';
+const CACHE='hq-v12122024';
 const SHELL=['./','./index.html','./manifest.json','./icon.png','./icon-512.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));
