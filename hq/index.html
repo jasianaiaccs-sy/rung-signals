@@ -193,7 +193,8 @@ const ICONS={
   bell :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z" stroke-linejoin="round"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0" stroke-linecap="round"/></svg>',
   rocket:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2c3.5 1.5 5.5 5 5.5 9l-3 3h-5l-3-3c0-4 2-7.5 5.5-9Z" stroke-linejoin="round"/><path d="M9 14c-2 .5-3.5 2-4 5 3-.5 4.5-2 5-4m5-1c2 .5 3.5 2 4 5-3-.5-4.5-2-5-4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="8" r="1.6"/></svg>',
   target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>',
-  brain:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4a3.5 3.5 0 0 0-6.5 1.8A3.8 3.8 0 0 0 4 9.4a3.8 3.8 0 0 0 1.4 7.3A3.5 3.5 0 0 0 12 20a3.5 3.5 0 0 0 6.6-3.3 3.8 3.8 0 0 0 1.4-7.3 3.8 3.8 0 0 0-1.5-3.6A3.5 3.5 0 0 0 12 4Zm0 0v16" stroke-linejoin="round"/></svg>'
+  brain:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4a3.5 3.5 0 0 0-6.5 1.8A3.8 3.8 0 0 0 4 9.4a3.8 3.8 0 0 0 1.4 7.3A3.5 3.5 0 0 0 12 20a3.5 3.5 0 0 0 6.6-3.3 3.8 3.8 0 0 0 1.4-7.3 3.8 3.8 0 0 0-1.5-3.6A3.5 3.5 0 0 0 12 4Zm0 0v16" stroke-linejoin="round"/></svg>',
+  spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l2.5 2.5M16.5 16.5 19 19M5 19l2.5-2.5M16.5 7.5 19 5" stroke-linecap="round"/><circle cx="12" cy="12" r="2.6"/></svg>'
 };
 
 /* Every card below maps to a place listed in rung\MY_LINKS.md (plus the
@@ -214,7 +215,8 @@ const CARDS=[
   {ic:'link', nm:'All Links',    ds:'Every place, one page.',                                        url:BASE+'links/'},
   {ic:'rocket',nm:'Launch',      ds:'Monday 09:20 — copier test countdown and checklist.',           url:BASE+'launch/'},
   {ic:'target',nm:'Tracker',     ds:'Eval progress, payout log and the 30/20/50 split.',             url:BASE+'tracker/'},
-  {ic:'brain', nm:'Brain',       ds:'MausBot memory — read it from anywhere.',                       url:BASE+'brain/'}
+  {ic:'brain', nm:'Brain',       ds:'MausBot memory — read it from anywhere.',                       url:BASE+'brain/'},
+  {ic:'spark', nm:'Widget',      ds:'One-glance desk ticker — pin it to your home screen.',          url:BASE+'widget/'}
 ];
 
 async function sha256(t){
