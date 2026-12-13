@@ -48,10 +48,13 @@ function show(){if(document.readyState==='loading'){document.addEventListener('D
 <div class="cd"><div><b id="cD">–</b><span>d</span></div><div><b id="cH">–</b><span>h</span></div><div><b id="cM">–</b><span>m</span></div><div><b id="cS">–</b><span>s</span></div></div>
 <div class="cdsub" id="cdSub">to first live trade · Mon 09:20 ET</div>
 <div class="rows" id="rows">
+<div class="row"><span class="k">Signal</span><span id="rSig">watching</span></div>
+<div class="row"><span class="k">Account</span><span id="rAcct">—</span></div>
 <div class="row"><span class="k">Eval day</span><span id="rDay">—</span></div>
 <div class="row"><span class="k">Next</span><span id="rNext">copier test Mon 09:20</span></div>
 <div class="row"><span class="k">Memory</span><span id="rMem">—</span></div>
 </div>
+<div id="todoWrap" style="margin-top:16px;width:min(100%,360px)"><div class="tlabel">desk to-do</div><div id="todo" style="text-align:left;font-size:.78rem;color:var(--muted);display:grid;gap:5px">—</div></div>
 <div class="thought"><div class="tlabel">from the brain</div><div id="thought">…</div></div>
 </div>
 <script>
@@ -69,6 +72,34 @@ document.getElementById('rDay').textContent = Date.now()<T0 ? 'pre-launch' : 'Da
   if(j.next_run)document.getElementById('rNext').textContent=j.next_run;
   else if(j.last_signal_run)document.getElementById('rNext').textContent='last run '+j.last_signal_run;
  }catch(e){document.getElementById('stTxt').textContent='waiting for desk'}
+})();
+async function gj(p){try{const r=await fetch(p+'?t='+Date.now(),{cache:'no-store'});return r.ok?await r.json():null}catch(e){return null}}
+(async function(){
+ const [s,nx]=await Promise.all([gj('../data/signals.json'),gj('../data/signals_next.json')]);
+ const today=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});
+ const sigs=(s&&s.signals)||[];
+ const live=sigs.filter(x=>x.date===today);
+ const forming=(nx&&nx.signals&&nx.signals.length)?nx.signals.filter(x=>x.date===today||!x.date||x.date>=today):[];
+ const headsUp=s&&s.member_watch&&Object.values(s.member_watch).some(m=>m.flag);
+ const el=document.getElementById('rSig');
+ if(live.length){const x=live[0];el.innerHTML='<b style="color:var(--warn)">SIGNAL LIVE</b> '+x.side+' '+x.entry+' → '+x.target+' · stop '+x.stop}
+ else if(forming.length){const x=forming[0];el.innerHTML='forming: '+(x.side||'')+' '+(x.entry||'')+(x.candidate?' · '+x.candidate:'')}
+ else if(headsUp)el.innerHTML='<b style="color:var(--warn)">heads-up</b> — setup forming'
+ else el.textContent='watching · '+(s&&s.asOf?'as of '+s.asOf:'no feed');
+})();
+(async function(){
+ const [t,ls]=await Promise.all([gj('../data/tracker.json'),gj('../data/launch_status.json')]);
+ const size=t&&t.firm?(t.firm.match(/(\d+K|\$\d[\d,]*)/)||[''])[0]:'';
+ const pnl=t&&t.balance!=null?'$'+Number(t.balance).toLocaleString():(ls&&ls.pnl!=null?'$'+Number(ls.pnl).toLocaleString():'—');
+ document.getElementById('rAcct').textContent=(size||'—')+' · PnL '+pnl+(t&&t.account?' · '+t.account:'');
+})();
+(async function(){
+ const j=await gj('../data/desk_todo.json');
+ const el=document.getElementById('todo');
+ const items=Array.isArray(j)?j:(j&&j.items)||[];
+ const open=items.filter(x=>x.status!=='done').slice(0,4);
+ if(!open.length){el.textContent='all clear';return}
+ el.innerHTML=open.map(x=>'<div>'+(x.status==='in_progress'?'◐':'○')+' '+x.title.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>').join('');
 })();
 let TH=[];
 (async function(){
