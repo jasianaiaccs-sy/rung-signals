@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="description" content="Glanceable desk widget"><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icon.png"><link rel="apple-touch-icon" href="../icon.png"><title>Widget · NQ Desk</title><style>
+:root{color-scheme:dark;--bg:#060606;--muted:#898989;--muted2:#585858;--text:#f2f2f2;--accent:#ececec;--good:#4ade80;--bad:#f87171;--warn:#f2c078;--line:#2f2f2f}
+html[data-theme="color"]{--accent:#5eead4}
+html[data-theme="mono"] body{filter:grayscale(1)}
+*{box-sizing:border-box}
+body{margin:0;background:#060606;color:var(--text);font:16px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px;max-width:520px;margin:0 auto;width:100%}
+.gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px}
+.gatebox{width:min(100%,380px);text-align:center}
+.gatebox h1{font-size:1.3rem;margin:0 0 6px}
+.gatebox p{color:var(--muted);font-size:.9rem}
+input[type=password]{width:100%;background:#0b0b0b;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;margin:8px 0}
+input:focus{border-color:var(--accent);outline:none}
+button{border:0;border-radius:12px;padding:13px 18px;background:var(--accent);color:#04120c;font:700 .95rem system-ui;cursor:pointer}
+.error{color:var(--bad);min-height:1.5em;font-size:.9rem}
+.hidden{display:none!important}
+.eq{display:inline-flex;gap:3px;align-items:flex-end;height:14px;vertical-align:middle;margin-left:8px}
+.eq i{width:3px;background:var(--accent);border-radius:2px;height:5px;animation:eq 1.3s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.18s}.eq i:nth-child(3){animation-delay:.36s}.eq i:nth-child(4){animation-delay:.54s}.eq i:nth-child(5){animation-delay:.72s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+/* widget */
+.top{font-size:.72rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 14px;margin-bottom:18px}
+.status .dot{width:8px;height:8px;border-radius:50%;background:var(--muted2)}
+.status.ok .dot{background:var(--good);box-shadow:0 0 8px var(--good)}
+.status.live .dot{background:var(--warn);box-shadow:0 0 8px var(--warn)}
+.cd{font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1;display:flex;gap:10px;align-items:baseline;justify-content:center}
+.cd b{font-size:clamp(2.6rem,11vw,4.2rem);font-weight:800}
+.cd span{font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.cdsub{margin-top:8px;font-size:.85rem;color:var(--muted)}
+.rows{margin-top:26px;display:grid;gap:9px;width:min(100%,360px)}
+.row{display:flex;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.85rem;background:rgba(18,18,18,.5)}
+.row .k{color:var(--muted)}
+.thought{margin-top:24px;font-size:.8rem;color:var(--muted);max-width:340px;min-height:2.6em;transition:opacity .6s}
+.thought b{color:var(--text);font-weight:650}
+.thought.fade{opacity:0}
+.tlabel{font-size:.6rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){#fx{display:none}}
+</style></head><body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="gate" class="gate"><form class="gatebox" id="gateForm"><p class="top" style="color:var(--accent)">Private desk<span class="eq"><i></i><i></i><i></i><i></i><i></i></span></p><h1>Enter your password</h1><p>Same password as the vault.</p><input id="tokenInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="your password" required><button type="submit">Open</button><div class="error" id="gateError" role="alert"></div></form></div>
+<script>(function(){var SHA='20a7ab4d43cdd2499fe95382973cf32eca556517f726d4f0f569e37824ee5927';async function dig(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0')}).join('')}const VAULT_SEED={v:1,salt:'irkmD2o5oymtGDvHRx9kxA==',iv:'BVFytv6dYXN+7eou',ct:'yV8r+eKgEcBhr3yAebYT8+vr'};function vaultBlobs(){const out=[];try{const b=JSON.parse(localStorage.getItem('rung_vault_v1')||'null');if(b&&b.salt&&b.iv&&b.ct)out.push(b)}catch(e){}if(VAULT_SEED)out.push(VAULT_SEED);return out}async function tryVaultPass(pw){const u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));for(const blob of vaultBlobs()){try{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(blob.salt),iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(blob.iv)},key,u8(blob.ct));return true}catch(e){}}return false}
+function show(){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',show);return}document.getElementById('gate').classList.add('hidden');document.getElementById('w').classList.remove('hidden')}function bad(){document.getElementById('gateError').textContent='That code did not unlock this desk.'}async function go(t){var raw=(t||'').trim();var hex=raw.toLowerCase();var ok=false;if(/^[0-9a-f]{64}$/.test(hex))ok=await dig(hex)===SHA;if(!ok)ok=await tryVaultPass(raw);if(!ok&&t!==raw)ok=await tryVaultPass(t);if(!ok){bad();return}localStorage.setItem('nq_token',raw);show()}document.getElementById('gateForm').addEventListener('submit',function(e){e.preventDefault();go(document.getElementById('tokenInput').value)});function setVaultBlob(t){var b=null;try{b=JSON.parse(t)}catch(e){}if(!b||!b.salt||!b.iv||!b.ct)return null;localStorage.setItem('rung_vault_v1',JSON.stringify({v:1,salt:b.salt,iv:b.iv,ct:b.ct}));return b}var h=(location.hash||'').slice(1);var vm=h.match(/^vault=(.+)$/);if(vm){try{if(setVaultBlob(decodeURIComponent(vm[1])))history.replaceState(null,'',location.pathname)}catch(e){}}var tok=(h.indexOf('=')>=0?h.split('=').pop():h).trim();if(/^[0-9a-f]{64}$/i.test(tok)){go(tok.toLowerCase());return}var saved=localStorage.getItem('nq_token');if(saved)go(saved)})();</script>
+<div class="wrap hidden" id="w">
+<div class="top">NQ Desk</div>
+<div class="status" id="st"><span class="dot"></span><span id="stTxt">connecting…</span></div>
+<div class="cd"><div><b id="cD">–</b><span>d</span></div><div><b id="cH">–</b><span>h</span></div><div><b id="cM">–</b><span>m</span></div><div><b id="cS">–</b><span>s</span></div></div>
+<div class="cdsub" id="cdSub">to first live trade · Mon 09:20 ET</div>
+<div class="rows" id="rows">
+<div class="row"><span class="k">Eval day</span><span id="rDay">—</span></div>
+<div class="row"><span class="k">Next</span><span id="rNext">copier test Mon 09:20</span></div>
+<div class="row"><span class="k">Memory</span><span id="rMem">—</span></div>
+</div>
+<div class="thought"><div class="tlabel">from the brain</div><div id="thought">…</div></div>
+</div>
+<script>
+const T0=new Date('2026-12-14T09:20:00-05:00').getTime();
+function tick(){const d=T0-Date.now();
+ if(d<=0){document.getElementById('cdSub').textContent='live — book is running';['cD','cH','cM','cS'].forEach(i=>document.getElementById(i).textContent='0');return}
+ const s=Math.floor(d/1000);document.getElementById('cD').textContent=Math.floor(s/86400);document.getElementById('cH').textContent=String(Math.floor(s%86400/3600)).padStart(2,'0');document.getElementById('cM').textContent=String(Math.floor(s%3600/60)).padStart(2,'0');document.getElementById('cS').textContent=String(s%60).padStart(2,'0')}
+setInterval(tick,1000);tick();
+document.getElementById('rDay').textContent = Date.now()<T0 ? 'pre-launch' : 'Day '+Math.floor((Date.now()-T0)/864e5+1);
+(async function(){
+ try{const j=await(await fetch('../data/launch_status.json?t='+Date.now())).json();
+  const ok=j.engine_ok===true||j.engine_ok==='ok';
+  document.getElementById('st').className='status '+(ok?'ok':'live');
+  document.getElementById('stTxt').textContent=ok?'engine ok':(j.engine_ok||'waiting for desk');
+  if(j.next_run)document.getElementById('rNext').textContent=j.next_run;
+  else if(j.last_signal_run)document.getElementById('rNext').textContent='last run '+j.last_signal_run;
+ }catch(e){document.getElementById('stTxt').textContent='waiting for desk'}
+})();
+let TH=[];
+(async function(){
+ try{const j=await(await fetch('../data/brain.json?t='+Date.now())).json();
+  document.getElementById('rMem').textContent=j.files.length+' notes · '+(j.updated||'').slice(0,10);
+  TH=j.files.filter(f=>f.mtime&&f.text).slice(0,40).map(f=>({n:f.name.split(' · ').pop(),t:f.text.split('\n').map(l=>l.replace(/^[#>*\-\s]+/,'').trim()).filter(l=>l.length>25&&l.length<160)[0]||''})).filter(x=>x.t);
+  rotate();setInterval(rotate,9000);
+ }catch(e){document.getElementById('rMem').textContent='—'}
+})();
+function rotate(){if(!TH.length)return;const el=document.getElementById('thought');el.parentElement.classList.add('fade');
+ setTimeout(()=>{const t=TH[Math.floor(Math.random()*TH.length)];el.innerHTML='<b>'+t.n+':</b> '+t.t.slice(0,140)+(t.t.length>140?'…':'');el.parentElement.classList.remove('fade')},600)}
+</script>
+<script>(function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var cv=document.getElementById('fx'),cx=cv.getContext('2d'),W,H,pts=[],mx=-9e9,my=-9e9;
+ function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+ var N=Math.max(20,Math.min(46,Math.floor(innerWidth*innerHeight/28000)));
+ for(var i=0;i<N;i++)pts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25});
+ addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY},{passive:true});
+ addEventListener('pointerleave',function(){mx=my=-9e9});
+ addEventListener('touchend',function(){mx=my=-9e9},{passive:true});
+ function frame(){
+  if(!document.hidden){
+   cx.clearRect(0,0,W,H);
+   var col=document.documentElement.getAttribute('data-theme')==='color'?'56,225,255':'255,255,255';
+   var i,j,p,dx,dy,d;
+   for(i=0;i<pts.length;i++){p=pts[i];
+    dx=mx-p.x;dy=my-p.y;d=dx*dx+dy*dy;
+    if(d<28900&&d>1){var f=.7/Math.sqrt(d);p.vx+=dx/Math.sqrt(d)*f;p.vy+=dy/Math.sqrt(d)*f}
+    p.vx*=.985;p.vy*=.985;
+    if(Math.abs(p.vx)<.03)p.vx+=(Math.random()-.5)*.012;
+    if(Math.abs(p.vy)<.03)p.vy+=(Math.random()-.5)*.012;
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=W;else if(p.x>W)p.x=0;if(p.y<0)p.y=H;else if(p.y>H)p.y=0}
+   for(i=0;i<pts.length;i++)for(j=i+1;j<pts.length;j++){
+    var a=pts[i],b=pts[j];dx=a.x-b.x;dy=a.y-b.y;d=dx*dx+dy*dy;
+    if(d<12100){cx.strokeStyle='rgba('+col+','+((1-Math.sqrt(d)/110)*.16)+')';cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+   cx.fillStyle='rgba('+col+',.4)';
+   for(i=0;i<pts.length;i++){p=pts[i];cx.beginPath();cx.arc(p.x,p.y,1.3,0,7);cx.fill()}
+  }
+  requestAnimationFrame(frame);
+ }
+ requestAnimationFrame(frame);
+})();</script>
+<div id="rungThemeBox" style="position:fixed;right:8px;bottom:8px;z-index:999;opacity:.4"><select id="rungTheme" title="Colors" style="background:#111;color:#fff;border:1px solid #333;border-radius:8px;font:10px system-ui;padding:3px 6px"><option value="dark">Black</option><option value="color">Original</option><option value="mono">Mono</option></select></div><script>(function(){var d=document.documentElement,s=document.getElementById('rungTheme'),v=localStorage.getItem('rung_theme')||'dark';d.setAttribute('data-theme',v);s.value=v;s.addEventListener('change',function(){d.setAttribute('data-theme',s.value);localStorage.setItem('rung_theme',s.value)})})();</script></body></html>
