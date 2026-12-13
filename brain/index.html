@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="description" content="Private brain: MausBot memory snapshot"><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icon.png"><link rel="apple-touch-icon" href="../icon.png"><title>Brain · NQ Desk</title><style>
+:root{color-scheme:dark;--bg:#060606;--panel:rgba(18,18,18,.72);--panel2:#0e0e0e;--line:#2f2f2f;--line2:#383838;--muted:#898989;--muted2:#585858;--text:#f2f2f2;--accent:#ececec;--good:#4ade80;--bad:#f87171;--warn:#f2c078}
+html[data-theme="color"]{--accent:#a78bfa}
+html[data-theme="mono"] body{filter:grayscale(1)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 500px at 50% -10%,#1f1f1f 0%,transparent 60%),linear-gradient(#060606,#060606);background-attachment:fixed;color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);-webkit-font-smoothing:antialiased}
+main{max-width:680px;margin:auto;padding:22px 0 34px}
+.brand,.eyebrow{color:var(--accent);font-weight:700;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase}
+.head{display:flex;align-items:center;justify-content:space-between;margin:5px 0 14px;gap:10px}
+h1{font-size:1.75rem;margin:0;letter-spacing:-.05em}
+.date,.sub,footer{color:var(--muted)}
+.card,.gatebox{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;margin:14px 0;box-shadow:0 24px 60px #000a,inset 0 1px 0 #ffffff10}
+.gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px}
+.gatebox{width:min(100%,420px);padding:28px;background:rgba(14,14,14,.9)}
+.gatebox h1{font-size:1.5rem}
+.gatebox p{color:var(--muted)}
+input[type=password],input[type=search]{width:100%;background:#0b0b0b;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;margin:8px 0}
+input:focus{border-color:var(--accent);outline:none}
+button{border:0;border-radius:12px;padding:13px 18px;background:var(--accent);color:#04120c;font:700 .95rem system-ui;cursor:pointer}
+.error{color:var(--bad);min-height:1.5em;font-size:.9rem}
+.hidden{display:none!important}
+footer{text-align:center;font-size:.8rem;padding:18px 0}
+.eq{display:inline-flex;gap:3px;align-items:flex-end;height:14px;vertical-align:middle;margin-left:8px}
+.eq i{width:3px;background:var(--accent);border-radius:2px;height:5px;animation:eq 1.3s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.18s}.eq i:nth-child(3){animation-delay:.36s}.eq i:nth-child(4){animation-delay:.54s}.eq i:nth-child(5){animation-delay:.72s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+.srcchips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
+.schip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.7rem;font-weight:800;letter-spacing:.06em;color:var(--muted);background:var(--panel2);cursor:pointer;user-select:none}
+.schip.on{color:var(--text);border-color:var(--line2)}
+details.f{border:1px solid var(--line);border-radius:14px;background:var(--panel2);margin:9px 0;overflow:hidden;animation:fadeUp .35s ease both}
+details.f>summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:center}
+details.f>summary::-webkit-details-marker{display:none}
+details.f .fn{flex:1;font-weight:650;font-size:.9rem;min-width:0;word-break:break-word}
+details.f .fs{flex:none;font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+details.f .fm{flex:none;font-size:.66rem;color:var(--muted2)}
+details.f .body{padding:2px 16px 14px;border-top:1px solid var(--line);font-size:.85rem;color:#d5d5d5;line-height:1.55}
+details.f .body h1,.body h2,.body h3{font-size:.95rem;margin:12px 0 4px;letter-spacing:-.01em}
+details.f .body h4{font-size:.85rem;margin:10px 0 3px}
+details.f .body p{margin:.45em 0}
+details.f .body ul,.body ol{margin:.35em 0;padding-left:20px}
+details.f .body li{margin:.2em 0}
+details.f .body code{background:#00000066;border-radius:5px;padding:1px 5px;font-size:.8em}
+details.f .body b{color:var(--text)}
+details.f .body table{border-collapse:collapse;font-size:.78rem;margin:8px 0}
+details.f .body th,.body td{border:1px solid var(--line);padding:4px 8px;text-align:left}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.navbtn{color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:6px 11px;font-size:.78rem;font-weight:650}
+</style></head><body>
+<div id="gate" class="gate"><form class="gatebox" id="gateForm"><p class="eyebrow">Private research desk<span class="eq"><i></i><i></i><i></i><i></i><i></i></span></p><h1>Enter your password</h1><p>Same password as the vault — the 64-character access token still works too.</p><input id="tokenInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="your password" required><button type="submit">Log in</button><div class="error" id="gateError" role="alert"></div></form></div>
+<script>(function(){var SHA='20a7ab4d43cdd2499fe95382973cf32eca556517f726d4f0f569e37824ee5927';async function dig(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0')}).join('')}const VAULT_SEED={v:1,salt:'irkmD2o5oymtGDvHRx9kxA==',iv:'BVFytv6dYXN+7eou',ct:'yV8r+eKgEcBhr3yAebYT8+vr'};function vaultBlobs(){const out=[];try{const b=JSON.parse(localStorage.getItem('rung_vault_v1')||'null');if(b&&b.salt&&b.iv&&b.ct)out.push(b)}catch(e){}if(VAULT_SEED)out.push(VAULT_SEED);return out}async function tryVaultPass(pw){const u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));for(const blob of vaultBlobs()){try{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(blob.salt),iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(blob.iv)},key,u8(blob.ct));return true}catch(e){}}return false}
+function show(){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',show);return}document.getElementById('gate').classList.add('hidden');document.getElementById('app').classList.remove('hidden')}function bad(){document.getElementById('gateError').textContent='That code did not unlock this desk.'}async function go(t){var raw=(t||'').trim();var hex=raw.toLowerCase();var ok=false;if(/^[0-9a-f]{64}$/.test(hex))ok=await dig(hex)===SHA;if(!ok)ok=await tryVaultPass(raw);if(!ok&&t!==raw)ok=await tryVaultPass(t);if(!ok){bad();return}localStorage.setItem('nq_token',raw);sessionStorage.setItem('nq_unlocked','1');show()}document.getElementById('gateForm').addEventListener('submit',function(e){e.preventDefault();go(document.getElementById('tokenInput').value)});function setVaultBlob(t){var b=null;try{b=JSON.parse(t)}catch(e){}if(!b||!b.salt||!b.iv||!b.ct)return null;localStorage.setItem('rung_vault_v1',JSON.stringify({v:1,salt:b.salt,iv:b.iv,ct:b.ct}));return b}var h=(location.hash||'').slice(1);var vm=h.match(/^vault=(.+)$/);if(vm){try{if(setVaultBlob(decodeURIComponent(vm[1])))history.replaceState(null,'',location.pathname)}catch(e){}}var tok=(h.indexOf('=')>=0?h.split('=').pop():h).trim();if(/^[0-9a-f]{64}$/i.test(tok)){go(tok.toLowerCase());return}var saved=localStorage.getItem('nq_token');if(saved)go(saved)})();</script>
+<main id="app" class="hidden">
+<div class="brand">Rung · Brain</div>
+<div class="head"><h1>Brain</h1><div class="date"><a class="navbtn" href="../hq/">← HQ</a></div></div>
+<div class="card">
+<p class="eyebrow">MausBot memory — snapshot</p>
+<p class="sub" id="stamp">loading…</p>
+<input type="search" id="q" placeholder="Search memory…" aria-label="search memory">
+<div class="srcchips" id="srcchips"></div>
+<div id="feed"></div>
+</div>
+<footer>Snapshot, not live — refreshes when the desk publishes</footer>
+</main>
+<script>
+function md(t){
+  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  let h=esc(t);
+  h=h.replace(/^###### (.*)$/gm,'<h4>$1</h4>').replace(/^##### (.*)$/gm,'<h4>$1</h4>').replace(/^#### (.*)$/gm,'<h4>$1</h4>')
+     .replace(/^### (.*)$/gm,'<h3>$1</h3>').replace(/^## (.*)$/gm,'<h2>$1</h2>').replace(/^# (.*)$/gm,'<h1>$1</h1>');
+  h=h.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>');
+  const out=[];let inlist=false;
+  for(const ln of h.split('\n')){
+    const m=ln.match(/^\s*[-*•] (.*)$/),n=ln.match(/^\s*\d+[.)] (.*)$/);
+    if(m||n){if(!inlist){out.push('<ul>');inlist=true}out.push('<li>'+(m?m[1]:n[1])+'</li>')}
+    else{if(inlist){out.push('</ul>');inlist=false}
+      if(/^\s*$/.test(ln))out.push('');
+      else if(/^<h\d>/.test(ln))out.push(ln);
+      else if(/^\s*\|/.test(ln)){ /* tables left as text lines */ out.push('<p style="font-family:monospace;font-size:.78rem;white-space:pre">'+ln+'</p>') }
+      else out.push('<p>'+ln+'</p>')}
+  }
+  if(inlist)out.push('</ul>');
+  return out.join('\n');
+}
+let FILES=[],SRC='*';
+(async function(){
+ const stamp=document.getElementById('stamp'),feed=document.getElementById('feed');
+ let j;try{j=await(await fetch('../data/brain.json?t='+Date.now())).json()}catch(e){stamp.textContent='No snapshot yet — publishes with the next desk deploy.';return}
+ FILES=j.files;
+ stamp.innerHTML='Updated '+(j.updated||j.generated||'—')+' · '+FILES.length+' entries · refreshes when the desk publishes';
+ const srcs=[...new Set(FILES.map(f=>f.src))];
+ const chips=document.getElementById('srcchips');
+ const mk=(lbl,v)=>{const d=document.createElement('span');d.className='schip'+(v==='*'?' on':'');d.textContent=lbl;d.addEventListener('click',()=>{SRC=v;[...chips.children].forEach(x=>x.classList.remove('on'));d.classList.add('on');draw()});chips.appendChild(d)};
+ mk('All','*');srcs.forEach(s=>mk(s,s));
+ draw();
+ function draw(){
+   const q=document.getElementById('q').value.trim().toLowerCase();
+   const list=FILES.filter(f=>(SRC==='*'||f.src===SRC)&&(!q||f.name.toLowerCase().includes(q)||f.text.toLowerCase().includes(q)));
+   feed.innerHTML='';
+   if(!list.length){feed.innerHTML='<p class="sub">Nothing matches.</p>';return}
+   list.slice(0,120).forEach(f=>{
+     const d=document.createElement('details');d.className='f';
+     const mt=f.mtime?f.mtime.slice(0,16).replace('T',' '):'';
+     d.innerHTML='<summary><span class="fs">'+f.src+'</span><span class="fn">'+f.name+'</span><span class="fm">'+mt+'</span></summary><div class="body">'+md(f.text)+'</div>';
+     feed.appendChild(d);
+   });
+   if(list.length>120){const p=document.createElement('p');p.className='sub';p.textContent='+ '+(list.length-120)+' more — search to narrow';feed.appendChild(p)}
+ }
+ document.getElementById('q').addEventListener('input',draw);
+})();
+</script>
+<div id="rungThemeBox" style="position:fixed;right:10px;bottom:10px;z-index:999;opacity:.55"><select id="rungTheme" title="Colors" style="background:#111;color:#fff;border:1px solid #333;border-radius:8px;font:11px system-ui;padding:4px 8px"><option value="dark">Black</option><option value="color">Original</option><option value="mono">Mono</option></select></div><script>(function(){var d=document.documentElement,s=document.getElementById('rungTheme'),v=localStorage.getItem('rung_theme')||'dark';d.setAttribute('data-theme',v);s.value=v;s.addEventListener('change',function(){d.setAttribute('data-theme',s.value);localStorage.setItem('rung_theme',s.value)})})();</script></body></html>
