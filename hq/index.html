@@ -111,6 +111,24 @@
   .swipehint.gone { opacity:0; }
   @keyframes hintpulse { 0%,100%{opacity:.55} 50%{opacity:1} }
 
+  .viewbtn { background:none; border:1px solid #2a2a2a; border-radius:10px; color:#777;
+    padding:7px; cursor:pointer; display:grid; place-items:center;
+    transition:color .2s ease, border-color .2s ease; }
+  .viewbtn:active { transform:scale(.92); }
+  .viewbtn svg { width:15px; height:15px; display:block; }
+  #grid { width:100%; display:grid; grid-template-columns:repeat(4,1fr); gap:10px;
+    padding:10px 4px; align-content:center; }
+  .tile { aspect-ratio:1; border:1px solid #2a2a2a; border-radius:16px;
+    background:rgba(20,20,20,.5); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px;
+    color:#fff; text-decoration:none; cursor:pointer; user-select:none;
+    transition:border-color .2s ease, transform .2s ease; will-change:transform; }
+  .tile .ic { width:22px; height:22px; color:#d8d8d8; }
+  .tile .tn { font-size:10px; font-weight:600; letter-spacing:.03em; color:#ababab;
+    text-align:center; padding:0 4px; }
+  .tile:active { transform:scale(.94); }
+  @media (max-width:380px){ #grid{gap:8px} .tile .tn{font-size:9px} }
+
   #toast { position:fixed; left:50%; bottom:90px; transform:translateX(-50%) translateY(8px);
     background:#fff; color:#000; font-size:13px; font-weight:600; padding:10px 18px;
     border-radius:999px; opacity:0; pointer-events:none;
@@ -160,9 +178,10 @@
 <div class="screen" id="main">
   <div class="hbar">
     <div class="t">HQ</div>
+    <button id="viewBtn" class="viewbtn" aria-label="Toggle grid view"><svg id="icGrid" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg><svg id="icCards" viewBox="0 0 16 16" fill="currentColor" style="display:none"><rect x="1.5" y="2.5" width="13" height="9" rx="2"/><rect x="4.5" y="13.5" width="7" height="1.6" rx=".8"/></svg></button>
     <div class="d" id="dateLine"></div>
   </div>
-  <div class="trackwrap"><div id="track"></div></div>
+  <div class="trackwrap"><div id="track"></div><div id="grid" style="display:none"></div></div>
   <div class="swipehint" id="hint">swipe</div>
   <div class="dots" id="dots"></div>
 </div>
@@ -337,6 +356,50 @@ function buildMain(){
   }
   track.addEventListener('scroll',()=>{requestAnimationFrame(paint);$('#hint').classList.add('gone')},{passive:true});
   paint();
+
+  let gridBuilt=false,view='carousel';
+  function buildGrid(){
+    if(gridBuilt)return;gridBuilt=true;
+    const g=$('#grid');
+    CARDS.forEach(c=>{
+      const a=document.createElement('a');a.className='tile';
+      if(c.deep){a.href='#';a.addEventListener('click',e=>{e.preventDefault();openCard(c)});}
+      else{a.href=c.url;a.target='_blank';a.rel='noopener';}
+      a.innerHTML='<div class="ic">'+ICONS[c.ic]+'</div><div class="tn">'+c.nm+'</div>';
+      g.appendChild(a);
+    });
+  }
+  function setView(v,anim){
+    view=v;try{localStorage.setItem('hq_view',v)}catch(e){}
+    const tw=$('.trackwrap'),grid=$('#grid'),dots=$('#dots'),hint=$('#hint');
+    $('#icGrid').style.display=v==='carousel'?'':'none';
+    $('#icCards').style.display=v==='grid'?'':'none';
+    if(v==='grid'){
+      buildGrid();
+      const from=[...track.children].map(c=>c.getBoundingClientRect());
+      track.style.display='none';dots.style.display='none';hint.classList.add('gone');
+      grid.style.display='';
+      if(anim){[...grid.children].forEach((t,i)=>{
+        const tr=t.getBoundingClientRect(),fr=from[i];
+        if(!fr||!fr.width)return;
+        t.style.transformOrigin='0 0';
+        t.animate([{transform:'translate('+(fr.left-tr.left)+'px,'+(fr.top-tr.top)+'px) scale('+(fr.width/tr.width)+','+(fr.height/tr.height)+')',opacity:.55},{transform:'none',opacity:1}],{duration:420,delay:i*14,easing:'cubic-bezier(.22,1,.36,1)'});
+      })}
+    } else {
+      const from=[...grid.children].map(t=>t.getBoundingClientRect());
+      grid.style.display='none';
+      track.style.display='';dots.style.display='';
+      paint();
+      if(anim){[...track.children].forEach((c,i)=>{
+        const cr=c.getBoundingClientRect(),fr=from[i];
+        if(!fr||!fr.width)return;
+        const o=c.style.transformOrigin;c.style.transformOrigin='0 0';
+        c.animate([{transform:'translate('+(fr.left-cr.left)+'px,'+(fr.top-cr.top)+'px) scale('+(fr.width/cr.width)+','+(fr.height/cr.height)+')',opacity:.55},{transform:'none',opacity:1}],{duration:420,delay:i*14,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=()=>{c.style.transformOrigin=o};
+      })}
+    }
+  }
+  $('#viewBtn').addEventListener('click',()=>setView(view==='grid'?'carousel':'grid',true));
+  if(localStorage.getItem('hq_view')==='grid')setView('grid',false);
 }
 function openCard(c){
   if(c.deep){
