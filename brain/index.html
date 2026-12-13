@@ -45,7 +45,11 @@ details.f .body table{border-collapse:collapse;font-size:.78rem;margin:8px 0}
 details.f .body th,.body td{border:1px solid var(--line);padding:4px 8px;text-align:left}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .navbtn{color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:6px 11px;font-size:.78rem;font-weight:650}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+main,.gate{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){#fx{display:none}}
 </style></head><body>
+<canvas id="fx" aria-hidden="true"></canvas>
 <div id="gate" class="gate"><form class="gatebox" id="gateForm"><p class="eyebrow">Private research desk<span class="eq"><i></i><i></i><i></i><i></i><i></i></span></p><h1>Enter your password</h1><p>Same password as the vault — the 64-character access token still works too.</p><input id="tokenInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="your password" required><button type="submit">Log in</button><div class="error" id="gateError" role="alert"></div></form></div>
 <script>(function(){var SHA='20a7ab4d43cdd2499fe95382973cf32eca556517f726d4f0f569e37824ee5927';async function dig(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0')}).join('')}const VAULT_SEED={v:1,salt:'irkmD2o5oymtGDvHRx9kxA==',iv:'BVFytv6dYXN+7eou',ct:'yV8r+eKgEcBhr3yAebYT8+vr'};function vaultBlobs(){const out=[];try{const b=JSON.parse(localStorage.getItem('rung_vault_v1')||'null');if(b&&b.salt&&b.iv&&b.ct)out.push(b)}catch(e){}if(VAULT_SEED)out.push(VAULT_SEED);return out}async function tryVaultPass(pw){const u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));for(const blob of vaultBlobs()){try{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(blob.salt),iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(blob.iv)},key,u8(blob.ct));return true}catch(e){}}return false}
 function show(){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',show);return}document.getElementById('gate').classList.add('hidden');document.getElementById('app').classList.remove('hidden')}function bad(){document.getElementById('gateError').textContent='That code did not unlock this desk.'}async function go(t){var raw=(t||'').trim();var hex=raw.toLowerCase();var ok=false;if(/^[0-9a-f]{64}$/.test(hex))ok=await dig(hex)===SHA;if(!ok)ok=await tryVaultPass(raw);if(!ok&&t!==raw)ok=await tryVaultPass(t);if(!ok){bad();return}localStorage.setItem('nq_token',raw);sessionStorage.setItem('nq_unlocked','1');show()}document.getElementById('gateForm').addEventListener('submit',function(e){e.preventDefault();go(document.getElementById('tokenInput').value)});function setVaultBlob(t){var b=null;try{b=JSON.parse(t)}catch(e){}if(!b||!b.salt||!b.iv||!b.ct)return null;localStorage.setItem('rung_vault_v1',JSON.stringify({v:1,salt:b.salt,iv:b.iv,ct:b.ct}));return b}var h=(location.hash||'').slice(1);var vm=h.match(/^vault=(.+)$/);if(vm){try{if(setVaultBlob(decodeURIComponent(vm[1])))history.replaceState(null,'',location.pathname)}catch(e){}}var tok=(h.indexOf('=')>=0?h.split('=').pop():h).trim();if(/^[0-9a-f]{64}$/i.test(tok)){go(tok.toLowerCase());return}var saved=localStorage.getItem('nq_token');if(saved)go(saved)})();</script>
@@ -87,6 +91,12 @@ let FILES=[],SRC='*';
  let j;try{j=await(await fetch('../data/brain.json?t='+Date.now())).json()}catch(e){stamp.textContent='No snapshot yet — publishes with the next desk deploy.';return}
  FILES=j.files;
  stamp.innerHTML='Updated '+(j.updated||j.generated||'—')+' · '+FILES.length+' entries · refreshes when the desk publishes';
+ if(window.__brainLabels){
+   const td=Math.ceil((new Date('2026-12-14T09:20:00-05:00')-Date.now())/864e5);
+   const lbs=[FILES.length+' memory notes','acct 30768230',td>0?'launch T-'+td+'d':'launch live'];
+   try{const tj=await(await fetch('../data/tracker.json?t='+Date.now())).json();if(tj.balance)lbs.push('bal $'+tj.balance)}catch(e){}
+   window.__brainLabels(lbs);
+ }
  const srcs=[...new Set(FILES.map(f=>f.src))];
  const chips=document.getElementById('srcchips');
  const mk=(lbl,v)=>{const d=document.createElement('span');d.className='schip'+(v==='*'?' on':'');d.textContent=lbl;d.addEventListener('click',()=>{SRC=v;[...chips.children].forEach(x=>x.classList.remove('on'));d.classList.add('on');draw()});chips.appendChild(d)};
@@ -108,4 +118,45 @@ let FILES=[],SRC='*';
  document.getElementById('q').addEventListener('input',draw);
 })();
 </script>
+<script>(function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var cv=document.getElementById('fx'),cx=cv.getContext('2d'),W,H,pts=[],labels=[],mx=-9e9,my=-9e9;
+ function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+ var N=Math.max(36,Math.min(90,Math.floor(innerWidth*innerHeight/14000)));
+ for(var i=0;i<N;i++)pts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3});
+ addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY},{passive:true});
+ addEventListener('pointerleave',function(){mx=my=-9e9});
+ addEventListener('touchend',function(){mx=my=-9e9},{passive:true});
+ window.__brainLabels=function(arr){labels=arr.slice(0,5).map(function(t,i){return{t:t,x:innerWidth*(.18+.16*i),y:innerHeight*(.25+.12*(i%3))}})};
+ function frame(){
+  if(!document.hidden){
+   cx.clearRect(0,0,W,H);
+   var col=document.documentElement.getAttribute('data-theme')==='color'?'56,225,255':'255,255,255';
+   var i,j,p,dx,dy,d;
+   for(i=0;i<pts.length;i++){p=pts[i];
+    dx=mx-p.x;dy=my-p.y;d=dx*dx+dy*dy;
+    if(d<32400&&d>1){var f=.9/Math.sqrt(d);p.vx+=dx/ Math.sqrt(d)*f;p.vy+=dy/Math.sqrt(d)*f}
+    p.vx*=.985;p.vy*=.985;
+    if(Math.abs(p.vx)<.04)p.vx+=(Math.random()-.5)*.015;
+    if(Math.abs(p.vy)<.04)p.vy+=(Math.random()-.5)*.015;
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=W;else if(p.x>W)p.x=0;
+    if(p.y<0)p.y=H;else if(p.y>H)p.y=0}
+   for(i=0;i<pts.length;i++)for(j=i+1;j<pts.length;j++){
+    var a=pts[i],b=pts[j];dx=a.x-b.x;dy=a.y-b.y;d=dx*dx+dy*dy;
+    if(d<16900){cx.strokeStyle='rgba('+col+','+((1-Math.sqrt(d)/130)*.22)+')';cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+   cx.fillStyle='rgba('+col+',.55)';
+   for(i=0;i<pts.length;i++){p=pts[i];cx.beginPath();cx.arc(p.x,p.y,1.4,0,7);cx.fill()}
+   cx.font='10px monospace';cx.textAlign='center';
+   var tm=Date.now()/2800;
+   labels.forEach(function(l,i2){
+    l.x+=Math.sin(tm*.4+i2)*.05;l.y+=Math.cos(tm*.5+i2*1.7)*.05;
+    cx.strokeStyle='rgba('+col+',.12)';cx.strokeRect(l.x-48,l.y-13,96,22);
+    cx.fillStyle='rgba('+col+',.42)';cx.fillText(l.t,l.x,l.y+3.5);
+   });
+  }
+  requestAnimationFrame(frame);
+ }
+ requestAnimationFrame(frame);
+})();</script>
 <div id="rungThemeBox" style="position:fixed;right:10px;bottom:10px;z-index:999;opacity:.55"><select id="rungTheme" title="Colors" style="background:#111;color:#fff;border:1px solid #333;border-radius:8px;font:11px system-ui;padding:4px 8px"><option value="dark">Black</option><option value="color">Original</option><option value="mono">Mono</option></select></div><script>(function(){var d=document.documentElement,s=document.getElementById('rungTheme'),v=localStorage.getItem('rung_theme')||'dark';d.setAttribute('data-theme',v);s.value=v;s.addEventListener('change',function(){d.setAttribute('data-theme',s.value);localStorage.setItem('rung_theme',s.value)})})();</script></body></html>
