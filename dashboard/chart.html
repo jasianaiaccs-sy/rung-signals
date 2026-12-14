@@ -333,7 +333,10 @@ const S = {
   sym: load(LS.sym, "mnq"), tf: load(LS.tf, 5),
   set: Object.assign({}, DEF_SET, load(LS.set, {})),
   ind: load(LS.ind, {vol: true}),
-  draws: load(LS.draw, []), alerts: load(LS.alert, []),
+  draws: (load(LS.draw, []) || []).filter(d => d && typeof d === "object" &&
+    ["hline","vline","trend","ray","arrow","rect","fib","text"].includes(d.type) &&
+    Object.entries(d).every(([k, v]) => typeof v !== "number" || Number.isFinite(v))),
+  alerts: load(LS.alert, []),
   mode: null, magnet: load(LS.mag, false),
   raw: [], candles: [], live: {}, markers: [], lines: [],
   sigList: [], sel: null, selDraw: null, anchor: null, tfBuf: "", suppressClick: false,
@@ -793,6 +796,23 @@ function drawHitAt(x, y) {
 
 /* ---------- drawing / measure interaction ---------- */
 const evtXY = e => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+const tsApi = () => chart.timeScale();
+/* coordinateToTime returns null in the right whitespace / over the price axis.
+   TradingView clamps anchors to the nearest bar — do the same so clicks there
+   still place instead of silently failing. */
+function timeAtX(x) {
+  const t = tsApi().coordinateToTime(x);
+  if (t != null) return t;
+  let best = null, bd = 1e18;
+  for (const c of S.candles) {
+    const cx = tsApi().timeToCoordinate(c.time);
+    if (cx == null) continue;
+    const d = Math.abs(cx - x);
+    if (d < bd) { bd = d; best = c.time; }
+  }
+  return best;
+}
+const priceAtY = y => candles.coordinateToPrice(y);
 function snap45(ax, ay, bx, by) {
   const dx = bx - ax, dy = by - ay;
   if (!dx && !dy) return [bx, by];
@@ -811,8 +831,8 @@ el.addEventListener("click", e => {
     sigTap(e); return;
   }
   if (S.mode === "measure" || S.mode === "rect") return;   // handled by pointer drag
-  const price = candles.coordinateToPrice(cy);
-  const t = chart.timeScale().coordinateToTime(cx);
+  const price = priceAtY(cy);
+  const t = timeAtX(cx);
   if (S.mode === "vline") {
     if (t == null) return;
     finishDraw({type: "vline", t}); exitMode(); return;
@@ -829,7 +849,7 @@ el.addEventListener("click", e => {
       const ax = chart.timeScale().timeToCoordinate(S.anchor.t), ay = candles.priceToCoordinate(S.anchor.p);
       if (ax != null && ay != null) {
         const [nx, ny] = snap45(ax, ay, cx, cy);
-        t2 = chart.timeScale().coordinateToTime(nx); p2 = candles.coordinateToPrice(ny);
+        t2 = timeAtX(nx); p2 = priceAtY(ny);
       }
     }
     if (t2 == null || p2 == null) return;
@@ -964,11 +984,11 @@ el.addEventListener("pointermove", e => {
   if (S.rectDrag) S.rectDrag.cur = {x, y};
   if (S.mode === "measure" && S.measure) {
     const m = S.measure;
-    const p1 = candles.coordinateToPrice(y);
+    const p1 = priceAtY(y);
     const tip = $("measTip");
     if (p1 != null && m.p0 != null) {
       const dp = p1 - m.p0;
-      const b0 = m.t0, b1 = chart.timeScale().coordinateToTime(x);
+      const b0 = m.t0, b1 = timeAtX(x);
       const nb = (b0 && b1) ? Math.round(Math.abs(b1 - b0) / (S.tf * 60)) : 0;
       tip.style.display = "block";
       tip.style.left = (x + 12) + "px"; tip.style.top = (y - 10) + "px";
@@ -983,8 +1003,8 @@ el.addEventListener("pointerup", e => {
   const r = el.getBoundingClientRect();
   if (was === "rect" && S.rectDrag && S.rectDrag.cur) {
     const t1 = S.rectDrag.t0, p1 = S.rectDrag.p0;
-    const t2 = chart.timeScale().coordinateToTime(e.clientX - r.left);
-    const p2 = candles.coordinateToPrice(e.clientY - r.top);
+    const t2 = timeAtX(e.clientX - r.left);
+    const p2 = priceAtY(e.clientY - r.top);
     if (t1 != null && p1 != null && t2 != null && p2 != null && (t2 !== t1 || p2 !== p1))
       finishDraw({type: "rect", t1, p1, t2, p2});
     S.rectDrag = null; exitMode(); S.suppressClick = true;
@@ -1032,7 +1052,7 @@ el.addEventListener("pointerdown", e => {
     e.stopPropagation();
     dragging = S.mode;
     const r = el.getBoundingClientRect();
-    const base = {x0: e.clientX - r.left, y0: e.clientY - r.top, p0: candles.coordinateToPrice(e.clientY - r.top), t0: chart.timeScale().coordinateToTime(e.clientX - r.left), cur: null};
+    const base = {x0: e.clientX - r.left, y0: e.clientY - r.top, p0: priceAtY(e.clientY - r.top), t0: timeAtX(e.clientX - r.left), cur: null};
     if (S.mode === "measure") S.measure = base; else S.rectDrag = base;
     return;
   }
@@ -1041,7 +1061,7 @@ el.addEventListener("pointerdown", e => {
   if (di < 0) return;
   e.stopPropagation();   // block LWC pan/zoom for this gesture
   S.selDraw = di; drawOverlay();
-  const p0 = candles.coordinateToPrice(y), t0 = chart.timeScale().coordinateToTime(x);
+  const p0 = priceAtY(y), t0 = timeAtX(x);
   // anchors may be null over whitespace — drag still works on the other axis
   drawDrag = {i: di, orig: clone(S.draws[di]), p0, t0, moved: false};
   if (e.pointerType !== "mouse") {
@@ -1054,7 +1074,7 @@ el.addEventListener("pointermove", e => {
   if (!drawDrag) return;
   if (e.buttons === 0) { drawDrag = null; if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } drawOverlay(); return; }
   const [x, y] = evtXY(e);
-  const p1 = candles.coordinateToPrice(y), t1 = chart.timeScale().coordinateToTime(x);
+  const p1 = priceAtY(y), t1 = timeAtX(x);
   const dp = (drawDrag.p0 != null && p1 != null) ? p1 - drawDrag.p0 : 0;
   const dt = (drawDrag.t0 != null && t1 != null) ? t1 - drawDrag.t0 : 0;
   if (!dp && !dt) return;
