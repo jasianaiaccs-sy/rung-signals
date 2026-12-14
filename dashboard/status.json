@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T18:39:13.191099+00:00",
+ "updated": "2026-12-14T18:39:30.094199+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -940,7 +940,7 @@
     {
      "title": "Rung signal watcher · Dec 11, 12:43 PM",
      "busy": true,
-     "updatedAt": 1797273543465
+     "updatedAt": 1797273560780
     },
     {
      "title": "Rung signal watcher · Dec 11, 12:38 PM",
@@ -955,7 +955,7 @@
    ],
    "taskTotal": 620,
    "openTasks": 1,
-   "lastUpdate": 1797273543465
+   "lastUpdate": 1797273560780
   }
  ],
  "signals": {
