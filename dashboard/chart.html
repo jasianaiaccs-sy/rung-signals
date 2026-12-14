@@ -38,11 +38,17 @@ a.brandlink{color:inherit;text-decoration:none}
 .pop .sub{color:var(--muted);font-size:.68rem;padding:4px 6px 2px;letter-spacing:.08em;text-transform:uppercase}
 .srow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 6px;font-size:.78rem}
 .srow input[type=color]{width:34px;height:22px;border:1px solid var(--line);border-radius:5px;background:none;padding:0;cursor:pointer}
-.hud{display:flex;gap:8px;flex-wrap:wrap;padding:6px 14px;border-bottom:1px solid var(--line)}
-.stat{border:1px solid var(--line);border-radius:10px;background:#0b1520;padding:4px 10px;font-size:.68rem;color:var(--muted)}
+.hud{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:6px 14px;border-bottom:1px solid var(--line);-webkit-overflow-scrolling:touch}
+.stat{border:1px solid var(--line);border-radius:10px;background:#0b1520;padding:4px 10px;font-size:.68rem;color:var(--muted);flex:none;white-space:nowrap}
 .stat b{display:inline;color:var(--text);font-size:.82rem;font-variant-numeric:tabular-nums;margin-left:5px}
 .stat b.up{color:var(--good)}.stat b.dn{color:var(--bad)}
-#chart{flex:1;min-height:0;position:relative}
+#chart{flex:1;min-height:0;position:relative;touch-action:none}
+#sigCard{position:absolute;z-index:7;display:none;min-width:170px;max-width:230px;background:#0d1a26;border:1px solid #2b4a5e;border-radius:10px;padding:9px 11px;font-size:.74rem;box-shadow:0 10px 30px #000d;pointer-events:auto}
+#sigCard .nm{font-weight:800;font-size:.8rem;letter-spacing:.04em;margin-bottom:5px}
+#sigCard .ln{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-variant-numeric:tabular-nums;padding:1px 0}
+#sigCard .ln b{color:var(--text);font-weight:600}
+#sigCard .x{position:absolute;top:4px;right:8px;color:var(--muted);cursor:pointer;font-size:.9rem;line-height:1}
+#sigCard .x:hover{color:var(--text)}
 #ov{position:absolute;inset:0;z-index:4;pointer-events:none}
 #legend{position:absolute;top:8px;left:12px;z-index:5;font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums;pointer-events:none;text-shadow:0 1px 2px #000}
 #measTip{position:absolute;z-index:6;display:none;background:#0b1520;border:1px solid var(--warn);border-radius:8px;padding:4px 8px;font-size:.72rem;color:var(--warn);pointer-events:none;font-variant-numeric:tabular-nums}
@@ -50,7 +56,18 @@ a.brandlink{color:inherit;text-decoration:none}
 .mk{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 #err{display:none;margin:6px 14px;padding:6px 12px;border:1px solid #57202c;border-radius:10px;color:var(--bad);font-size:.76rem;background:#160a0e}
 #alertFlash{position:fixed;inset:0;pointer-events:none;z-index:80;background:rgba(251,191,36,.12);opacity:0;transition:opacity .15s}
-@media(max-width:760px){.px{font-size:1.2rem}.top{gap:7px}.hud{display:none}}
+@media(max-width:760px){
+ .px{font-size:1.15rem}.top{gap:6px;padding:6px 10px}.quote{display:none}
+ .toolbar{flex-wrap:nowrap;overflow-x:auto;padding:5px 10px;scrollbar-width:none}
+ .toolbar::-webkit-scrollbar{display:none}
+ .tbtn{padding:5px 8px;font-size:.7rem;flex:none}
+ .popwrap{position:static}
+ .pop{position:fixed;left:10px;right:10px;top:96px;min-width:0;max-height:70vh;overflow-y:auto}
+ #legend{font-size:.68rem;left:8px;top:6px;max-width:calc(100% - 16px)}
+ .foot{font-size:.64rem;gap:10px;padding:5px 10px}
+ .hud .stat{font-size:.62rem;padding:3px 8px}
+ .hud .stat b{font-size:.76rem}
+}
 </style>
 </head>
 <body>
@@ -61,6 +78,7 @@ a.brandlink{color:inherit;text-decoration:none}
   <span class="quote" id="ba">bid – · ask –</span>
   <span class="chip" id="src">TOPSTEPX</span>
   <span class="chip" id="feed">…</span>
+  <span class="chip" id="barT" title="time to next bar close">–</span>
   <span class="seg" id="sym">
     <button data-s="mnq" class="on">MNQ</button><button data-s="nq">NQ</button>
   </span>
@@ -120,18 +138,18 @@ a.brandlink{color:inherit;text-decoration:none}
 </div>
 <div class="hud">
   <div class="stat">contract<b id="hContract">–</b></div>
-  <div class="stat">open paper positions<b id="hOpen">–</b></div>
-  <div class="stat">today closed paper pts<b id="hPnl">–</b></div>
-  <div class="stat">bars through<b id="hThru">–</b></div>
+  <div class="stat">open trades (practice)<b id="hOpen">–</b></div>
+  <div class="stat">practice P&amp;L today<b id="hPnl">–</b></div>
+  <div class="stat">data through<b id="hThru">–</b></div>
   <div class="stat">signals today<b id="hSig">–</b></div>
 </div>
 <div id="err"></div>
-<div id="chart"><canvas id="ov"></canvas><div id="legend"></div><div id="measTip"></div></div>
+<div id="chart"><canvas id="ov"></canvas><div id="legend"></div><div id="measTip"></div><div id="sigCard"></div></div>
 <div class="foot">
-  <span><span class="mk" style="background:var(--accent)"></span>funded signal</span>
-  <span><span class="mk" style="background:var(--warn)"></span>eval signal</span>
-  <span><span class="mk" style="background:#8fa9bd"></span>journal entries</span>
-  <span>keys: ←/→ scroll · +/− zoom · F fit · Esc cancel</span>
+  <span><span class="mk" style="background:var(--accent)"></span>funded trade</span>
+  <span><span class="mk" style="background:var(--warn)"></span>eval trade</span>
+  <span><span class="mk" style="background:#8fa9bd"></span>practice (paper) trades</span>
+  <span>tap a marker for entry / stop / target · keys: ←/→ scroll · +/− zoom · F fit · Esc cancel</span>
   <span style="margin-left:auto" id="srcNote">TopstepX live · MNQ ticks ~1s · signals in ET</span>
 </div>
 <script>
@@ -176,6 +194,7 @@ function etToEpoch(dateStr, hhmm) {
 }
 const toTs = t => Math.floor(new Date(t).getTime() / 1000);
 const fmt2 = n => (n == null || isNaN(n)) ? "–" : Number(n).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const futsDay = ts => { // futures trade-date key: 18:00 ET boundary
   const w = etParts(ts * 1000);
   const d = new Date(w.d + "T00:00:00Z");
@@ -191,6 +210,7 @@ const S = {
   draws: load(LS.draw, []), alerts: load(LS.alert, []),
   mode: null, magnet: load(LS.mag, false),
   raw: [], candles: [], live: {}, markers: [], lines: [],
+  sigList: [], sel: null,
   lastBarSig: "", prevLast: null, fibAnchor: null, measure: null,
 };
 
@@ -219,7 +239,15 @@ chart.priceScale("vol").applyOptions({visible: false});
 const legend = $("legend");
 chart.subscribeCrosshairMove(p => {
   const b = p.seriesData && p.seriesData.get(candles);
-  legend.textContent = b ? `${dtfETmd.format(new Date(p.time * 1000))} ET   O ${fmt2(b.open)}  H ${fmt2(b.high)}  L ${fmt2(b.low)}  C ${fmt2(b.close)}` : "";
+  if (!b || p.time == null) { legend.textContent = ""; return; }
+  const i = S.candles.findIndex(c => c.time === p.time);
+  const prev = i > 0 ? S.candles[i - 1].close : null;
+  let chg = "";
+  if (prev != null) {
+    const d = b.close - prev, pct = prev ? d / prev * 100 : 0;
+    chg = `&ensp;<span style="color:${d >= 0 ? "var(--good)" : "var(--bad)"}">${d >= 0 ? "▲" : "▼"} ${fmt2(Math.abs(d))} (${(d >= 0 ? "+" : "−") + Math.abs(pct).toFixed(2)}%)</span>`;
+  }
+  legend.innerHTML = `${dtfETmd.format(new Date(p.time * 1000))} ET&ensp;O ${fmt2(b.open)}&ensp;H ${fmt2(b.high)}&ensp;L ${fmt2(b.low)}&ensp;C ${fmt2(b.close)}${chg}`;
 });
 
 /* ---------- indicator math ---------- */
@@ -364,7 +392,7 @@ function alphaOf(hex, a) {
   const n = parseInt(hex.slice(1), 16);
   return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
 }
-let sigPriceLines = [], drawLines = [], alertLines = [];
+let sigSelLines = [], drawLines = [], alertLines = [];
 function paint() {
   const r = resample(S.raw, S.tf);
   S.candles = r.candles;
@@ -374,9 +402,9 @@ function paint() {
     const d = IND[k].data(r.candles);
     for (const [sk, sv] of Object.entries(d)) activeInd[k].series[sk]?.setData(sv);
   }
-  // signal price lines
-  for (const pl of sigPriceLines) candles.removePriceLine(pl);
-  sigPriceLines = S.lines.map(l => candles.createPriceLine({price: l.price, color: l.color, lineWidth: 1, lineStyle: LightweightCharts.LineStyle.Dashed, axisLabelVisible: true, title: l.title}));
+  // selected-signal price lines (entry/stop/target — only while a marker is open)
+  for (const pl of sigSelLines) candles.removePriceLine(pl);
+  sigSelLines = (S.sel ? S.sel.lines : []).map(l => candles.createPriceLine({price: l.price, color: l.color, lineWidth: 1, lineStyle: LightweightCharts.LineStyle.Dashed, axisLabelVisible: true, title: l.title}));
   // markers (dedupe per bucket+side)
   const times = new Set(r.candles.map(c => c.time));
   const snap = ts => {
@@ -444,9 +472,63 @@ function drawOverlay() {
 new ResizeObserver(() => drawOverlay()).observe(el);
 chart.timeScale().subscribeVisibleLogicalRangeChange(() => drawOverlay());
 
+/* ---------- signal tap → info card + TP/SL lines ---------- */
+const sigCard = () => $("sigCard");
+function clearSel() {
+  S.sel = null;
+  for (const pl of sigSelLines) candles.removePriceLine(pl);
+  sigSelLines = [];
+  sigCard().style.display = "none";
+}
+function selectSig(sg, cx, cy) {
+  const lines = [{price: sg.entry, color: sg.color, title: "entry"}];
+  if (sg.stop != null) lines.push({price: sg.stop, color: BAD, title: "stop"});
+  if (sg.target != null) lines.push({price: sg.target, color: GOOD, title: "target"});
+  S.sel = {sig: sg, lines};
+  const risk = sg.entry != null && sg.stop != null ? Math.abs(sg.entry - sg.stop) : null;
+  const rew = sg.entry != null && sg.target != null ? Math.abs(sg.target - sg.entry) : null;
+  const rr = risk && rew != null ? rew / risk : null;
+  const statTxt = sg.status === "closed"
+    ? `closed${sg.netPts != null ? " · " + (sg.netPts > 0 ? "+" : "") + Number(sg.netPts).toFixed(1) + " pts" : ""}`
+    : sg.status === "open" ? "open" : "today's setup";
+  sigCard().innerHTML =
+    `<span class="x">✕</span><div class="nm">${esc(sg.name)} · ${esc(sg.side)}</div>` +
+    `<div class="ln"><span>Entry</span><b>${fmt2(sg.entry)}</b></div>` +
+    (sg.stop != null ? `<div class="ln"><span>Stop</span><b>${fmt2(sg.stop)}</b></div>` : "") +
+    (sg.target != null ? `<div class="ln"><span>Target</span><b>${fmt2(sg.target)}</b></div>` : "") +
+    (rr != null ? `<div class="ln"><span>Reward vs risk</span><b>${rr.toFixed(2)}</b></div>` : "") +
+    `<div class="ln"><span>Status</span><b>${esc(statTxt)}</b></div>` +
+    `<div class="ln"><span>Time</span><b>${esc(sg.when)}</b></div>`;
+  sigCard().querySelector(".x").addEventListener("click", ev => { ev.stopPropagation(); clearSel(); });
+  const card = sigCard(), w = el.clientWidth, h = el.clientHeight;
+  card.style.display = "block";
+  const cw = card.offsetWidth, ch = card.offsetHeight;
+  card.style.left = Math.min(Math.max(cx + 14, 4), Math.max(4, w - cw - 4)) + "px";
+  card.style.top = Math.min(Math.max(cy + 10, 4), Math.max(4, h - ch - 4)) + "px";
+}
+function sigTap(e) {
+  const r = el.getBoundingClientRect();
+  const cx = e.clientX - r.left, cy = e.clientY - r.top;
+  const t = chart.timeScale().coordinateToTime(cx);
+  if (t == null || !S.sigList.length) { if (S.sel) clearSel(); return; }
+  const bkt = S.tf * 60, win = bkt * 1.25;
+  let best = null, bs = 1e18;
+  for (const sg of S.sigList) {
+    if (Math.abs(sg.ts - t) > win) continue;
+    const py = candles.priceToCoordinate(sg.entry);
+    if (py == null) continue;
+    const d = Math.abs(py - cy);
+    if (d < bs) { bs = d; best = sg; }
+  }
+  if (best && bs < 52) { if (S.sel && S.sel.sig === best) clearSel(); else selectSig(best, cx, cy); }
+  else if (S.sel) clearSel();
+}
+
 /* ---------- drawing / measure interaction ---------- */
 el.addEventListener("click", e => {
-  if (!S.mode || S.mode === "measure") return;
+  if (e.target.closest("#sigCard")) return;
+  if (!S.mode) { sigTap(e); return; }
+  if (S.mode === "measure") return;
   const r = el.getBoundingClientRect();
   let price = candles.coordinateToPrice(e.clientY - r.top);
   const t = chart.timeScale().coordinateToTime(e.clientX - r.left);
@@ -538,15 +620,15 @@ $("btnShot").addEventListener("click", () => {
   const a = document.createElement("a");
   a.href = c.toDataURL("image/png"); a.download = `rung-${S.sym}-${Date.now()}.png`; a.click();
 });
-/* measure: drag on chart */
+/* measure: drag on chart (pointer events cover mouse + touch) */
 let measuring = false;
-el.addEventListener("mousedown", e => {
-  if (S.mode !== "measure") return;
+el.addEventListener("pointerdown", e => {
+  if (S.mode !== "measure" || (e.pointerType === "mouse" && e.button !== 0)) return;
   measuring = true;
   const r = el.getBoundingClientRect();
   S.measure = {x0: e.clientX - r.left, y0: e.clientY - r.top, p0: candles.coordinateToPrice(e.clientY - r.top), t0: chart.timeScale().coordinateToTime(e.clientX - r.left), cur: null};
 });
-el.addEventListener("mousemove", e => {
+el.addEventListener("pointermove", e => {
   if (!measuring || !S.measure) return;
   const r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
   S.measure.cur = {x, y};
@@ -562,7 +644,7 @@ el.addEventListener("mousemove", e => {
   }
   drawOverlay();
 });
-el.addEventListener("mouseup", () => {
+el.addEventListener("pointerup", () => {
   if (!measuring) return;
   measuring = false;
   drawOverlay();
@@ -615,42 +697,47 @@ document.addEventListener("keydown", e => {
   else if (e.key === "+" || e.key === "=") ts.applyOptions({barSpacing: Math.min(50, ts.options().barSpacing + 1.5)});
   else if (e.key === "-") ts.applyOptions({barSpacing: Math.max(0.5, ts.options().barSpacing - 1.5)});
   else if (e.key === "f" || e.key === "F") ts.fitContent();
-  else if (e.key === "Escape") exitMode();
+  else if (e.key === "Escape") { exitMode(); clearSel(); }
 });
 
-/* ---------- signals / journal overlays ---------- */
-function sigMarkers(list, color, lane) {
-  return (list || []).filter(s => s.date && s.entryBarTime && s.entry != null).map(s => ({
-    ts: etToEpoch(s.date, s.entryBarTime),
-    position: s.side === "short" ? "aboveBar" : "belowBar",
-    color, shape: s.side === "short" ? "arrowDown" : "arrowUp",
-    text: `${lane} ${s.side === "short" ? "S" : "L"} ${fmt2(s.entry)}`, size: 2,
-  }));
-}
-function journalMarkers(entries) {
-  const today = new Date().toLocaleDateString("en-CA", {timeZone: "America/New_York"});
-  return (entries || [])
-    .filter(e => e.date === today && !String(e.candidate || "").startsWith("XSYM") && e.time && e.entry != null)
-    .map(e => ({ts: etToEpoch(e.date, e.time), position: e.side === "short" ? "aboveBar" : "belowBar", color: DIM, shape: "circle", size: 1, text: "J"}));
+/* ---------- signals / journal overlays (plain names only) ---------- */
+const LANES = {
+  funded: {name: "Funded Signal", color: ACC},
+  eval:   {name: "Eval Signal",   color: WARN},
+  paper:  {name: "Paper Test",    color: DIM},
+};
+function sigEntry(s, laneKey, kind) {
+  if (!s.date || !(s.entryBarTime || s.time) || s.entry == null) return null;
+  const when = `${s.date} ${s.entryBarTime || s.time} ET`;
+  const side = s.side === "short" ? "Short" : "Long";
+  const status = kind === "journal"
+    ? (s.status === "closed" ? "closed" : "open")
+    : "setup";
+  return {
+    ts: etToEpoch(s.date, s.entryBarTime || s.time),
+    side, entry: s.entry, stop: s.stop, target: s.target,
+    name: LANES[laneKey].name, lane: laneKey, color: LANES[laneKey].color,
+    shape: laneKey === "paper" ? "circle" : (side === "Short" ? "arrowDown" : "arrowUp"),
+    position: side === "Short" ? "aboveBar" : "belowBar",
+    status, netPts: s.netPts, when, ref: s,
+  };
 }
 async function loadOverlay() {
   const get = async u => { try { const r = await fetch(u, {cache: "no-store"}); return r.ok ? r.json() : null; } catch { return null; } };
   const [sig, ev, jr] = await Promise.all([get(SRC.signals), get(SRC.evalSignals), get(SRC.journal)]);
   const nq = (sig && sig.signals) || [], evs = (ev && ev.signals) || [];
-  S.markers = [...sigMarkers(nq, ACC, "F"), ...sigMarkers(evs, WARN, "E"), ...journalMarkers(jr && jr.entries)];
-  S.lines = [];
-  const prim = nq[nq.length - 1];
-  if (prim) {
-    S.lines.push({price: prim.entry, color: ACC, title: "entry"});
-    if (prim.stop != null) S.lines.push({price: prim.stop, color: BAD, title: "stop"});
-    if (prim.target != null) S.lines.push({price: prim.target, color: GOOD, title: "target"});
-  }
-  $("hSig").textContent = String(nq.length + evs.length);
   const today = new Date().toLocaleDateString("en-CA", {timeZone: "America/New_York"});
-  const ents = (jr && jr.entries) || [];
-  const tq = ents.filter(e => e.date === today && !String(e.candidate || "").startsWith("XSYM"));
-  $("hOpen").textContent = String(tq.filter(e => e.status === "open").length);
-  const pts = tq.filter(e => e.status === "closed" && e.netPts != null).reduce((a, e) => a + e.netPts, 0);
+  const ents = ((jr && jr.entries) || []).filter(e => e.date === today && !String(e.candidate || "").startsWith("XSYM"));
+  S.sigList = [
+    ...nq.map(s => sigEntry(s, "funded", "signal")),
+    ...evs.map(s => sigEntry(s, "eval", "signal")),
+    ...ents.map(s => sigEntry(s, "paper", "journal")),
+  ].filter(Boolean);
+  S.markers = S.sigList.map(sg => ({ts: sg.ts, position: sg.position, color: sg.color, shape: sg.shape, size: sg.lane === "paper" ? 1 : 2, text: ""}));
+  if (S.sel && !S.sigList.includes(S.sel.sig)) clearSel();
+  $("hSig").textContent = String(nq.length + evs.length);
+  $("hOpen").textContent = String(ents.filter(e => e.status === "open").length);
+  const pts = ents.filter(e => e.status === "closed" && e.netPts != null).reduce((a, e) => a + e.netPts, 0);
   const p = $("hPnl");
   p.textContent = (pts > 0 ? "+" : "") + pts.toFixed(1);
   p.className = pts > 0 ? "up" : pts < 0 ? "dn" : "";
@@ -734,6 +821,11 @@ function paintTick() {
     }
   }
   if (px != null) S.prevLast = px;
+  if (S.tf < 1440) {
+    const bkt = S.tf * 60, now = Math.floor(Date.now() / 1000);
+    const rem = (Math.floor(now / bkt) + 1) * bkt - now;
+    $("barT").textContent = "bar " + Math.floor(rem / 60) + ":" + String(rem % 60).padStart(2, "0");
+  } else $("barT").textContent = "daily bar";
   drawOverlay();
 }
 let audioCtx = null;
