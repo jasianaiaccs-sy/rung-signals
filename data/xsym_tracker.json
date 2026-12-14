@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-14T17:24:13.742472+00:00",
- "totalRows": 994,
- "dataThrough": "2026-12-14 12:10 ET",
+ "generated": "2026-12-14T17:30:17.060062+00:00",
+ "totalRows": 1006,
+ "dataThrough": "2026-12-14 12:20 ET",
  "symbols": {
   "NQ": {
-   "rows": 780,
+   "rows": 792,
    "inCell": 0
   },
   "YM": {
