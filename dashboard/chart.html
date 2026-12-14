@@ -445,11 +445,11 @@ new ResizeObserver(() => drawOverlay()).observe(el);
 chart.timeScale().subscribeVisibleLogicalRangeChange(() => drawOverlay());
 
 /* ---------- drawing / measure interaction ---------- */
-let priceClickHandler = null;
-chart.subscribeClick(p => {
-  if (!S.mode || p.point == null) return;
-  let price = candles.coordinateToPrice(p.point.y);
-  const t = chart.timeScale().coordinateToTime(p.point.x);
+el.addEventListener("click", e => {
+  if (!S.mode || S.mode === "measure") return;
+  const r = el.getBoundingClientRect();
+  let price = candles.coordinateToPrice(e.clientY - r.top);
+  const t = chart.timeScale().coordinateToTime(e.clientX - r.left);
   if (price == null) return;
   if (S.magnet && t != null) price = snapToBar(t, price);
   if (S.mode === "hline") {
