@@ -850,6 +850,7 @@ loadBars(); loadOverlay();
 setInterval(loadBars, POLL_BARS_MS);
 setInterval(pollTick, POLL_TICK_MS);
 setInterval(loadOverlay, POLL_OVERLAY_MS);
+window.__rung = {S, chart, candles, sigTap, clearSel, selectSig}; // QA hook
 </script>
 </body>
 </html>
