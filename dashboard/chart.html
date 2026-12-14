@@ -753,7 +753,7 @@ function ptSegDist(px, py, x1, y1, x2, y2) {
 }
 function hitDraw(di, x, y) {
   const dr = S.draws[di], t2x = t => chart.timeScale().timeToCoordinate(t), p2y = p => candles.priceToCoordinate(p);
-  const T = 7;
+  const T = 10;
   try {
     if (dr.type === "hline") { const yy = p2y(dr.price); return yy != null && Math.abs(yy - y) < T; }
     if (dr.type === "vline") { const xx = t2x(dr.t); return xx != null && Math.abs(xx - x) < T; }
@@ -953,15 +953,8 @@ $("magnet").addEventListener("change", e => { S.magnet = e.target.checked; save(
 $("clearDraw").addEventListener("click", () => {
   S.draws = []; save(LS.draw, S.draws); rebuildDrawLines(); drawOverlay();
 });
-/* pointer drag: measure tool + box tool share the path */
+/* pointer drag: measure + box init happens in the capture-phase handler above */
 let dragging = null;
-el.addEventListener("pointerdown", e => {
-  if ((S.mode !== "measure" && S.mode !== "rect") || (e.pointerType === "mouse" && e.button !== 0)) return;
-  dragging = S.mode;
-  const r = el.getBoundingClientRect();
-  const base = {x0: e.clientX - r.left, y0: e.clientY - r.top, p0: candles.coordinateToPrice(e.clientY - r.top), t0: chart.timeScale().coordinateToTime(e.clientX - r.left), cur: null};
-  if (S.mode === "measure") S.measure = base; else S.rectDrag = base;
-});
 el.addEventListener("pointermove", e => {
   if (dragging == null) return;
   const r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
@@ -1013,26 +1006,56 @@ function deltas(dr, dp, dt) {
   else { o.t1 += dt; o.p1 += dp; o.t2 += dt; o.p2 += dp; }
   return o;
 }
+/* capture-phase: a gesture that starts on a drawing (or in measure/rect mode)
+   must not reach LightweightCharts, or it pans the chart mid-drag and fires
+   pointercancel, leaving the drawing stuck. stopPropagation here keeps LWC's
+   own mousedown/touchstart/pointerdown handlers from ever seeing it. */
+function gestureIsOurs(e) {
+  if (e.button > 0) return false;
+  if (S.mode === "measure" || S.mode === "rect") return true;
+  if (S.mode) return false;
+  const [x, y] = evtXY(e);
+  return drawHitAt(x, y) >= 0;
+}
+for (const t of ["mousedown", "touchstart"]) {
+  el.addEventListener(t, e => {
+    if (!gestureIsOurs(e)) return;
+    e.stopPropagation();
+    if (t === "touchstart") e.preventDefault();
+  }, true);
+}
 el.addEventListener("pointerdown", e => {
-  if (S.mode || e.button > 0 || e.target.closest("#drawX")) return;
+  if (e.button > 0 || e.target.closest("#drawX")) return;
+  if (S.mode === "measure" || S.mode === "rect") {
+    e.stopPropagation();
+    dragging = S.mode;
+    const r = el.getBoundingClientRect();
+    const base = {x0: e.clientX - r.left, y0: e.clientY - r.top, p0: candles.coordinateToPrice(e.clientY - r.top), t0: chart.timeScale().coordinateToTime(e.clientX - r.left), cur: null};
+    if (S.mode === "measure") S.measure = base; else S.rectDrag = base;
+    return;
+  }
+  if (S.mode) return;
   const [x, y] = evtXY(e), di = drawHitAt(x, y);
   if (di < 0) return;
+  e.stopPropagation();   // block LWC pan/zoom for this gesture
   S.selDraw = di; drawOverlay();
   const p0 = candles.coordinateToPrice(y), t0 = chart.timeScale().coordinateToTime(x);
-  if (p0 == null || t0 == null) return;
+  // anchors may be null over whitespace — drag still works on the other axis
   drawDrag = {i: di, orig: clone(S.draws[di]), p0, t0, moved: false};
   if (e.pointerType !== "mouse") {
     lpTimer = setTimeout(() => {
       if (drawDrag && !drawDrag.moved) { drawDrag = null; openDrawMenu(di, e.clientX, e.clientY); }
     }, 550);
   }
-});
+}, true);
 el.addEventListener("pointermove", e => {
   if (!drawDrag) return;
+  if (e.buttons === 0) { drawDrag = null; if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } drawOverlay(); return; }
   const [x, y] = evtXY(e);
   const p1 = candles.coordinateToPrice(y), t1 = chart.timeScale().coordinateToTime(x);
-  if (p1 == null || t1 == null) return;
-  const dp = p1 - drawDrag.p0, dt = t1 - drawDrag.t0;   // t stored as unix seconds
+  const dp = (drawDrag.p0 != null && p1 != null) ? p1 - drawDrag.p0 : 0;
+  const dt = (drawDrag.t0 != null && t1 != null) ? t1 - drawDrag.t0 : 0;
+  if (!dp && !dt) return;
   drawDrag.moved = true;
   if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; }
   S.draws[drawDrag.i] = deltas(drawDrag.orig, dp, dt);
@@ -1048,6 +1071,10 @@ el.addEventListener("pointerup", e => {
   }
   S.suppressClick = true;   // click handler must not toggle selection after press-select
   drawOverlay();
+});
+el.addEventListener("pointercancel", () => {
+  if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; }
+  if (drawDrag) { drawDrag = null; drawOverlay(); }
 });
 el.addEventListener("contextmenu", e => {
   if (S.mode) return;
@@ -1084,7 +1111,7 @@ function openDrawProp(di) {
   if (isText) $("dpText").value = dr.txt || "";
   $("drawProp").style.display = "block";
 }
-function closeDrawProp() { $("drawProp").style.display = "none"; propDi = null; }
+function closeDrawProp() { $("drawProp").style.display = "none"; propDi = null; if (document.activeElement) document.activeElement.blur(); }
 function applyProp() {
   if (propDi == null || !S.draws[propDi]) return;
   const dr = S.draws[propDi];
