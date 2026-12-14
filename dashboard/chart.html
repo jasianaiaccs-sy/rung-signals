@@ -113,7 +113,10 @@ const chart = LightweightCharts.createChart(el, {
     vertLine: {color: "#2b4a5e", labelBackgroundColor: "#16303f"},
     horzLine: {color: "#2b4a5e", labelBackgroundColor: "#16303f"}},
   rightPriceScale: {borderVisible: false},
-  timeScale: {borderVisible: false, timeVisible: true, secondsVisible: false, rightOffset: 4},
+  timeScale: {borderVisible: false, timeVisible: true, secondsVisible: false, rightOffset: 4,
+    tickMarkFormatter: (ts, type) => type >= 3
+      ? dtfETs.format(new Date(ts * 1000))
+      : dtfETmd.format(new Date(ts * 1000))},
   localization: {timeFormatter: ts => dtfETmd.format(new Date(ts * 1000))},
 });
 const candles = chart.addCandlestickSeries({
@@ -166,10 +169,18 @@ function paint() {
     return best;
   };
   const bkt = TF * 60;
-  const mk = OVERLAY.markers
-    .map(m => ({...m, time: snap(Math.floor(m.ts / bkt) * bkt)}))
-    .filter(m => m.time != null)
-    .sort((a, b) => a.time - b.time);
+  const buckets = new Map();
+  for (const m of OVERLAY.markers) {
+    const t = snap(Math.floor(m.ts / bkt) * bkt);
+    if (t == null) continue;
+    const key = t + "|" + m.color + "|" + (m.position || "");
+    if (buckets.has(key)) { const g = buckets.get(key); g.n++; }
+    else buckets.set(key, {time: t, color: m.color, position: m.position, shape: m.shape, size: m.size, text: m.text, n: 1});
+  }
+  const mk = [...buckets.values()].map(g => ({
+    time: g.time, position: g.position, color: g.color, shape: g.shape,
+    size: g.size, text: g.n > 1 ? `${g.text || ""} ×${g.n}` : g.text,
+  })).sort((a, b) => a.time - b.time);
   candles.setMarkers(mk);
   for (const l of OVERLAY.lines) {
     priceLines.push(candles.createPriceLine({
@@ -208,7 +219,7 @@ function journalMarkers(entries) {
       ts: etToEpoch(e.date, e.time),
       position: e.side === "short" ? "aboveBar" : "belowBar",
       color: DIM, shape: "circle", size: 1,
-      text: `${e.candidate} ${e.side === "short" ? "S" : "L"}`,
+      text: "J",
     }));
 }
 async function loadOverlay() {
