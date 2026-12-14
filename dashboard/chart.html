@@ -42,6 +42,17 @@ a.brandlink{color:inherit;text-decoration:none}
 .phead{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:.82rem;letter-spacing:.05em;color:var(--text);padding-bottom:8px;margin-bottom:6px;border-bottom:1px solid var(--line)}
 .phead .x{color:var(--muted);cursor:pointer;font-size:.95rem;line-height:1;padding:2px 6px;border-radius:6px}
 .phead .x:hover{color:var(--text);background:var(--s2)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.tab{border:1px solid var(--line);background:var(--s2);color:var(--muted);border-radius:8px;padding:4px 11px;font:inherit;font-weight:700;font-size:.72rem;cursor:pointer}
+.tab.on{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+#drawX{position:absolute;z-index:8;display:none;width:20px;height:20px;border-radius:50%;border:1px solid var(--bad);background:#1a0d10;color:var(--bad);font-size:.7rem;line-height:1;cursor:pointer;align-items:center;justify-content:center;padding:0}
+#drawX:hover{background:var(--bad);color:#fff}
+#drawMenu{position:fixed;z-index:75;display:none;min-width:120px;background:var(--s1);border:1px solid var(--ln);border-radius:10px;padding:5px;box-shadow:0 12px 34px #000d}
+#drawMenu button{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--text);font:inherit;font-size:.78rem;font-weight:600;padding:7px 10px;border-radius:7px;cursor:pointer}
+#drawMenu button:hover{background:var(--s2)}
+#drawMenu button.del{color:var(--bad)}
+#drawProp{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:72;display:none;background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:14px;min-width:230px;max-width:calc(100vw - 24px);box-shadow:0 24px 70px #000e}
+#drawProp .srow{padding:6px 2px}
 .pop label{display:flex;align-items:center;gap:8px;padding:5px 6px;font-size:.8rem;color:var(--text);cursor:pointer;border-radius:7px}
 .pop label:hover{background:var(--s2)}
 .pop .sub{color:var(--muted);font-size:.68rem;padding:4px 6px 2px;letter-spacing:.08em;text-transform:uppercase}
@@ -147,55 +158,71 @@ a.brandlink{color:inherit;text-decoration:none}
       <div class="sub">options</div>
       <label><input type="checkbox" id="magnet">Magnet · snap to candles</label>
       <label id="clearDraw" style="color:var(--bad);cursor:pointer">✕ Clear drawings</label>
-      <div class="sub">quick bar</div>
-      <div id="pinList"></div>
     </div>
   </div>
   <div class="popwrap" style="margin-left:auto"><button class="tbtn" id="btnSet">⚙ Settings</button>
-    <div class="pop" id="popSet" style="min-width:250px">
+    <div class="pop" id="popSet" style="min-width:280px">
       <div class="phead">Settings <span class="x" data-close>✕</span></div>
-      <div class="sub">shell theme</div>
-      <div class="srow"><span>Theme</span><span><button class="tbtn" id="thMono" style="font-size:.7rem">Mono</button> <button class="tbtn" id="thColor" style="font-size:.7rem">Color</button></span></div>
-      <div class="srow"><span>Background</span><input type="color" data-ch="bg"></div>
-      <div class="srow"><span>Accent</span><input type="color" data-ch="accent"></div>
-      <div class="srow"><span>Text</span><input type="color" data-ch="text"></div>
-      <div class="sub">signal colors</div>
-      <div class="srow"><span>Funded</span><input type="color" data-lane="funded"></div>
-      <div class="srow"><span>Eval</span><input type="color" data-lane="eval"></div>
-      <div class="srow"><span>Practice</span><input type="color" data-lane="paper"></div>
-      <div class="sub">chart colors</div>
-      <div class="srow"><span>Up candle</span><input type="color" data-s="up"></div>
-      <div class="srow"><span>Down candle</span><input type="color" data-s="dn"></div>
-      <div class="srow"><span>Up wick</span><input type="color" data-s="wup"></div>
-      <div class="srow"><span>Down wick</span><input type="color" data-s="wdn"></div>
-      <div class="srow"><span>Background</span><input type="color" data-s="bg"></div>
-      <div class="srow"><span>Grid</span><input type="color" data-s="grid"></div>
-      <div class="srow"><span>Volume opacity</span><input type="range" data-s="vop" min="5" max="80" style="width:80px"></div>
-      <div class="sub">on-chart</div>
-      <div class="srow"><span>Crosshair</span><input type="color" data-s="xh"></div>
-      <div class="srow"><span>Day line</span><input type="color" data-s="sep"></div>
-      <div class="srow"><span>Session tint</span><input type="color" data-s="shade"></div>
-      <div class="sub">drawings</div>
-      <div class="srow"><span>Lines</span><input type="color" data-draw="dline"></div>
-      <div class="srow"><span>Arrow</span><input type="color" data-draw="darrow"></div>
-      <div class="srow"><span>Box border</span><input type="color" data-draw="dbox"></div>
-      <div class="srow"><span>Box fill</span><input type="color" data-draw="dboxfill"></div>
-      <div class="srow"><span>Text</span><input type="color" data-draw="dtext"></div>
-      <div class="srow"><span>Fib</span><input type="color" data-draw="dfib"></div>
-      <div class="sub">indicators</div>
-      <div class="srow"><span>EMA 9</span><input type="color" data-indc="ema9"></div>
-      <div class="srow"><span>EMA 21</span><input type="color" data-indc="ema21"></div>
-      <div class="srow"><span>EMA 50</span><input type="color" data-indc="ema50"></div>
-      <div class="srow"><span>VWAP</span><input type="color" data-indc="vwap"></div>
-      <div class="srow"><span>Bollinger</span><input type="color" data-indc="boll"></div>
-      <div class="srow"><span>RSI</span><input type="color" data-indc="rsi"></div>
-      <div class="srow"><span>MACD</span><input type="color" data-indc="macd"></div>
-      <div class="srow"><span>MACD signal</span><input type="color" data-indc="macdSig"></div>
-      <div class="srow"><span>Stochastic</span><input type="color" data-indc="stoch"></div>
-      <div class="srow"><span>Stoch signal</span><input type="color" data-indc="stochSig"></div>
-      <div class="srow"><span>ATR</span><input type="color" data-indc="atr"></div>
-      <div class="srow"><span></span><span class="dim" style="color:var(--muted);font-size:.66rem">volume bars use candle colors</span></div>
-      <div class="srow"><span></span><button class="tbtn" id="resetSet" style="font-size:.7rem">Reset</button></div>
+      <div class="tabs">
+        <button class="tab on" data-pt="chart">Chart</button>
+        <button class="tab" data-pt="theme">Theme</button>
+        <button class="tab" data-pt="signals">Signals</button>
+        <button class="tab" data-pt="draw">Drawings</button>
+        <button class="tab" data-pt="ind">Indicators</button>
+      </div>
+      <div class="ptab" data-pt="chart">
+        <div class="sub">chart colors</div>
+        <div class="srow"><span>Up candle</span><input type="color" data-s="up"></div>
+        <div class="srow"><span>Down candle</span><input type="color" data-s="dn"></div>
+        <div class="srow"><span>Up wick</span><input type="color" data-s="wup"></div>
+        <div class="srow"><span>Down wick</span><input type="color" data-s="wdn"></div>
+        <div class="srow"><span>Background</span><input type="color" data-s="bg"></div>
+        <div class="srow"><span>Grid</span><input type="color" data-s="grid"></div>
+        <div class="srow"><span>Volume opacity</span><input type="range" data-s="vop" min="5" max="80" style="width:80px"></div>
+        <div class="sub">on-chart</div>
+        <div class="srow"><span>Crosshair</span><input type="color" data-s="xh"></div>
+        <div class="srow"><span>Day line</span><input type="color" data-s="sep"></div>
+        <div class="srow"><span>Session tint</span><input type="color" data-s="shade"></div>
+      </div>
+      <div class="ptab" data-pt="theme" hidden>
+        <div class="sub">shell theme</div>
+        <div class="srow"><span>Theme</span><span><button class="tbtn" id="thMono" style="font-size:.7rem">Mono</button> <button class="tbtn" id="thColor" style="font-size:.7rem">Color</button></span></div>
+        <div class="srow"><span>Background</span><input type="color" data-ch="bg"></div>
+        <div class="srow"><span>Accent</span><input type="color" data-ch="accent"></div>
+        <div class="srow"><span>Text</span><input type="color" data-ch="text"></div>
+      </div>
+      <div class="ptab" data-pt="signals" hidden>
+        <div class="sub">signal colors</div>
+        <div class="srow"><span>Funded</span><input type="color" data-lane="funded"></div>
+        <div class="srow"><span>Eval</span><input type="color" data-lane="eval"></div>
+        <div class="srow"><span>Practice</span><input type="color" data-lane="paper"></div>
+      </div>
+      <div class="ptab" data-pt="draw" hidden>
+        <div class="sub">drawing colors</div>
+        <div class="srow"><span>Lines</span><input type="color" data-draw="dline"></div>
+        <div class="srow"><span>Arrow</span><input type="color" data-draw="darrow"></div>
+        <div class="srow"><span>Box border</span><input type="color" data-draw="dbox"></div>
+        <div class="srow"><span>Box fill</span><input type="color" data-draw="dboxfill"></div>
+        <div class="srow"><span>Text</span><input type="color" data-draw="dtext"></div>
+        <div class="srow"><span>Fib</span><input type="color" data-draw="dfib"></div>
+        <div class="sub">quick bar</div>
+        <div id="pinList"></div>
+      </div>
+      <div class="ptab" data-pt="ind" hidden>
+        <div class="srow"><span>EMA 9</span><input type="color" data-indc="ema9"></div>
+        <div class="srow"><span>EMA 21</span><input type="color" data-indc="ema21"></div>
+        <div class="srow"><span>EMA 50</span><input type="color" data-indc="ema50"></div>
+        <div class="srow"><span>VWAP</span><input type="color" data-indc="vwap"></div>
+        <div class="srow"><span>Bollinger</span><input type="color" data-indc="boll"></div>
+        <div class="srow"><span>RSI</span><input type="color" data-indc="rsi"></div>
+        <div class="srow"><span>MACD</span><input type="color" data-indc="macd"></div>
+        <div class="srow"><span>MACD signal</span><input type="color" data-indc="macdSig"></div>
+        <div class="srow"><span>Stochastic</span><input type="color" data-indc="stoch"></div>
+        <div class="srow"><span>Stoch signal</span><input type="color" data-indc="stochSig"></div>
+        <div class="srow"><span>ATR</span><input type="color" data-indc="atr"></div>
+        <div class="srow"><span></span><span class="dim" style="color:var(--muted);font-size:.66rem">volume bars use candle colors</span></div>
+      </div>
+      <div class="srow" style="margin-top:8px"><span></span><button class="tbtn" id="resetSet" style="font-size:.7rem">Reset</button></div>
     </div>
   </div>
 </div>
@@ -207,7 +234,17 @@ a.brandlink{color:inherit;text-decoration:none}
   <div class="stat">signals today<b id="hSig">–</b></div>
 </div>
 <div id="err"></div>
-<div id="chart"><canvas id="ov"></canvas><div id="legend"></div><div id="measTip"></div><div id="sigCard"></div></div>
+<div id="chart"><canvas id="ov"></canvas><div id="legend"></div><div id="measTip"></div><div id="sigCard"></div><button id="drawX" title="delete drawing">✕</button></div>
+<div id="drawMenu"></div>
+<div id="drawProp">
+  <div class="phead">Drawing <span class="x" id="dpX">✕</span></div>
+  <div class="srow"><span>Color</span><input type="color" id="dpColor"></div>
+  <div class="srow"><span>Width</span><input type="range" id="dpW" min="1" max="5" step="1" style="width:90px"></div>
+  <div class="srow"><span>Style</span><select id="dpS" style="background:var(--s2);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:3px 6px"><option value="">auto</option><option value="solid">solid</option><option value="dash">dashed</option><option value="dot">dotted</option></select></div>
+  <div class="srow" id="dpFillRow" hidden><span>Fill</span><input type="range" id="dpFill" min="0" max="60" style="width:90px"></div>
+  <div class="srow" id="dpTextRow" hidden><span>Text</span><input type="text" id="dpText" style="flex:1;background:var(--s2);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:4px 8px;font:inherit;font-size:.78rem"></div>
+  <div class="srow" style="margin-top:6px"><span></span><button class="tbtn" id="dpDel" style="color:var(--bad);border-color:#57202c;font-size:.72rem">Delete drawing</button></div>
+</div>
 <div class="foot">
   <span><span class="mk" style="background:var(--accent)"></span>funded trade</span>
   <span><span class="mk" style="background:var(--warn)"></span>eval trade</span>
@@ -303,6 +340,7 @@ const S = {
 S.set.draw = Object.assign({}, DEF_SET.draw, S.set.draw || {});
 S.set.ind = Object.assign({}, IND_COLORS, S.set.ind || {});
 const dc = k => S.set.draw[k] || "#4dd0e1";
+const DC = {hline: "dline", vline: "dline", trend: "dline", ray: "dline", arrow: "darrow", rect: "dbox", text: "dtext", fib: "dfib"};
 const ic = k => S.set.ind[k] || IND_COLORS[k];
 
 /* ---------- chart ---------- */
@@ -541,27 +579,38 @@ function drawOverlay() {
   }
   // drawings
   const t2x = t => chart.timeScale().timeToCoordinate(t), p2y = p => candles.priceToCoordinate(p);
-  const DC = {hline: "dline", vline: "dline", trend: "dline", ray: "dline", arrow: "darrow", rect: "dbox", text: "dtext", fib: "dfib"};
+  const badge = $("drawX");
+  badge.style.display = "none";
   for (let di = 0; di < S.draws.length; di++) {
     const dr = S.draws[di], selD = S.selDraw === di;
-    const col = selD ? "#ffffff" : dc(DC[dr.type] || "dline");
-    octx.strokeStyle = col; octx.fillStyle = col; octx.lineWidth = selD ? 2 : 1;
+    const col = selD ? "#ffffff" : (dr.c || dc(DC[dr.type] || "dline"));
+    octx.strokeStyle = col; octx.fillStyle = col;
+    octx.lineWidth = selD ? Math.max(2, dr.w || 1) : (dr.w || 1);
     octx.font = "11px system-ui";
+    const dashOf = s => s === "dot" ? [2, 3] : s === "dash" ? [6, 4] : [];
+    let dash = dashOf(dr.s);
+    if (!dr.s && (dr.type === "hline" || dr.type === "vline" || dr.type === "fib")) dash = dashOf("dash");
+    octx.setLineDash(selD ? [] : dash);
     const seg = (x1, y1, x2, y2) => { octx.beginPath(); octx.moveTo(x1, y1); octx.lineTo(x2, y2); octx.stroke(); };
+    let bx = null, by = null;
     if (dr.type === "fib") {
       const levels = [0, .236, .382, .5, .618, .786, 1];
+      const yTop = p2y(dr.p1), yBot = p2y(dr.p2);
       for (const L of levels) {
         const y = p2y(dr.p1 + (dr.p2 - dr.p1) * L);
         if (y == null) continue;
-        octx.setLineDash([5, 4]); seg(0, y, w, y); octx.setLineDash([]);
+        seg(0, y, w, y);
         octx.fillText(`${(L * 100).toFixed(1)}%  ${fmt2(dr.p1 + (dr.p2 - dr.p1) * L)}`, w - 118, y - 3);
       }
+      if (yTop != null && yBot != null) { bx = w - 64; by = (yTop + yBot) / 2; }
     } else if (dr.type === "hline") {
       const y = p2y(dr.price); if (y == null) continue;
-      octx.setLineDash(selD ? [] : [6, 4]); seg(0, y, w, y); octx.setLineDash([]);
+      seg(0, y, w, y);
+      bx = 70; by = y;
     } else if (dr.type === "vline") {
       const x = t2x(dr.t); if (x == null) continue;
-      octx.setLineDash([6, 4]); seg(x, 0, x, h); octx.setLineDash([]);
+      seg(x, 0, x, h);
+      bx = x; by = 70;
     } else if (dr.type === "trend" || dr.type === "ray" || dr.type === "arrow") {
       let x1 = t2x(dr.t1), y1 = p2y(dr.p1), x2 = t2x(dr.t2), y2 = p2y(dr.p2);
       if (x1 == null || y1 == null) continue;
@@ -580,18 +629,30 @@ function drawOverlay() {
         octx.lineTo(x2 - hs * Math.cos(a + .45), y2 - hs * Math.sin(a + .45));
         octx.stroke();
       }
+      bx = (x1 + x2) / 2; by = (y1 + y2) / 2;
     } else if (dr.type === "rect") {
       const x1 = t2x(Math.min(dr.t1, dr.t2)), x2 = t2x(Math.max(dr.t1, dr.t2));
       const y1 = p2y(Math.max(dr.p1, dr.p2)), y2 = p2y(Math.min(dr.p1, dr.p2));
       if (x1 == null || x2 == null || y1 == null || y2 == null) continue;
-      octx.fillStyle = selD ? "rgba(255,255,255,.10)" : alphaOf(dc("dboxfill"), .12);
+      octx.setLineDash([]);
+      octx.fillStyle = selD ? "rgba(255,255,255,.10)" : alphaOf(dr.c || dc("dboxfill"), (dr.fo ?? .12));
       octx.fillRect(x1, y1, x2 - x1, y2 - y1);
       octx.strokeStyle = col; octx.strokeRect(x1, y1, x2 - x1, y2 - y1);
+      octx.setLineDash(selD ? [] : dash);
+      bx = (x1 + x2) / 2; by = Math.min(y1, y2);
     } else if (dr.type === "text") {
       const x = t2x(dr.t), y = p2y(dr.p);
       if (x == null || y == null) continue;
       octx.fillStyle = col;
       octx.fillText(dr.txt || "", x + 4, y - 4);
+      bx = x; by = y - 8;
+    }
+    octx.setLineDash([]);
+    if (selD && bx != null) {
+      badge.style.display = "flex";
+      badge.style.left = Math.max(2, Math.min(w - 24, bx - 10)) + "px";
+      badge.style.top = Math.max(2, Math.min(h - 24, by - 10)) + "px";
+      badge.dataset.di = di;
     }
   }
   // in-progress two-click anchor preview
@@ -802,8 +863,9 @@ function snapToBar(t, price) {
 }
 function rebuildDrawLines() {
   for (const pl of drawLines) candles.removePriceLine(pl);
+  const dls = {solid: LightweightCharts.LineStyle.Solid, dash: LightweightCharts.LineStyle.Dashed, dot: LightweightCharts.LineStyle.Dotted};
   drawLines = S.draws.filter(d => d.type === "hline").map(d =>
-    candles.createPriceLine({price: d.price, color: dc("dline"), lineWidth: 1, lineStyle: LightweightCharts.LineStyle.Solid, axisLabelVisible: true, title: ""}));
+    candles.createPriceLine({price: d.price, color: d.c || dc("dline"), lineWidth: d.w || 1, lineStyle: dls[d.s] || LightweightCharts.LineStyle.Solid, axisLabelVisible: true, title: ""}));
   drawOverlay();
 }
 /* quick-bar pin state: which draw tools show as one-tap buttons */
@@ -938,6 +1000,113 @@ el.addEventListener("pointerup", e => {
   drawOverlay();
 });
 
+/* ---------- drawing move / context menu / per-drawing props ---------- */
+let drawDrag = null;      // {i, orig, p0, t0, moved}
+let lpTimer = null;       // long-press timer for touch
+const clone = o => JSON.parse(JSON.stringify(o));
+function deltas(dr, dp, dt) {
+  const o = clone(dr);
+  if (o.type === "hline") o.price += dp;
+  else if (o.type === "vline") o.t += dt;
+  else if (o.type === "fib") { o.p1 += dp; o.p2 += dp; }
+  else if (o.type === "text") { o.t += dt; o.p += dp; }
+  else { o.t1 += dt; o.p1 += dp; o.t2 += dt; o.p2 += dp; }
+  return o;
+}
+el.addEventListener("pointerdown", e => {
+  if (S.mode || e.button > 0 || e.target.closest("#drawX")) return;
+  const [x, y] = evtXY(e), di = drawHitAt(x, y);
+  if (di < 0) return;
+  S.selDraw = di; drawOverlay();
+  const p0 = candles.coordinateToPrice(y), t0 = chart.timeScale().coordinateToTime(x);
+  if (p0 == null || t0 == null) return;
+  drawDrag = {i: di, orig: clone(S.draws[di]), p0, t0, moved: false};
+  if (e.pointerType !== "mouse") {
+    lpTimer = setTimeout(() => {
+      if (drawDrag && !drawDrag.moved) { drawDrag = null; openDrawMenu(di, e.clientX, e.clientY); }
+    }, 550);
+  }
+});
+el.addEventListener("pointermove", e => {
+  if (!drawDrag) return;
+  const [x, y] = evtXY(e);
+  const p1 = candles.coordinateToPrice(y), t1 = chart.timeScale().coordinateToTime(x);
+  if (p1 == null || t1 == null) return;
+  const dp = p1 - drawDrag.p0, dt = t1 - drawDrag.t0;   // t stored as unix seconds
+  drawDrag.moved = true;
+  if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; }
+  S.draws[drawDrag.i] = deltas(drawDrag.orig, dp, dt);
+  drawOverlay();
+});
+el.addEventListener("pointerup", e => {
+  if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; }
+  if (!drawDrag) return;
+  const wasMoved = drawDrag.moved, i = drawDrag.i;
+  drawDrag = null;
+  if (wasMoved) {
+    S.selDraw = i; save(LS.draw, S.draws); rebuildDrawLines();
+  }
+  S.suppressClick = true;   // click handler must not toggle selection after press-select
+  drawOverlay();
+});
+el.addEventListener("contextmenu", e => {
+  if (S.mode) return;
+  const [x, y] = evtXY(e), di = drawHitAt(x, y);
+  e.preventDefault();
+  if (di >= 0) { S.selDraw = di; drawOverlay(); openDrawMenu(di, e.clientX, e.clientY); }
+});
+function openDrawMenu(di, cx, cy) {
+  const m = $("drawMenu");
+  m.innerHTML = "";
+  const mk = (label, fn, cls) => { const b = document.createElement("button"); b.textContent = label; if (cls) b.className = cls; b.addEventListener("click", ev => { ev.stopPropagation(); closeDrawMenu(); fn(); }); m.appendChild(b); };
+  mk("Settings", () => openDrawProp(di));
+  mk("Delete", () => { S.draws.splice(di, 1); S.selDraw = null; save(LS.draw, S.draws); rebuildDrawLines(); drawOverlay(); }, "del");
+  m.style.display = "block";
+  const mw = 130, mh = 80;
+  m.style.left = Math.max(4, Math.min(innerWidth - mw - 4, cx)) + "px";
+  m.style.top = Math.max(4, Math.min(innerHeight - mh - 4, cy)) + "px";
+}
+function closeDrawMenu() { $("drawMenu").style.display = "none"; }
+document.addEventListener("pointerdown", e => { if (!e.target.closest("#drawMenu")) closeDrawMenu(); }, true);
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeDrawMenu(); $("drawProp").style.display = "none"; } });
+
+let propDi = null;
+function openDrawProp(di) {
+  propDi = di;
+  const dr = S.draws[di]; if (!dr) return;
+  $("dpColor").value = dr.c || dc(DC[dr.type] || "dline");
+  $("dpW").value = dr.w || 1;
+  $("dpS").value = dr.s || "";
+  const isRect = dr.type === "rect", isText = dr.type === "text";
+  $("dpFillRow").hidden = !isRect;
+  $("dpTextRow").hidden = !isText;
+  if (isRect) $("dpFill").value = Math.round((dr.fo ?? .12) * 100);
+  if (isText) $("dpText").value = dr.txt || "";
+  $("drawProp").style.display = "block";
+}
+function closeDrawProp() { $("drawProp").style.display = "none"; propDi = null; }
+function applyProp() {
+  if (propDi == null || !S.draws[propDi]) return;
+  const dr = S.draws[propDi];
+  dr.c = $("dpColor").value; dr.w = +$("dpW").value;
+  const s = $("dpS").value; if (s) dr.s = s; else delete dr.s;
+  if (dr.type === "rect") dr.fo = +$("dpFill").value / 100;
+  if (dr.type === "text") dr.txt = $("dpText").value;
+  save(LS.draw, S.draws); rebuildDrawLines(); drawOverlay();
+}
+for (const id of ["dpColor", "dpW", "dpS", "dpFill", "dpText"]) $(id).addEventListener("input", applyProp);
+$("dpText").addEventListener("change", applyProp);
+$("dpX").addEventListener("click", closeDrawProp);
+$("dpDel").addEventListener("click", () => {
+  if (propDi != null) { S.draws.splice(propDi, 1); S.selDraw = null; save(LS.draw, S.draws); rebuildDrawLines(); }
+  closeDrawProp(); drawOverlay();
+});
+$("drawX").addEventListener("click", e => {
+  e.stopPropagation();
+  const di = +e.currentTarget.dataset.di;
+  if (S.draws[di]) { S.draws.splice(di, 1); S.selDraw = null; save(LS.draw, S.draws); rebuildDrawLines(); drawOverlay(); }
+});
+
 /* ---------- settings ---------- */
 function applySettings() {
   applyChrome();
@@ -982,6 +1151,12 @@ for (const inp of document.querySelectorAll("[data-draw]")) {
 for (const inp of document.querySelectorAll("[data-indc]")) {
   inp.addEventListener("input", () => { S.set.ind[inp.dataset.indc] = inp.value; save(LS.set, S.set); syncIndicators(); });
 }
+document.querySelectorAll("#popSet .tab").forEach(b => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll("#popSet .tab").forEach(x => x.classList.toggle("on", x === b));
+    document.querySelectorAll("#popSet .ptab").forEach(p => p.hidden = p.dataset.pt !== b.dataset.pt);
+  });
+});
 $("thMono").addEventListener("click", () => { S.set.theme = "mono"; syncSetInputs(); applySettings(); });
 $("thColor").addEventListener("click", () => { S.set.theme = "color"; syncSetInputs(); applySettings(); });
 $("resetSet").addEventListener("click", () => {
