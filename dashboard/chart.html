@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04060a">
+<title>Rung · Live Chart</title>
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#04060a;--panel:#0a121c;--line:#16303f;--muted:#7d94a6;--text:#d7e6f0;--accent:#46e6ff;--good:#4ade80;--bad:#fb7185;--warn:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#071019,#04060a)}
+.brand{color:var(--accent);font-weight:800;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase}
+a.brandlink{color:inherit;text-decoration:none}
+.px{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+.px.up{color:var(--good)}.px.dn{color:var(--bad)}
+.quote{color:var(--muted);font-size:.78rem;font-variant-numeric:tabular-nums}
+.quote b{color:var(--text)}
+.chip{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:.7rem;font-weight:700;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+.chip.live{color:var(--good);border-color:#1f5138}
+.chip.stale{color:var(--warn);border-color:#584318}
+.chip.err{color:var(--bad);border-color:#57202c}
+.tfs{display:flex;gap:4px;margin-left:auto}
+.tf{border:1px solid var(--line);background:#0b1520;color:var(--muted);border-radius:9px;padding:6px 12px;font:inherit;font-weight:700;font-size:.8rem;cursor:pointer}
+.tf.on{border-color:var(--accent);color:var(--accent);background:rgba(70,230,255,.08)}
+.hud{display:flex;gap:8px;flex-wrap:wrap;padding:8px 16px;border-bottom:1px solid var(--line)}
+.stat{border:1px solid var(--line);border-radius:10px;background:#0b1520;padding:6px 12px;font-size:.72rem;color:var(--muted)}
+.stat b{display:block;color:var(--text);font-size:.95rem;font-variant-numeric:tabular-nums;margin-top:1px}
+.stat b.up{color:var(--good)}.stat b.dn{color:var(--bad)}
+#chart{flex:1;min-height:420px;position:relative}
+#legend{position:absolute;top:8px;left:12px;z-index:5;font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums;pointer-events:none;text-shadow:0 1px 2px #000}
+.foot{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:8px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:.72rem}
+.mk{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+#err{display:none;margin:8px 16px;padding:8px 12px;border:1px solid #57202c;border-radius:10px;color:var(--bad);font-size:.78rem;background:#160a0e}
+@media(max-width:700px){.px{font-size:1.25rem}.top{gap:8px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <span class="brand"><a class="brandlink" href="/">Rung</a> · Live Chart</span>
+  <span class="px" id="last">–</span>
+  <span class="quote" id="ba">bid – · ask –</span>
+  <span class="chip" id="src">TOPSTEPX</span>
+  <span class="chip" id="feed">…</span>
+  <div class="tfs" id="tfs">
+    <button class="tf" data-tf="1">1m</button>
+    <button class="tf on" data-tf="5">5m</button>
+    <button class="tf" data-tf="15">15m</button>
+  </div>
+</div>
+<div class="hud" id="hud">
+  <div class="stat">contract<b id="hContract">–</b></div>
+  <div class="stat">open paper positions<b id="hOpen">–</b></div>
+  <div class="stat">today closed paper pts<b id="hPnl">–</b></div>
+  <div class="stat">bars through<b id="hThru">–</b></div>
+  <div class="stat">signals today<b id="hSig">–</b></div>
+</div>
+<div id="err"></div>
+<div id="chart"><div id="legend"></div></div>
+<div class="foot">
+  <span><span class="mk" style="background:var(--accent)"></span>funded signal</span>
+  <span><span class="mk" style="background:var(--warn)"></span>eval signal</span>
+  <span><span class="mk" style="background:#8fa9bd"></span>other journal entries</span>
+  <span style="margin-left:auto" id="srcNote">MNQ 1m bars · TopstepX live feed · signals plotted in ET</span>
+</div>
+<script>
+"use strict";
+/* Data-source contract: GET SRC.bars -> {source, contract, updated, error,
+   bars:[{t,o,h,l,c,v}] ascending, live:{lastPrice|price,bestBid,bestAsk,ts,hub}}.
+   Swap the provider server-side (yahoo, topstep, anything) — page unchanged. */
+const SRC = {
+  bars: "/bars",
+  signals: "/bot/app/data/signals.json",
+  evalSignals: "/bot/app/data/eval_signals.json",
+  journal: "/bot/app/data/journal.json",
+};
+const POLL_BARS_MS = 5000, POLL_OVERLAY_MS = 60000;
+const ACC = "#46e6ff", GOOD = "#4ade80", BAD = "#fb7185", WARN = "#fbbf24", DIM = "#8fa9bd";
+
+const dtfET = new Intl.DateTimeFormat("en-US", {timeZone: "America/New_York", hour12: false,
+  year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit"});
+const dtfETs = new Intl.DateTimeFormat("en-US", {timeZone: "America/New_York", hour12: false,
+  hour: "2-digit", minute: "2-digit"});
+const dtfETmd = new Intl.DateTimeFormat("en-US", {timeZone: "America/New_York", hour12: false,
+  month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit"});
+
+function etParts(ms) {
+  const o = {};
+  for (const p of dtfET.formatToParts(ms)) o[p.type] = p.value;
+  return {d: `${o.year}-${o.month}-${o.day}`, mins: (+o.hour % 24) * 60 + (+o.minute)};
+}
+function etToEpoch(dateStr, hhmm) {
+  const target = (+hhmm.slice(0, 2)) * 60 + (+hhmm.slice(3, 5));
+  const guess = Date.parse(`${dateStr}T${hhmm}:00-05:00`);
+  for (let dt = -150; dt <= 150; dt++) {
+    const ms = guess + dt * 60000, w = etParts(ms);
+    if (w.d === dateStr && w.mins === target) return Math.floor(ms / 1000);
+  }
+  return Math.floor(guess / 1000);
+}
+const toTs = t => Math.floor(new Date(t).getTime() / 1000);
+const fmt2 = n => (n == null || isNaN(n)) ? "–" : Number(n).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+/* ---------- chart ---------- */
+const el = document.getElementById("chart");
+const chart = LightweightCharts.createChart(el, {
+  autoSize: true,
+  layout: {background: {color: "transparent"}, textColor: "#7d94a6",
+    fontFamily: "system-ui, -apple-system, Segoe UI, sans-serif", fontSize: 11},
+  grid: {vertLines: {color: "rgba(22,48,63,.5)"}, horzLines: {color: "rgba(22,48,63,.5)"}},
+  crosshair: {mode: LightweightCharts.CrosshairMode.Normal,
+    vertLine: {color: "#2b4a5e", labelBackgroundColor: "#16303f"},
+    horzLine: {color: "#2b4a5e", labelBackgroundColor: "#16303f"}},
+  rightPriceScale: {borderVisible: false},
+  timeScale: {borderVisible: false, timeVisible: true, secondsVisible: false, rightOffset: 4},
+  localization: {timeFormatter: ts => dtfETmd.format(new Date(ts * 1000))},
+});
+const candles = chart.addCandlestickSeries({
+  upColor: GOOD, downColor: BAD, wickUpColor: GOOD, wickDownColor: BAD,
+  borderVisible: false, priceFormat: {type: "price", precision: 2, minMove: 0.25},
+});
+candles.priceScale().applyOptions({scaleMargins: {top: 0.06, bottom: 0.22}});
+const vol = chart.addHistogramSeries({priceFormat: {type: "volume"}, priceScaleId: "vol"});
+chart.priceScale("vol").applyOptions({scaleMargins: {top: 0.82, bottom: 0}, visible: false});
+vol.applyOptions({color: "rgba(70,230,255,.28)", lastValueVisible: false, priceLineVisible: false});
+
+chart.subscribeCrosshairMove(p => {
+  const lg = document.getElementById("legend");
+  const b = p.seriesData && p.seriesData.get(candles);
+  if (!b) { lg.textContent = ""; return; }
+  lg.textContent = `${dtfETmd.format(new Date(p.time * 1000))} ET   O ${fmt2(b.open)}  H ${fmt2(b.high)}  L ${fmt2(b.low)}  C ${fmt2(b.close)}`;
+});
+
+/* ---------- state ---------- */
+let TF = 5, RAW = [], LIVE = {}, OVERLAY = {markers: [], lines: []}, lastBarSig = "";
+let priceLines = [];
+
+function resample(bars, tfm) {
+  const bkt = tfm * 60, out = [], vout = [];
+  let cur = null;
+  for (const b of bars) {
+    const t = Math.floor(toTs(b.t) / bkt) * bkt;
+    if (!cur || cur.time !== t) {
+      cur = {time: t, open: b.o, high: b.h, low: b.l, close: b.c};
+      out.push(cur); vout.push({time: t, value: b.v || 0});
+    } else {
+      cur.high = Math.max(cur.high, b.h); cur.low = Math.min(cur.low, b.l);
+      cur.close = b.c; vout[vout.length - 1].value += b.v || 0;
+    }
+  }
+  return {candles: out, vol: vout};
+}
+
+function paint() {
+  const r = resample(RAW, TF);
+  candles.setData(r.candles);
+  vol.setData(r.vol.map(v => ({...v, color: "rgba(70,230,255,.28)"})));
+  for (const pl of priceLines) candles.removePriceLine(pl);
+  priceLines = [];
+  const times = new Set(r.candles.map(c => c.time));
+  const snap = ts => {
+    if (times.has(ts)) return ts;
+    let best = null, bd = 1e12;
+    for (const c of r.candles) { const d = Math.abs(c.time - ts); if (d < bd) {bd = d; best = c.time;} }
+    return best;
+  };
+  const bkt = TF * 60;
+  const mk = OVERLAY.markers
+    .map(m => ({...m, time: snap(Math.floor(m.ts / bkt) * bkt)}))
+    .filter(m => m.time != null)
+    .sort((a, b) => a.time - b.time);
+  candles.setMarkers(mk);
+  for (const l of OVERLAY.lines) {
+    priceLines.push(candles.createPriceLine({
+      price: l.price, color: l.color, lineWidth: 1,
+      lineStyle: LightweightCharts.LineStyle.Dashed,
+      axisLabelVisible: true, title: l.title,
+    }));
+  }
+}
+
+function tickLive() {
+  const px = LIVE.lastPrice ?? LIVE.price ?? LIVE.last ?? LIVE.bestBid ?? LIVE.bestAsk;
+  if (px == null) return;
+  const r = resample(RAW, TF);
+  if (!r.candles.length) return;
+  const last = r.candles[r.candles.length - 1];
+  candles.update({time: last.time, open: last.open,
+    high: Math.max(last.high, px), low: Math.min(last.low, px), close: px});
+}
+
+/* ---------- overlays ---------- */
+function sigMarkers(list, color, lane) {
+  return (list || []).filter(s => s.date && s.entryBarTime && s.entry != null).map(s => ({
+    ts: etToEpoch(s.date, s.entryBarTime),
+    position: s.side === "short" ? "aboveBar" : "belowBar",
+    color, shape: s.side === "short" ? "arrowDown" : "arrowUp",
+    text: `${lane} ${s.side === "short" ? "S" : "L"} ${fmt2(s.entry)}`,
+    size: 2,
+  }));
+}
+function journalMarkers(entries) {
+  const today = new Date().toLocaleDateString("en-CA", {timeZone: "America/New_York"});
+  return (entries || [])
+    .filter(e => e.date === today && !String(e.candidate || "").startsWith("XSYM") && e.time && e.entry != null)
+    .map(e => ({
+      ts: etToEpoch(e.date, e.time),
+      position: e.side === "short" ? "aboveBar" : "belowBar",
+      color: DIM, shape: "circle", size: 1,
+      text: `${e.candidate} ${e.side === "short" ? "S" : "L"}`,
+    }));
+}
+async function loadOverlay() {
+  const get = async u => { try { const r = await fetch(u, {cache: "no-store"}); return r.ok ? r.json() : null; } catch { return null; } };
+  const [sig, ev, jr] = await Promise.all([get(SRC.signals), get(SRC.evalSignals), get(SRC.journal)]);
+  const markers = [], lines = [];
+  const nq = (sig && sig.signals) || [];
+  const evs = (ev && ev.signals) || [];
+  markers.push(...sigMarkers(nq, ACC, "F"));
+  markers.push(...sigMarkers(evs, WARN, "E"));
+  markers.push(...journalMarkers(jr && jr.entries));
+  const prim = nq[nq.length - 1];
+  if (prim) {
+    lines.push({price: prim.entry, color: ACC, title: "entry"});
+    if (prim.stop != null) lines.push({price: prim.stop, color: BAD, title: "stop"});
+    if (prim.target != null) lines.push({price: prim.target, color: GOOD, title: "target"});
+  }
+  OVERLAY = {markers, lines};
+  document.getElementById("hSig").textContent = String(nq.length + evs.length);
+  const today = new Date().toLocaleDateString("en-CA", {timeZone: "America/New_York"});
+  const ents = (jr && jr.entries) || [];
+  const tq = ents.filter(e => e.date === today && !String(e.candidate || "").startsWith("XSYM"));
+  const open = tq.filter(e => e.status === "open").length;
+  const pts = tq.filter(e => e.status === "closed" && e.netPts != null).reduce((a, e) => a + e.netPts, 0);
+  document.getElementById("hOpen").textContent = String(open);
+  const p = document.getElementById("hPnl");
+  p.textContent = (pts > 0 ? "+" : "") + pts.toFixed(1);
+  p.className = pts > 0 ? "up" : pts < 0 ? "dn" : "";
+  paint();
+}
+
+/* ---------- bars ---------- */
+async function loadBars() {
+  try {
+    const r = await fetch(SRC.bars, {cache: "no-store"});
+    const d = await r.json();
+    const feedEl = document.getElementById("feed");
+    if (d.error) {
+      feedEl.textContent = "feed: " + d.error;
+      feedEl.className = "chip err";
+    } else {
+      feedEl.textContent = (d.live && d.live.hub ? "live · " : "polled · ") +
+        (d.updated ? new Date(d.updated).toLocaleTimeString("en-US", {hour12: false, timeZone: "America/New_York"}) + " ET" : "");
+      feedEl.className = "chip" + (d.live && d.live.hub ? " live" : "");
+    }
+    if (d.contract) document.getElementById("hContract").textContent = d.contract;
+    if (d.source) document.getElementById("src").textContent = String(d.source).toUpperCase();
+    LIVE = d.live || {};
+    const sig = (d.updated || "") + "|" + (d.bars || []).length;
+    if (sig !== lastBarSig) {
+      lastBarSig = sig;
+      RAW = (d.bars || []).slice();
+      paint();
+      const last = RAW[RAW.length - 1];
+      if (last) document.getElementById("hThru").textContent =
+        dtfETs.format(new Date(last.t)) + " ET";
+    }
+    tickLive();
+    const px = LIVE.lastPrice ?? LIVE.price ?? LIVE.last ??
+      (RAW.length ? RAW[RAW.length - 1].c : null);
+    const prev = RAW.length > 1 ? RAW[RAW.length - 2].c : null;
+    const lp = document.getElementById("last");
+    lp.textContent = fmt2(px);
+    lp.className = "px" + (prev != null ? (px >= prev ? " up" : " dn") : "");
+    const bid = LIVE.bestBid ?? LIVE.bid, ask = LIVE.bestAsk ?? LIVE.ask;
+    document.getElementById("ba").textContent = `bid ${fmt2(bid)} · ask ${fmt2(ask)}`;
+    document.getElementById("err").style.display = "none";
+  } catch (e) {
+    const el2 = document.getElementById("err");
+    el2.style.display = "block";
+    el2.textContent = "bars feed unreachable — retrying (" + (e && e.message || e) + ")";
+    document.getElementById("feed").className = "chip err";
+  }
+}
+
+document.getElementById("tfs").addEventListener("click", e => {
+  const b = e.target.closest(".tf");
+  if (!b) return;
+  TF = +b.dataset.tf;
+  for (const x of document.querySelectorAll(".tf")) x.classList.toggle("on", x === b);
+  paint();
+  chart.timeScale().fitContent();
+});
+
+loadBars(); loadOverlay();
+setInterval(loadBars, POLL_BARS_MS);
+setInterval(loadOverlay, POLL_OVERLAY_MS);
+</script>
+</body>
+</html>
