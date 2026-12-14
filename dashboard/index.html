@@ -336,7 +336,7 @@ details.rgrp>summary:hover{color:var(--text)}
 <div class="jarvis" id="jarvis" aria-live="polite">
   <div class="jarvis-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <button class="jarvis-orb" id="jarvisOrb" type="button" aria-label="Talk to Jarvis"><span class="jarvis-core"></span></button>
-  <div class="jarvis-panel" id="jarvisPanel"><div class="jarvis-status" id="jarvisStatus">Tap the core to speak</div><div class="jarvis-log" id="jarvisLog"></div><p class="jarvis-note">Tap the core, ask out loud, and Jarvis answers from the desk data. Full MausBot answers need the local dashboard server; the public link uses quick answers.</p></div>
+  <div class="jarvis-panel" id="jarvisPanel"><div class="jarvis-status" id="jarvisStatus">Tap the core to speak</div><div class="jarvis-log" id="jarvisLog"></div><div class="jarvis-in"><input id="jarvisText" type="text" placeholder="…or type to Jarvis" autocomplete="off" enterkeyhint="send"><button id="jarvisSend" type="button">Send</button></div><p class="jarvis-note">Tap the core and ask out loud, or type below — Jarvis answers out loud from the desk data. Full MausBot answers need the local dashboard server; the public link uses quick answers.</p></div>
 </div>
 
 <script>
@@ -344,7 +344,7 @@ details.rgrp>summary:hover{color:var(--text)}
 "use strict";
 var $=function(s){return document.querySelector(s)};
 var esc=function(x){return String(x==null?'—':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
-var IS_LOCAL=location.hostname==='localhost'||location.hostname==='127.0.0.1';
+var IS_LOCAL=location.hostname==='localhost'||location.hostname==='127.0.0.1'||location.port==='8792';
 var APP=null,LIVE=null,lastBots=[],APP_AT=0,JOURNAL=null;
 var TITLES={today:'Today',roster:'Roster',journal:'Journal',roadmap:'Roadmap',settings:'Settings',bots:'Bots'};
 
