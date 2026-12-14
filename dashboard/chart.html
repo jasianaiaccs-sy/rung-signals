@@ -7,10 +7,10 @@
 <title>Rung · Live Chart</title>
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#04060a;--panel:#0a121c;--line:#16303f;--muted:#7d94a6;--text:#d7e6f0;--accent:#46e6ff;--good:#4ade80;--bad:#fb7185;--warn:#fbbf24}
+:root{color-scheme:dark;--bg:#04060a;--panel:#0a121c;--line:#16303f;--muted:#7d94a6;--text:#d7e6f0;--accent:#46e6ff;--good:#4ade80;--bad:#fb7185;--warn:#fbbf24;--s1:#0b1520;--s2:#12202e;--ln:#2b4a5e}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
-.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#071019,#04060a)}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--s1),var(--bg))}
 .brand{color:var(--accent);font-weight:800;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase}
 a.brandlink{color:inherit;text-decoration:none}
 .px{font-size:1.55rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
@@ -21,29 +21,38 @@ a.brandlink{color:inherit;text-decoration:none}
 .chip.live{color:var(--good);border-color:#1f5138}
 .chip.stale{color:var(--warn);border-color:#584318}
 .chip.err{color:var(--bad);border-color:#57202c}
-.seg{display:flex;gap:2px;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#0b1520}
+.seg{display:flex;gap:2px;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--s1)}
 .seg button{border:0;background:transparent;color:var(--muted);padding:5px 9px;font:inherit;font-weight:700;font-size:.76rem;cursor:pointer}
-.seg button.on{background:var(--accent);color:#04121a}
-.toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 14px;border-bottom:1px solid var(--line);background:#050b12}
-.tbtn{border:1px solid var(--line);background:#0b1520;color:var(--muted);border-radius:9px;padding:5px 10px;font:inherit;font-weight:700;font-size:.76rem;cursor:pointer;white-space:nowrap}
-.tbtn:hover{color:var(--text);border-color:#2b4a5e}
-.tbtn.on{border-color:var(--accent);color:var(--accent);background:rgba(70,230,255,.08)}
+.seg button.on{background:var(--accent);color:var(--bg)}
+.dock{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:5px 14px;border-bottom:1px solid var(--line);background:var(--bg);scrollbar-width:none}
+.dock::-webkit-scrollbar{display:none}
+.dock .tsep{width:1px;height:20px;background:var(--line);margin:0 4px;flex:none}
+.toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 14px;border-bottom:1px solid var(--line);background:var(--bg)}
+.tbtn{border:1px solid var(--line);background:var(--s1);color:var(--muted);border-radius:9px;padding:5px 10px;font:inherit;font-weight:700;font-size:.76rem;cursor:pointer;white-space:nowrap;flex:none}
+.tbtn:hover{color:var(--text);border-color:var(--ln)}
+.tbtn.on{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .tbtn.armed{border-color:var(--warn);color:var(--warn)}
-.tsep{width:1px;height:20px;background:var(--line);margin:0 4px}
-.pop{position:absolute;top:100%;left:0;z-index:60;margin-top:4px;background:#0b1520;border:1px solid #2b4a5e;border-radius:12px;padding:8px;min-width:190px;box-shadow:0 14px 40px #000c;display:none}
+.tsep{width:1px;height:20px;background:var(--line);margin:0 4px;flex:none}
+.pop{position:absolute;top:100%;left:0;z-index:60;margin-top:4px;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:8px;min-width:190px;max-height:76vh;overflow-y:auto;box-shadow:0 14px 40px #000c;display:none}
 .pop.show{display:block}
-.popwrap{position:relative}
+.popwrap{position:relative;flex:none}
 .pop label{display:flex;align-items:center;gap:8px;padding:5px 6px;font-size:.8rem;color:var(--text);cursor:pointer;border-radius:7px}
-.pop label:hover{background:#12202e}
+.pop label:hover{background:var(--s2)}
 .pop .sub{color:var(--muted);font-size:.68rem;padding:4px 6px 2px;letter-spacing:.08em;text-transform:uppercase}
 .srow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 6px;font-size:.78rem}
 .srow input[type=color]{width:34px;height:22px;border:1px solid var(--line);border-radius:5px;background:none;padding:0;cursor:pointer}
-.hud{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:6px 14px;border-bottom:1px solid var(--line);-webkit-overflow-scrolling:touch}
-.stat{border:1px solid var(--line);border-radius:10px;background:#0b1520;padding:4px 10px;font-size:.68rem;color:var(--muted);flex:none;white-space:nowrap}
+.acct{border:1px solid var(--line);border-radius:10px;background:var(--s1);padding:6px 10px;font-size:.72rem;min-width:200px}
+.acct .an{font-weight:800;color:var(--text)}
+.acct .ab{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:700}
+.acct .pos{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-variant-numeric:tabular-nums;padding:1px 0}
+.acct .pos b{color:var(--text)}
+.acct .dim{color:var(--muted);font-size:.68rem}
+.hud{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:6px 14px;border-bottom:1px solid var(--line);background:var(--bg);-webkit-overflow-scrolling:touch}
+.stat{border:1px solid var(--line);border-radius:10px;background:var(--s1);padding:4px 10px;font-size:.68rem;color:var(--muted);flex:none;white-space:nowrap}
 .stat b{display:inline;color:var(--text);font-size:.82rem;font-variant-numeric:tabular-nums;margin-left:5px}
 .stat b.up{color:var(--good)}.stat b.dn{color:var(--bad)}
 #chart{flex:1;min-height:0;position:relative;touch-action:none}
-#sigCard{position:absolute;z-index:7;display:none;min-width:170px;max-width:230px;background:#0d1a26;border:1px solid #2b4a5e;border-radius:10px;padding:9px 11px;font-size:.74rem;box-shadow:0 10px 30px #000d;pointer-events:auto}
+#sigCard{position:absolute;z-index:7;display:none;min-width:170px;max-width:230px;background:var(--s1);border:1px solid var(--ln);border-radius:10px;padding:9px 11px;font-size:.74rem;box-shadow:0 10px 30px #000d;pointer-events:auto}
 #sigCard .nm{font-weight:800;font-size:.8rem;letter-spacing:.04em;margin-bottom:5px}
 #sigCard .ln{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-variant-numeric:tabular-nums;padding:1px 0}
 #sigCard .ln b{color:var(--text);font-weight:600}
@@ -51,15 +60,15 @@ a.brandlink{color:inherit;text-decoration:none}
 #sigCard .x:hover{color:var(--text)}
 #ov{position:absolute;inset:0;z-index:4;pointer-events:none}
 #legend{position:absolute;top:8px;left:12px;z-index:5;font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums;pointer-events:none;text-shadow:0 1px 2px #000}
-#measTip{position:absolute;z-index:6;display:none;background:#0b1520;border:1px solid var(--warn);border-radius:8px;padding:4px 8px;font-size:.72rem;color:var(--warn);pointer-events:none;font-variant-numeric:tabular-nums}
-.foot{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:6px 14px;border-top:1px solid var(--line);color:var(--muted);font-size:.7rem}
+#measTip{position:absolute;z-index:6;display:none;background:var(--s1);border:1px solid var(--warn);border-radius:8px;padding:4px 8px;font-size:.72rem;color:var(--warn);pointer-events:none;font-variant-numeric:tabular-nums}
+.foot{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:6px 14px;border-top:1px solid var(--line);background:var(--bg);color:var(--muted);font-size:.7rem}
 .mk{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 #err{display:none;margin:6px 14px;padding:6px 12px;border:1px solid #57202c;border-radius:10px;color:var(--bad);font-size:.76rem;background:#160a0e}
 #alertFlash{position:fixed;inset:0;pointer-events:none;z-index:80;background:rgba(251,191,36,.12);opacity:0;transition:opacity .15s}
 @media(max-width:760px){
  .px{font-size:1.15rem}.top{gap:6px;padding:6px 10px}.quote{display:none}
- .toolbar{flex-wrap:nowrap;overflow-x:auto;padding:5px 10px;scrollbar-width:none}
- .toolbar::-webkit-scrollbar{display:none}
+ .dock,.toolbar{flex-wrap:nowrap;overflow-x:auto;padding:5px 10px;scrollbar-width:none}
+ .dock::-webkit-scrollbar,.toolbar::-webkit-scrollbar{display:none}
  .tbtn{padding:5px 8px;font-size:.7rem;flex:none}
  .popwrap{position:static}
  .pop{position:fixed;left:10px;right:10px;top:96px;min-width:0;max-height:70vh;overflow-y:auto}
@@ -79,14 +88,20 @@ a.brandlink{color:inherit;text-decoration:none}
   <span class="chip" id="src">TOPSTEPX</span>
   <span class="chip" id="feed">…</span>
   <span class="chip" id="barT" title="time to next bar close">–</span>
+  <span class="popwrap"><button class="tbtn" id="btnAcct">Accounts</button>
+    <div class="pop" id="popAcct" style="right:0;left:auto;min-width:230px"></div>
+  </span>
+</div>
+<div class="dock">
   <span class="seg" id="sym">
     <button data-s="mnq" class="on">MNQ</button><button data-s="nq">NQ</button>
   </span>
   <span class="seg" id="tfs">
-    <button data-tf="1">1m</button><button data-tf="5" class="on">5m</button><button data-tf="15">15m</button><button data-tf="30">30m</button><button data-tf="60">1h</button><button data-tf="1440">D</button>
+    <button data-tf="1">1m</button><button data-tf="2">2m</button><button data-tf="3">3m</button><button data-tf="5" class="on">5m</button><button data-tf="15">15m</button><button data-tf="30">30m</button><button data-tf="60">1h</button><button data-tf="1440">D</button>
   </span>
-</div>
-<div class="toolbar">
+  <span class="tsep"></span>
+  <span id="pins"></span>
+  <span class="tsep"></span>
   <div class="popwrap"><button class="tbtn" id="btnInd">Indicators</button>
     <div class="pop" id="popInd">
       <div class="sub">overlays</div>
@@ -105,13 +120,24 @@ a.brandlink{color:inherit;text-decoration:none}
   </div>
   <div class="popwrap"><button class="tbtn" id="btnDraw">Draw</button>
     <div class="pop" id="popDraw">
+      <div class="sub">lines</div>
       <label><input type="radio" name="dmode" data-d="hline">Horizontal line</label>
+      <label><input type="radio" name="dmode" data-d="vline">Vertical line</label>
+      <label><input type="radio" name="dmode" data-d="trend">Trend line</label>
+      <label><input type="radio" name="dmode" data-d="ray">Ray</label>
+      <label><input type="radio" name="dmode" data-d="arrow">Arrow</label>
+      <div class="sub">shapes</div>
+      <label><input type="radio" name="dmode" data-d="rect">Box / rectangle</label>
       <label><input type="radio" name="dmode" data-d="fib">Fibonacci retracement</label>
+      <div class="sub">tools</div>
+      <label><input type="radio" name="dmode" data-d="text">Text label</label>
       <label><input type="radio" name="dmode" data-d="measure">Measure (drag)</label>
       <label><input type="radio" name="dmode" data-d="alert">Price alert</label>
       <div class="sub">options</div>
       <label><input type="checkbox" id="magnet">Magnet · snap to candles</label>
       <label id="clearDraw" style="color:var(--bad);cursor:pointer">✕ Clear drawings</label>
+      <div class="sub">quick bar</div>
+      <div id="pinList"></div>
     </div>
   </div>
   <span class="tsep"></span>
@@ -123,15 +149,24 @@ a.brandlink{color:inherit;text-decoration:none}
   </div>
   <button class="tbtn" id="btnShot">Snapshot</button>
   <div class="popwrap" style="margin-left:auto"><button class="tbtn" id="btnSet">⚙ Settings</button>
-    <div class="pop" id="popSet" style="right:0;left:auto;min-width:220px">
+    <div class="pop" id="popSet" style="right:0;left:auto;min-width:230px">
+      <div class="sub">shell theme</div>
+      <div class="srow"><span>Theme</span><span><button class="tbtn" id="thMono" style="font-size:.7rem">Mono</button> <button class="tbtn" id="thColor" style="font-size:.7rem">Color</button></span></div>
+      <div class="srow"><span>Background</span><input type="color" data-ch="bg"></div>
+      <div class="srow"><span>Accent</span><input type="color" data-ch="accent"></div>
+      <div class="srow"><span>Text</span><input type="color" data-ch="text"></div>
+      <div class="sub">signal colors</div>
+      <div class="srow"><span>Funded</span><input type="color" data-lane="funded"></div>
+      <div class="srow"><span>Eval</span><input type="color" data-lane="eval"></div>
+      <div class="srow"><span>Practice</span><input type="color" data-lane="paper"></div>
       <div class="sub">chart colors</div>
-      <div class="srow"><span>Up candle</span><input type="color" data-s="up" value="#4ade80"></div>
-      <div class="srow"><span>Down candle</span><input type="color" data-s="dn" value="#fb7185"></div>
-      <div class="srow"><span>Up wick</span><input type="color" data-s="wup" value="#4ade80"></div>
-      <div class="srow"><span>Down wick</span><input type="color" data-s="wdn" value="#fb7185"></div>
-      <div class="srow"><span>Background</span><input type="color" data-s="bg" value="#04060a"></div>
-      <div class="srow"><span>Grid</span><input type="color" data-s="grid" value="#16303f"></div>
-      <div class="srow"><span>Volume opacity</span><input type="range" data-s="vop" min="5" max="80" value="30" style="width:80px"></div>
+      <div class="srow"><span>Up candle</span><input type="color" data-s="up"></div>
+      <div class="srow"><span>Down candle</span><input type="color" data-s="dn"></div>
+      <div class="srow"><span>Up wick</span><input type="color" data-s="wup"></div>
+      <div class="srow"><span>Down wick</span><input type="color" data-s="wdn"></div>
+      <div class="srow"><span>Background</span><input type="color" data-s="bg"></div>
+      <div class="srow"><span>Grid</span><input type="color" data-s="grid"></div>
+      <div class="srow"><span>Volume opacity</span><input type="range" data-s="vop" min="5" max="80" style="width:80px"></div>
       <div class="srow"><span></span><button class="tbtn" id="resetSet" style="font-size:.7rem">Reset</button></div>
     </div>
   </div>
