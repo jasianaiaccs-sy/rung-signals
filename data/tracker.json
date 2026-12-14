@@ -1,9 +1,10 @@
 {
   "account": "30768230",
+  "name": "50K eval",
   "firm": "Topstep Combine 50K",
   "lane": "eval",
   "launched": "2026-12-14",
   "balance": null,
   "progress": "pre-launch",
-  "note": "Day counter starts at the first trade — Mon 09:20 ET. Desk scripts update balance and progress as fills land."
+  "note": "Day counter starts at the first trade â€” Mon 09:20 ET. Desk scripts update balance and progress as fills land."
 }
