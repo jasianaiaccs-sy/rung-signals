@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T19:30:15.702944+00:00",
+ "updated": "2026-12-14T19:34:24.575723+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -742,14 +742,14 @@
    "id": "adeca43e-299d-4d8a-9cbb-e7f1fe71e2b2",
    "name": "Halo",
    "title": "Product",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Live chart page",
-     "busy": true,
-     "updatedAt": 1797276612914
+     "busy": false,
+     "updatedAt": 1797276773256
     },
     {
      "title": "@MausBot · Dashboard pass — reflect today's final verified…",
@@ -808,8 +808,8 @@
     }
    ],
    "taskTotal": 21,
-   "openTasks": 1,
-   "lastUpdate": 1797276612914
+   "openTasks": 0,
+   "lastUpdate": 1797276773256
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
@@ -888,9 +888,9 @@
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "idle",
-   "busy": false,
-   "waitingForTeammates": true,
+   "activity": "working",
+   "busy": true,
+   "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Hey Jarvis",
@@ -939,8 +939,8 @@
     },
     {
      "title": "Rung signal watcher · Dec 11, 12:43 PM",
-     "busy": false,
-     "updatedAt": 1797276584718
+     "busy": true,
+     "updatedAt": 1797276857428
     },
     {
      "title": "Rung signal watcher · Dec 11, 12:38 PM",
@@ -954,8 +954,8 @@
     }
    ],
    "taskTotal": 620,
-   "openTasks": 0,
-   "lastUpdate": 1797276584718
+   "openTasks": 1,
+   "lastUpdate": 1797276857428
   }
  ],
  "signals": {
