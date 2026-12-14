@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -162,7 +162,7 @@
     <input id="codeInput" type="password" inputmode="text" autocomplete="off"
            placeholder="your one password" spellcheck="false">
     <div id="gateErr"></div>
-    <div class="gatehint">One password for everything — same as the vault</div>
+    <div class="gatehint">One password for everything â€” same as the vault</div>
   </div>
 </div>
 
@@ -221,23 +221,22 @@ const ICONS={
    Telegram bot and the MausBot app deep link). */
 const BASE='https://jasianaiaccs-sy.github.io/rung-signals/';
 const CARDS=[
-  {ic:'bolt', nm:'Signals',      ds:'Your NQ signal desk — today\u2019s call, entry, stop, target.', url:BASE},
+  {ic:'bolt', nm:'Signals',      ds:'Your NQ signal desk â€” today\u2019s call, entry, stop, target.', url:BASE},
   {ic:'flag', nm:'Mission',      ds:'Trade calendar, desk to-do and the road to payout.',            url:BASE+'mission.html'},
-  {ic:'chat', nm:'Telegram',     ds:'Desk alerts bot — pings you anywhere.',                         url:'https://t.me/JasianTradingbot'},
-  {ic:'bot',  nm:'MausBot',      ds:'Open the app — talk to the team.',                              url:'openmausbot://', deep:true},
-  {ic:'orb',  nm:'JARVIS',       ds:'Talk by voice — tap the orb bottom-right, or type.',              url:'https://model-education-attended-audit.trycloudflare.com'},
-  {ic:'grid', nm:'Dashboard',    ds:'Live desk snapshot — bots, signals, campaign.',                 url:BASE+'dashboard/'},
+  {ic:'chat', nm:'Telegram',     ds:'Desk alerts bot â€” pings you anywhere.',                         url:'https://t.me/JasianTradingbot'},
+  {ic:'bot',  nm:'MausBot',      ds:'Open the app â€” talk to the team.',                              url:'openmausbot://', deep:true},
+  {ic:'grid', nm:'Dashboard',    ds:'Live desk + JARVIS (orb bottom-right).',                          url:'https://model-education-attended-audit.trycloudflare.com'},
   {ic:'lock', nm:'Vault',        ds:'Private codes and notes, encrypted on this device.',            url:BASE+'vault/'},
-  {ic:'chart',nm:'Terminal',     ds:'Order-flow chart — footprint, delta, replay.',                  url:BASE+'terminal/'},
-  {ic:'ring', nm:'Desk HUD',     ds:'Mission view — equity hologram and stat rings.',                url:BASE+'hud/'},
-  {ic:'cube', nm:'The Floor',    ds:'3D office — one desk per bot.',                                 url:BASE+'floor/'},
-  {ic:'game', nm:'Office Game',  ds:'Walk the penthouse — WASD, E to talk.',                         url:BASE+'game/'},
-  {ic:'bell', nm:'Alerts',       ds:'ntfy feed — signal pings on this phone.',                       url:'https://ntfy.sh/JasianTrading'},
+  {ic:'chart',nm:'Terminal',     ds:'Order-flow chart â€” footprint, delta, replay.',                  url:BASE+'terminal/'},
+  {ic:'ring', nm:'Desk HUD',     ds:'Mission view â€” equity hologram and stat rings.',                url:BASE+'hud/'},
+  {ic:'cube', nm:'The Floor',    ds:'3D office â€” one desk per bot.',                                 url:BASE+'floor/'},
+  {ic:'game', nm:'Office Game',  ds:'Walk the penthouse â€” WASD, E to talk.',                         url:BASE+'game/'},
+  {ic:'bell', nm:'Alerts',       ds:'ntfy feed â€” signal pings on this phone.',                       url:'https://ntfy.sh/JasianTrading'},
   {ic:'link', nm:'All Links',    ds:'Every place, one page.',                                        url:BASE+'links/'},
-  {ic:'rocket',nm:'Launch',      ds:'Monday 09:20 — copier test countdown and checklist.',           url:BASE+'launch/'},
+  {ic:'rocket',nm:'Launch',      ds:'Monday 09:20 â€” copier test countdown and checklist.',           url:BASE+'launch/'},
   {ic:'target',nm:'Tracker',     ds:'Eval progress, payout log and the 30/20/50 split.',             url:BASE+'tracker/'},
-  {ic:'brain', nm:'Brain',       ds:'MausBot memory — read it from anywhere.',                       url:BASE+'brain/'},
-  {ic:'spark', nm:'Widget',      ds:'One-glance ticker — signal, PnL + iPhone home screen (guide in links).', url:BASE+'widget/'}
+  {ic:'brain', nm:'Brain',       ds:'MausBot memory â€” read it from anywhere.',                       url:BASE+'brain/'},
+  {ic:'spark', nm:'Widget',      ds:'One-glance ticker â€” signal, PnL + iPhone home screen (guide in links).', url:BASE+'widget/'}
 ];
 
 async function sha256(t){
@@ -299,7 +298,7 @@ function toGate(){
 function runWelcome(){
   const h=new Date().getHours();
   $('#greetLine').textContent =
-    h<5?'Up late — desk is yours.':h<12?'Good morning. Desk is yours.':h<17?'Good afternoon. Desk is yours.':'Good evening. Desk is yours.';
+    h<5?'Up late â€” desk is yours.':h<12?'Good morning. Desk is yours.':h<17?'Good afternoon. Desk is yours.':'Good evening. Desk is yours.';
   show('#welcome');
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     $('#loadFill').style.width='100%';
@@ -428,7 +427,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
     if(await unlock(hashTok)){history.replaceState(null,'',location.pathname+location.search)}
     return;
   }
-  /* Same origin as the signals app — if it already unlocked here, walk straight in. */
+  /* Same origin as the signals app â€” if it already unlocked here, walk straight in. */
   const saved=localStorage.getItem('hq_cred')||localStorage.getItem('hq_token')||localStorage.getItem('nq_token');
   if(saved&&await unlock(saved,true))return;
   if(sessionStorage.getItem('hq_unlocked')==='1'){show('#main');buildMain()}
