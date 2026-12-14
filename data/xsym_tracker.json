@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-11T21:05:13.579138+00:00",
+ "generated": "2026-12-14T14:30:15.889875+00:00",
  "totalRows": 972,
- "dataThrough": "2026-12-11 15:50 ET",
+ "dataThrough": "2026-12-14 09:20 ET",
  "symbols": {
   "NQ": {
    "rows": 758,
@@ -20,5 +20,5 @@
    "inCell": 2
   }
  },
- "note": "Forward paper log row counts by market. In-cell = passed the day filters (G5 + VIX + book gates), flagged not removed. Testing only — NQ is the only live signal."
+ "note": "Forward paper log row counts by market. In-cell = passed the day filters (G5 + VIX + book gates), flagged not removed. Testing only â€” NQ is the only live signal."
 }
