@@ -28,14 +28,20 @@ a.brandlink{color:inherit;text-decoration:none}
 .dock::-webkit-scrollbar{display:none}
 .dock .tsep{width:1px;height:20px;background:var(--line);margin:0 4px;flex:none}
 .toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 14px;border-bottom:1px solid var(--line);background:var(--bg)}
-.tbtn{border:1px solid var(--line);background:var(--s1);color:var(--muted);border-radius:9px;padding:5px 10px;font:inherit;font-weight:700;font-size:.76rem;cursor:pointer;white-space:nowrap;flex:none}
+.tbtn{border:1px solid var(--line);background:var(--s1);color:var(--muted);border-radius:9px;padding:5px 10px;font:inherit;font-weight:700;font-size:.76rem;cursor:pointer;white-space:nowrap;flex:none;transition:border-color .12s,color .12s,background .12s}
 .tbtn:hover{color:var(--text);border-color:var(--ln)}
+.tbtn:active{transform:translateY(1px)}
 .tbtn.on{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .tbtn.armed{border-color:var(--warn);color:var(--warn)}
 .tsep{width:1px;height:20px;background:var(--line);margin:0 4px;flex:none}
-.pop{position:absolute;top:100%;left:0;z-index:60;margin-top:4px;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:8px;min-width:190px;max-height:76vh;overflow-y:auto;box-shadow:0 14px 40px #000c;display:none}
+#backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(2px);z-index:64;display:none}
+#backdrop.show{display:block}
+.pop{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:70;margin:0;background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:12px;min-width:220px;max-width:calc(100vw - 24px);max-height:80vh;overflow-y:auto;box-shadow:0 24px 70px #000e;display:none}
 .pop.show{display:block}
 .popwrap{position:relative;flex:none}
+.phead{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:.82rem;letter-spacing:.05em;color:var(--text);padding-bottom:8px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.phead .x{color:var(--muted);cursor:pointer;font-size:.95rem;line-height:1;padding:2px 6px;border-radius:6px}
+.phead .x:hover{color:var(--text);background:var(--s2)}
 .pop label{display:flex;align-items:center;gap:8px;padding:5px 6px;font-size:.8rem;color:var(--text);cursor:pointer;border-radius:7px}
 .pop label:hover{background:var(--s2)}
 .pop .sub{color:var(--muted);font-size:.68rem;padding:4px 6px 2px;letter-spacing:.08em;text-transform:uppercase}
@@ -70,8 +76,7 @@ a.brandlink{color:inherit;text-decoration:none}
  .dock,.toolbar{flex-wrap:nowrap;overflow-x:auto;padding:5px 10px;scrollbar-width:none}
  .dock::-webkit-scrollbar,.toolbar::-webkit-scrollbar{display:none}
  .tbtn{padding:5px 8px;font-size:.7rem;flex:none}
- .popwrap{position:static}
- .pop{position:fixed;left:10px;right:10px;top:96px;min-width:0;max-height:70vh;overflow-y:auto}
+ .pop{min-width:0;width:calc(100vw - 28px)}
  #legend{font-size:.68rem;left:8px;top:6px;max-width:calc(100% - 16px)}
  .foot{font-size:.64rem;gap:10px;padding:5px 10px}
  .hud .stat{font-size:.62rem;padding:3px 8px}
@@ -80,6 +85,7 @@ a.brandlink{color:inherit;text-decoration:none}
 </style>
 </head>
 <body>
+<div id="backdrop"></div>
 <div id="alertFlash"></div>
 <div class="top">
   <span class="brand"><a class="brandlink" href="/">Rung</a> · Live Chart</span>
@@ -89,7 +95,10 @@ a.brandlink{color:inherit;text-decoration:none}
   <span class="chip" id="feed">…</span>
   <span class="chip" id="barT" title="time to next bar close">–</span>
   <span class="popwrap"><button class="tbtn" id="btnAcct">Accounts</button>
-    <div class="pop" id="popAcct" style="right:0;left:auto;min-width:230px"></div>
+    <div class="pop" id="popAcct" style="min-width:240px">
+      <div class="phead">Accounts <span class="x" data-close>✕</span></div>
+      <div id="acctBody"><div class="dim" style="color:var(--muted);font-size:.74rem">loading…</div></div>
+    </div>
   </span>
 </div>
 <div class="dock">
@@ -104,6 +113,7 @@ a.brandlink{color:inherit;text-decoration:none}
   <span class="tsep"></span>
   <div class="popwrap"><button class="tbtn" id="btnInd">Indicators</button>
     <div class="pop" id="popInd">
+      <div class="phead">Indicators <span class="x" data-close>✕</span></div>
       <div class="sub">overlays</div>
       <label><input type="checkbox" data-ind="ema9">EMA 9</label>
       <label><input type="checkbox" data-ind="ema21">EMA 21</label>
@@ -120,6 +130,7 @@ a.brandlink{color:inherit;text-decoration:none}
   </div>
   <div class="popwrap"><button class="tbtn" id="btnDraw">Draw</button>
     <div class="pop" id="popDraw">
+      <div class="phead">Draw <span class="x" data-close>✕</span></div>
       <div class="sub">lines</div>
       <label><input type="radio" name="dmode" data-d="hline">Horizontal line</label>
       <label><input type="radio" name="dmode" data-d="vline">Vertical line</label>
@@ -140,16 +151,9 @@ a.brandlink{color:inherit;text-decoration:none}
       <div id="pinList"></div>
     </div>
   </div>
-  <span class="tsep"></span>
-  <div class="popwrap"><button class="tbtn" id="btnAlert">Alerts <span id="nAlerts">0</span></button>
-    <div class="pop" id="popAlert">
-      <label id="addAlert" style="cursor:pointer">＋ Add alert (then click chart)</label>
-      <label id="clearAlerts" style="color:var(--bad);cursor:pointer">✕ Clear all alerts</label>
-    </div>
-  </div>
-  <button class="tbtn" id="btnShot">Snapshot</button>
   <div class="popwrap" style="margin-left:auto"><button class="tbtn" id="btnSet">⚙ Settings</button>
-    <div class="pop" id="popSet" style="right:0;left:auto;min-width:230px">
+    <div class="pop" id="popSet" style="min-width:250px">
+      <div class="phead">Settings <span class="x" data-close>✕</span></div>
       <div class="sub">shell theme</div>
       <div class="srow"><span>Theme</span><span><button class="tbtn" id="thMono" style="font-size:.7rem">Mono</button> <button class="tbtn" id="thColor" style="font-size:.7rem">Color</button></span></div>
       <div class="srow"><span>Background</span><input type="color" data-ch="bg"></div>
@@ -167,6 +171,30 @@ a.brandlink{color:inherit;text-decoration:none}
       <div class="srow"><span>Background</span><input type="color" data-s="bg"></div>
       <div class="srow"><span>Grid</span><input type="color" data-s="grid"></div>
       <div class="srow"><span>Volume opacity</span><input type="range" data-s="vop" min="5" max="80" style="width:80px"></div>
+      <div class="sub">on-chart</div>
+      <div class="srow"><span>Crosshair</span><input type="color" data-s="xh"></div>
+      <div class="srow"><span>Day line</span><input type="color" data-s="sep"></div>
+      <div class="srow"><span>Session tint</span><input type="color" data-s="shade"></div>
+      <div class="sub">drawings</div>
+      <div class="srow"><span>Lines</span><input type="color" data-draw="dline"></div>
+      <div class="srow"><span>Arrow</span><input type="color" data-draw="darrow"></div>
+      <div class="srow"><span>Box border</span><input type="color" data-draw="dbox"></div>
+      <div class="srow"><span>Box fill</span><input type="color" data-draw="dboxfill"></div>
+      <div class="srow"><span>Text</span><input type="color" data-draw="dtext"></div>
+      <div class="srow"><span>Fib</span><input type="color" data-draw="dfib"></div>
+      <div class="sub">indicators</div>
+      <div class="srow"><span>EMA 9</span><input type="color" data-indc="ema9"></div>
+      <div class="srow"><span>EMA 21</span><input type="color" data-indc="ema21"></div>
+      <div class="srow"><span>EMA 50</span><input type="color" data-indc="ema50"></div>
+      <div class="srow"><span>VWAP</span><input type="color" data-indc="vwap"></div>
+      <div class="srow"><span>Bollinger</span><input type="color" data-indc="boll"></div>
+      <div class="srow"><span>RSI</span><input type="color" data-indc="rsi"></div>
+      <div class="srow"><span>MACD</span><input type="color" data-indc="macd"></div>
+      <div class="srow"><span>MACD signal</span><input type="color" data-indc="macdSig"></div>
+      <div class="srow"><span>Stochastic</span><input type="color" data-indc="stoch"></div>
+      <div class="srow"><span>Stoch signal</span><input type="color" data-indc="stochSig"></div>
+      <div class="srow"><span>ATR</span><input type="color" data-indc="atr"></div>
+      <div class="srow"><span></span><span class="dim" style="color:var(--muted);font-size:.66rem">volume bars use candle colors</span></div>
       <div class="srow"><span></span><button class="tbtn" id="resetSet" style="font-size:.7rem">Reset</button></div>
     </div>
   </div>
@@ -205,9 +233,14 @@ const POLL_BARS_MS = 8000, POLL_TICK_MS = 1000, POLL_OVERLAY_MS = 60000;
 const LS = {set: "rung.chart.settings", ind: "rung.chart.ind", draw: "rung.chart.draw", alert: "rung.chart.alerts", tf: "rung.chart.tf", sym: "rung.chart.sym", mag: "rung.chart.magnet"};
 const ACC = "#46e6ff", GOOD = "#4ade80", BAD = "#fb7185", WARN = "#fbbf24", DIM = "#8fa9bd";
 const DEF_SET = {up: "#4ade80", dn: "#fb7185", wup: "#4ade80", wdn: "#fb7185", bg: "#04060a", grid: "#16303f", vop: 30,
+  xh: "#5b6470", sep: "#3a3a3a", shade: "#8a8f98",
   theme: "mono", chrome: {bg: "#070707", accent: "#ececec", text: "#ececec"},
   lanes: {funded: "#46e6ff", eval: "#fbbf24", paper: "#8fa9bd"},
-  pins: {hline: 1, rect: 1, trend: 1}};
+  pins: {hline: 1, rect: 1, trend: 1},
+  draw: {dline: "#4dd0e1", darrow: "#4dd0e1", dbox: "#4dd0e1", dboxfill: "#4dd0e1", dtext: "#4dd0e1", dfib: "#4dd0e1"},
+  ind: {ema9: "#f472b6", ema21: "#46e6ff", ema50: "#a78bfa", vwap: "#fbbf24", boll: "#60a5fa",
+        rsi: "#fbbf24", macd: "#46e6ff", macdSig: "#f472b6", stoch: "#46e6ff", stochSig: "#f472b6", atr: "#a78bfa"}};
+const IND_COLORS = DEF_SET.ind;
 const CHROME = {
   color: {bg: "#04060a", line: "#16303f", muted: "#7d94a6", text: "#d7e6f0", accent: "#46e6ff", s1: "#0b1520", s2: "#12202e", ln: "#2b4a5e"},
   mono:  {bg: "#070707", line: "#262626", muted: "#8f8f8f", text: "#ececec", accent: "#ececec", s1: "#101010", s2: "#1a1a1a", ln: "#3a3a3a"},
@@ -267,6 +300,10 @@ const S = {
   sigList: [], sel: null, selDraw: null, anchor: null, tfBuf: "", suppressClick: false,
   lastBarSig: "", prevLast: null, fibAnchor: null, measure: null, rectDrag: null,
 };
+S.set.draw = Object.assign({}, DEF_SET.draw, S.set.draw || {});
+S.set.ind = Object.assign({}, IND_COLORS, S.set.ind || {});
+const dc = k => S.set.draw[k] || "#4dd0e1";
+const ic = k => S.set.ind[k] || IND_COLORS[k];
 
 /* ---------- chart ---------- */
 const el = $("chart"), ov = $("ov"), octx = ov.getContext("2d");
@@ -276,8 +313,8 @@ const chart = LightweightCharts.createChart(el, {
     fontFamily: "system-ui, -apple-system, Segoe UI, sans-serif", fontSize: 11},
   grid: {vertLines: {color: S.set.grid + "80"}, horzLines: {color: S.set.grid + "80"}},
   crosshair: {mode: LightweightCharts.CrosshairMode.Normal,
-    vertLine: {color: "#2b4a5e", labelBackgroundColor: "#16303f"},
-    horzLine: {color: "#2b4a5e", labelBackgroundColor: "#16303f"}},
+    vertLine: {color: S.set.xh || "#5b6470", labelBackgroundColor: S.set.xh || "#5b6470"},
+    horzLine: {color: S.set.xh || "#5b6470", labelBackgroundColor: S.set.xh || "#5b6470"}},
   rightPriceScale: {borderVisible: false},
   timeScale: {borderVisible: false, timeVisible: true, secondsVisible: false, rightOffset: 4,
     tickMarkFormatter: (ts, ty) => ty >= 3 ? dtfETs.format(new Date(ts * 1000)) : dtfETmd.format(new Date(ts * 1000))},
@@ -380,15 +417,15 @@ function atrSeries(cs, p = 14) {
 
 /* ---------- indicator registry ---------- */
 const IND = {
-  ema9:   {pane: false, make: () => ({l: chart.addLineSeries({color: "#f472b6", lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false})}), data: cs => ({l: emaSeries(cs, 9)})},
-  ema21:  {pane: false, make: () => ({l: chart.addLineSeries({color: ACC, lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false})}), data: cs => ({l: emaSeries(cs, 21)})},
-  ema50:  {pane: false, make: () => ({l: chart.addLineSeries({color: "#a78bfa", lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false})}), data: cs => ({l: emaSeries(cs, 50)})},
-  vwap:   {pane: false, make: () => ({l: chart.addLineSeries({color: WARN, lineWidth: 2, priceLineVisible: false, lastValueVisible: true, lineStyle: LightweightCharts.LineStyle.Dotted})}), data: cs => ({l: vwapSeries(cs)})},
-  boll:   {pane: false, make: () => ({up: chart.addLineSeries({color: "#60a5fa", lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false}), mid: chart.addLineSeries({color: "#60a5fa88", lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false}), lo: chart.addLineSeries({color: "#60a5fa", lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false})}), data: cs => { const b = bollSeries(cs); return {up: b.up, mid: b.mid, lo: b.lo}; }},
-  rsi:    {pane: true,  make: sid => ({l: chart.addLineSeries({color: WARN, lineWidth: 1, priceScaleId: sid, lastValueVisible: false, priceLineVisible: false})}), post: s => { s.l.createPriceLine({price: 70, color: "#7d94a655", lineStyle: LightweightCharts.LineStyle.Dashed, lineWidth: 1, axisLabelVisible: false}); s.l.createPriceLine({price: 30, color: "#7d94a655", lineStyle: LightweightCharts.LineStyle.Dashed, lineWidth: 1, axisLabelVisible: false}); }, data: cs => ({l: rsiSeries(cs)})},
-  macd:   {pane: true,  make: sid => ({l: chart.addLineSeries({color: ACC, lineWidth: 1, priceScaleId: sid, lastValueVisible: false, priceLineVisible: false}), s: chart.addLineSeries({color: "#f472b6", lineWidth: 1, priceScaleId: sid, lastValueVisible: false, priceLineVisible: false}), h: chart.addHistogramSeries({priceScaleId: sid, lastValueVisible: false, priceLineVisible: false})}), data: cs => { const m = macdSeries(cs); return {l: m.line, s: m.signal, h: m.hist}; }},
-  stoch:  {pane: true,  make: sid => ({l: chart.addLineSeries({color: ACC, lineWidth: 1, priceScaleId: sid, lastValueVisible: false, priceLineVisible: false}), d: chart.addLineSeries({color: "#f472b6", lineWidth: 1, priceScaleId: sid, lastValueVisible: false, priceLineVisible: false})}), data: cs => { const s = stochSeries(cs); return {l: s.k, d: s.d}; }},
-  atr:    {pane: true,  make: sid => ({l: chart.addLineSeries({color: "#a78bfa", lineWidth: 1, priceScaleId: sid, lastValueVisible: false, priceLineVisible: false})}), data: cs => ({l: atrSeries(cs)})},
+  ema9:   {pane: false, make: () => ({l: chart.addLineSeries({color: ic("ema9"), lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false})}), data: cs => ({l: emaSeries(cs, 9)})},
+  ema21:  {pane: false, make: () => ({l: chart.addLineSeries({color: ic("ema21"), lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false})}), data: cs => ({l: emaSeries(cs, 21)})},
+  ema50:  {pane: false, make: () => ({l: chart.addLineSeries({color: ic("ema50"), lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false})}), data: cs => ({l: emaSeries(cs, 50)})},
+  vwap:   {pane: false, make: () => ({l: chart.addLineSeries({color: ic("vwap"), lineWidth: 2, priceLineVisible: false, lastValueVisible: true, lineStyle: LightweightCharts.LineStyle.Dotted})}), data: cs => ({l: vwapSeries(cs)})},
+  boll:   {pane: false, make: () => ({up: chart.addLineSeries({color: ic("boll"), lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false}), mid: chart.addLineSeries({color: ic("boll") + "88", lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false}), lo: chart.addLineSeries({color: ic("boll"), lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false})}), data: cs => { const b = bollSeries(cs); return {up: b.up, mid: b.mid, lo: b.lo}; }},
+  rsi:    {pane: true,  make: sid => ({l: chart.addLineSeries({color: ic("rsi"), lineWidth: 1, priceScaleId: sid, lastValueVisible: false, priceLineVisible: false})}), post: s => { s.l.createPriceLine({price: 70, color: "#7d94a655", lineStyle: LightweightCharts.LineStyle.Dashed, lineWidth: 1, axisLabelVisible: false}); s.l.createPriceLine({price: 30, color: "#7d94a655", lineStyle: LightweightCharts.LineStyle.Dashed, lineWidth: 1, axisLabelVisible: false}); }, data: cs => ({l: rsiSeries(cs)})},
+  macd:   {pane: true,  make: sid => ({l: chart.addLineSeries({color: ic("macd"), lineWidth: 1, priceScaleId: sid, lastValueVisible: false, priceLineVisible: false}), s: chart.addLineSeries({color: ic("macdSig"), lineWidth: 1, priceScaleId: sid, lastValueVisible: false, priceLineVisible: false}), h: chart.addHistogramSeries({priceScaleId: sid, lastValueVisible: false, priceLineVisible: false})}), data: cs => { const m = macdSeries(cs); return {l: m.line, s: m.signal, h: m.hist}; }},
+  stoch:  {pane: true,  make: sid => ({l: chart.addLineSeries({color: ic("stoch"), lineWidth: 1, priceScaleId: sid, lastValueVisible: false, priceLineVisible: false}), d: chart.addLineSeries({color: ic("stochSig"), lineWidth: 1, priceScaleId: sid, lastValueVisible: false, priceLineVisible: false})}), data: cs => { const s = stochSeries(cs); return {l: s.k, d: s.d}; }},
+  atr:    {pane: true,  make: sid => ({l: chart.addLineSeries({color: ic("atr"), lineWidth: 1, priceScaleId: sid, lastValueVisible: false, priceLineVisible: false})}), data: cs => ({l: atrSeries(cs)})},
 };
 const activeInd = {};   // key -> {series:{...}, pane:bool, sid}
 function syncIndicators() {
@@ -498,15 +535,16 @@ function drawOverlay() {
     const ds = d.toISOString().slice(0, 10);
     const a = etToEpoch(ds, "09:30"), b = etToEpoch(ds, "16:00"), mid = etToEpoch(ds, "00:00");
     const xa = chart.timeScale().timeToCoordinate(a), xb = chart.timeScale().timeToCoordinate(b), xm = chart.timeScale().timeToCoordinate(mid);
-    if (xa != null && xb != null) { octx.fillStyle = "rgba(70,230,255,.035)"; octx.fillRect(xa, 0, xb - xa, h); }
-    if (xm != null) { octx.strokeStyle = "#2b4a5e"; octx.setLineDash([4, 4]); octx.beginPath(); octx.moveTo(xm, 0); octx.lineTo(xm, h); octx.stroke(); octx.setLineDash([]); }
-    if (xm != null) { octx.fillStyle = "#4a6070"; octx.font = "10px system-ui"; octx.fillText(ds.slice(5), xm + 4, 12); }
+    if (xa != null && xb != null) { octx.fillStyle = alphaOf(S.set.shade || "#8a8f98", .05); octx.fillRect(xa, 0, xb - xa, h); }
+    if (xm != null) { octx.strokeStyle = S.set.sep || "#3a3a3a"; octx.setLineDash([4, 4]); octx.beginPath(); octx.moveTo(xm, 0); octx.lineTo(xm, h); octx.stroke(); octx.setLineDash([]); }
+    if (xm != null) { octx.fillStyle = S.set.sep || "#3a3a3a"; octx.font = "10px system-ui"; octx.fillText(ds.slice(5), xm + 4, 12); }
   }
   // drawings
   const t2x = t => chart.timeScale().timeToCoordinate(t), p2y = p => candles.priceToCoordinate(p);
+  const DC = {hline: "dline", vline: "dline", trend: "dline", ray: "dline", arrow: "darrow", rect: "dbox", text: "dtext", fib: "dfib"};
   for (let di = 0; di < S.draws.length; di++) {
     const dr = S.draws[di], selD = S.selDraw === di;
-    const col = selD ? "#ffffff" : "#4dd0e1";
+    const col = selD ? "#ffffff" : dc(DC[dr.type] || "dline");
     octx.strokeStyle = col; octx.fillStyle = col; octx.lineWidth = selD ? 2 : 1;
     octx.font = "11px system-ui";
     const seg = (x1, y1, x2, y2) => { octx.beginPath(); octx.moveTo(x1, y1); octx.lineTo(x2, y2); octx.stroke(); };
@@ -546,9 +584,9 @@ function drawOverlay() {
       const x1 = t2x(Math.min(dr.t1, dr.t2)), x2 = t2x(Math.max(dr.t1, dr.t2));
       const y1 = p2y(Math.max(dr.p1, dr.p2)), y2 = p2y(Math.min(dr.p1, dr.p2));
       if (x1 == null || x2 == null || y1 == null || y2 == null) continue;
-      octx.fillStyle = selD ? "rgba(255,255,255,.10)" : "rgba(77,208,225,.08)";
+      octx.fillStyle = selD ? "rgba(255,255,255,.10)" : alphaOf(dc("dboxfill"), .12);
       octx.fillRect(x1, y1, x2 - x1, y2 - y1);
-      octx.strokeRect(x1, y1, x2 - x1, y2 - y1);
+      octx.strokeStyle = col; octx.strokeRect(x1, y1, x2 - x1, y2 - y1);
     } else if (dr.type === "text") {
       const x = t2x(dr.t), y = p2y(dr.p);
       if (x == null || y == null) continue;
@@ -765,7 +803,7 @@ function snapToBar(t, price) {
 function rebuildDrawLines() {
   for (const pl of drawLines) candles.removePriceLine(pl);
   drawLines = S.draws.filter(d => d.type === "hline").map(d =>
-    candles.createPriceLine({price: d.price, color: "#4dd0e1", lineWidth: 1, lineStyle: LightweightCharts.LineStyle.Solid, axisLabelVisible: true, title: ""}));
+    candles.createPriceLine({price: d.price, color: dc("dline"), lineWidth: 1, lineStyle: LightweightCharts.LineStyle.Solid, axisLabelVisible: true, title: ""}));
   drawOverlay();
 }
 /* quick-bar pin state: which draw tools show as one-tap buttons */
@@ -800,14 +838,14 @@ function armMode(m) {
   S.mode = m; S.anchor = null; S.fibAnchor = null;
   document.querySelectorAll("#popDraw [data-d]").forEach(r => r.checked = r.dataset.d === m);
   $("btnDraw").classList.add("armed");
-  document.querySelectorAll(".pop.show").forEach(p => p.classList.remove("show"));
+  closePops();
   renderPins();
 }
 function rebuildAlertLines() {
   for (const pl of alertLines) candles.removePriceLine(pl);
   alertLines = S.alerts.filter(a => !a.hit).map(a =>
     candles.createPriceLine({price: a.price, color: WARN, lineWidth: 1, lineStyle: LightweightCharts.LineStyle.DashedDotted, axisLabelVisible: true, title: "alert"}));
-  $("nAlerts").textContent = String(S.alerts.filter(a => !a.hit).length);
+  const na = $("nAlerts"); if (na) na.textContent = String(S.alerts.filter(a => !a.hit).length);
 }
 function exitMode() {
   S.mode = null; S.fibAnchor = null; S.anchor = null;
@@ -823,17 +861,23 @@ function flashBtn(id, msg) {
 }
 
 /* ---------- toolbar wiring ---------- */
-const pops = {btnInd: "popInd", btnDraw: "popDraw", btnSet: "popSet", btnAlert: "popAlert", btnAcct: "popAcct"};
+const pops = {btnInd: "popInd", btnDraw: "popDraw", btnSet: "popSet", btnAcct: "popAcct"};
+function closePops() {
+  Object.values(pops).forEach(x => $(x).classList.remove("show"));
+  $("backdrop").classList.remove("show");
+}
 for (const [b, p] of Object.entries(pops)) {
   $(b).addEventListener("click", e => {
     e.stopPropagation();
     const elp = $(p), was = elp.classList.contains("show");
-    Object.values(pops).forEach(x => $(x).classList.remove("show"));
-    if (!was) elp.classList.add("show");
+    closePops();
+    if (!was) { elp.classList.add("show"); $("backdrop").classList.add("show"); }
   });
 }
+$("backdrop").addEventListener("click", closePops);
+document.querySelectorAll("[data-close]").forEach(x => x.addEventListener("click", closePops));
 document.addEventListener("click", e => {
-  if (!e.target.closest(".popwrap")) Object.values(pops).forEach(x => $(x).classList.remove("show"));
+  if (!e.target.closest(".popwrap") && !e.target.closest(".pop")) closePops();
 });
 document.querySelectorAll("[data-ind]").forEach(cb => {
   cb.checked = !!S.ind[cb.dataset.ind];
@@ -846,19 +890,6 @@ $("magnet").checked = S.magnet;
 $("magnet").addEventListener("change", e => { S.magnet = e.target.checked; save(LS.mag, S.magnet); });
 $("clearDraw").addEventListener("click", () => {
   S.draws = []; save(LS.draw, S.draws); rebuildDrawLines(); drawOverlay();
-});
-$("addAlert").addEventListener("click", () => {
-  S.mode = "alert"; $("btnDraw").classList.add("armed");
-  $("popAlert").classList.remove("show");
-});
-$("clearAlerts").addEventListener("click", () => {
-  S.alerts = []; save(LS.alert, S.alerts); rebuildAlertLines();
-  $("popAlert").classList.remove("show");
-});
-$("btnShot").addEventListener("click", () => {
-  const c = chart.takeScreenshot();
-  const a = document.createElement("a");
-  a.href = c.toDataURL("image/png"); a.download = `rung-${S.sym}-${Date.now()}.png`; a.click();
 });
 /* pointer drag: measure tool + box tool share the path */
 let dragging = null;
@@ -912,7 +943,9 @@ function applySettings() {
   applyChrome();
   candles.applyOptions({upColor: S.set.up, downColor: S.set.dn, wickUpColor: S.set.wup, wickDownColor: S.set.wdn});
   chart.applyOptions({layout: {background: {color: S.set.bg}},
-    grid: {vertLines: {color: S.set.grid + "80"}, horzLines: {color: S.set.grid + "80"}}});
+    grid: {vertLines: {color: S.set.grid + "80"}, horzLines: {color: S.set.grid + "80"}},
+    crosshair: {vertLine: {color: S.set.xh, labelBackgroundColor: S.set.xh},
+                horzLine: {color: S.set.xh, labelBackgroundColor: S.set.xh}}});
   document.body.style.background = S.set.bg;
   save(LS.set, S.set);
   paint();
@@ -921,6 +954,8 @@ function syncSetInputs() {
   for (const inp of document.querySelectorAll("[data-s]")) inp.value = S.set[inp.dataset.s];
   for (const inp of document.querySelectorAll("[data-lane]")) inp.value = (S.set.lanes || {})[inp.dataset.lane] || "#888888";
   for (const inp of document.querySelectorAll("[data-ch]")) inp.value = (S.set.chrome || {})[inp.dataset.ch] || "#888888";
+  for (const inp of document.querySelectorAll("[data-draw]")) inp.value = S.set.draw[inp.dataset.draw] || "#888888";
+  for (const inp of document.querySelectorAll("[data-indc]")) inp.value = S.set.ind[inp.dataset.indc] || "#888888";
   $("thMono").classList.toggle("on", S.set.theme === "mono");
   $("thColor").classList.toggle("on", S.set.theme === "color");
   renderPins();
@@ -940,6 +975,12 @@ for (const inp of document.querySelectorAll("[data-ch]")) {
     (S.set.chrome = S.set.chrome || {})[inp.dataset.ch] = inp.value;
     syncSetInputs(); applySettings();
   });
+}
+for (const inp of document.querySelectorAll("[data-draw]")) {
+  inp.addEventListener("input", () => { S.set.draw[inp.dataset.draw] = inp.value; save(LS.set, S.set); rebuildDrawLines(); });
+}
+for (const inp of document.querySelectorAll("[data-indc]")) {
+  inp.addEventListener("input", () => { S.set.ind[inp.dataset.indc] = inp.value; save(LS.set, S.set); syncIndicators(); });
 }
 $("thMono").addEventListener("click", () => { S.set.theme = "mono"; syncSetInputs(); applySettings(); });
 $("thColor").addEventListener("click", () => { S.set.theme = "color"; syncSetInputs(); applySettings(); });
@@ -988,7 +1029,7 @@ document.addEventListener("keydown", e => {
   else if (e.key === "Delete" || e.key === "Backspace") {
     if (S.selDraw != null) { S.draws.splice(S.selDraw, 1); S.selDraw = null; save(LS.draw, S.draws); rebuildDrawLines(); }
   }
-  else if (e.key === "Escape") { exitMode(); clearSel(); S.selDraw = null; drawOverlay(); }
+  else if (e.key === "Escape") { exitMode(); clearSel(); S.selDraw = null; closePops(); drawOverlay(); }
 });
 
 /* ---------- signals / journal overlays (plain names only) ---------- */
@@ -1053,7 +1094,7 @@ const acctName = a => ACCT_PLAIN[String(a.id)] || (a.name || "Account").replace(
 async function loadAccount() {
   try {
     const d = await (await fetch(SRC.account, {cache: "no-store"})).json();
-    const host = $("popAcct");
+    const host = $("acctBody");
     if (d.error || !(d.accounts || []).length) {
       host.innerHTML = `<div class="acct"><div class="dim">${esc(d.error || "no accounts")}</div></div>`;
       return;
