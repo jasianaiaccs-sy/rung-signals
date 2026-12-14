@@ -348,7 +348,7 @@ details.rgrp>summary:hover{color:var(--text)}
 "use strict";
 var $=function(s){return document.querySelector(s)};
 var esc=function(x){return String(x==null?'—':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
-var IS_LOCAL=location.hostname==='localhost'||location.hostname==='127.0.0.1'||location.port==='8792';
+var IS_LOCAL=!/\.github\.io$/.test(location.hostname);
 var APP=null,LIVE=null,lastBots=[],APP_AT=0,JOURNAL=null;
 var TITLES={today:'Today',roster:'Roster',journal:'Journal',roadmap:'Roadmap',settings:'Settings',bots:'Bots'};
 
