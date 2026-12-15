@@ -135,6 +135,21 @@
     transition:opacity .3s ease, transform .3s ease; z-index:50; }
   #toast.on { opacity:1; transform:translateX(-50%) translateY(0); }
 
+  /* ---------- live chart ---------- */
+  #live { background:#000; }
+  #live .lhead { width:100%; display:flex; align-items:center; gap:12px;
+    padding:max(10px, env(safe-area-inset-top)) 14px 8px; flex:0 0 auto; }
+  #live .lback { background:none; border:1px solid #2a2a2a; border-radius:10px;
+    color:#fff; font-size:15px; padding:6px 13px; cursor:pointer; flex:0 0 auto; }
+  #live .lback:active { transform:scale(.94); }
+  #live .ltitle { font-size:12px; letter-spacing:.3em; text-transform:uppercase;
+    color:#777; flex:1; text-align:center; }
+  #live .lstat { display:flex; gap:8px 16px; justify-content:center; flex-wrap:wrap;
+    padding:0 14px 8px; font-size:11px; color:#8a8a8a;
+    font-variant-numeric:tabular-nums; flex:0 0 auto; }
+  #live .lstat b { color:#fff; font-weight:600; }
+  #live .lframe { flex:1; width:100%; border:0; background:#000; min-height:0; }
+
   @media (prefers-reduced-motion: reduce) {
     * { animation-duration:.01s !important; transition-duration:.15s !important; }
   }
@@ -186,6 +201,17 @@
   <div class="dots" id="dots"></div>
 </div>
 
+<div class="screen" id="live">
+  <div class="lhead">
+    <button class="lback" id="liveBack">&larr; HQ</button>
+    <div class="ltitle">Live Chart</div>
+    <div style="width:64px"></div>
+  </div>
+  <div class="lstat" id="liveStat"><span>connecting&#8230;</span></div>
+  <iframe class="lframe" id="liveFrame" title="Live MNQ chart"
+          allow="autoplay; fullscreen"></iframe>
+</div>
+
 <div id="toast"></div>
 
 <script>
@@ -226,7 +252,7 @@ const BASE='https://jasianaiaccs-sy.github.io/rung-signals/';
 const LIVE='https://model-education-attended-audit.trycloudflare.com';
 const CARDS=[
   {ic:'bolt', nm:'Signals',      ds:'Your NQ signal desk â€” today\u2019s call, entry, stop, target.', url:BASE},
-  {ic:'candle',nm:'Live Chart',  ds:'Real-time MNQ â€” TradingView-style chart, live ticks.',          url:LIVE+'/chart.html'},
+  {ic:'candle',nm:'Live Chart',  ds:'Real-time MNQ â€” opens inside HQ, live ticks.',             url:LIVE+'/chart.html', live:true},
   {ic:'flag', nm:'Mission',      ds:'Trade calendar, desk to-do and the road to payout.',            url:BASE+'mission.html'},
   {ic:'chat', nm:'Telegram',     ds:'Desk alerts bot â€” pings you anywhere.',                         url:'https://t.me/JasianTradingbot'},
   {ic:'bot',  nm:'MausBot',      ds:'Open the app â€” talk to the team.',                              url:'openmausbot://', deep:true},
@@ -340,6 +366,7 @@ function buildMain(){
     const a=document.createElement('a');
     a.className='card enter';a.style.animationDelay=(i*45)+'ms';
     if(c.deep){a.href='#';a.addEventListener('click',e=>{e.preventDefault();openCard(c)});}
+    else if(c.live){a.href='#';a.addEventListener('click',e=>{e.preventDefault();openLive()});}
     else{a.href=c.url;a.target='_blank';a.rel='noopener';}
     a.innerHTML='<div><div class="ic">'+ICONS[c.ic]+'</div><div class="nm">'+c.nm+'</div><div class="ds">'+c.ds+'</div></div><div class="go">Open <span>&rarr;</span></div>';
     track.appendChild(a);
@@ -370,6 +397,7 @@ function buildMain(){
     CARDS.forEach(c=>{
       const a=document.createElement('a');a.className='tile';
       if(c.deep){a.href='#';a.addEventListener('click',e=>{e.preventDefault();openCard(c)});}
+      else if(c.live){a.href='#';a.addEventListener('click',e=>{e.preventDefault();openLive()});}
       else{a.href=c.url;a.target='_blank';a.rel='noopener';}
       a.innerHTML='<div class="ic">'+ICONS[c.ic]+'</div><div class="tn">'+c.nm+'</div>';
       g.appendChild(a);
@@ -417,6 +445,40 @@ function openCard(c){
     window.open(c.url,'_blank','noopener');
   }
 }
+/* ---------- live chart view ---------- */
+let liveStarted=false;
+const money=n=>'$'+Math.round(Number(n)||0).toLocaleString('en-US');
+async function liveStat(){
+  const el=$('#liveStat');const parts=[];
+  try{
+    const t=await (await fetch(LIVE+'/tick?sym=mnq',{cache:'no-store'})).json();
+    const lp=t.live&&(t.live.lastPrice??t.live.price);
+    parts.push('MNQ '+String(t.contract||'').replace(/^CON\./,''));
+    if(lp!=null)parts.push('last <b>'+Number(lp).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'</b>');
+  }catch(e){parts.push('chart offline')}
+  try{
+    const a=await (await fetch(LIVE+'/account',{cache:'no-store'})).json();
+    const ac=(a.accounts||[])[0];
+    if(ac){
+      parts.push('acct <b>'+money(ac.balance)+'</b>');
+      const np=(ac.positions||[]).length;
+      if(np)parts.push(np+' open pos');
+    }
+  }catch(e){}
+  try{
+    const s=await (await fetch(LIVE+'/app-data/signals.json',{cache:'no-store'})).json();
+    if(s&&s.dataThrough)parts.push('signals through '+s.dataThrough);
+    if(s&&s.trailPnl20!=null)parts.push('trail <b>'+money(s.trailPnl20)+'</b>');
+  }catch(e){}
+  el.innerHTML=parts.join(' &middot; ');
+}
+function openLive(){
+  show('#live');
+  if(!liveStarted){liveStarted=true;$('#liveFrame').src=LIVE+'/chart.html';liveStat();}
+}
+$('#liveBack').addEventListener('click',()=>show('#main'));
+setInterval(()=>{if($('#live').classList.contains('on'))liveStat()},10000);
+
 let toastT=null;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800)}
 
