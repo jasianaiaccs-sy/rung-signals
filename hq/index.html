@@ -78,7 +78,8 @@
   .trackwrap { flex:1; width:100%; display:flex; align-items:center; min-height:0; }
   #track { display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory;
     padding:0 calc(50% - min(38vw,170px)); width:100%; height:100%; align-items:center;
-    scrollbar-width:none; -ms-overflow-style:none;
+    scrollbar-width:none; -ms-overflow-style:none; touch-action:pan-x;
+    -webkit-overflow-scrolling:touch;
     scroll-behavior:smooth; }
   #track::-webkit-scrollbar { display:none; }
 
@@ -177,7 +178,7 @@
     <input id="codeInput" type="password" inputmode="text" autocomplete="off"
            placeholder="your one password" spellcheck="false">
     <div id="gateErr"></div>
-    <div class="gatehint">One password for everything â€” same as the vault</div>
+    <div class="gatehint">One password for everything — same as the vault</div>
   </div>
 </div>
 
@@ -241,7 +242,8 @@ const ICONS={
   brain:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4a3.5 3.5 0 0 0-6.5 1.8A3.8 3.8 0 0 0 4 9.4a3.8 3.8 0 0 0 1.4 7.3A3.5 3.5 0 0 0 12 20a3.5 3.5 0 0 0 6.6-3.3 3.8 3.8 0 0 0 1.4-7.3 3.8 3.8 0 0 0-1.5-3.6A3.5 3.5 0 0 0 12 4Zm0 0v16" stroke-linejoin="round"/></svg>',
   spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l2.5 2.5M16.5 16.5 19 19M5 19l2.5-2.5M16.5 7.5 19 5" stroke-linecap="round"/><circle cx="12" cy="12" r="2.6"/></svg>',
   orb  :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4" fill="currentColor" opacity=".35"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="8.5" stroke-dasharray="3 3"/></svg>',
-  candle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3v3m0 9v6M17 4v2m0 8v6" stroke-linecap="round"/><rect x="4.5" y="6" width="5" height="9" rx="1"/><rect x="14.5" y="6" width="5" height="8" rx="1"/></svg>'
+  candle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3v3m0 9v6M17 4v2m0 8v6" stroke-linecap="round"/><rect x="4.5" y="6" width="5" height="9" rx="1"/><rect x="14.5" y="6" width="5" height="8" rx="1"/></svg>',
+  layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m12 3 9 5-9 5-9-5 9-5Z" stroke-linejoin="round"/><path d="m3 13 9 5 9-5" stroke-linejoin="round"/></svg>'
 };
 
 /* Every card below maps to a place listed in rung\MY_LINKS.md (plus the
@@ -251,23 +253,24 @@ const BASE='https://jasianaiaccs-sy.github.io/rung-signals/';
    restarts and the URL changes, update this ONE line. */
 const LIVE='https://jerry-min-precision-dark.trycloudflare.com';
 const CARDS=[
-  {ic:'bolt', nm:'Signals',      ds:'Your NQ signal desk â€” today\u2019s call, entry, stop, target.', url:BASE},
-  {ic:'candle',nm:'Live Chart',  ds:'Real-time MNQ â€” opens inside HQ, live ticks.',             url:LIVE+'/chart.html', live:true},
+  {ic:'bolt', nm:'Signals',      ds:'Your NQ signal desk — today\u2019s call, entry, stop, target.', url:BASE},
+  {ic:'candle',nm:'Live Chart',  ds:'Real-time MNQ — TradingView-style chart, live ticks.',          url:LIVE+'/chart.html', live:true},
+  {ic:'layers',nm:'War Room',    ds:'One page — desk status, trade replay, morning brief and the live chart.', url:LIVE+'/desk.html', live:true},
   {ic:'flag', nm:'Mission',      ds:'Trade calendar, desk to-do and the road to payout.',            url:BASE+'mission.html'},
-  {ic:'chat', nm:'Telegram',     ds:'Desk alerts bot â€” pings you anywhere.',                         url:'https://t.me/JasianTradingbot'},
-  {ic:'bot',  nm:'MausBot',      ds:'Open the app â€” talk to the team.',                              url:'openmausbot://', deep:true},
+  {ic:'chat', nm:'Telegram',     ds:'Desk alerts bot — pings you anywhere.',                         url:'https://t.me/JasianTradingbot'},
+  {ic:'bot',  nm:'MausBot',      ds:'Open the app — talk to the team.',                              url:'openmausbot://', deep:true},
   {ic:'grid', nm:'Dashboard',    ds:'Live desk dashboard.',                          url:LIVE},
   {ic:'lock', nm:'Vault',        ds:'Private codes and notes, encrypted on this device.',            url:BASE+'vault/'},
-  {ic:'chart',nm:'Terminal',     ds:'Order-flow chart â€” footprint, delta, replay.',                  url:BASE+'terminal/'},
-  {ic:'ring', nm:'Desk HUD',     ds:'Mission view â€” equity hologram and stat rings.',                url:BASE+'hud/'},
-  {ic:'cube', nm:'The Floor',    ds:'3D office â€” one desk per bot.',                                 url:BASE+'floor/'},
-  {ic:'game', nm:'Office Game',  ds:'Walk the penthouse â€” WASD, E to talk.',                         url:BASE+'game/'},
-  {ic:'bell', nm:'Alerts',       ds:'ntfy feed â€” signal pings on this phone.',                       url:'https://ntfy.sh/JasianTrading'},
+  {ic:'chart',nm:'Terminal',     ds:'Order-flow chart — footprint, delta, replay.',                  url:BASE+'terminal/'},
+  {ic:'ring', nm:'Desk HUD',     ds:'Mission view — equity hologram and stat rings.',                url:BASE+'hud/'},
+  {ic:'cube', nm:'The Floor',    ds:'3D office — one desk per bot.',                                 url:BASE+'floor/'},
+  {ic:'game', nm:'Office Game',  ds:'Walk the penthouse — WASD, E to talk.',                         url:BASE+'game/'},
+  {ic:'bell', nm:'Alerts',       ds:'ntfy feed — signal pings on this phone.',                       url:'https://ntfy.sh/JasianTrading'},
   {ic:'link', nm:'All Links',    ds:'Every place, one page.',                                        url:BASE+'links/'},
-  {ic:'rocket',nm:'Launch',      ds:'Monday 09:20 â€” copier test countdown and checklist.',           url:BASE+'launch/'},
+  {ic:'rocket',nm:'Launch',      ds:'Monday 09:20 — copier test countdown and checklist.',           url:BASE+'launch/'},
   {ic:'target',nm:'Tracker',     ds:'Eval progress, payout log and the 30/20/50 split.',             url:BASE+'tracker/'},
-  {ic:'brain', nm:'Brain',       ds:'MausBot memory â€” read it from anywhere.',                       url:BASE+'brain/'},
-  {ic:'spark', nm:'Widget',      ds:'One-glance ticker â€” signal, PnL + iPhone home screen (guide in links).', url:BASE+'widget/'}
+  {ic:'brain', nm:'Brain',       ds:'MausBot memory — read it from anywhere.',                       url:BASE+'brain/'},
+  {ic:'spark', nm:'Widget',      ds:'One-glance ticker — signal, PnL + iPhone home screen (guide in links).', url:BASE+'widget/'}
 ];
 
 async function sha256(t){
@@ -329,7 +332,7 @@ function toGate(){
 function runWelcome(){
   const h=new Date().getHours();
   $('#greetLine').textContent =
-    h<5?'Up late â€” desk is yours.':h<12?'Good morning. Desk is yours.':h<17?'Good afternoon. Desk is yours.':'Good evening. Desk is yours.';
+    h<5?'Up late — desk is yours.':h<12?'Good morning. Desk is yours.':h<17?'Good afternoon. Desk is yours.':'Good evening. Desk is yours.';
   show('#welcome');
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     $('#loadFill').style.width='100%';
@@ -366,7 +369,7 @@ function buildMain(){
     const a=document.createElement('a');
     a.className='card enter';a.style.animationDelay=(i*45)+'ms';
     if(c.deep){a.href='#';a.addEventListener('click',e=>{e.preventDefault();openCard(c)});}
-    else if(c.live){a.href='#';a.addEventListener('click',e=>{e.preventDefault();openLive()});}
+    else if(c.live){a.href='#';a.addEventListener('click',e=>{e.preventDefault();openLive(c.url)});}
     else{a.href=c.url;a.target='_blank';a.rel='noopener';}
     a.innerHTML='<div><div class="ic">'+ICONS[c.ic]+'</div><div class="nm">'+c.nm+'</div><div class="ds">'+c.ds+'</div></div><div class="go">Open <span>&rarr;</span></div>';
     track.appendChild(a);
@@ -390,6 +393,20 @@ function buildMain(){
   track.addEventListener('scroll',()=>{requestAnimationFrame(paint);$('#hint').classList.add('gone')},{passive:true});
   paint();
 
+  /* Touch swipe: native drag with smooth-scroll off (it was fighting the
+     finger), then snap to the nearest card on release — same as arrows. */
+  let touching=false;
+  track.addEventListener('touchstart',()=>{touching=true;track.style.scrollBehavior='auto';$('#hint').classList.add('gone')},{passive:true});
+  track.addEventListener('touchend',()=>{
+    if(!touching)return;touching=false;
+    track.style.scrollBehavior='smooth';
+    const mid=track.scrollLeft+track.clientWidth/2;
+    let best=0,bd=1e9;
+    cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});
+    track.scrollTo({left:cards[best].offsetLeft+cards[best].offsetWidth/2-track.clientWidth/2});
+  });
+  track.addEventListener('touchcancel',()=>{touching=false;track.style.scrollBehavior='smooth'});
+
   let gridBuilt=false,view='carousel';
   function buildGrid(){
     if(gridBuilt)return;gridBuilt=true;
@@ -397,7 +414,7 @@ function buildMain(){
     CARDS.forEach(c=>{
       const a=document.createElement('a');a.className='tile';
       if(c.deep){a.href='#';a.addEventListener('click',e=>{e.preventDefault();openCard(c)});}
-      else if(c.live){a.href='#';a.addEventListener('click',e=>{e.preventDefault();openLive()});}
+      else if(c.live){a.href='#';a.addEventListener('click',e=>{e.preventDefault();openLive(c.url)});}
       else{a.href=c.url;a.target='_blank';a.rel='noopener';}
       a.innerHTML='<div class="ic">'+ICONS[c.ic]+'</div><div class="tn">'+c.nm+'</div>';
       g.appendChild(a);
@@ -472,9 +489,10 @@ async function liveStat(){
   }catch(e){}
   el.innerHTML=parts.join(' &middot; ');
 }
-function openLive(){
+function openLive(src){
   show('#live');
-  if(!liveStarted){liveStarted=true;$('#liveFrame').src=LIVE+'/chart.html';liveStat();}
+  src=src||LIVE+'/chart.html';
+  if($('#liveFrame').dataset.u!==src){$('#liveFrame').dataset.u=src;$('#liveFrame').src=src;liveStat();}
 }
 $('#liveBack').addEventListener('click',()=>show('#main'));
 setInterval(()=>{if($('#live').classList.contains('on'))liveStat()},10000);
@@ -494,7 +512,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
     if(await unlock(hashTok)){history.replaceState(null,'',location.pathname+location.search)}
     return;
   }
-  /* Same origin as the signals app â€” if it already unlocked here, walk straight in. */
+  /* Same origin as the signals app — if it already unlocked here, walk straight in. */
   const saved=localStorage.getItem('hq_cred')||localStorage.getItem('hq_token')||localStorage.getItem('nq_token');
   if(saved&&await unlock(saved,true))return;
   if(sessionStorage.getItem('hq_unlocked')==='1'){show('#main');buildMain()}
