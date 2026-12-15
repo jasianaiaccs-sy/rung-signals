@@ -1,16 +1,16 @@
 {
- "generatedAt": "2026-12-15 12:24 ET",
+ "generatedAt": "2026-12-15 12:29 ET",
  "source": "results/forward_paper_log.csv",
  "trackingStart": "2026-12-01",
  "definitions": {
   "prospective": "firstSeenAt inside the signal's own RTH session (same ET date, >= entry bar time, <=16:00 ET)",
   "backfilled": "signal computed on sessions already loaded in the CSV when tracking began"
  },
- "totalRows": 1051,
+ "totalRows": 1083,
  "closedRows": 1011,
- "openRows": 40,
+ "openRows": 72,
  "backfilledRows": 704,
- "prospectiveRows": 347,
+ "prospectiveRows": 379,
  "latestSignalDate": "2026-12-15",
  "byCandidate": {
   "MINE_LONDRV12_L2_S4": {
@@ -104,10 +104,10 @@
    "wins": 4
   },
   "MINE_SWP3_W0_S20_R150_PM": {
-   "rows": 11,
+   "rows": 12,
    "closed": 11,
-   "open": 0,
-   "prospective": 2,
+   "open": 1,
+   "prospective": 3,
    "backfilled": 9,
    "netPtsSum": 52.64,
    "wins": 5
@@ -140,10 +140,10 @@
    "wins": 7
   },
   "MINE_SWP11_PM_PDBAL": {
-   "rows": 6,
+   "rows": 7,
    "closed": 6,
-   "open": 0,
-   "prospective": 0,
+   "open": 1,
+   "prospective": 1,
    "backfilled": 6,
    "netPtsSum": 57.64,
    "wins": 3
@@ -275,19 +275,19 @@
    "wins": 1
   },
   "MINE_SWP10_WIDECALM2_PM_P45": {
-   "rows": 6,
+   "rows": 7,
    "closed": 6,
-   "open": 0,
-   "prospective": 2,
+   "open": 1,
+   "prospective": 3,
    "backfilled": 4,
    "netPtsSum": -51.0,
    "wins": 2
   },
   "MINE_SWP12_RNG_BAL": {
-   "rows": 3,
+   "rows": 4,
    "closed": 3,
-   "open": 0,
-   "prospective": 0,
+   "open": 1,
+   "prospective": 1,
    "backfilled": 3,
    "netPtsSum": -13.0,
    "wins": 1
@@ -311,37 +311,37 @@
    "wins": 1
   },
   "MINE_SWP12_WC2_NOTR": {
-   "rows": 5,
+   "rows": 6,
    "closed": 5,
-   "open": 0,
-   "prospective": 2,
+   "open": 1,
+   "prospective": 3,
    "backfilled": 3,
    "netPtsSum": 18.64,
    "wins": 2
   },
   "MINE_SWP12_WC2_PDBAL_R125": {
-   "rows": 3,
+   "rows": 4,
    "closed": 3,
-   "open": 0,
-   "prospective": 0,
+   "open": 1,
+   "prospective": 1,
    "backfilled": 3,
    "netPtsSum": -29.36,
    "wins": 1
   },
   "MINE_SWP12_WC2_S125": {
-   "rows": 6,
+   "rows": 7,
    "closed": 6,
-   "open": 0,
-   "prospective": 2,
+   "open": 1,
+   "prospective": 3,
    "backfilled": 4,
    "netPtsSum": -2.2,
    "wins": 2
   },
   "MINE_SWP12_WC2_S15": {
-   "rows": 6,
+   "rows": 7,
    "closed": 6,
-   "open": 0,
-   "prospective": 2,
+   "open": 1,
+   "prospective": 3,
    "backfilled": 4,
    "netPtsSum": -13.27,
    "wins": 2
@@ -374,10 +374,10 @@
    "wins": 1
   },
   "MINE_SWP7_WIDECALM2_PM": {
-   "rows": 6,
+   "rows": 7,
    "closed": 6,
-   "open": 0,
-   "prospective": 2,
+   "open": 1,
+   "prospective": 3,
    "backfilled": 4,
    "netPtsSum": -42.36,
    "wins": 2
@@ -392,37 +392,37 @@
    "wins": 1
   },
   "MINE_SWP7_WIDECALM_PM": {
-   "rows": 6,
+   "rows": 7,
    "closed": 6,
-   "open": 0,
-   "prospective": 2,
+   "open": 1,
+   "prospective": 3,
    "backfilled": 4,
    "netPtsSum": -42.36,
    "wins": 2
   },
   "MINE_SWP8_WIDECALM2_PM_R125": {
-   "rows": 6,
+   "rows": 7,
    "closed": 6,
-   "open": 0,
-   "prospective": 2,
+   "open": 1,
+   "prospective": 3,
    "backfilled": 4,
    "netPtsSum": -62.36,
    "wins": 2
   },
   "MINE_SWP8_WIDECALM2_PM_R175": {
-   "rows": 6,
+   "rows": 7,
    "closed": 6,
-   "open": 0,
-   "prospective": 2,
+   "open": 1,
+   "prospective": 3,
    "backfilled": 4,
    "netPtsSum": -22.36,
    "wins": 2
   },
   "MINE_SWP9_WIDECALM2_PM_P40": {
-   "rows": 6,
+   "rows": 7,
    "closed": 6,
-   "open": 0,
-   "prospective": 2,
+   "open": 1,
+   "prospective": 3,
    "backfilled": 4,
    "netPtsSum": -46.0,
    "wins": 2
@@ -842,28 +842,28 @@
    "wins": 1
   },
   "MINE_SWP12_RNG_P35": {
-   "rows": 3,
+   "rows": 4,
    "closed": 3,
-   "open": 0,
-   "prospective": 1,
+   "open": 1,
+   "prospective": 2,
    "backfilled": 2,
    "netPtsSum": -11.75,
    "wins": 1
   },
   "MINE_SWP4_RNGCON_PM_S20": {
-   "rows": 3,
+   "rows": 4,
    "closed": 3,
-   "open": 0,
-   "prospective": 1,
+   "open": 1,
+   "prospective": 2,
    "backfilled": 2,
    "netPtsSum": -23.0,
    "wins": 1
   },
   "MINE_SWP4_RNGCON_PM_S25": {
-   "rows": 3,
+   "rows": 4,
    "closed": 3,
-   "open": 0,
-   "prospective": 1,
+   "open": 1,
+   "prospective": 2,
    "backfilled": 2,
    "netPtsSum": -23.0,
    "wins": 1
@@ -878,46 +878,46 @@
    "wins": 1
   },
   "MINE_SWP5_RNGCON_PM_R125": {
-   "rows": 3,
+   "rows": 4,
    "closed": 3,
-   "open": 0,
-   "prospective": 1,
+   "open": 1,
+   "prospective": 2,
    "backfilled": 2,
    "netPtsSum": -33.0,
    "wins": 1
   },
   "MINE_SWP5_RNGCON_PM_R175": {
-   "rows": 3,
+   "rows": 4,
    "closed": 3,
-   "open": 0,
-   "prospective": 1,
+   "open": 1,
+   "prospective": 2,
    "backfilled": 2,
    "netPtsSum": -13.0,
    "wins": 1
   },
   "MINE_SWP5_RNGCON_PM_S15": {
-   "rows": 3,
+   "rows": 4,
    "closed": 3,
-   "open": 0,
-   "prospective": 1,
+   "open": 1,
+   "prospective": 2,
    "backfilled": 2,
    "netPtsSum": -23.0,
    "wins": 1
   },
   "MINE_SWP5_RNGCON_PM_S175": {
-   "rows": 3,
+   "rows": 4,
    "closed": 3,
-   "open": 0,
-   "prospective": 1,
+   "open": 1,
+   "prospective": 2,
    "backfilled": 2,
    "netPtsSum": -23.0,
    "wins": 1
   },
   "MINE_SWP5_RNGCON_PM_S225": {
-   "rows": 3,
+   "rows": 4,
    "closed": 3,
-   "open": 0,
-   "prospective": 1,
+   "open": 1,
+   "prospective": 2,
    "backfilled": 2,
    "netPtsSum": -23.0,
    "wins": 1
@@ -977,55 +977,55 @@
    "wins": 1
   },
   "MINE_SWP6_RNGCON_PM_R100": {
-   "rows": 3,
+   "rows": 4,
    "closed": 3,
-   "open": 0,
-   "prospective": 1,
+   "open": 1,
+   "prospective": 2,
    "backfilled": 2,
    "netPtsSum": -43.0,
    "wins": 1
   },
   "MINE_SWP6_RNGCON_PM_R125": {
-   "rows": 3,
+   "rows": 4,
    "closed": 3,
-   "open": 0,
-   "prospective": 1,
+   "open": 1,
+   "prospective": 2,
    "backfilled": 2,
    "netPtsSum": -33.0,
    "wins": 1
   },
   "MINE_SWP6_RNGCON_PM_R175": {
-   "rows": 3,
+   "rows": 4,
    "closed": 3,
-   "open": 0,
-   "prospective": 1,
+   "open": 1,
+   "prospective": 2,
    "backfilled": 2,
    "netPtsSum": -13.0,
    "wins": 1
   },
   "MINE_SWP6_RNGCON_PM_S125": {
-   "rows": 3,
+   "rows": 4,
    "closed": 3,
-   "open": 0,
-   "prospective": 1,
+   "open": 1,
+   "prospective": 2,
    "backfilled": 2,
    "netPtsSum": -22.75,
    "wins": 1
   },
   "MINE_SWP6_RNGCON_PM_S250": {
-   "rows": 3,
+   "rows": 4,
    "closed": 3,
-   "open": 0,
-   "prospective": 1,
+   "open": 1,
+   "prospective": 2,
    "backfilled": 2,
    "netPtsSum": -23.0,
    "wins": 1
   },
   "MINE_SWP6_RNGCON_PM_S300": {
-   "rows": 3,
+   "rows": 4,
    "closed": 3,
-   "open": 0,
-   "prospective": 1,
+   "open": 1,
+   "prospective": 2,
    "backfilled": 2,
    "netPtsSum": -23.0,
    "wins": 1
@@ -1067,46 +1067,46 @@
    "wins": 1
   },
   "MINE_SWP8_RNGCON_PM_P40": {
-   "rows": 3,
+   "rows": 4,
    "closed": 3,
-   "open": 0,
-   "prospective": 1,
+   "open": 1,
+   "prospective": 2,
    "backfilled": 2,
    "netPtsSum": -23.0,
    "wins": 1
   },
   "MINE_SWP9_RNGCON_P40_R125": {
-   "rows": 3,
+   "rows": 4,
    "closed": 3,
-   "open": 0,
-   "prospective": 1,
+   "open": 1,
+   "prospective": 2,
    "backfilled": 2,
    "netPtsSum": -33.0,
    "wins": 1
   },
   "MINE_SWP9_RNGCON_P40_R175": {
-   "rows": 3,
+   "rows": 4,
    "closed": 3,
-   "open": 0,
-   "prospective": 1,
+   "open": 1,
+   "prospective": 2,
    "backfilled": 2,
    "netPtsSum": -13.0,
    "wins": 1
   },
   "MINE_SWP5_RNGCON_PM_W1": {
-   "rows": 3,
+   "rows": 4,
    "closed": 3,
-   "open": 0,
-   "prospective": 1,
+   "open": 1,
+   "prospective": 2,
    "backfilled": 2,
    "netPtsSum": -123.0,
    "wins": 0
   },
   "MINE_SWP5_RNGCON_PM_W2": {
-   "rows": 2,
+   "rows": 3,
    "closed": 2,
-   "open": 0,
-   "prospective": 0,
+   "open": 1,
+   "prospective": 1,
    "backfilled": 2,
    "netPtsSum": 18.0,
    "wins": 1
