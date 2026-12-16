@@ -566,7 +566,20 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
   if(saved&&await unlock(saved,true))return;
   if(sessionStorage.getItem('hq_unlocked')==='1'){show('#main');buildMain()}
 })();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator){
+  /* Keep the installed app current: check for a new worker on load, on every
+     return to the app, and every 30 min; reload once when it takes over. */
+  let reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(reloaded)return;reloaded=true;location.reload();
+  });
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+    const upd=()=>reg.update().catch(()=>{});
+    upd();
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')upd()});
+    setInterval(upd,30*60*1000);
+  }).catch(()=>{});
+}
 </script>
 <div id="rungThemeBox" style="position:fixed;right:10px;bottom:10px;z-index:999;opacity:.55"><select id="rungTheme" title="Colors" style="background:#111;color:#fff;border:1px solid #333;border-radius:8px;font:11px system-ui;padding:4px 8px"><option value="dark">Black</option><option value="color">Original</option><option value="mono">Mono</option></select></div><script>(function(){var d=document.documentElement,s=document.getElementById('rungTheme'),v=localStorage.getItem('rung_theme')||'dark';d.setAttribute('data-theme',v);s.value=v;s.addEventListener('change',function(){d.setAttribute('data-theme',s.value);localStorage.setItem('rung_theme',s.value)})})();</script></body>
 </html>
