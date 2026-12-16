@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T18:30:17.275365+00:00",
+ "updated": "2026-12-16T18:34:25.457145+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -341,9 +341,14 @@
    "waitingForTeammates": false,
    "tasks": [
     {
-     "title": "Ledger diag batch 3",
+     "title": "Ledger diag batch 4 — defined exits",
      "busy": true,
-     "updatedAt": 1797445813505
+     "updatedAt": 1797446038597
+    },
+    {
+     "title": "Ledger diag batch 3",
+     "busy": false,
+     "updatedAt": 1797445991303
     },
     {
      "title": "Ledger big-move diag batch 2",
@@ -394,16 +399,11 @@
      "title": "@Vega · Exit-verify request (same standard as your LEDG…",
      "busy": false,
      "updatedAt": 1796695445343
-    },
-    {
-     "title": "@MausBot · First job. Source: results\\asia25_on_open_gap_s…",
-     "busy": false,
-     "updatedAt": 1797437918728
     }
    ],
-   "taskTotal": 13,
+   "taskTotal": 14,
    "openTasks": 1,
-   "lastUpdate": 1797445813505
+   "lastUpdate": 1797446038597
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
@@ -920,10 +920,15 @@
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Vega NL1+NB1m frozen score",
+     "busy": true,
+     "updatedAt": 1797446063874
+    },
     {
      "title": "Vega GH1+M31 frozen score",
      "busy": false,
@@ -978,29 +983,24 @@
      "title": "Vega EXP-ON refinements",
      "busy": false,
      "updatedAt": 1797411401523
-    },
-    {
-     "title": "Vega STREAM3 cells",
-     "busy": false,
-     "updatedAt": 1797408782374
     }
    ],
-   "taskTotal": 88,
-   "openTasks": 0,
-   "lastUpdate": 1797445471854
+   "taskTotal": 89,
+   "openTasks": 1,
+   "lastUpdate": 1797446063874
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Rung all-day hunt drive · Dec 16, 12:21 PM",
      "busy": false,
-     "updatedAt": 1797445720971
+     "updatedAt": 1797446030891
     },
     {
      "title": "Rung morning rundown · Dec 16, 8:45 AM",
@@ -1060,7 +1060,7 @@
    ],
    "taskTotal": 624,
    "openTasks": 0,
-   "lastUpdate": 1797445720971
+   "lastUpdate": 1797446030891
   }
  ],
  "signals": {
