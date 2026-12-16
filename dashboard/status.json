@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T18:00:16.401848+00:00",
+ "updated": "2026-12-16T18:04:16.962632+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -336,14 +336,14 @@
    "id": "f3424976-a3d4-465b-8b96-ec149ae6d6ff",
    "name": "Ledger",
    "title": "Win/Loss Anatomy (Rung)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Ledger big-move diag batch 2",
-     "busy": true,
-     "updatedAt": 1797443997267
+     "busy": false,
+     "updatedAt": 1797444058791
     },
     {
      "title": "Ledger big-move diagnostics",
@@ -402,8 +402,8 @@
     }
    ],
    "taskTotal": 12,
-   "openTasks": 1,
-   "lastUpdate": 1797443997267
+   "openTasks": 0,
+   "lastUpdate": 1797444058791
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
@@ -920,10 +920,15 @@
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Vega GH1+M31 frozen score",
+     "busy": true,
+     "updatedAt": 1797444254134
+    },
     {
      "title": "Vega L-OD1 overnight-drive cell",
      "busy": false,
@@ -978,29 +983,24 @@
      "title": "Vega STREAM3 cells",
      "busy": false,
      "updatedAt": 1797408782374
-    },
-    {
-     "title": "Vega ST-3 small-size cells",
-     "busy": false,
-     "updatedAt": 1797406333405
     }
    ],
-   "taskTotal": 87,
-   "openTasks": 0,
-   "lastUpdate": 1797443600383
+   "taskTotal": 88,
+   "openTasks": 1,
+   "lastUpdate": 1797444254134
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Rung all-day hunt drive · Dec 16, 12:21 PM",
      "busy": false,
-     "updatedAt": 1797443652934
+     "updatedAt": 1797444083224
     },
     {
      "title": "Rung morning rundown · Dec 16, 8:45 AM",
@@ -1060,7 +1060,7 @@
    ],
    "taskTotal": 624,
    "openTasks": 0,
-   "lastUpdate": 1797443652934
+   "lastUpdate": 1797444083224
   }
  ],
  "signals": {
