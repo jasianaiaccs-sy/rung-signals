@@ -141,7 +141,13 @@
   .tile .tn { font-size:10px; font-weight:600; letter-spacing:.03em; color:#ababab;
     text-align:center; padding:0 4px; }
   .tile:active { transform:scale(.94); }
-  @media (max-width:380px){ #grid{gap:8px} .tile .tn{font-size:9px} }
+  @media (max-width:600px){
+    #grid { grid-template-columns:repeat(3,1fr); gap:8px; }
+    .tile { aspect-ratio:auto; height:62px; }
+    .tile .ic { width:17px; height:17px; }
+    .tile .tn { font-size:8.5px; }
+  }
+  @media (max-width:380px){ #grid{gap:6px} .tile{height:56px} .tile .tn{font-size:8px} }
 
   #toast { position:fixed; left:50%; bottom:90px; transform:translateX(-50%) translateY(8px);
     background:#fff; color:#000; font-size:13px; font-weight:600; padding:10px 18px;
