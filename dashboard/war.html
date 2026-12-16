@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000">
+<title>War Room — Rung</title>
+<script>if(!/[?&]embed=1/.test(location.search))location.replace('desk.html?view=war'+location.hash)</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#000;color:#e8e8e8;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;align-items:baseline;justify-content:space-between;padding:14px 16px 10px;border-bottom:1px solid #1c1c1c;position:sticky;top:0;background:#000;z-index:5}
+h1{font-size:13px;letter-spacing:.35em;text-transform:uppercase;margin:0;font-weight:600}
+#upd{font-size:11px;color:#666;font-variant-numeric:tabular-nums}
+main{padding:12px 12px 40px;max-width:900px;margin:0 auto}
+.sec{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#666;margin:18px 0 4px}
+.secsub{font-size:11px;color:#555;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.card{border:1px solid #222;border-radius:12px;padding:10px 12px;background:#0a0a0a}
+.card .k{font-size:10px;color:#777;text-transform:uppercase;letter-spacing:.08em}
+.card .v{font-size:19px;font-weight:600;margin-top:3px;font-variant-numeric:tabular-nums}
+.card .s{font-size:11px;color:#999;margin-top:2px}
+.pos{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #161616;font-size:13px}
+.pos:last-child{border-bottom:0}
+.pos .pn{color:#bbb}.pos .pp{font-variant-numeric:tabular-nums;text-align:right}
+.win{color:#fff}.loss{color:#888}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#666;text-align:left;padding:4px 6px;border-bottom:1px solid #222}
+td{padding:6px;border-bottom:1px solid #141414;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:1px 7px;border-radius:99px;font-size:10px;border:1px solid #333;color:#aaa}
+.pill.open{border-color:#fff;color:#fff}
+.pill.closed{color:#888}
+.empty{color:#555;font-size:12px;padding:6px 0}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.dot.ok{background:#fff}.dot.bad{background:#3a3a3a;border:1px solid #888}
+a{color:#ccc}
+</style>
+</head>
+<body>
+<header><h1>War Room</h1><span id="upd">—</span></header>
+<main>
+  <div class="sec">Accounts</div>
+  <div class="secsub">Your trading accounts — the money in each and what's open right now.</div>
+  <div class="grid" id="accounts"><div class="empty">loading…</div></div>
+  <div class="sec">Market — MNQ</div>
+  <div class="secsub">The price we're trading, live — and how far it moved today.</div>
+  <div class="grid" id="market"></div>
+  <div class="sec">Engine</div>
+  <div class="secsub">The robot that watches the market and fires signals — this shows it's awake, what it last did, and how many days in a row it's been quiet.</div>
+  <div class="grid" id="engine"></div>
+  <div class="grid" id="dry" style="margin-top:8px"></div>
+  <div class="sec">Today's signals <span id="sigNet" style="color:#888"></span></div>
+  <div class="secsub">Every call the system made today — the trade, where it went, and whether it won or lost.</div>
+  <div id="signals"><div class="empty">loading…</div></div>
+  <div class="sec">Today's live trades</div>
+  <div class="secsub">Trades actually placed in your accounts today.</div>
+  <div id="trades"><div class="empty">loading…</div></div>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const J=async u=>{const r=await fetch(u,{cache:'no-store'});return r.json()};
+const money=n=>'$'+Math.round(Number(n)||0).toLocaleString('en-US');
+const pts=n=>(Number(n)>=0?'+':'')+Number(n||0).toFixed(1);
+const ET=todayStr=>{ // today's ET date YYYY-MM-DD
+  return new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});
+};
+const today=ET();
+function card(k,v,s){return `<div class="card"><div class="k">${k}</div><div class="v">${v}</div>${s?`<div class="s">${s}</div>`:''}</div>`}
+
+async function loadFast(){
+  try{
+    const [tick,acct,hb]=await Promise.all([
+      J('/tick?sym=mnq'),J('/account'),J('/heartbeat')]);
+    // market strip
+    const lp=tick.live&&(tick.live.lastPrice??tick.live.price);
+    $('#market').innerHTML=
+      card('Last',lp!=null?Number(lp).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—',String(tick.contract||'').replace(/^CON\./,''))+
+      card('Day range',window._dayRange||'—',window._dayVol?('vol '+window._dayVol):'');
+    // engine
+    const age=hb.ts_et?Math.round((Date.now()-new Date(hb.ts_et).getTime())/1000):null;
+    const fresh=age!=null&&age<900;
+    $('#engine').innerHTML=
+      card('Loop',fresh?'<span class="dot ok"></span>alive':'<span class="dot bad"></span>'+(age==null?'no heartbeat':age+'s ago'),hb.posture||'—',hb.lane?('lane '+hb.lane):'')+
+      card('Last run',hb.result||'—',hb.traded!=null?hb.traded+' traded':'')+
+      card('Armed',hb.armed?'yes':'no',hb.creds_present?'creds ok':'NO CREDS');
+    // accounts
+    const accts=(acct.accounts||[]);
+    $('#accounts').innerHTML=accts.length?accts.map(a=>{
+      let pos='';
+      (a.positions||[]).forEach(p=>{pos+=`<div class="pos"><span class="pn">${p.contract||''} ×${p.netPos}</span><span class="pp ${Number(p.openPnL)>=0?'win':'loss'}">${money(p.openPnL)}</span></div>`});
+      if(!pos)pos='<div class="empty">flat</div>';
+      return `<div class="card" style="grid-column:span 2"><div class="k">${a.name||'account'} · ${money(a.balance)} · ${a.orders||0} orders</div>${pos}</div>`;
+    }).join(''):'<div class="empty">'+(acct.error||'no accounts')+'</div>';
+    $('#upd').textContent='updated '+new Date().toLocaleTimeString();
+  }catch(e){$('#upd').textContent='offline'}
+}
+async function loadDay(){
+  try{
+    const [j,lt]=await Promise.all([J('/app-data/journal.json'),J('/app-data/live_trades.json')]);
+    const sig=(j.entries||[]).filter(e=>e.date===today);
+    const net=sig.reduce((a,e)=>a+(Number(e.netPts)||0),0);
+    $('#sigNet').textContent=sig.length?`— ${sig.length} signals, net ${pts(net)} pts`:'— none today';
+    $('#signals').innerHTML=sig.length?`<table><tr><th>time</th><th>side</th><th>member</th><th>entry</th><th>exit</th><th>why</th><th>pts</th></tr>`+
+      sig.map(e=>`<tr><td>${e.time||''}</td><td>${e.side||''}</td><td>${e.member||e.candidate||''}</td><td>${e.entry??''}</td><td>${e.exit??'—'}</td><td>${e.exitReason||e.status||''}</td><td class="${Number(e.netPts)>=0?'win':'loss'}">${e.netPts==null?'—':pts(e.netPts)}</td></tr>`).join('')+'</table>'
+      :'<div class="empty">no signals fired today</div>';
+    const tr=(lt.entries||[]).filter(e=>e.date===today);
+    $('#trades').innerHTML=tr.length?`<table><tr><th>time</th><th>side</th><th>lane</th><th>entry</th><th>exit</th><th>status</th><th>pts</th></tr>`+
+      tr.map(e=>`<tr><td>${e.time||''}</td><td>${e.side||''}</td><td>${e.lane||''}</td><td>${e.entry??''}</td><td>${e.exit??'—'}</td><td><span class="pill ${e.status||''}">${e.status||''}</span></td><td class="${Number(e.netPts)>=0?'win':'loss'}">${e.netPts==null?'—':pts(e.netPts)}</td></tr>`).join('')+'</table>'
+      :'<div class="empty">no live trades today</div>';
+    // dry streak: consecutive WEEKDAYS (ending today) with no closed signal
+    const byDate={};(j.entries||[]).forEach(e=>{(byDate[e.date]=byDate[e.date]||[]).push(e)});
+    let streak=0,d=new Date();
+    for(let i=0;i<40;i++){
+      const dow=d.getDay();
+      if(dow!==0&&dow!==6){
+        const ds=d.toLocaleDateString('en-CA',{timeZone:'America/New_York'});
+        const day=byDate[ds]||[];
+        if(day.some(e=>e.status==='closed'||e.netPts!=null))break;
+        streak++;
+      }
+      d.setDate(d.getDate()-1);
+    }
+    $('#dry').innerHTML=card('Dry streak',streak+'d','consecutive weekdays, no closed signal');
+  }catch(e){}
+}
+async function loadBars(){
+  try{
+    const b=await J('/bars?sym=mnq');
+    // today's ET session bars -> hi/lo/vol
+    const now=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});
+    const day=(b.bars||[]).filter(x=>new Date(x.t).toLocaleDateString('en-CA',{timeZone:'America/New_York'})===now);
+    if(day.length){
+      const h=Math.max(...day.map(x=>x.h)),l=Math.min(...day.map(x=>x.l));
+      window._dayRange=(h-l).toFixed(2)+' <span style="font-size:11px;color:#888">'+l.toFixed(2)+'–'+h.toFixed(2)+'</span>';
+      window._dayVol=Math.round(day.reduce((a,x)=>a+(x.v||0),0)).toLocaleString();
+      loadFast();
+    }
+  }catch(e){}
+}
+loadFast();loadDay();loadBars();
+setInterval(loadFast,5000);setInterval(loadDay,60000);setInterval(loadBars,30000);
+</script>
+</body>
+</html>
