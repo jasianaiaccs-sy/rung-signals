@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000">
+<title>Trade Replay — Rung</title>
+<script>if(!/[?&]embed=1/.test(location.search))location.replace('desk.html?view=replay'+location.hash)</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#000;color:#e8e8e8;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #1c1c1c;position:sticky;top:0;background:#000;z-index:5;flex-wrap:wrap}
+h1{font-size:13px;letter-spacing:.35em;text-transform:uppercase;margin:0;font-weight:600}
+select,input[type=date]{background:#111;color:#fff;border:1px solid #333;border-radius:8px;font:12px system-ui;padding:6px 8px}
+.controls{display:flex;gap:6px;align-items:center;padding:10px 14px;flex-wrap:wrap}
+button{background:#111;color:#fff;border:1px solid #333;border-radius:8px;font:12px system-ui;padding:7px 12px;cursor:pointer}
+button.on{background:#fff;color:#000;border-color:#fff}
+#cv{display:block;width:100%;height:52vh;min-height:280px;background:#000;touch-action:none}
+#info{display:flex;justify-content:space-between;padding:0 14px 8px;font-size:12px;color:#999;font-variant-numeric:tabular-nums;flex-wrap:wrap;gap:6px}
+#sigs{padding:4px 14px 30px;font-size:12px}
+#sigs .row{display:flex;gap:10px;padding:5px 0;border-bottom:1px solid #141414;color:#bbb;flex-wrap:wrap}
+#sigs .t{color:#777;min-width:42px}
+.up{color:#fff}.dn{color:#888}
+.empty{color:#555;padding:14px}
+</style>
+</head>
+<body>
+<header><h1>Replay</h1><select id="dateSel"></select><span id="src" style="font-size:10px;color:#555"></span></header>
+<div style="padding:8px 14px 0;font-size:11px;color:#555">Pick a day, press play — the chart draws itself one bar at a time so you can see exactly when each signal fired.</div>
+<canvas id="cv"></canvas>
+<div id="info"><span id="barInfo">—</span><span id="posInfo"></span></div>
+<div class="controls">
+  <button id="bPlay">▶ Play</button>
+  <button id="bStep">Step ▸</button>
+  <button class="spd on" data-s="1">1×</button>
+  <button class="spd" data-s="5">5×</button>
+  <button class="spd" data-s="20">20×</button>
+  <input type="range" id="scrub" min="0" max="1000" value="0" style="flex:1;min-width:100px">
+</div>
+<div style="padding:10px 14px 0;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#666">Signals that fired this day</div>
+<div id="sigs"><div class="empty">pick a date</div></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const J=async u=>{const r=await fetch(u,{cache:'no-store'});return r.json()};
+const cv=$('#cv'),ctx=cv.getContext('2d');
+let bars=[],sigs=[],idx=0,playing=false,speed=1,timer=null,journal=[];
+const RATE={1:4,5:20,20:80}; // bars/sec
+
+async function init(){
+  const d=await J('/replay');
+  const sel=$('#dateSel');
+  sel.innerHTML=d.dates.map(x=>`<option>${x}</option>`).join('');
+  sel.value=d.dates[0]||'';
+  sel.onchange=()=>load(sel.value);
+  journal=(await J('/app-data/journal.json')).entries||[];
+  if(sel.value)load(sel.value);
+}
+async function load(date){
+  const r=await J('/replay?date='+date);
+  bars=r.bars||[];idx=0;playing=false;updPlay();
+  $('#src').textContent=bars.length?bars.length+' bars':'no data for '+date;
+  sigs=journal.filter(e=>e.date===date).map(e=>{
+    const bi=bars.findIndex(b=>b.t===e.time);
+    return{...e,bi};
+  }).filter(s=>s.bi>=0);
+  $('#sigs').innerHTML=sigs.length?sigs.map(s=>
+    `<div class="row"><span class="t">${s.time}</span><span class="${s.side==='long'?'up':'dn'}">${s.side==='long'?'▲':'▼'} ${s.side}</span><span>${s.member||s.candidate||''}</span><span>entry ${s.entry??'—'}</span><span>stop ${s.stop??'—'}</span><span>tgt ${s.target??'—'}</span><span class="${Number(s.netPts)>=0?'up':'dn'}">${s.netPts==null?'open':(Number(s.netPts)>=0?'+':'')+Number(s.netPts).toFixed(1)+' pts'}</span></div>`).join('')
+    :'<div class="empty">no signals this day</div>';
+  draw();
+}
+function updPlay(){$('#bPlay').textContent=playing?'❚❚ Pause':'▶ Play';$('#bPlay').classList.toggle('on',playing)}
+function step(){idx=Math.min(bars.length,idx+1);draw()}
+function tick(){
+  idx+=RATE[speed]/30; // ~30fps
+  if(idx>=bars.length){idx=bars.length;playing=false;updPlay()}
+  draw();
+}
+$('#bPlay').onclick=()=>{playing=!playing;updPlay();
+  clearInterval(timer);if(playing)timer=setInterval(tick,33);};
+$('#bStep').onclick=()=>{playing=false;clearInterval(timer);updPlay();step()};
+document.querySelectorAll('.spd').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.spd').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');speed=+b.dataset.s;
+});
+$('#scrub').oninput=e=>{playing=false;clearInterval(timer);updPlay();idx=Math.round(bars.length*e.target.value/1000);draw()};
+
+function draw(){
+  const W=cv.width=cv.clientWidth*devicePixelRatio,H=cv.height=cv.clientHeight*devicePixelRatio;
+  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  const w=cv.clientWidth,h=cv.clientHeight;
+  ctx.fillStyle='#000';ctx.fillRect(0,0,w,h);
+  if(!bars.length){return}
+  idx=Math.min(idx,bars.length);
+  $('#scrub').value=Math.round(idx/bars.length*1000);
+  const WIN=140,start=Math.max(0,idx-WIN),end=Math.max(1,idx);
+  const view=bars.slice(start,end);
+  let lo=1e18,hi=-1e18;
+  view.forEach(b=>{lo=Math.min(lo,b.l);hi=Math.max(hi,b.h)});
+  const pad=(hi-lo)*0.08||1;lo-=pad;hi+=pad;
+  const cw=w/view.length,bw=Math.max(1,Math.min(8,cw*0.62));
+  const X=i=>i*cw+cw/2,Y=p=>h-((p-lo)/(hi-lo))*(h-8)-4;
+  // grid
+  ctx.strokeStyle='#161616';ctx.fillStyle='#555';ctx.font='10px system-ui';ctx.textAlign='left';
+  for(let g=0;g<=4;g++){const p=lo+(hi-lo)*g/4,y=Y(p);
+    ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();
+    ctx.fillText(p.toFixed(1),4,y-2);}
+  // candles
+  view.forEach((b,i)=>{
+    const up=b.c>=b.o,x=X(i);
+    ctx.strokeStyle=up?'#e8e8e8':'#4a4a4a';ctx.fillStyle=up?'#e8e8e8':'#4a4a4a';
+    ctx.beginPath();ctx.moveTo(x,Y(b.h));ctx.lineTo(x,Y(b.l));ctx.stroke();
+    const y1=Y(Math.max(b.o,b.c)),y2=Y(Math.min(b.o,b.c));
+    ctx.fillRect(x-bw/2,y1,bw,Math.max(1,y2-y1));
+  });
+  // last price line
+  if(idx>0){const b=bars[idx-1],y=Y(b.c);
+    ctx.strokeStyle='#fff';ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#fff';ctx.fillText(b.c.toFixed(2),w-70,y-3);}
+  // signal markers that have "arrived"
+  sigs.forEach(s=>{
+    if(s.bi<start||s.bi>=idx)return;
+    const b=bars[s.bi],x=X(s.bi-start),y=Y(s.side==='long'?b.h:b.l);
+    const win=s.netPts!=null&&Number(s.netPts)>=0;
+    ctx.fillStyle=win?'#fff':'#666';
+    ctx.strokeStyle='#fff';ctx.lineWidth=1;
+    ctx.beginPath();
+    if(s.side==='long'){ctx.moveTo(x,y+8);ctx.lineTo(x-5,y-2);ctx.lineTo(x+5,y-2);}
+    else{ctx.moveTo(x,y-8);ctx.lineTo(x-5,y+2);ctx.lineTo(x+5,y+2);}
+    ctx.closePath();ctx.fill();ctx.stroke();
+  });
+  const cur=idx>0?bars[idx-1]:null;
+  $('#barInfo').textContent=cur?`${bars[idx-1].t}  O ${cur.o} H ${cur.h} L ${cur.l} C ${cur.c}  vol ${Math.round(cur.v||0)}`:'—';
+  $('#posInfo').textContent=`bar ${idx}/${bars.length}`;
+}
+cv.addEventListener('click',()=>{ // tap canvas = step forward
+  if(!playing){step()}
+});
+init();
+</script>
+</body>
+</html>
