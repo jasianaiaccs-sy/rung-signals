@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T19:30:16.809079+00:00",
+ "updated": "2026-12-16T19:34:22.510645+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -190,10 +190,15 @@
    "id": "2321ca95-883c-4ab1-b168-211dd85ebd84",
    "name": "Audit",
    "title": "Verification (Rung)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "@Forge · Audit — spot-verify request for the eval-lane c…",
+     "busy": true,
+     "updatedAt": 1797449661418
+    },
     {
      "title": "Audit live-convergence verify",
      "busy": false,
@@ -248,16 +253,11 @@
      "title": "Audit verify N12 wiring",
      "busy": false,
      "updatedAt": 1797404901425
-    },
-    {
-     "title": "Audit N12 eval boundary",
-     "busy": false,
-     "updatedAt": 1797403543936
     }
    ],
-   "taskTotal": 21,
-   "openTasks": 0,
-   "lastUpdate": 1797443600771
+   "taskTotal": 22,
+   "openTasks": 1,
+   "lastUpdate": 1797449661418
   },
   {
    "id": "ac395fb1-0202-4f4b-a044-efc52b8877d3",
@@ -995,7 +995,7 @@
    "title": "",
    "activity": "working",
    "busy": true,
-   "waitingForTeammates": false,
+   "waitingForTeammates": true,
    "tasks": [
     {
      "title": "Rung all-day hunt drive · Dec 16, 12:21 PM",
