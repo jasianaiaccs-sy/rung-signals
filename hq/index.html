@@ -70,13 +70,15 @@
 
   /* ---------- main ---------- */
   #main { justify-content:flex-start; padding-top:max(28px, env(safe-area-inset-top)); }
-  .hbar { width:100%; display:flex; align-items:baseline; justify-content:space-between;
+  .hbar { width:100%; max-width:1120px; margin:0 auto; display:flex; align-items:baseline; justify-content:space-between;
     padding:6px 26px 0; }
   .hbar .t { font-size:12px; letter-spacing:.4em; text-transform:uppercase; color:#777; }
   .hbar .d { font-size:11px; color:#4c4c4c; letter-spacing:.08em; }
 
   .gtabs { display:flex; gap:8px; padding:12px 26px 2px; overflow-x:auto;
-    scrollbar-width:none; -ms-overflow-style:none; }
+    scrollbar-width:none; -ms-overflow-style:none; width:100%; max-width:1120px;
+    margin:0 auto; justify-content:center; }
+  @media (max-width:480px){ .gtabs{justify-content:flex-start} }
   .gtabs::-webkit-scrollbar { display:none; }
   .gtab { flex:0 0 auto; background:#0d0d0d; border:1px solid #2a2a2a; color:#8f8f8f;
     border-radius:999px; padding:7px 16px; font-size:11.5px; font-weight:600;
@@ -84,15 +86,16 @@
     transition:background .2s ease, color .2s ease, border-color .2s ease; }
   .gtab.on { background:#fff; color:#000; border-color:#fff; }
 
-  .trackwrap { flex:1; width:100%; display:flex; align-items:center; min-height:0; }
-  #track { display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory;
+  .trackwrap { flex:1; width:100%; max-width:1120px; margin:0 auto;
+    display:flex; align-items:center; min-height:0; }
+  #track { display:flex; gap:18px; overflow-x:auto;
     padding:0 calc(50% - min(38vw,170px)); width:100%; height:100%; align-items:center;
-    scrollbar-width:none; -ms-overflow-style:none; touch-action:pan-x;
+    scrollbar-width:none; -ms-overflow-style:none; touch-action:none;
     -webkit-overflow-scrolling:touch;
     scroll-behavior:smooth; }
   #track::-webkit-scrollbar { display:none; }
 
-  .card { flex:0 0 min(76vw,340px); height:min(62vh,480px);
+  .card { flex:0 0 min(76vw,340px); height:min(62vh,480px); max-height:560px;
     scroll-snap-align:center; border:1px solid #2a2a2a; border-radius:22px;
     background:#000; display:flex; flex-direction:column; justify-content:space-between;
     padding:30px 28px; cursor:pointer; user-select:none; text-decoration:none; color:#fff;
@@ -126,7 +129,8 @@
     transition:color .2s ease, border-color .2s ease; }
   .viewbtn:active { transform:scale(.92); }
   .viewbtn svg { width:15px; height:15px; display:block; }
-  #grid { width:100%; display:grid; grid-template-columns:repeat(4,1fr); gap:10px;
+  #grid { width:100%; max-width:880px; margin:0 auto; display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px;
     padding:10px 4px; align-content:center; }
   .tile { aspect-ratio:1; border:1px solid #2a2a2a; border-radius:16px;
     background:rgba(20,20,20,.5); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
@@ -414,19 +418,34 @@ function buildMain(){
   track.addEventListener('scroll',()=>{requestAnimationFrame(paint);$('#hint').classList.add('gone')},{passive:true});
   paint();
 
-  /* Touch swipe: native drag with smooth-scroll off (it was fighting the
-     finger), then snap to the nearest card on release — same as arrows. */
-  let touching=false;
-  track.addEventListener('touchstart',()=>{touching=true;track.style.scrollBehavior='auto';$('#hint').classList.add('gone')},{passive:true});
-  track.addEventListener('touchend',()=>{
-    if(!touching)return;touching=false;
-    track.style.scrollBehavior='smooth';
+  /* Drag swipe (finger or mouse): pointer events drive scrollLeft directly —
+     touch-action:none on #track means the browser never steals the gesture —
+     then snap to the nearest card on release. Clicks after a real drag are
+     swallowed so cards don't open by accident. */
+  let drag=null,suppressClick=false;
+  function snapCard(){
+    if(!cards.length)return;
     const mid=track.scrollLeft+track.clientWidth/2;
     let best=0,bd=1e9;
     cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});
     track.scrollTo({left:cards[best].offsetLeft+cards[best].offsetWidth/2-track.clientWidth/2});
+  }
+  track.addEventListener('pointerdown',e=>{
+    drag={x:e.clientX,l:track.scrollLeft};suppressClick=false;
+    track.style.scrollBehavior='auto';$('#hint').classList.add('gone');
   });
-  track.addEventListener('touchcancel',()=>{touching=false;track.style.scrollBehavior='smooth'});
+  track.addEventListener('pointermove',e=>{
+    if(!drag)return;
+    const dx=e.clientX-drag.x;
+    if(Math.abs(dx)>6)suppressClick=true;
+    track.scrollLeft=drag.l-dx;
+  });
+  const dragEnd=()=>{if(!drag)return;drag=null;track.style.scrollBehavior='smooth';snapCard()};
+  track.addEventListener('pointerup',dragEnd);
+  track.addEventListener('pointercancel',dragEnd);
+  track.addEventListener('click',e=>{
+    if(suppressClick){e.preventDefault();e.stopPropagation();suppressClick=false}
+  },true);
 
   let gridBuilt=false,view='carousel';
   function buildGrid(){
