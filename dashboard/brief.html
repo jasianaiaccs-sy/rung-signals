@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000">
+<title>Morning Brief — Rung</title>
+<script>if(!/[?&]embed=1/.test(location.search))location.replace('desk.html?view=brief'+location.hash)</script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:#e8e8e8;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:18px 16px 50px}
+h1{font-size:13px;letter-spacing:.35em;text-transform:uppercase;margin:0 0 4px;font-weight:600}
+.sub{font-size:12px;color:#666;margin-bottom:18px}
+.card{border:1px solid #222;border-radius:14px;padding:14px 16px;margin-bottom:12px;background:#0a0a0a}
+.card h2{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#666;margin:0 0 10px;font-weight:600}
+.kv{display:flex;justify-content:space-between;padding:4px 0;font-size:13px;border-bottom:1px solid #141414}
+.kv:last-child{border-bottom:0}
+.kv .k{color:#999}.kv .v{font-variant-numeric:tabular-nums;font-weight:600}
+.win{color:#fff}.loss{color:#888}
+.evt{padding:5px 0;border-bottom:1px solid #141414;font-size:13px}
+.evt:last-child{border-bottom:0}
+.evt .t{color:#777;font-variant-numeric:tabular-nums;margin-right:8px}
+ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:#bbb}
+li{margin:3px 0}
+.note{font-size:11px;color:#555;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>Morning Brief</h1>
+<div class="sub" id="dateLine">—</div>
+<div id="cards"><div class="note">loading…</div></div>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const J=async u=>{const r=await fetch(u,{cache:'no-store'});return r.json()};
+const money=n=>'$'+Math.round(Number(n)||0).toLocaleString('en-US');
+const etToday=()=>new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});
+const etNow=()=>new Date().toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit'});
+const prevWeekday=d=>{const x=new Date(d+'T12:00:00');do{x.setDate(x.getDate()-1)}while(x.getDay()===0||x.getDay()===6);return x.toLocaleDateString('en-CA')};
+const kv=(k,v,cls='')=>`<div class="kv"><span class="k">${k}</span><span class="v ${cls}">${v}</span></div>`;
+
+async function load(){
+  const today=etToday();
+  // prior SESSION = latest replay date before today (CSV may lag weekends/holidays)
+  const dl=await J('/replay').catch(()=>({dates:[]}));
+  const prev=((dl.dates||[]).filter(d=>d<today))[0]||prevWeekday(today);
+  $('#dateLine').textContent=today+' · '+etNow()+' ET';
+  const [mkt,econ,replay,journal]=await Promise.all([
+    J('/app-data/market.json').catch(()=>({})),
+    J('/econ?date='+today).catch(()=>({events:[]})),
+    J('/replay?date='+prev).catch(()=>({bars:[]})),
+    J('/app-data/journal.json').catch(()=>({entries:[]}))]);
+  const out=[];
+  // --- overnight / prior day ---
+  let on='',prior='';
+  const r=(mkt.overnightRangeVsMedian!=null)?Number(mkt.overnightRangeVsMedian):null;
+  const ar=(mkt.atrVsMedian!=null)?Number(mkt.atrVsMedian):null;
+  const pr=(mkt.priorRangeVsMedian!=null)?Number(mkt.priorRangeVsMedian):null;
+  on+=kv('Last night\u2019s range vs usual',r==null?'—':r.toFixed(2)+'×',r!=null&&r>1?'win':'loss');
+  on+=kv('Usual daily range vs normal',ar==null?'—':ar.toFixed(2)+'×');
+  on+=kv('Yesterday\u2019s range vs usual',pr==null?'—':pr.toFixed(2)+'×');
+  on+=kv('VIX (fear gauge) prev close',mkt.vixPrevClose??'—');
+  on+=kv('Volatility too high — skipping?',mkt.vixSkip?'YES':'no',mkt.vixSkip?'loss':'');
+  on+=kv('Trailing profit (last 20)',mkt.trailPnl20==null?'—':money(mkt.trailPnl20),Number(mkt.trailPnl20)>=0?'win':'loss');
+  const bars=replay.bars||[];
+  if(bars.length){
+    const o=bars[0].o,h=Math.max(...bars.map(b=>b.h)),l=Math.min(...bars.map(b=>b.l)),c=bars[bars.length-1].c;
+    const vol=bars.reduce((a,b)=>a+(b.v||0),0);
+    prior=kv('RTH open',o.toFixed(2))+kv('High',h.toFixed(2))+kv('Low',l.toFixed(2))+kv('Close',c.toFixed(2))+
+      kv('Range',(h-l).toFixed(2))+kv('Volume',Math.round(vol).toLocaleString())+
+      kv('Close vs open',((c-o)>=0?'+':'')+(c-o).toFixed(2),(c-o)>=0?'win':'loss');
+  }else prior='<div class="note">no bar data for '+prev+'</div>';
+  out.push(`<div class="card"><h2>Yesterday's session</h2><div class="note" style="margin:-8px 0 10px">How the last trading day went — where it opened, how high and low it went, and where it closed.</div>${prior||'<div class="note">no bar data</div>'}</div>`);
+  out.push(`<div class="card"><h2>Overnight &amp; gates</h2><div class="note" style="margin:-8px 0 10px">How last night compares to a normal night, and any safety switches that are on or off today.</div>${on}</div>`);
+  // --- econ ---
+  const evts=(econ.events||[]);
+  const ev=evts.length?evts.map(e=>`<div class="evt"><span class="t">${e.time||''}</span>${e.event} <span style="color:#555">· ${e.source||''}</span></div>`).join('')
+    :'<div class="note">no scheduled econ releases today</div>';
+  const flags=[];
+  if(mkt.newsAM)flags.push('news AM window');
+  if(mkt.newsPM)flags.push('news PM window');
+  out.push(`<div class="card"><h2>Today — econ &amp; flags</h2><div class="note" style="margin:-8px 0 10px">Big economic news scheduled today that can whip the market, plus any warning flags the system raised.</div>${flags.length?`<div class="note" style="color:#bbb">⚠ ${flags.join(' · ')}</div>`:''}${ev}</div>`);
+  // --- armed members ---
+  const mw=mkt.memberWatch||{};
+  const armed=Object.entries(mw).filter(([k,v])=>v&&v.flag===true);
+  const watch=Object.entries(mw).filter(([k,v])=>v&&v.state&&v.state!=='INSUFFICIENT'&&v.flag!==true).slice(0,6);
+  let mem='';
+  if(armed.length)mem+='<div class="note" style="color:#fff">SWITCHED ON: '+armed.map(([k])=>k).join(', ')+'</div>';
+  else mem+='<div class="note">none switched on today</div>';
+  if(watch.length)mem+='<ul>'+watch.map(([k,v])=>`<li>${k} — ${v.state||''}${v.mean!=null?' · mean '+Number(v.mean).toFixed(1):''}</li>`).join('')+'</ul>';
+  out.push(`<div class="card"><h2>Book members</h2><div class="note" style="margin:-8px 0 10px">The individual strategies in the book — which ones are switched on today and how the rest have been doing.</div>${mem}</div>`);
+  // --- signal rate trend ---
+  const entries=journal.entries||[];
+  const byDay={};entries.forEach(e=>{byDay[e.date]=(byDay[e.date]||0)+1});
+  const days=Object.keys(byDay).sort().slice(-20);
+  const last10=days.slice(-10),prev10=days.slice(-20,-10);
+  const avg=a=>a.length?a.reduce((s,d)=>s+byDay[d],0)/a.length:0;
+  const l10=avg(last10),p10=avg(prev10);
+  out.push(`<div class="card"><h2>Signal rate</h2><div class="note" style="margin:-8px 0 10px">How often the system has been calling trades lately — more or less than usual?</div>`+kv('Last 10 sessions',l10.toFixed(1)+'/day')+kv('Prior 10',p10.toFixed(1)+'/day')+
+    kv('Total logged',entries.length,'')+`<div class="note">${entries.length?('latest: '+entries[entries.length-1].date):'no signals logged'}</div></div>`);
+  $('#cards').innerHTML=out.join('');
+}
+load().catch(()=>{$('#cards').innerHTML='<div class="note">could not load brief — server offline?</div>'});
+setInterval(load,300000);
+</script>
+</body>
+</html>
