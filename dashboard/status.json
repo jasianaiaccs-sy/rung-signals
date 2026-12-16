@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T17:49:18.058781+00:00",
+ "updated": "2026-12-16T17:54:15.855152+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -74,14 +74,14 @@
    "id": "e3f9b08b-7497-42fd-9550-3532243b0aa9",
    "name": "Forge",
    "title": "Engine Care (Rung)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Forge convergence diff prep",
-     "busy": true,
-     "updatedAt": 1797443343914
+     "busy": false,
+     "updatedAt": 1797443437446
     },
     {
      "title": "Forge live-day index fix",
@@ -140,8 +140,8 @@
     }
    ],
    "taskTotal": 21,
-   "openTasks": 1,
-   "lastUpdate": 1797443343914
+   "openTasks": 0,
+   "lastUpdate": 1797443437446
   },
   {
    "id": "088ca8a3-cea2-4580-896d-9fbcdb734854",
@@ -190,14 +190,14 @@
    "id": "2321ca95-883c-4ab1-b168-211dd85ebd84",
    "name": "Audit",
    "title": "Verification (Rung)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Audit live-convergence verify",
-     "busy": true,
-     "updatedAt": 1797443182296
+     "busy": false,
+     "updatedAt": 1797443600771
     },
     {
      "title": "@Vega · Necessary independent review for MausBot assign…",
@@ -256,8 +256,8 @@
     }
    ],
    "taskTotal": 21,
-   "openTasks": 1,
-   "lastUpdate": 1797443182296
+   "openTasks": 0,
+   "lastUpdate": 1797443600771
   },
   {
    "id": "ac395fb1-0202-4f4b-a044-efc52b8877d3",
@@ -336,10 +336,15 @@
    "id": "f3424976-a3d4-465b-8b96-ec149ae6d6ff",
    "name": "Ledger",
    "title": "Win/Loss Anatomy (Rung)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Ledger big-move diag batch 2",
+     "busy": true,
+     "updatedAt": 1797443654728
+    },
     {
      "title": "Ledger big-move diagnostics",
      "busy": false,
@@ -396,9 +401,9 @@
      "updatedAt": 1796770228404
     }
    ],
-   "taskTotal": 11,
-   "openTasks": 0,
-   "lastUpdate": 1797442326026
+   "taskTotal": 12,
+   "openTasks": 1,
+   "lastUpdate": 1797443654728
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
@@ -915,14 +920,14 @@
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Vega L-OD1 overnight-drive cell",
-     "busy": true,
-     "updatedAt": 1797443208153
+     "busy": false,
+     "updatedAt": 1797443600383
     },
     {
      "title": "Vega live-convergence cells",
@@ -981,8 +986,8 @@
     }
    ],
    "taskTotal": 87,
-   "openTasks": 1,
-   "lastUpdate": 1797443208153
+   "openTasks": 0,
+   "lastUpdate": 1797443600383
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
@@ -995,7 +1000,7 @@
     {
      "title": "Rung all-day hunt drive · Dec 16, 12:21 PM",
      "busy": false,
-     "updatedAt": 1797442837892
+     "updatedAt": 1797443652934
     },
     {
      "title": "Rung morning rundown · Dec 16, 8:45 AM",
@@ -1055,12 +1060,12 @@
    ],
    "taskTotal": 624,
    "openTasks": 0,
-   "lastUpdate": 1797442837892
+   "lastUpdate": 1797443652934
   }
  ],
  "signals": {
   "asOf": "2026-12-16",
-  "dataThrough": "2026-12-16 12:35 ET",
+  "dataThrough": "2026-12-16 12:40 ET",
   "vixSkip": false,
   "vixPrevClose": 25.4,
   "trailGate": false,
@@ -1092,7 +1097,7 @@
    }
   },
   "signals": [],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-16 12:35 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-16 as of 2026-12-16 12:35 ET. vixSkip=False (prior VIX close 25.4 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1200.5 pts — warming up, needs 20 logged book-days to arm).",
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-16 12:40 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-16 as of 2026-12-16 12:40 ET. vixSkip=False (prior VIX close 25.4 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1200.5 pts — warming up, needs 20 logged book-days to arm).",
   "xsym": {
    "YM": {
     "g5PassToday": true,
