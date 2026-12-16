@@ -1,0 +1,12 @@
+{
+ "entries": [
+  {
+   "ts": "2026-12-15T19:26:10-05:00",
+   "answer": "yes",
+   "raw": "yes",
+   "matched_key": "TESTGO|MINE_TEST|2026-12-15|19:31|long",
+   "matched_head": "TEST - GO alert for take-it ask e2e.",
+   "matched_by": "reply_to"
+  }
+ ]
+}
