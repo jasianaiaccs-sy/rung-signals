@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000">
+<title>Desk Wall — Rung</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:#f2f2f2;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+body{display:flex;flex-direction:column;padding:2.2vmin 2.6vmin;gap:1.6vmin}
+header{display:flex;align-items:baseline;justify-content:space-between;flex:0 0 auto}
+h1{font-size:clamp(14px,1.6vw,22px);letter-spacing:.4em;text-transform:uppercase;margin:0;font-weight:700}
+#clock{font-size:clamp(13px,1.4vw,20px);color:#8a8a8a;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+main{flex:1;display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:1.6vmin;min-height:0}
+.panel{border:1px solid #222;border-radius:1.2vmin;background:#0a0a0a;padding:1.4vmin 1.8vmin;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.k{font-size:clamp(10px,.9vw,14px);letter-spacing:.28em;text-transform:uppercase;color:#6a6a6a;margin-bottom:.6vmin}
+.v{font-size:clamp(26px,5.4vmin,64px);font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.s{font-size:clamp(11px,1.2vmin,16px);color:#9a9a9a;margin-top:.5vmin}
+.hero{grid-row:span 2}
+.rows{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:.4vmin;min-height:0;overflow:hidden}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:1vmin;border-bottom:1px solid #161616;padding:.5vmin 0;font-size:clamp(13px,1.3vw,20px)}
+.row:last-child{border-bottom:0}
+.row .rn{color:#a5a5a5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .rv{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.win{color:#fff}.loss{color:#8a8a8a}
+.dot{display:inline-block;width:.9em;height:.9em;border-radius:50%;margin-right:.5em;vertical-align:-.05em}
+.dot.ok{background:#fff}.dot.bad{background:#3a3a3a;border:1px solid #777}
+table{width:100%;border-collapse:collapse;font-size:clamp(12px,1.15vw,18px)}
+th{font-size:clamp(9px,.85vw,12px);letter-spacing:.2em;text-transform:uppercase;color:#5c5c5c;text-align:left;padding:.4vmin .6vmin;border-bottom:1px solid #222}
+td{padding:.55vmin .6vmin;border-bottom:1px solid #141414;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.up{color:#fff}.dn{color:#7a7a7a}
+@media (max-width:900px){main{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto}.hero{grid-column:span 2}}
+/* Short / portrait screens (vertical monitor, ~1080x950): stack into
+   hero-left + today/engine-right, signals full-width on the bottom. */
+@media (max-height:1050px){
+  main{grid-template-columns:1.15fr 1fr;grid-template-rows:1fr 1fr 1.2fr}
+  .hero{grid-row:span 2}
+}
+</style>
+</head>
+<body>
+<header><h1>Rung · Desk</h1><span id="clock">—</span></header>
+<main>
+  <div class="panel hero">
+    <div class="k">MNQ — live</div>
+    <div class="v" id="px">—</div>
+    <div class="s" id="pxsub">—</div>
+    <div class="rows" id="acctRows" style="margin-top:2vmin"></div>
+  </div>
+  <div class="panel">
+    <div class="k">Today</div>
+    <div class="rows" id="todayRows"></div>
+  </div>
+  <div class="panel">
+    <div class="k">Engine</div>
+    <div class="rows" id="engRows"></div>
+  </div>
+  <div class="panel" style="grid-column:span 2">
+    <div class="k">Today's signals</div>
+    <div class="rows" id="sigWrap" style="overflow:auto"><div class="row"><span class="rn" style="color:#555">loading…</span></div></div>
+  </div>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const J=async u=>{const r=await fetch(u,{cache:'no-store'});return r.json()};
+const money=n=>'$'+Math.round(Number(n)||0).toLocaleString('en-US');
+const pts=n=>(Number(n)>=0?'+':'')+Number(n||0).toFixed(1);
+const ET=()=>new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});
+const etNow=()=>new Date().toLocaleTimeString('en-US',{timeZone:'America/New_York',hour12:false});
+function tickClock(){
+  $('#clock').textContent=etNow()+' ET · '+new Date().toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'short',month:'short',day:'numeric'});
+  // countdown to next 09:30 ET weekday (signal window opens)
+  const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+  const g=t=>+(parts.find(p=>p.type===t)||{value:0}).value;
+  let tgt=Date.UTC(g('year'),g('month')-1,g('day'),14,30); // 09:30 ET = 14:30 UTC (EST)
+  const now=Date.now();
+  if(tgt<=now)tgt+=864e5;
+  while(new Date(tgt).getUTCDay()%6===0)tgt+=864e5; // skip Sat/Sun (UTC day matches ET date here)
+  const ms=tgt-now,h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);
+  $('#clock').textContent+=' · window in '+h+'h '+String(m).padStart(2,'0')+'m';
+}
+async function fast(){
+  try{
+    const [tick,acct,hb]=await Promise.all([J('/tick?sym=mnq'),J('/account'),J('/heartbeat')]);
+    const lp=tick.live&&(tick.live.lastPrice??tick.live.price);
+    window._pxsub=String(tick.contract||'').replace(/^CON\./,'')+' · updated '+(tick.updated?new Date(tick.updated).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour12:false}):'—')+' ET';
+    $('#px').textContent=lp!=null?Number(lp).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+    $('#pxsub').textContent=window._pxsub+(window._range?' · day '+window._range+' ('+window._rangeSub+')':'');
+    const accts=acct.accounts||[];
+    $('#acctRows').innerHTML=accts.length?accts.map(a=>
+      `<div class="row"><span class="rn">${a.name||'account'}</span><span class="rv">${money(a.balance)}${(a.positions||[]).length?' · '+a.positions.length+' open':''}</span></div>`).join('')
+      :'<div class="row"><span class="rn" style="color:#555">no accounts</span></div>';
+    const age=hb.ts_et?Math.round((Date.now()-new Date(hb.ts_et).getTime())/1000):null;
+    const fresh=age!=null&&age<900;
+    $('#engRows').innerHTML=
+      `<div class="row"><span class="rn"><span class="dot ${fresh?'ok':'bad'}"></span>signal loop</span><span class="rv">${fresh?'alive':'down '+(age==null?'':age+'s')}</span></div>`+
+      `<div class="row"><span class="rn">armed</span><span class="rv">${hb.armed?'yes':'no'}</span></div>`+
+      `<div class="row"><span class="rn">lane</span><span class="rv">${hb.lane||'—'}</span></div>`+
+      `<div class="row"><span class="rn">last run</span><span class="rv">${hb.result||'—'}${hb.traded?' · '+hb.traded+' traded':''}</span></div>`;
+  }catch(e){}
+}
+async function day(){
+  try{
+    const [j,lt,b]=await Promise.all([J('/app-data/journal.json'),J('/app-data/live_trades.json'),J('/bars?sym=mnq')]);
+    const sig=(j.entries||[]).filter(e=>e.date===ET());
+    const net=sig.reduce((a,e)=>a+(Number(e.netPts)||0),0);
+    const tr=(lt.entries||[]).filter(e=>e.date===ET());
+    $('#todayRows').innerHTML=
+      `<div class="row"><span class="rn">signals</span><span class="rv">${sig.length}</span></div>`+
+      `<div class="row"><span class="rn">net points</span><span class="rv ${net>=0?'up':'dn'}">${sig.length?pts(net):'—'}</span></div>`+
+      `<div class="row"><span class="rn">live trades</span><span class="rv">${tr.length}</span></div>`;
+    // day range from today's bars
+    const day=(b.bars||[]).filter(x=>new Date(x.t).toLocaleDateString('en-CA',{timeZone:'America/New_York'})===ET());
+    if(day.length){
+      const h=Math.max(...day.map(x=>x.h)),l=Math.min(...day.map(x=>x.l));
+      window._range=(h-l).toFixed(2);
+      window._rangeSub=l.toFixed(2)+' – '+h.toFixed(2);
+    }
+    $('#sigWrap').innerHTML=sig.length?`<table><tr><th>time</th><th>side</th><th>member</th><th>entry</th><th>exit</th><th>pts</th></tr>`+
+      sig.slice(-14).map(e=>`<tr><td>${e.time||''}</td><td>${e.side||''}</td><td>${e.member||e.candidate||''}</td><td>${e.entry??''}</td><td>${e.exit??'—'}</td><td class="${Number(e.netPts)>=0?'up':'dn'}">${e.netPts==null?'—':pts(e.netPts)}</td></tr>`).join('')+'</table>'
+      :'<div class="row"><span class="rn" style="color:#555">no signals yet today</span></div>';
+    $('#pxsub').textContent=(window._pxsub||'')+(window._range?' · day '+window._range+' ('+window._rangeSub+')':'');
+  }catch(e){}
+}
+tickClock();setInterval(tickClock,1000);
+fast();day();
+setInterval(fast,5000);setInterval(day,30000);
+</script>
+</body>
+</html>
