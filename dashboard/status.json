@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T17:30:17.357230+00:00",
+ "updated": "2026-12-16T17:34:17.316154+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -336,14 +336,14 @@
    "id": "f3424976-a3d4-465b-8b96-ec149ae6d6ff",
    "name": "Ledger",
    "title": "Win/Loss Anatomy (Rung)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Ledger big-move diagnostics",
-     "busy": true,
-     "updatedAt": 1797442162585
+     "busy": false,
+     "updatedAt": 1797442326026
     },
     {
      "title": "Ledger unfilled dead-day map",
@@ -397,8 +397,8 @@
     }
    ],
    "taskTotal": 11,
-   "openTasks": 1,
-   "lastUpdate": 1797442162585
+   "openTasks": 0,
+   "lastUpdate": 1797442326026
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
@@ -922,7 +922,7 @@
     {
      "title": "Vega live-convergence cells",
      "busy": true,
-     "updatedAt": 1797442184366
+     "updatedAt": 1797442230875
     },
     {
      "title": "Union promote — deploy-basis score + freeze",
@@ -982,20 +982,20 @@
    ],
    "taskTotal": 86,
    "openTasks": 1,
-   "lastUpdate": 1797442184366
+   "lastUpdate": 1797442230875
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Rung all-day hunt drive · Dec 16, 12:21 PM",
      "busy": false,
-     "updatedAt": 1797441879523
+     "updatedAt": 1797442326038
     },
     {
      "title": "Rung morning rundown · Dec 16, 8:45 AM",
@@ -1055,7 +1055,7 @@
    ],
    "taskTotal": 624,
    "openTasks": 0,
-   "lastUpdate": 1797441879523
+   "lastUpdate": 1797442326038
   }
  ],
  "signals": {
