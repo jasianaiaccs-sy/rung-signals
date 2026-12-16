@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T18:59:13.420274+00:00",
+ "updated": "2026-12-16T19:00:15.996413+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -920,14 +920,14 @@
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Vega L-SP1 frozen score",
-     "busy": true,
-     "updatedAt": 1797447540215
+     "busy": false,
+     "updatedAt": 1797447589205
     },
     {
      "title": "Vega NL1+NB1m frozen score",
@@ -986,8 +986,8 @@
     }
    ],
    "taskTotal": 90,
-   "openTasks": 1,
-   "lastUpdate": 1797447540215
+   "openTasks": 0,
+   "lastUpdate": 1797447589205
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
@@ -999,8 +999,8 @@
    "tasks": [
     {
      "title": "Rung all-day hunt drive · Dec 16, 12:21 PM",
-     "busy": false,
-     "updatedAt": 1797447100789
+     "busy": true,
+     "updatedAt": 1797447589300
     },
     {
      "title": "Rung morning rundown · Dec 16, 8:45 AM",
@@ -1059,8 +1059,8 @@
     }
    ],
    "taskTotal": 624,
-   "openTasks": 0,
-   "lastUpdate": 1797447100789
+   "openTasks": 1,
+   "lastUpdate": 1797447589300
   }
  ],
  "signals": {
