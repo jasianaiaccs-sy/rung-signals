@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T17:39:20.595356+00:00",
+ "updated": "2026-12-16T17:44:13.530837+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -74,10 +74,15 @@
    "id": "e3f9b08b-7497-42fd-9550-3532243b0aa9",
    "name": "Forge",
    "title": "Engine Care (Rung)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Forge convergence diff prep",
+     "busy": true,
+     "updatedAt": 1797443052718
+    },
     {
      "title": "Forge live-day index fix",
      "busy": false,
@@ -132,16 +137,11 @@
      "title": "Live gate-flags module",
      "busy": false,
      "updatedAt": 1797002792833
-    },
-    {
-     "title": "Forge — drift watch",
-     "busy": false,
-     "updatedAt": 1796852781167
     }
    ],
-   "taskTotal": 20,
-   "openTasks": 0,
-   "lastUpdate": 1797410291668
+   "taskTotal": 21,
+   "openTasks": 1,
+   "lastUpdate": 1797443052718
   },
   {
    "id": "088ca8a3-cea2-4580-896d-9fbcdb734854",
@@ -190,10 +190,15 @@
    "id": "2321ca95-883c-4ab1-b168-211dd85ebd84",
    "name": "Audit",
    "title": "Verification (Rung)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Audit live-convergence verify",
+     "busy": true,
+     "updatedAt": 1797443051092
+    },
     {
      "title": "@Vega · Necessary independent review for MausBot assign…",
      "busy": false,
@@ -248,25 +253,25 @@
      "title": "Audit N12 eval boundary",
      "busy": false,
      "updatedAt": 1797403543936
-    },
-    {
-     "title": "Audit N12 dead-tape verify",
-     "busy": false,
-     "updatedAt": 1797400188875
     }
    ],
-   "taskTotal": 20,
-   "openTasks": 0,
-   "lastUpdate": 1797441180053
+   "taskTotal": 21,
+   "openTasks": 1,
+   "lastUpdate": 1797443051092
   },
   {
    "id": "ac395fb1-0202-4f4b-a044-efc52b8877d3",
    "name": "Scout",
    "title": "Edge Hunter (Rung)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Java Trades bot teardown",
+     "busy": true,
+     "updatedAt": 1797443027514
+    },
     {
      "title": "Scout stream-5 spec hunt",
      "busy": false,
@@ -321,16 +326,11 @@
      "title": "Scout — R6 ops sweep",
      "busy": false,
      "updatedAt": 1796830776313
-    },
-    {
-     "title": "Scout — R5 1000-idea sweep",
-     "busy": false,
-     "updatedAt": 1796828043557
     }
    ],
-   "taskTotal": 22,
-   "openTasks": 0,
-   "lastUpdate": 1797419994198
+   "taskTotal": 23,
+   "openTasks": 1,
+   "lastUpdate": 1797443027514
   },
   {
    "id": "f3424976-a3d4-465b-8b96-ec149ae6d6ff",
@@ -915,10 +915,15 @@
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Vega L-OD1 overnight-drive cell",
+     "busy": true,
+     "updatedAt": 1797442946927
+    },
     {
      "title": "Vega live-convergence cells",
      "busy": false,
@@ -973,16 +978,11 @@
      "title": "Vega ST-3 small-size cells",
      "busy": false,
      "updatedAt": 1797406333405
-    },
-    {
-     "title": "Vega stream2 + P-2 test",
-     "busy": false,
-     "updatedAt": 1797405945457
     }
    ],
-   "taskTotal": 86,
-   "openTasks": 0,
-   "lastUpdate": 1797442756140
+   "taskTotal": 87,
+   "openTasks": 1,
+   "lastUpdate": 1797442946927
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
@@ -990,12 +990,12 @@
    "title": "",
    "activity": "working",
    "busy": true,
-   "waitingForTeammates": false,
+   "waitingForTeammates": true,
    "tasks": [
     {
      "title": "Rung all-day hunt drive · Dec 16, 12:21 PM",
-     "busy": true,
-     "updatedAt": 1797442756244
+     "busy": false,
+     "updatedAt": 1797442837892
     },
     {
      "title": "Rung morning rundown · Dec 16, 8:45 AM",
@@ -1054,13 +1054,13 @@
     }
    ],
    "taskTotal": 624,
-   "openTasks": 1,
-   "lastUpdate": 1797442756244
+   "openTasks": 0,
+   "lastUpdate": 1797442837892
   }
  ],
  "signals": {
   "asOf": "2026-12-16",
-  "dataThrough": "2026-12-16 12:25 ET",
+  "dataThrough": "2026-12-16 12:30 ET",
   "vixSkip": false,
   "vixPrevClose": 25.4,
   "trailGate": false,
@@ -1092,7 +1092,7 @@
    }
   },
   "signals": [],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-16 12:25 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-16 as of 2026-12-16 12:25 ET. vixSkip=False (prior VIX close 25.4 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1200.5 pts — warming up, needs 20 logged book-days to arm).",
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-16 12:30 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-16 as of 2026-12-16 12:30 ET. vixSkip=False (prior VIX close 25.4 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1200.5 pts — warming up, needs 20 logged book-days to arm).",
   "xsym": {
    "YM": {
     "g5PassToday": true,
