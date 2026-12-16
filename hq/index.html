@@ -263,7 +263,8 @@ const ICONS={
   spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l2.5 2.5M16.5 16.5 19 19M5 19l2.5-2.5M16.5 7.5 19 5" stroke-linecap="round"/><circle cx="12" cy="12" r="2.6"/></svg>',
   orb  :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4" fill="currentColor" opacity=".35"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="8.5" stroke-dasharray="3 3"/></svg>',
   candle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3v3m0 9v6M17 4v2m0 8v6" stroke-linecap="round"/><rect x="4.5" y="6" width="5" height="9" rx="1"/><rect x="14.5" y="6" width="5" height="8" rx="1"/></svg>',
-  layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m12 3 9 5-9 5-9-5 9-5Z" stroke-linejoin="round"/><path d="m3 13 9 5 9-5" stroke-linejoin="round"/></svg>'
+  layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m12 3 9 5-9 5-9-5 9-5Z" stroke-linejoin="round"/><path d="m3 13 9 5 9-5" stroke-linejoin="round"/></svg>',
+  wall :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M9 21h6m-3-4v4" stroke-linecap="round"/></svg>',
 };
 
 /* Every card below maps to a place listed in rung\MY_LINKS.md (plus the
@@ -278,6 +279,7 @@ const CARDS=[
   {g:'desk', ic:'grid', nm:'Dashboard',    ds:'Live desk dashboard.',                          url:LIVE},
   {g:'desk', ic:'chart',nm:'Terminal',     ds:'Order-flow chart \u2014 footprint, delta, replay.',                  url:BASE+'terminal/'},
   {g:'desk', ic:'target',nm:'Funded Countdown',ds:'Days to payout \u2014 eval progress and pace.',url:LIVE+'/funded.html'},
+  {g:'desk', ic:'wall', nm:'Wall',        ds:'Big-screen view \u2014 live stats for a second monitor.',          url:LIVE+'/wall.html', live:true},
   {g:'office',ic:'ring', nm:'Desk HUD',     ds:'Mission view \u2014 equity hologram and stat rings.',                url:BASE+'hud/'},
   {g:'office',ic:'cube', nm:'The Floor',    ds:'3D office \u2014 one desk per bot.',                                 url:BASE+'floor/'},
   {g:'office',ic:'game', nm:'Office Game',  ds:'Walk the penthouse \u2014 WASD, E to talk.',                         url:BASE+'game/'},
