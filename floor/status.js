@@ -22,7 +22,7 @@
  */
 
 window.FLOOR_STATUS = {
-  updated: "2026-12-16 12:54 Eastern",
+  updated: "2026-12-16 13:09 Eastern",
   snapshot: true,
   room: "Rung",
   overnight: {"asOf": "2026-12-12", "batches": "156-460 (latest batch 460)", "headline": "? FINAL BEST FUNNEL - eval -> funded (b250 capstone) - eval surg4-noSWP9 -> funded surgCons", "stats": "$1,293.88/mo - first pass 11.1 wk - 0 blown (deterministic single path…", "pending": true, "campaign": "complete", "cap": 250, "done": 322},
@@ -46,8 +46,8 @@ window.FLOOR_STATUS = {
       id: "vega",
       name: "Vega",
       role: "Research",
-      state: "available",
-      doing: "From MausBot · Vega L-OD1 overnight-drive cell",
+      state: "working",
+      doing: "From MausBot · Vega GH1+M31 frozen score",
       colour: "#67c7ff",
       seat: [-4.4, 11.5]
     },
@@ -116,5 +116,5 @@ window.FLOOR_STATUS = {
     },
   ],
 
-  note: "Checked 2026-12-16 12:54 Eastern against the live bot API via refresh_status.py; this page re-reads status.js every 60 seconds, so an open floor picks up each scheduled refresh by itself. The bots do not talk to each other through this page. Nine desks: the eight Rung teammates plus Yard, this floor's own bot. MausBot (Chief of Staff) and Yard are two separate bots. Rung is research only: results are backtest output, never live P&L. Research status: V22_SLOT_UNION is forward-log-only (prospective rows start with the next sessions), not paper-ready; the sealed holdout passed CLEAN 2026-12-11 and the promoted book is frozen; eval lane is live on Topstep (day 1-2: 0 trades - book patience)."
+  note: "Checked 2026-12-16 13:09 Eastern against the live bot API via refresh_status.py; this page re-reads status.js every 60 seconds, so an open floor picks up each scheduled refresh by itself. The bots do not talk to each other through this page. Nine desks: the eight Rung teammates plus Yard, this floor's own bot. MausBot (Chief of Staff) and Yard are two separate bots. Rung is research only: results are backtest output, never live P&L. Research status: V22_SLOT_UNION is forward-log-only (prospective rows start with the next sessions), not paper-ready; the sealed holdout passed CLEAN 2026-12-11 and the promoted book is frozen; eval lane is live on Topstep (day 1-2: 0 trades - book patience)."
 };
