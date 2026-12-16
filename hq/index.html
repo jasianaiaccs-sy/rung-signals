@@ -75,6 +75,15 @@
   .hbar .t { font-size:12px; letter-spacing:.4em; text-transform:uppercase; color:#777; }
   .hbar .d { font-size:11px; color:#4c4c4c; letter-spacing:.08em; }
 
+  .gtabs { display:flex; gap:8px; padding:12px 26px 2px; overflow-x:auto;
+    scrollbar-width:none; -ms-overflow-style:none; }
+  .gtabs::-webkit-scrollbar { display:none; }
+  .gtab { flex:0 0 auto; background:#0d0d0d; border:1px solid #2a2a2a; color:#8f8f8f;
+    border-radius:999px; padding:7px 16px; font-size:11.5px; font-weight:600;
+    letter-spacing:.14em; text-transform:uppercase; cursor:pointer;
+    transition:background .2s ease, color .2s ease, border-color .2s ease; }
+  .gtab.on { background:#fff; color:#000; border-color:#fff; }
+
   .trackwrap { flex:1; width:100%; display:flex; align-items:center; min-height:0; }
   #track { display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory;
     padding:0 calc(50% - min(38vw,170px)); width:100%; height:100%; align-items:center;
@@ -197,6 +206,7 @@
     <button id="viewBtn" class="viewbtn" aria-label="Toggle grid view"><svg id="icGrid" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg><svg id="icCards" viewBox="0 0 16 16" fill="currentColor" style="display:none"><rect x="1.5" y="2.5" width="13" height="9" rx="2"/><rect x="4.5" y="13.5" width="7" height="1.6" rx=".8"/></svg></button>
     <div class="d" id="dateLine"></div>
   </div>
+  <div class="gtabs" id="gtabs"></div>
   <div class="trackwrap"><div id="track"></div><div id="grid" style="display:none"></div></div>
   <div class="swipehint" id="hint">swipe</div>
   <div class="dots" id="dots"></div>
@@ -205,7 +215,7 @@
 <div class="screen" id="live">
   <div class="lhead">
     <button class="lback" id="liveBack">&larr; HQ</button>
-    <div class="ltitle">Live Chart</div>
+    <div class="ltitle" id="liveTitle">Live View</div>
     <div style="width:64px"></div>
   </div>
   <div class="lstat" id="liveStat"><span>connecting&#8230;</span></div>
@@ -252,25 +262,25 @@ const BASE='https://jasianaiaccs-sy.github.io/rung-signals/';
 /* Live tunnel base URL (Halo's dashboard server). Ephemeral: if the tunnel
    restarts and the URL changes, update this ONE line. */
 const LIVE='https://jerry-min-precision-dark.trycloudflare.com';
+const GROUPS=[['desk','Desk'],['office','Office'],['tools','Tools'],['comms','Comms']];
 const CARDS=[
-  {ic:'bolt', nm:'Signals',      ds:'Your NQ signal desk — today\u2019s call, entry, stop, target.', url:BASE},
-  {ic:'candle',nm:'Live Chart',  ds:'Real-time MNQ — TradingView-style chart, live ticks.',          url:LIVE+'/chart.html', live:true},
-  {ic:'layers',nm:'War Room',    ds:'One page — desk status, trade replay, morning brief and the live chart.', url:LIVE+'/desk.html', live:true},
-  {ic:'flag', nm:'Mission',      ds:'Trade calendar, desk to-do and the road to payout.',            url:BASE+'mission.html'},
-  {ic:'chat', nm:'Telegram',     ds:'Desk alerts bot — pings you anywhere.',                         url:'https://t.me/JasianTradingbot'},
-  {ic:'bot',  nm:'MausBot',      ds:'Open the app — talk to the team.',                              url:'openmausbot://', deep:true},
-  {ic:'grid', nm:'Dashboard',    ds:'Live desk dashboard.',                          url:LIVE},
-  {ic:'lock', nm:'Vault',        ds:'Private codes and notes, encrypted on this device.',            url:BASE+'vault/'},
-  {ic:'chart',nm:'Terminal',     ds:'Order-flow chart — footprint, delta, replay.',                  url:BASE+'terminal/'},
-  {ic:'ring', nm:'Desk HUD',     ds:'Mission view — equity hologram and stat rings.',                url:BASE+'hud/'},
-  {ic:'cube', nm:'The Floor',    ds:'3D office — one desk per bot.',                                 url:BASE+'floor/'},
-  {ic:'game', nm:'Office Game',  ds:'Walk the penthouse — WASD, E to talk.',                         url:BASE+'game/'},
-  {ic:'bell', nm:'Alerts',       ds:'ntfy feed — signal pings on this phone.',                       url:'https://ntfy.sh/JasianTrading'},
-  {ic:'link', nm:'All Links',    ds:'Every place, one page.',                                        url:BASE+'links/'},
-  {ic:'rocket',nm:'Launch',      ds:'Monday 09:20 — copier test countdown and checklist.',           url:BASE+'launch/'},
-  {ic:'target',nm:'Tracker',     ds:'Eval progress, payout log and the 30/20/50 split.',             url:BASE+'tracker/'},
-  {ic:'brain', nm:'Brain',       ds:'MausBot memory — read it from anywhere.',                       url:BASE+'brain/'},
-  {ic:'spark', nm:'Widget',      ds:'One-glance ticker — signal, PnL + iPhone home screen (guide in links).', url:BASE+'widget/'}
+  {g:'desk', ic:'layers',nm:'War Room',    ds:'One page \u2014 desk status, trade replay, morning brief and the live chart.', url:LIVE+'/desk.html', live:true},
+  {g:'desk', ic:'grid', nm:'Dashboard',    ds:'Live desk dashboard.',                          url:LIVE},
+  {g:'desk', ic:'chart',nm:'Terminal',     ds:'Order-flow chart \u2014 footprint, delta, replay.',                  url:BASE+'terminal/'},
+  {g:'office',ic:'ring', nm:'Desk HUD',     ds:'Mission view \u2014 equity hologram and stat rings.',                url:BASE+'hud/'},
+  {g:'office',ic:'cube', nm:'The Floor',    ds:'3D office \u2014 one desk per bot.',                                 url:BASE+'floor/'},
+  {g:'office',ic:'game', nm:'Office Game',  ds:'Walk the penthouse \u2014 WASD, E to talk.',                         url:BASE+'game/'},
+  {g:'tools',ic:'bolt', nm:'Signals',      ds:'Your NQ signal desk \u2014 today\u2019s call, entry, stop, target.', url:BASE},
+  {g:'tools',ic:'flag', nm:'Mission',      ds:'Trade calendar, desk to-do and the road to payout.',            url:BASE+'mission.html'},
+  {g:'tools',ic:'target',nm:'Tracker',     ds:'Eval progress, payout log and the 30/20/50 split.',             url:BASE+'tracker/'},
+  {g:'tools',ic:'rocket',nm:'Launch',      ds:'Monday 09:20 \u2014 copier test countdown and checklist.',           url:BASE+'launch/'},
+  {g:'tools',ic:'lock', nm:'Vault',        ds:'Private codes and notes, encrypted on this device.',            url:BASE+'vault/'},
+  {g:'tools',ic:'bell', nm:'Alerts',       ds:'ntfy feed \u2014 signal pings on this phone.',                       url:'https://ntfy.sh/JasianTrading'},
+  {g:'tools',ic:'link', nm:'All Links',    ds:'Every place, one page.',                                        url:BASE+'links/'},
+  {g:'tools',ic:'brain', nm:'Brain',       ds:'MausBot memory \u2014 read it from anywhere.',                       url:BASE+'brain/'},
+  {g:'tools',ic:'spark', nm:'Widget',      ds:'One-glance ticker \u2014 signal, PnL + iPhone home screen (guide in links).', url:BASE+'widget/'},
+  {g:'comms',ic:'chat', nm:'Telegram',     ds:'Desk alerts bot \u2014 pings you anywhere.',                         url:'https://t.me/JasianTradingbot'},
+  {g:'comms',ic:'bot',  nm:'MausBot',      ds:'Open the app \u2014 talk to the team.',                              url:'openmausbot://', deep:true}
 ];
 
 async function sha256(t){
@@ -360,23 +370,34 @@ $('#codeInput').addEventListener('input',()=>{$('#gateErr').textContent=''});
 
 
 /* ---------- main ---------- */
-let built=false;
+let built=false,curGroup='desk',cards=[];
 function buildMain(){
   if(built)return; built=true;
   $('#dateLine').textContent=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
-  const track=$('#track'),dots=$('#dots');
-  CARDS.forEach((c,i)=>{
-    const a=document.createElement('a');
-    a.className='card enter';a.style.animationDelay=(i*45)+'ms';
-    if(c.deep){a.href='#';a.addEventListener('click',e=>{e.preventDefault();openCard(c)});}
-    else if(c.live){a.href='#';a.addEventListener('click',e=>{e.preventDefault();openLive(c.url)});}
-    else{a.href=c.url;a.target='_blank';a.rel='noopener';}
-    a.innerHTML='<div><div class="ic">'+ICONS[c.ic]+'</div><div class="nm">'+c.nm+'</div><div class="ds">'+c.ds+'</div></div><div class="go">Open <span>&rarr;</span></div>';
-    track.appendChild(a);
-    const d=document.createElement('div');d.className='dot'+(i?'':' on');
-    dots.appendChild(d);
+  const track=$('#track'),dots=$('#dots'),gtabs=$('#gtabs');
+  GROUPS.forEach(([g,label])=>{
+    const b=document.createElement('button');
+    b.className='gtab'+(g===curGroup?' on':'');b.textContent=label;
+    b.addEventListener('click',()=>setGroup(g));
+    gtabs.appendChild(b);
   });
-  const cards=[...track.children];
+  const list=()=>CARDS.filter(c=>c.g===curGroup);
+  function render(){
+    track.innerHTML='';dots.innerHTML='';
+    list().forEach((c,i)=>{
+      const a=document.createElement('a');
+      a.className='card enter';a.style.animationDelay=(i*45)+'ms';
+      if(c.deep){a.href='#';a.addEventListener('click',e=>{e.preventDefault();openCard(c)});}
+      else if(c.live){a.href='#';a.addEventListener('click',e=>{e.preventDefault();openLive(c.url,c.nm)});}
+      else{a.href=c.url;a.target='_blank';a.rel='noopener';}
+      a.innerHTML='<div><div class="ic">'+ICONS[c.ic]+'</div><div class="nm">'+c.nm+'</div><div class="ds">'+c.ds+'</div></div><div class="go">Open <span>&rarr;</span></div>';
+      track.appendChild(a);
+      const d=document.createElement('div');d.className='dot'+(i?'':' on');
+      dots.appendChild(d);
+    });
+    cards=[...track.children];
+    requestAnimationFrame(()=>{track.scrollTo({left:0});paint()});
+  }
   function paint(){
     const mid=track.scrollLeft+track.clientWidth/2;
     let best=0,bd=1e9;
@@ -410,11 +431,11 @@ function buildMain(){
   let gridBuilt=false,view='carousel';
   function buildGrid(){
     if(gridBuilt)return;gridBuilt=true;
-    const g=$('#grid');
-    CARDS.forEach(c=>{
+    const g=$('#grid');g.innerHTML='';
+    list().forEach(c=>{
       const a=document.createElement('a');a.className='tile';
       if(c.deep){a.href='#';a.addEventListener('click',e=>{e.preventDefault();openCard(c)});}
-      else if(c.live){a.href='#';a.addEventListener('click',e=>{e.preventDefault();openLive(c.url)});}
+      else if(c.live){a.href='#';a.addEventListener('click',e=>{e.preventDefault();openLive(c.url,c.nm)});}
       else{a.href=c.url;a.target='_blank';a.rel='noopener';}
       a.innerHTML='<div class="ic">'+ICONS[c.ic]+'</div><div class="tn">'+c.nm+'</div>';
       g.appendChild(a);
@@ -449,7 +470,15 @@ function buildMain(){
       })}
     }
   }
+  function setGroup(g){
+    if(g===curGroup)return;
+    curGroup=g;
+    [...gtabs.children].forEach((b,i)=>b.classList.toggle('on',GROUPS[i][0]===g));
+    gridBuilt=false;render();
+    if(view==='grid')buildGrid();
+  }
   $('#viewBtn').addEventListener('click',()=>setView(view==='grid'?'carousel':'grid',true));
+  render();
   if(localStorage.getItem('hq_view')==='grid')setView('grid',false);
 }
 function openCard(c){
@@ -489,8 +518,9 @@ async function liveStat(){
   }catch(e){}
   el.innerHTML=parts.join(' &middot; ');
 }
-function openLive(src){
+function openLive(src,name){
   show('#live');
+  $('#liveTitle').textContent=name||'Live View';
   src=src||LIVE+'/chart.html';
   if($('#liveFrame').dataset.u!==src){$('#liveFrame').dataset.u=src;$('#liveFrame').src=src;liveStat();}
 }
