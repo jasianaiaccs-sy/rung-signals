@@ -1,0 +1,135 @@
+{
+  "title": "Money HQ - Payout Reinvestment Plan",
+  "generated": "2026-12-15",
+  "owner": "Cashier",
+  "currency": "USD",
+
+  "split": {
+    "rule": "Every payout, no exceptions",
+    "buckets": [
+      { "name": "Taxes", "pct": 30, "note": "Untouchable. Moved aside the day the payout lands. 1099 self-employment income has no withholding; this is our holdback, not a filing." },
+      { "name": "Monthly costs", "pct": 20, "note": "Subscriptions and tools (AI plan, Obsidian Sync, ntfy, data, domains). Rolls into a small buffer if unused - not spending money." },
+      { "name": "Scaling", "pct": 50, "note": "New eval accounts + stacking. This is the growth engine; buys the next accounts before anything else." }
+    ],
+    "examples": [
+      { "payout": 1000, "taxes": 300, "costs": 200, "scaling": 500 },
+      { "payout": 5000, "taxes": 1500, "costs": 1000, "scaling": 2500 }
+    ],
+    "source": "PAYOUT_SPLIT.md (owner rule, 2026-12-12)"
+  },
+
+  "book_inputs": {
+    "eval_pass_rate": 0.258,
+    "funded_to_first_payout": 0.65,
+    "median_weeks_to_first_payout_dayclose": 38.4,
+    "net_per_month_per_funded_seat": { "lucid": 144, "topstep": 228 },
+    "expected_eval_tickets_per_funded_seat": 3.9,
+    "expected_eval_spend_per_funded_seat_usd": 370,
+    "notes": [
+      "Desk's real inputs (SOUL.md). Expected tickets = 1 / 0.258 = 3.9; expected eval spend = 3.9 x ~$95 Lucid ticket.",
+      "Sim reports show higher $/mo; these realized inputs are what tiers are built on.",
+      "Edge is regime-bound (verified 2022 -> 2026 only). Every $/mo here assumes the regime persists."
+    ]
+  },
+
+  "tiers": [
+    {
+      "tier": 1,
+      "payout_size": 1000,
+      "scaling_budget": 500,
+      "logic": "Rebuild the attempt reserve, keep the primary lane fed.",
+      "buys": [
+        { "firm": "Lucid", "product": "LucidDaily 50K eval (Option-2: DLL ON + EOD eval + 50% consistency add-on)", "price": 95, "qty": 1, "why": "Primary lane, cheapest verified ticket. Buy ONE at a time - identical signals pass/fail together, so stacked same-book tickets are dead money.", "source": "desk-verified configurator 2026-12-04 ($85.40 + $9.80 add-on; ~$95 w/ VAULT/CRITIC code)" },
+        { "firm": "(reserve)", "product": "eval/rebuy bank", "price": 405, "qty": 1, "why": "Pre-funds the ~3.9 expected attempts for the next funded seat plus ~1 reset (~$80-120 on Lucid 50K). Never leave the lane unable to rebuy." }
+      ]
+    },
+    {
+      "tier": 2,
+      "payout_size": 2500,
+      "scaling_budget": 1250,
+      "logic": "Keep primary fed, open a second one-time-fee lane, start the single Topstep sub.",
+      "buys": [
+        { "firm": "Lucid", "product": "LucidDaily 50K eval (Option-2)", "price": 95, "qty": 1, "why": "Next ticket on the primary lane.", "source": "desk-verified 2026-12-04" },
+        { "firm": "Lucid", "product": "LucidPro 50K eval", "price": 120, "qty": 1, "why": "Second lane, one-time fee, no monthly bleed; On Demand payouts + 40% cycle consistency our book passes trivially. Per CASHIER_FIRM_STACK_20261208 order: LucidPro before FN.", "source": "aggregator-verified coupon price (list $172) - flagged unverified in FIRMS.md" },
+        { "firm": "Topstep", "product": "Combine 50K No-Activation + DLL checkbox", "price": 85, "qty": 1, "why": "Adds the monthly-billing lane deliberately LAST - it bleeds $85/mo while grinding, so only start once reserves exist. DLL checkbox is free and doubles XFA payout caps.", "source": "desk-verified pricing page 2026-12-05 ($95/mo, $85 w/ DLL discount; activation $0)" },
+        { "firm": "(reserve)", "product": "eval/rebuy bank", "price": 950, "qty": 1, "why": "Covers ~2.5 seats' expected attempts. Scaling cash ahead of the curve is what keeps stacking continuous." }
+      ]
+    },
+    {
+      "tier": 3,
+      "payout_size": 5000,
+      "scaling_budget": 2500,
+      "logic": "Diversify firm risk - open the remaining automation-legal lanes while reserves stay thick.",
+      "buys": [
+        { "firm": "Lucid", "product": "LucidDaily 50K eval", "price": 95, "qty": 1, "why": "Primary lane stays fed.", "source": "desk-verified" },
+        { "firm": "FundedNext", "product": "Rapid Pro 50K Challenge", "price": 150, "qty": 1, "why": "Firm-diversify #3. One-time fee, no eval consistency, daily-ish funded requests. HONEST CAP: account concludes after 5 rewards - a finite ~$5-6k lifetime lane, not forever income.", "source": "desk-verified 2026-12 ($149.99 first purchase w/ code RAPID; reset $157.99 - reset is the cheaper channel)" },
+        { "firm": "MyFundedFutures", "product": "Rapid 50K eval", "price": 125, "qty": 1, "why": "Firm-diversify #4. Daily payouts, no funded consistency. Funded Tier-1 news ban - needs the news-flat overlay live, same as LucidDaily.", "source": "published today 2026-12-15: $209 list / ~$125 w/ 40% code; NOT desk-verified" },
+        { "firm": "Tradeify", "product": "Growth 50K eval", "price": 102, "qty": 1, "why": "Firm-diversify #5. Safest verified funded path at bigger size (35% + 5-day gate = slower cadence but lowest blow).", "source": "published today 2026-12-15: $145 list / ~$102 w/ code; NOT desk-verified" },
+        { "firm": "Topstep", "product": "Combine 50K month", "price": 85, "qty": 1, "why": "Keep the one sub alive while it grinds - cancel only if a funded XFA lands or the lane is cut." },
+        { "firm": "(reserve)", "product": "eval/rebuy bank", "price": 1943, "qty": 1, "why": "~5 seats' expected attempts banked ahead." }
+      ]
+    },
+    {
+      "tier": 4,
+      "payout_size": 10000,
+      "scaling_budget": 5000,
+      "logic": "Fund the funded book - turn on the copier once seats justify it, keep every lane fed.",
+      "buys": [
+        { "firm": "Lucid", "product": "LucidDaily 50K eval", "price": 95, "qty": 1, "why": "Primary lane refills.", "source": "desk-verified" },
+        { "firm": "Lucid", "product": "LucidPro 50K eval", "price": 120, "qty": 1, "why": "Second Lucid lane refill.", "source": "aggregator-verified" },
+        { "firm": "FundedNext", "product": "Rapid Pro 50K Challenge", "price": 150, "qty": 1, "why": "FN lane refill (or cheaper $157.99 reset if an account just breached).", "source": "desk-verified" },
+        { "firm": "Tradeify", "product": "Growth or Select-40% 50K eval", "price": 122, "qty": 1, "why": "Select Daily funded pays faster (daily, no consistency, $1,250/req cap) but sims marginal blow; Growth is the safe pick.", "source": "published today 2026-12-15" },
+        { "firm": "MyFundedFutures", "product": "Rapid 50K eval", "price": 125, "qty": 1, "why": "MFF lane refill.", "source": "published today 2026-12-15" },
+        { "firm": "Topstep", "product": "Combine 50K month", "price": 85, "qty": 1, "why": "Sub continues while grinding." },
+        { "firm": "TradeSyncer", "product": "Copier - Basic (2 connections x 10 accounts)", "price": 49, "qty": 1, "why": "Turn ON once >=3 funded seats are live: one lead account mirrors to followers = revenue scales without new edge. Copier-legal on Lucid/FN/MFF/Tradeify; Topstep uses its own native copier.", "source": "desk-verified vendor pricing 2026-12-09" },
+        { "firm": "(reserve)", "product": "seat-refill + cost buffer", "price": 4254, "qty": 1, "why": "Pre-funds replacements at funded caps and tops the 20%-bucket cost buffer toward ~3 months." }
+      ]
+    },
+    {
+      "tier": 5,
+      "payout_size": 20000,
+      "scaling_budget": 10000,
+      "logic": "Own-capital seed + push toward funded caps + copier upgrade.",
+      "buys": [
+        { "firm": "Tradovate", "product": "own-capital seed (min balance)", "price": 1000, "qty": 1, "why": "$1,000 live balance unlocks API access ($25/mo add-on) and the own-capital book lane - no prop rules, no split.", "source": "published Tradovate/NinjaTrader help; OWN_CAPITAL.md lane" },
+        { "firm": "TradeSyncer", "product": "Copier upgrade - Pro (4 x 20)", "price": 99, "qty": 1, "why": "When funded seats exceed ~10. Flex ($149/mo, 120 accounts) only near the ~80-seat cross-firm ceiling.", "source": "desk-verified 2026-12-09" },
+        { "firm": "Lucid", "product": "LucidDaily/Pro evals as seats open", "price": 95, "qty": 8, "why": "Fill toward Lucid cap (5 funded / 10 total). Buy only as attempts resolve - staggered, never simultaneous identical tickets.", "source": "desk-verified" },
+        { "firm": "FundedNext + Tradeify + MFF", "product": "50K eval refills", "price": 377, "qty": 1, "why": "One refill each ($150 + $122 + $125) toward the 5-funded caps per firm.", "source": "mixed: FN desk-verified; Tradeify/MFF published today" },
+        { "firm": "Apex", "product": "EOD 50K eval - MANUAL LANE ONLY", "price": 129, "qty": 1, "why": "OPTIONAL. Automation banned - only if the owner hand-trades signals. 90%-off promo price today.", "source": "published today 2026-12-15 (list $1,290)" },
+        { "firm": "(reserve)", "product": "scale bank", "price": 7635, "qty": 1, "why": "Remaining budget: seat refills at cap, first 100K eval once any funded lane banks 2+ payouts (price unverified - confirm before buying), and copier months." }
+      ]
+    }
+  ],
+
+  "monthly_costs": [
+    { "item": "Devin / SWE AI plan", "amount": 25, "basis": "ESTIMATE - published entry tiers ~$20-30/mo; actual bill not on file, owner should correct", "always_on": true },
+    { "item": "Obsidian Sync", "amount": 4, "basis": "published $4/mo annual ($5 monthly)", "always_on": true },
+    { "item": "ntfy phone alerts", "amount": 0, "basis": "free hosted topic (JasianTrading)", "always_on": true },
+    { "item": "Market data (Databento)", "amount": 5, "basis": "ESTIMATE - usage-based; desk policy is download-once-and-reuse, so marginal cost ~$0-10/mo", "always_on": true },
+    { "item": "Domains", "amount": 2, "basis": "ESTIMATE ~$12-24/yr", "always_on": true },
+    { "item": "Topstep Combine sub (only while a Combine is grinding)", "amount": 85, "basis": "desk-verified $85/mo w/ DLL checkbox", "always_on": false },
+    { "item": "TopstepX API add-on (only while Topstep trades via API)", "amount": 14.5, "basis": "desk-verified $29/mo, $14.50 w/ code 'topstep'", "always_on": false },
+    { "item": "TradeSyncer copier (only once >=3 funded seats)", "amount": 49, "basis": "desk-verified Basic tier", "always_on": false },
+    { "item": "Tradovate API add-on (only with a live own account)", "amount": 25, "basis": "published help center; requires $1,000 live balance", "always_on": false }
+  ],
+
+  "breakeven": {
+    "core_burn": 36,
+    "core_burn_note": "Always-on tools: AI plan ~$25 + Obsidian $4 + data ~$5 + domains ~$2 (ntfy $0). = ~$36/mo.",
+    "with_one_topstep_lane": 135,
+    "with_topstep_and_copier": 198,
+    "reading": "At ~$144/mo net per funded Lucid seat, ONE paying funded account covers the core burn ~4x over and still covers burn + a Topstep sub + copier (~$198) only when paired with a second seat or a Topstep XFA (~$228/mo). Desk pays for itself at roughly the FIRST funded seat.",
+    "formula": "breakeven = monthly_costs; payout level that covers it = sum(always_on) + active conditionals"
+  },
+
+  "honest_notes": [
+    "Same signals on N evals pass/fail together (~1 correlation, mirror-tested 2026-12-08): never buy simultaneous identical tickets. Buys above are SEQUENCES - purchase as attempts resolve or across firms.",
+    "Desk-verified prices: LucidDaily Option-2 $95.20, LucidPro ~$120.40 coupon, Topstep No-Act+DLL $85/mo, FN Rapid Pro $149.99 first / $157.99 reset, TradeSyncer $49-149/mo, TopstepX API $14.50.",
+    "Published-but-NOT-desk-verified (checked 2026-12-15): MFF Rapid 50K ~$125 w/ code, Tradeify 50K ~$102-122, Apex EOD 50K $129 promo. Confirm at checkout - promo codes move weekly.",
+    "FN lanes are FINITE: account concludes after 5 rewards (~$5-6k total). LucidPro caps ~5 payouts. Only LucidDaily, Tradeify Daily, MFF Rapid run uncapped-ish daily streams.",
+    "Topstep is the only lane that bills monthly while grinding - all others are one-time fees. That's why the sub starts only after reserves exist.",
+    "30% tax holdback is a safe estimate for US self-employment income, not a filing. Confirm real rate with a tax pro after the first payout.",
+    "Revenue math uses the book's REAL inputs (25.8% pass, 65% funded->payout, $144/$228 per month). Sim reports run higher; if realized payouts come in bigger, tiers accelerate, they don't change order.",
+    "Payouts arrive in lumps (same-day qualifies all seats at once) - the 50% bucket should sit as reserve between lumps, not spend itself to zero."
+  ]
+}
