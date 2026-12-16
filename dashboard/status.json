@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T16:19:28.671264+00:00",
+ "updated": "2026-12-16T16:24:21.381656+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -58,7 +58,7 @@
     {
      "title": "@MausBot · First job — rebuild the money model from scratc…",
      "busy": false,
-     "updatedAt": 1796739516215
+     "updatedAt": 1797438165601
     },
     {
      "title": "Main",
@@ -68,7 +68,7 @@
    ],
    "taskTotal": 11,
    "openTasks": 0,
-   "lastUpdate": 1797406123296
+   "lastUpdate": 1797438165601
   },
   {
    "id": "e3f9b08b-7497-42fd-9550-3532243b0aa9",
@@ -147,8 +147,8 @@
    "id": "088ca8a3-cea2-4580-896d-9fbcdb734854",
    "name": "Crank",
    "title": "Parameter Mutation Lab (Rung)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -173,8 +173,8 @@
     },
     {
      "title": "@MausBot · First job — first pass of the mutation lab. Rea…",
-     "busy": false,
-     "updatedAt": 1796737096470
+     "busy": true,
+     "updatedAt": 1797438259454
     },
     {
      "title": "Main",
@@ -183,8 +183,8 @@
     }
    ],
    "taskTotal": 6,
-   "openTasks": 0,
-   "lastUpdate": 1797423842544
+   "openTasks": 1,
+   "lastUpdate": 1797438259454
   },
   {
    "id": "2321ca95-883c-4ab1-b168-211dd85ebd84",
@@ -1055,7 +1055,7 @@
  ],
  "signals": {
   "asOf": "2026-12-16",
-  "dataThrough": "2026-12-16 11:05 ET",
+  "dataThrough": "2026-12-16 11:10 ET",
   "vixSkip": false,
   "vixPrevClose": 25.4,
   "trailGate": false,
@@ -1087,7 +1087,7 @@
    }
   },
   "signals": [],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-16 11:05 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-16 as of 2026-12-16 11:05 ET. vixSkip=False (prior VIX close 25.4 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1200.5 pts — warming up, needs 20 logged book-days to arm).",
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-16 11:10 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-16 as of 2026-12-16 11:10 ET. vixSkip=False (prior VIX close 25.4 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1200.5 pts — warming up, needs 20 logged book-days to arm).",
   "xsym": {
    "YM": {
     "g5PassToday": true,
