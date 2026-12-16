@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000">
+<title>Road to Funded — Rung</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#000;color:#e8e8e8;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;align-items:baseline;justify-content:space-between;padding:16px 18px 10px;border-bottom:1px solid #1c1c1c}
+h1{font-size:13px;letter-spacing:.35em;text-transform:uppercase;margin:0;font-weight:600}
+#upd{font-size:11px;color:#666;font-variant-numeric:tabular-nums}
+main{padding:18px 18px 50px;max-width:760px;margin:0 auto}
+.sec{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#666;margin:22px 0 4px}
+.secsub{font-size:12px;color:#666;margin:0 0 10px}
+.big{border:1px solid #222;border-radius:14px;padding:18px 20px;background:#0a0a0a;margin-bottom:10px}
+.big .k{font-size:11px;color:#777;text-transform:uppercase;letter-spacing:.1em}
+.big .v{font-size:clamp(34px,7vw,58px);font-weight:700;margin:4px 0 2px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.05}
+.big .s{font-size:13px;color:#9a9a9a}
+.bar{height:8px;background:#1a1a1a;border-radius:99px;margin:12px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .6s ease}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.card{border:1px solid #222;border-radius:12px;padding:12px 14px;background:#0a0a0a}
+.card .k{font-size:10px;color:#777;text-transform:uppercase;letter-spacing:.08em}
+.card .v{font-size:20px;font-weight:600;margin-top:3px;font-variant-numeric:tabular-nums}
+.card .s{font-size:11px;color:#999;margin-top:2px}
+.note{font-size:12px;color:#777;margin-top:16px;line-height:1.6}
+.empty{color:#555;font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>Road to Funded</h1><span id="upd">—</span></header>
+<main>
+  <div class="sec">Eval progress</div>
+  <div class="secsub">How close the Topstep 50K eval account is to passing — profit needed, days traded, and roughly how long at this pace.</div>
+  <div class="big"><div class="k" id="pctK">Progress to pass</div><div class="v" id="pct">—</div><div class="bar"><i id="pctBar" style="width:0%"></i></div><div class="s" id="pctS">—</div></div>
+  <div class="grid" id="stats"></div>
+  <div class="sec">The rules it's up against</div>
+  <div class="secsub">What the eval requires before it pays out.</div>
+  <div class="grid" id="rules"></div>
+  <div class="note" id="note"></div>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const J=async u=>{const r=await fetch(u,{cache:'no-store'});return r.json()};
+const money=n=>'$'+Math.round(Number(n)||0).toLocaleString('en-US');
+const ET=()=>new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});
+function card(k,v,s){return `<div class="card"><div class="k">${k}</div><div class="v">${v}</div>${s?`<div class="s">${s}</div>`:''}</div>`}
+function weekdaysBetween(a,b){ // inclusive count of Mon-Fri days from a to b (ET dates)
+  let n=0;const d=new Date(a+'T12:00:00Z'),end=new Date(b+'T12:00:00Z');
+  while(d<=end){const w=d.getUTCDay();if(w!==0&&w!==6)n++;d.setUTCDate(d.getUTCDate()+1)}
+  return n;
+}
+async function load(){
+  try{
+    const [trk,acct,pf]=await Promise.all([J('/app-data/tracker.json'),J('/account'),J('/app-data/propfirms.json')]);
+    const acctId=String(trk.account||'');
+    const live=(acct.accounts||[]).find(a=>String(a.id)===acctId)||{};
+    const bal=trk.balance!=null?Number(trk.balance):(live.balance!=null?Number(live.balance):null);
+    // rules: topstep 50K eval from propfirms.json
+    let target=null,dd=null,dll=null,minDays=null;
+    for(const f of (pf.firms||[])){
+      if(f.id!=='topstep')continue;
+      for(const a of (f.accounts||[])){
+        if(a.size===50000&&a.target){target=a.target;dd=a.trailingDD||a.maxDD||a.drawdown;dll=a.dll;minDays=a.minDays;break}
+      }
+      if(target)break;
+    }
+    target=target||3000; // Topstep 50K Combine profit target
+    const start=50000;
+    const profit=bal!=null?bal-start:null;
+    const pct=profit!=null?Math.max(0,Math.min(100,profit/target*100)):0;
+    $('#pctK').textContent=(trk.name||'Eval')+' — progress to pass';
+    $('#pct').textContent=profit==null?'—':(profit>=0?'+':'')+money(profit)+' of '+money(target);
+    $('#pctBar').style.width=pct+'%';
+    $('#pctS').textContent=profit==null?'balance not available yet':pct.toFixed(0)+'% there · balance '+money(bal);
+    // pace
+    const launched=trk.launched||ET();
+    const days=weekdaysBetween(launched,ET());
+    let eta='—',etaS='';
+    if(profit!=null&&profit>0&&days>0){
+      const pace=profit/days;
+      const left=Math.max(0,target-profit);
+      const dLeft=Math.ceil(left/pace);
+      eta='~'+dLeft+'d';
+      etaS='at '+money(pace)+'/trading day so far';
+    }else{
+      eta='—';etaS='needs more trading days';
+    }
+    $('#stats').innerHTML=
+      card('Profit so far',profit==null?'—':(profit>=0?'+':'')+money(profit),'vs '+money(target)+' target')+
+      card('Trading days',days,launched===ET()?'started today':'since '+launched)+
+      card('Est. days to pass',eta,etaS)+
+      card('Drawdown room',dd!=null?money(dd):'—',dd!=null?'trails your best close':'')+
+      card('Daily loss limit',dll!=null?money(dll):'—','per day')+
+      card('Min days',minDays!=null?minDays+' days':'—','firm rule')+
+      card('Consistency',minDays!=null?'best day ≤55% of target':'—','firm rule');
+    $('#rules').innerHTML=
+      card('Profit target',money(target),'to pass the eval')+
+      card('Max drawdown',dd!=null?money(dd):'—','end-of-day trailing')+
+      card('Daily loss limit',dll!=null?money(dll):'—','per day')+
+      card('Min trading days',minDays!=null?minDays+' days':'—','');
+    $('#note').textContent='Honest pace check: the day estimate only counts trading days since launch ('+launched+') and assumes the recent pace continues — early days swing a lot, so treat it as a rough guess, not a promise. Balance comes live from the broker feed; tracker.json updates as fills land.';
+    $('#upd').textContent='updated '+new Date().toLocaleTimeString();
+  }catch(e){$('#upd').textContent='offline'}
+}
+load();setInterval(load,60000);
+</script>
+</body>
+</html>
