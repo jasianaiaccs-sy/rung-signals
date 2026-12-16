@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000">
+<title>Money HQ — Rung</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#000;color:#e8e8e8;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;align-items:baseline;justify-content:space-between;padding:16px 18px 10px;border-bottom:1px solid #1c1c1c}
+h1{font-size:13px;letter-spacing:.35em;text-transform:uppercase;margin:0;font-weight:600}
+#upd{font-size:11px;color:#666;font-variant-numeric:tabular-nums}
+main{padding:18px 18px 50px;max-width:760px;margin:0 auto}
+.sec{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#666;margin:22px 0 4px}
+.secsub{font-size:12px;color:#666;margin:0 0 10px}
+.big{border:1px solid #222;border-radius:14px;padding:18px 20px;background:#0a0a0a;margin-bottom:10px}
+.big .k{font-size:11px;color:#777;text-transform:uppercase;letter-spacing:.1em}
+.big .v{font-size:clamp(34px,7vw,58px);font-weight:700;margin:4px 0 2px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.05}
+.big .s{font-size:13px;color:#9a9a9a}
+.bar{height:8px;background:#1a1a1a;border-radius:99px;margin:12px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .6s ease}
+.split{display:flex;height:26px;border-radius:8px;overflow:hidden;border:1px solid #222;margin:10px 0 8px}
+.split div{height:100%;transition:width .5s ease;min-width:0}
+.split .t{background:#6ea8fe}.split .c{background:#8b949e}.split .s{background:#3fb950}
+.splitlab{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#999}
+.splitlab b{color:#e8e8e8;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:#fff;height:34px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.presets button{background:#111;border:1px solid #2a2a2a;color:#bbb;border-radius:99px;padding:6px 14px;font-size:12px;cursor:pointer}
+.presets button.on{background:#fff;color:#000;border-color:#fff}
+.amt{font-size:clamp(28px,6vw,44px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tier{border:1px solid #222;border-radius:14px;padding:14px 16px;background:#0a0a0a;margin-bottom:10px}
+.tier .tn{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.tier .tnote{font-size:12px;color:#888;margin:6px 0 8px}
+.buy{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #161616;font-size:13px}
+.buy .l{min-width:0}
+.buy .f{color:#9a9a9a}
+.buy .p{font-variant-numeric:tabular-nums;white-space:nowrap}
+.buy .why{display:block;font-size:11px;color:#666;margin-top:2px}
+.buy.reserve .p{color:#3fb950}
+.alloc{border:1px solid #3fb950;border-radius:14px;padding:14px 16px;background:#0a0a0a;margin-bottom:10px}
+.alloc .an{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#3fb950}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.card{border:1px solid #222;border-radius:12px;padding:12px 14px;background:#0a0a0a}
+.card .k{font-size:10px;color:#777;text-transform:uppercase;letter-spacing:.08em}
+.card .v{font-size:20px;font-weight:600;margin-top:3px;font-variant-numeric:tabular-nums}
+.card .s{font-size:11px;color:#999;margin-top:2px}
+.note{font-size:12px;color:#777;margin-top:16px;line-height:1.6}
+.sample{font-size:10px;color:#8a6d3b;border:1px solid #4a3d1f;border-radius:6px;padding:2px 8px;margin-left:8px;text-transform:none;letter-spacing:0}
+details{border:1px solid #222;border-radius:12px;background:#0a0a0a;padding:10px 14px;margin-bottom:8px}
+details summary{cursor:pointer;font-size:13px;color:#bbb}
+details .inner{margin-top:8px}
+@media(max-width:420px){main{padding:14px 12px 40px}}
+</style>
+</head>
+<body>
+<header><h1>Money HQ<span class="sample" id="sample" hidden>sample plan</span></h1><span id="upd">—</span></header>
+<main>
+  <div class="sec">Payout simulator</div>
+  <div class="secsub">Slide a payout amount — see the 30/20/50 split and what the 50% can actually buy.</div>
+  <div class="big">
+    <div class="k">One payout</div>
+    <div class="amt" id="simAmt">$1,000</div>
+    <input type="range" id="simRange" min="200" max="20000" step="100" value="1000">
+    <div class="presets" id="presets"></div>
+    <div class="split" id="splitBar">
+      <div class="t" id="spT"></div><div class="c" id="spC"></div><div class="s" id="spS"></div>
+    </div>
+    <div class="splitlab" id="splitLab"></div>
+  </div>
+
+  <div class="sec">What it buys</div>
+  <div class="secsub" id="allocSub">The 50% scaling slice, spent in plan order — leftovers stay in reserve.</div>
+  <div id="alloc"></div>
+
+  <div class="sec">The full ladder</div>
+  <div class="secsub">Every planned payout size and its buy list, straight from the plan file.</div>
+  <div id="tiers"></div>
+
+  <div class="sec">Desk pays for itself</div>
+  <div class="secsub">What the desk costs each month vs what one funded seat brings in.</div>
+  <div class="big"><div class="k" id="seatK">One funded seat vs burn</div><div class="v" id="seatV">—</div><div class="bar"><i id="burnBar" style="width:0%"></i></div><div class="s" id="burnS">—</div></div>
+  <div class="grid" id="costs"></div>
+  <div class="grid" id="be"></div>
+  <div class="note" id="note"></div>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const J=async u=>{const r=await fetch(u,{cache:'no-store'});return r.json()};
+const money=n=>'$'+Math.round(Number(n)||0).toLocaleString('en-US');
+const FALLBACK={
+  split:{buckets:[{name:'Taxes',pct:30},{name:'Monthly costs',pct:20},{name:'Scaling',pct:50}]},
+  tiers:[
+    {tier:1,payout_size:1000,scaling_budget:500,logic:'Reinvest.',buys:[{firm:'Lucid',product:'LucidDaily 50K eval',price:95,qty:1,why:'primary lane'},{firm:'(reserve)',product:'eval/rebuy bank',price:405,qty:1,why:'pre-funds ~3.9 attempts'}]},
+    {tier:2,payout_size:2500,scaling_budget:1250,logic:'Second lane.',buys:[{firm:'Lucid',product:'LucidDaily 50K eval',price:95,qty:1},{firm:'(reserve)',product:'eval/rebuy bank',price:1155,qty:1}]}
+  ],
+  monthly_costs:[{item:'Market data',amount:5,always_on:true},{item:'Tools',amount:31,always_on:true}],
+  breakeven:{core_burn:36,with_one_topstep_lane:135,with_topstep_and_copier:198,reading:'One funded seat covers the burn.'},
+  book_inputs:{net_per_month_per_funded_seat:{lucid:144,topstep:228}}
+};
+let PLAN=FALLBACK,SAMPLE=true;
+function buckets(){
+  const b=(PLAN.split&&PLAN.split.buckets)||[];
+  if(b.length>=3)return{id:b[0],pct:b[0].pct,scale:b[1]||b[1],sc:b[2]};
+  const sp=PLAN.split||{};
+  return{id:{name:'Taxes',pct:30,note:''},c:{name:'Costs',pct:20,note:''},s:{name:'Scaling',pct:50,note:''}};
+}
+function pctOf(name){
+  const b=buckets();
+  const hit=(b.arr||[]).find(x=>new RegExp(name,'i').test(x.name||''));
+  return hit?Number(hit.pct):null;
+}
+function splitPcts(){
+  const arr=(PLAN.split&&PLAN.split.buckets)||[];
+  if(arr.length){
+    let t=arr.find(x=>/tax/i.test(x.name||'')),c=arr.find(x=>/cost|subscri|tool/i.test(x.name||'')),s=arr.find(x=>/scal|growth|eval/i.test(x.name||''));
+    if(!t)t=arr[0];if(!s)s=arr[arr.length-1];if(!c)c=arr[1]||arr[0];
+    return{t:Number(t.pct)||0,c:Number(c.pct)||0,s:Number(s.pct)||0,names:{t:t.name,c:c.name,s:s.name}};
+  }
+  const sp=PLAN.split||{};
+  const tv=sp.taxes??sp.tax??30,cv=sp.costs??20,sv=sp.scaling??50;
+  const scale=(tv>1.5||cv>1.5||sv>1.5)?100:1;
+  return{t:tv*scale,c:cv*scale,s:sv*scale,names:{t:'Taxes',c:'Costs',s:'Scaling'}};
+}
+function buyCost(b){return (Number(b.price)||0)*(Number(b.qty)||1)}
+function tierList(){return (PLAN.tiers||[]).slice().sort((a,b)=>(a.payout_size||a.tier||0)-(b.payout_size||b.tier||0))}
+function pickTier(payout){
+  const ts=tierList();
+  if(!ts.length)return null;
+  let sel=ts[0];
+  for(const t of ts){if((t.payout_size||0)<=payout)sel=t;else break}
+  return sel;
+}
+function card(k,v,s){return `<div class="card"><div class="k">${k}</div><div class="v">${v}</div>${s?`<div class="s">${s}</div>`:''}</div>`}
+function esc(s){return String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function render(){
+  const amt=Number($('#simRange').value)||1000;
+  const sp=splitPcts();
+  const scaling=amt*sp.s/100;
+  const tier=pickTier(amt);
+  // allocation: spend scaling in the tier's buy order; reserve = leftover
+  let left=scaling;const lines=[];
+  if(tier){
+    for(const b of (tier.buys||[])){
+      const cost=buyCost(b);
+      if(cost>0&&cost<=left+0.001){lines.push({b,cost});left-=cost}
+    }
+  }
+  const reserve=Math.max(0,left);
+  $('#allocSub').textContent=`${money(scaling)} scaling slice at a ${money(amt)} payout — plan order, leftovers stay in reserve.`+(tier?` Based on the ${money(tier.payout_size||0)} tier's buy list.`:' No tiers in plan yet.');
+  $('#alloc').innerHTML=`<div class="alloc"><div class="an">This payout buys</div>`+
+    (lines.length?lines.map(l=>`<div class="buy"><div class="l"><span class="f">${esc(l.b.firm)}</span> ${esc(l.b.product)}${l.b.qty>1?` ×${l.b.qty}`:''}${l.b.why?`<span class="why">${esc(l.b.why)}</span>`:''}</div><div class="p">${money(l.cost)}</div></div>`).join('')
+      :`<div class="buy"><div class="l" style="color:#666">nothing in the plan fits this slice yet</div><div class="p">—</div></div>`)+
+    `<div class="buy reserve"><div class="l">reserve (stays in the bank)</div><div class="p">${money(reserve)}</div></div></div>`;
+  // full ladder
+  $('#tiers').innerHTML=tierList().map(t=>{
+    const buys=(t.buys||[]).map(b=>`<div class="buy"><div class="l"><span class="f">${esc(b.firm)}</span> ${esc(b.product)}${b.qty>1?` ×${b.qty}`:''}${b.why?`<span class="why">${esc(b.why)}</span>`:''}${b.source?`<span class="why">${esc(b.source)}</span>`:''}</div><div class="p">${money(buyCost(b))}</div></div>`).join('');
+    const tot=(t.buys||[]).reduce((a,b)=>a+buyCost(b),0);
+    return `<details><summary>${esc(t.tier?('Tier '+t.tier):t.name||'Tier')} — ${money(t.payout_size||0)} payout → ${money(t.scaling_budget||tot)} scaling</summary><div class="inner">${t.logic?`<div class="tnote" style="font-size:12px;color:#888;margin:0 0 6px">${esc(t.logic)}</div>`:''}${buys}<div class="buy"><div class="l" style="color:#666">buy total</div><div class="p">${money(tot)}</div></div></div></details>`;
+  }).join('')||'<div class="note">No tiers in the plan file yet.</div>';
+  // burn section
+  const costs=PLAN.monthly_costs||[];
+  const burn=costs.filter(c=>c.always_on!==false).reduce((a,c)=>a+(Number(c.amount)||0),0);
+  const be=PLAN.breakeven||{};
+  const seats=PLAN.book_inputs&&PLAN.book_inputs.net_per_month_per_funded_seat||{};
+  const lucid=Number(seats.lucid)||0;
+  const cover=lucid>0?lucid/burn:0;
+  $('#seatK').textContent='One funded seat vs core burn';
+  $('#seatV').textContent=burn>0?cover.toFixed(1)+'×':'—';
+  $('#seatV').style.color=cover>=1?'#3fb950':'';
+  $('#burnBar').style.width=Math.min(100,cover>=1?100:(burn>0?lucid/burn*100:0))+'%';
+  $('#burnBar').style.background=cover>=1?'#3fb950':'#fff';
+  $('#burnS').textContent=lucid?money(lucid)+' /mo net per Lucid seat vs '+money(burn)+' /mo core burn':'burn data pending';
+  $('#costs').innerHTML=costs.map(c=>card(c.item||c.name,money(c.amount),(c.always_on===false?'only when active · ':'')+(c.basis||'per month'))).join('')||card('Monthly costs','—','none listed');
+  const full=Math.max(Number(be.with_topstep_and_copier)||0,burn);
+  const needSeats=lucid>0?Math.ceil(full/lucid):null;
+  $('#be').innerHTML=
+    card('Core burn',be.core_burn!=null?money(be.core_burn):money(burn),'always-on tools')+
+    card('With Topstep lane',be.with_one_topstep_lane!=null?money(be.with_one_topstep_lane):'—','sub while grinding')+
+    card('With copier too',be.with_topstep_and_copier!=null?money(be.with_topstep_and_copier):'—','3+ funded seats')+
+    card('Seats to cover it',needSeats!=null?needSeats+' seat'+(needSeats>1?'s':''):'—','at '+money(lucid)+'/mo each');
+  $('#note').textContent=(be.reading||'Numbers come straight from the payout plan file — the 50% slice buys in plan order and anything left stays in reserve.')+(SAMPLE?' (Showing the built-in sample plan — the real file has not landed yet.)':'');
+}
+function sim(){
+  const amt=Number($('#simRange').value)||0;
+  const sp=splitPcts();
+  $('#simAmt').textContent=money(amt);
+  $('#spT').style.width=sp.t+'%';
+  $('#spC').style.width=sp.c+'%';
+  $('#spS').style.width=sp.s+'%';
+  const bk=(PLAN.split&&PLAN.split.buckets)||[];
+  const names=sp.names;
+  $('#splitLab').innerHTML=
+    `<span><b>${esc(names.t||'Taxes')}: ${money(amt*sp.t/100)}</b></span>`+
+    `<span><b>${esc(names.c||'Costs')}: ${money(amt*sp.c/100)}</b></span>`+
+    `<span><b>${esc(names.s||'Scaling')}: ${money(amt*sp.s/100)}</b></span>`;
+  document.querySelectorAll('#presets button').forEach(b=>b.classList.toggle('on',Number(b.dataset.v)===amt));
+  render();
+}
+async function load(){
+  try{
+    const p=await J('/app-data/payout_plan.json');
+    if(p&&(p.tiers||p.split)){PLAN=p;SAMPLE=false;$('#sample').hidden=true;}
+  }catch(e){}
+  $('#sample').hidden=!SAMPLE;
+  const stops=[500,1000,2500,5000,10000,20000];
+  $('#presets').innerHTML=stops.map(v=>`<button data-v="${v}">${money(v)}</button>`).join('');
+  document.querySelectorAll('#presets button').forEach(b=>b.addEventListener('click',()=>{$('#simRange').value=b.dataset.v;sim()}));
+  $('#simRange').addEventListener('input',sim);
+  sim();
+  $('#upd').textContent='updated '+new Date().toLocaleTimeString();
+}
+load();setInterval(load,120000);
+</script>
+</body>
+</html>
