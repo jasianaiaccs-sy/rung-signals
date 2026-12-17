@@ -8,16 +8,16 @@
  "member_watch": {
   "LONDRV_L2_D8": {
    "flag": false,
-   "state": "INSUFFICIENT",
-   "n": 19,
-   "sum": null,
-   "mean": null,
-   "winPct": null
+   "state": "CLEAR",
+   "n": 20,
+   "sum": 356.89,
+   "mean": 17.84,
+   "winPct": 0.6
   },
   "LONDRV_L3_D8_WIDECALM2": {
    "flag": false,
    "state": "INSUFFICIENT",
-   "n": 10,
+   "n": 11,
    "sum": null,
    "mean": null,
    "winPct": null
