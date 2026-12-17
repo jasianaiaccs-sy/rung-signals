@@ -1,6 +1,6 @@
 {
  "sessionDate": "2026-12-17",
- "dataThrough": "2026-12-17 15:40 ET",
+ "dataThrough": "2026-12-17 15:45 ET",
  "isFriday": false,
  "dow": 4,
  "onExp": true,
@@ -26,15 +26,15 @@
  "memberWatch": {
   "LONDRV_L2_D8": {
    "flag": false,
-   "state": "INSUFFICIENT",
-   "n": 19,
-   "mean": null,
-   "winPct": null
+   "state": "CLEAR",
+   "n": 20,
+   "mean": 17.84,
+   "winPct": 0.6
   },
   "LONDRV_L3_D8_WIDECALM2": {
    "flag": false,
    "state": "INSUFFICIENT",
-   "n": 10,
+   "n": 11,
    "mean": null,
    "winPct": null
   },
