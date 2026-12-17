@@ -1,56 +1,35 @@
 {
- "asOf": "2026-12-16",
- "dataThrough": "2026-12-16 15:50 ET",
+ "asOf": "2026-12-17",
+ "dataThrough": "2026-12-17 09:20 ET",
  "book": "eval_ds_ru175_stack4_4mnq",
  "frozenSpecEval": true,
+ "v4ArbSkip": {
+  "skip": true,
+  "atr_prev": 909.925,
+  "vxn_prev": 30.55,
+  "q1": false,
+  "hi_vxn": true,
+  "q1_edge": 245.72,
+  "vxn_hi": 25.9,
+  "rowsDropped": 0
+ },
  "vixSkip": false,
- "vixPrevClose": 25.4,
+ "vixPrevClose": 23.77,
  "trailGate": false,
  "gateFlags": {
   "file": "data/gate_flags_daily.json",
   "ok": true,
   "why": "ok",
-  "version": "2026-12-16.r1",
-  "computed_at": "2026-12-16T16:05:03-05:00",
-  "fired": [
-   "w10a_weak_bounce_long_block",
-   "w14a_asia_eu_agree",
-   "m33c_nr4"
-  ],
+  "version": "2026-12-17.r1",
+  "computed_at": "2026-12-17T09:30:04-05:00",
+  "fired": [],
   "down": [],
   "pending": [
+   "w14a_asia_eu_agree",
    "c1a_gapbuy_day"
   ]
  },
  "gateDrops": [],
- "signals": [
-  {
-   "date": "2026-12-16",
-   "side": "short",
-   "entry": 26519.0,
-   "stop": 26559.0,
-   "target": 26449.0,
-   "session": "RTH",
-   "candidate": "MINE_SWP9_RNGCON_P40_R175",
-   "member": "MINE_SWP9_RNGCON_P40_R175",
-   "entryBarTime": "13:55",
-   "riskPts": 40.0,
-   "sizing": "S2 decides at order time (x1.25 early/low-DD, x0.75 dd > $1,200, else flat 4 MNQ). Flat-4 reference: risk $320 ($40.0 pts at $2/pt), target ~$560 (70.0 pts).",
-   "dsBucket": 1,
-   "bookMember": "SWP9_RNGCON_P40_R175",
-   "bookDrops": {
-    "own_v20": false,
-    "eval_ds_ru175": false,
-    "payout_ds_ru200": false
-   },
-   "hi50Lag1": "fail",
-   "bookDrop": "",
-   "exitRule": null,
-   "experimental": false,
-   "vixSkip": false,
-   "trailGate": false,
-   "book": "eval"
-  }
- ],
- "note": "Eval book forward paper tracking (frozen promoted-book spec (FROZEN_SPEC_EVAL_20261216 ON): all 9 UNIV members incl. retired names, no eval-only static gates (monskip/SURG4/hi50/ds-stretch off), no 03:00-15:00 window; promoted w5+M33C stack unchanged. Eval trades days the funded book skips: no barred-date or news-day filter in this feed. Yahoo NQ=F 5m delayed feed; bars through 2026-12-16 15:50 ET. Signals are intraday events \u00e2\u20ac\u201d rerun after each refresh. 1 eval setup(s) for 2026-12-16. 0 row(s) dropped by eval gates, 0 outside the entry window. 0 row(s) suppressed by promoted gate flags. vixSkip=False (informational \u00e2\u20ac\u201d not an eval gate). Promoted gates fired: w10a_weak_bounce_long_block, w14a_asia_eu_agree, m33c_nr4"
+ "signals": [],
+ "note": "Eval book forward paper tracking (frozen promoted-book spec (FROZEN_SPEC_EVAL_20261216 ON): all 9 UNIV members incl. retired names, no eval-only static gates (monskip/SURG4/hi50/ds-stretch off), no 03:00-15:00 window; promoted w5+M33C stack unchanged. Eval trades days the funded book skips: no barred-date or news-day filter in this feed. Yahoo NQ=F 5m delayed feed; bars through 2026-12-17 09:20 ET. Signals are intraday events \u00e2\u20ac\u201d rerun after each refresh. No eval setup for 2026-12-17 as of 2026-12-17 09:20 ET. 0 row(s) dropped by eval gates, 0 outside the entry window. 0 row(s) suppressed by promoted gate flags. V-4 ARB skip=True (atr_prev=909.925, vxn_prev=30.55; 0 ARB row(s) dropped). vixSkip=False (informational \u00e2\u20ac\u201d not an eval gate). Promoted gates fired: none"
 }
