@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17 15:54 ET",
+ "generatedAt": "2026-12-17 15:59 ET",
  "source": "results/forward_paper_log.csv",
  "trackingStart": "2026-12-01",
  "definitions": {
@@ -7,56 +7,56 @@
   "backfilled": "signal computed on sessions already loaded in the CSV when tracking began"
  },
  "totalRows": 1189,
- "closedRows": 1162,
- "openRows": 27,
+ "closedRows": 1189,
+ "openRows": 0,
  "backfilledRows": 708,
  "prospectiveRows": 481,
  "latestSignalDate": "2026-12-17",
  "byCandidate": {
   "MINE_LONDRV12_L2_S4": {
    "rows": 20,
-   "closed": 19,
-   "open": 1,
+   "closed": 20,
+   "open": 0,
    "prospective": 4,
    "backfilled": 16,
-   "netPtsSum": 241.28,
-   "wins": 10
+   "netPtsSum": 332.03,
+   "wins": 11
   },
   "MINE_LONDRV12_L2_S5": {
    "rows": 20,
-   "closed": 19,
-   "open": 1,
+   "closed": 20,
+   "open": 0,
    "prospective": 4,
    "backfilled": 16,
-   "netPtsSum": 277.07,
-   "wins": 11
+   "netPtsSum": 367.82,
+   "wins": 12
   },
   "MINE_LONDRV9_L2_D8_S4": {
    "rows": 20,
-   "closed": 19,
-   "open": 1,
+   "closed": 20,
+   "open": 0,
    "prospective": 4,
    "backfilled": 16,
-   "netPtsSum": 241.28,
-   "wins": 10
+   "netPtsSum": 332.03,
+   "wins": 11
   },
   "MINE_LONDRV9_L2_D8_S8": {
    "rows": 20,
-   "closed": 19,
-   "open": 1,
+   "closed": 20,
+   "open": 0,
    "prospective": 4,
    "backfilled": 16,
-   "netPtsSum": 256.75,
-   "wins": 11
+   "netPtsSum": 347.5,
+   "wins": 12
   },
   "MINE_LONDRV_L2_D8": {
    "rows": 20,
-   "closed": 19,
-   "open": 1,
+   "closed": 20,
+   "open": 0,
    "prospective": 2,
    "backfilled": 18,
-   "netPtsSum": 266.14,
-   "wins": 11
+   "netPtsSum": 356.89,
+   "wins": 12
   },
   "MINE_SWP2_S20_R15_DAY_W0": {
    "rows": 17,
@@ -132,11 +132,11 @@
   },
   "MINE_LONDRV9_L3_MID_D8": {
    "rows": 22,
-   "closed": 21,
-   "open": 1,
+   "closed": 22,
+   "open": 0,
    "prospective": 5,
    "backfilled": 17,
-   "netPtsSum": -173.25,
+   "netPtsSum": -249.25,
    "wins": 9
   },
   "MINE_SWP11_PM_PDBAL": {
@@ -159,12 +159,12 @@
   },
   "XSYM_ES": {
    "rows": 79,
-   "closed": 77,
-   "open": 2,
+   "closed": 79,
+   "open": 0,
    "prospective": 8,
    "backfilled": 71,
-   "netPtsSum": -326.39,
-   "wins": 23
+   "netPtsSum": -251.63,
+   "wins": 25
   },
   "XSYM_YM": {
    "rows": 71,
@@ -177,47 +177,47 @@
   },
   "E_LQ70_IDB": {
    "rows": 16,
-   "closed": 15,
-   "open": 1,
+   "closed": 16,
+   "open": 0,
    "prospective": 2,
    "backfilled": 14,
-   "netPtsSum": 419.13,
+   "netPtsSum": 390.13,
    "wins": 8
   },
   "V17_SCRATCH8_NOFRI": {
    "rows": 14,
-   "closed": 13,
-   "open": 1,
+   "closed": 14,
+   "open": 0,
    "prospective": 2,
    "backfilled": 12,
-   "netPtsSum": 349.5,
+   "netPtsSum": 320.5,
    "wins": 7
   },
   "V21_DOW_LATEWK": {
    "rows": 9,
-   "closed": 8,
-   "open": 1,
+   "closed": 9,
+   "open": 0,
    "prospective": 2,
    "backfilled": 7,
-   "netPtsSum": 293.0,
+   "netPtsSum": 264.0,
    "wins": 5
   },
   "V21_CONF_FVG": {
    "rows": 6,
-   "closed": 5,
-   "open": 1,
+   "closed": 6,
+   "open": 0,
    "prospective": 1,
    "backfilled": 5,
-   "netPtsSum": 216.0,
+   "netPtsSum": 187.0,
    "wins": 3
   },
   "V22_SLOT_UNION": {
    "rows": 6,
-   "closed": 5,
-   "open": 1,
+   "closed": 6,
+   "open": 0,
    "prospective": 1,
    "backfilled": 5,
-   "netPtsSum": 216.0,
+   "netPtsSum": 187.0,
    "wins": 3
   },
   "MINE_SWP10_DAY_CLVLO": {
@@ -429,66 +429,66 @@
   },
   "MINE_LONDRV10_L2V_S4": {
    "rows": 12,
-   "closed": 11,
-   "open": 1,
+   "closed": 12,
+   "open": 0,
    "prospective": 4,
    "backfilled": 8,
-   "netPtsSum": 488.19,
-   "wins": 7
+   "netPtsSum": 578.94,
+   "wins": 8
   },
   "MINE_LONDRV10_L2V_S6": {
    "rows": 12,
-   "closed": 11,
-   "open": 1,
+   "closed": 12,
+   "open": 0,
    "prospective": 4,
    "backfilled": 8,
-   "netPtsSum": 523.89,
-   "wins": 8
+   "netPtsSum": 614.64,
+   "wins": 9
   },
   "MINE_LONDRV10_L2W_S4": {
    "rows": 13,
-   "closed": 12,
-   "open": 1,
+   "closed": 13,
+   "open": 0,
    "prospective": 4,
    "backfilled": 9,
-   "netPtsSum": 412.19,
-   "wins": 7
+   "netPtsSum": 502.94,
+   "wins": 8
   },
   "MINE_LONDRV9_L2_D8_VOLDN": {
    "rows": 12,
-   "closed": 11,
-   "open": 1,
+   "closed": 12,
+   "open": 0,
    "prospective": 4,
    "backfilled": 8,
-   "netPtsSum": 523.89,
-   "wins": 8
+   "netPtsSum": 614.64,
+   "wins": 9
   },
   "MINE_LONDRV9_L2_D8_WIDECALM2": {
    "rows": 13,
-   "closed": 12,
-   "open": 1,
+   "closed": 13,
+   "open": 0,
    "prospective": 4,
    "backfilled": 9,
-   "netPtsSum": 447.89,
-   "wins": 8
+   "netPtsSum": 538.64,
+   "wins": 9
   },
   "MINE_LONDRV_L3_D8_VOLDN": {
    "rows": 9,
-   "closed": 8,
-   "open": 1,
+   "closed": 9,
+   "open": 0,
    "prospective": 3,
    "backfilled": 6,
-   "netPtsSum": 46.5,
-   "wins": 5
+   "netPtsSum": 137.25,
+   "wins": 6
   },
   "MINE_LONDRV_L3_D8_WIDECALM2": {
    "rows": 11,
-   "closed": 10,
-   "open": 1,
+   "closed": 11,
+   "open": 0,
    "prospective": 2,
    "backfilled": 9,
-   "netPtsSum": 269.5,
-   "wins": 7
+   "netPtsSum": 360.25,
+   "wins": 8
   },
   "V21_DOW_EARLYWK": {
    "rows": 5,
@@ -501,38 +501,38 @@
   },
   "L20_Q70": {
    "rows": 10,
-   "closed": 8,
-   "open": 2,
+   "closed": 10,
+   "open": 0,
    "prospective": 2,
    "backfilled": 8,
-   "netPtsSum": 306.13,
+   "netPtsSum": 249.88,
    "wins": 4
   },
   "V21_T_MID": {
    "rows": 6,
-   "closed": 5,
-   "open": 1,
+   "closed": 6,
+   "open": 0,
    "prospective": 1,
    "backfilled": 5,
-   "netPtsSum": 235.75,
+   "netPtsSum": 206.75,
    "wins": 3
   },
   "E_ALL3": {
    "rows": 27,
-   "closed": 24,
-   "open": 3,
+   "closed": 27,
+   "open": 0,
    "prospective": 4,
    "backfilled": 23,
-   "netPtsSum": 125.78,
-   "wins": 20
+   "netPtsSum": 75.18,
+   "wins": 21
   },
   "V20_ON_EXP": {
    "rows": 11,
-   "closed": 10,
-   "open": 1,
+   "closed": 11,
+   "open": 0,
    "prospective": 2,
    "backfilled": 9,
-   "netPtsSum": 237.0,
+   "netPtsSum": 208.0,
    "wins": 5
   },
   "MINE_SWP4_ATRLO_DAY_S20": {
@@ -1703,6 +1703,10 @@
   {
    "date": "2026-12-16",
    "net": 147.5
+  },
+  {
+   "date": "2026-12-17",
+   "net": 777.9
   }
  ],
  "note": "Forward paper tracking only \u00e2\u20ac\u201d delayed Yahoo NQ=F feed, frozen rules, 1-point cost model. Not live trading, not a profitability claim."
