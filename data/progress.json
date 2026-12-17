@@ -1,16 +1,16 @@
 {
- "generatedAt": "2026-12-17 13:59 ET",
+ "generatedAt": "2026-12-17 14:00 ET",
  "source": "results/forward_paper_log.csv",
  "trackingStart": "2026-12-01",
  "definitions": {
   "prospective": "firstSeenAt inside the signal's own RTH session (same ET date, >= entry bar time, <=16:00 ET)",
   "backfilled": "signal computed on sessions already loaded in the CSV when tracking began"
  },
- "totalRows": 1177,
+ "totalRows": 1188,
  "closedRows": 1162,
- "openRows": 15,
+ "openRows": 26,
  "backfilledRows": 708,
- "prospectiveRows": 469,
+ "prospectiveRows": 480,
  "latestSignalDate": "2026-12-17",
  "byCandidate": {
   "MINE_LONDRV12_L2_S4": {
@@ -176,46 +176,46 @@
    "wins": 29
   },
   "E_LQ70_IDB": {
-   "rows": 15,
+   "rows": 16,
    "closed": 15,
-   "open": 0,
-   "prospective": 1,
+   "open": 1,
+   "prospective": 2,
    "backfilled": 14,
    "netPtsSum": 419.13,
    "wins": 8
   },
   "V17_SCRATCH8_NOFRI": {
-   "rows": 13,
+   "rows": 14,
    "closed": 13,
-   "open": 0,
-   "prospective": 1,
+   "open": 1,
+   "prospective": 2,
    "backfilled": 12,
    "netPtsSum": 349.5,
    "wins": 7
   },
   "V21_DOW_LATEWK": {
-   "rows": 8,
+   "rows": 9,
    "closed": 8,
-   "open": 0,
-   "prospective": 1,
+   "open": 1,
+   "prospective": 2,
    "backfilled": 7,
    "netPtsSum": 293.0,
    "wins": 5
   },
   "V21_CONF_FVG": {
-   "rows": 5,
+   "rows": 6,
    "closed": 5,
-   "open": 0,
-   "prospective": 0,
+   "open": 1,
+   "prospective": 1,
    "backfilled": 5,
    "netPtsSum": 216.0,
    "wins": 3
   },
   "V22_SLOT_UNION": {
-   "rows": 5,
+   "rows": 6,
    "closed": 5,
-   "open": 0,
-   "prospective": 0,
+   "open": 1,
+   "prospective": 1,
    "backfilled": 5,
    "netPtsSum": 216.0,
    "wins": 3
@@ -500,37 +500,37 @@
    "wins": 2
   },
   "L20_Q70": {
-   "rows": 8,
+   "rows": 9,
    "closed": 8,
-   "open": 0,
-   "prospective": 0,
+   "open": 1,
+   "prospective": 1,
    "backfilled": 8,
    "netPtsSum": 306.13,
    "wins": 4
   },
   "V21_T_MID": {
-   "rows": 5,
+   "rows": 6,
    "closed": 5,
-   "open": 0,
-   "prospective": 0,
+   "open": 1,
+   "prospective": 1,
    "backfilled": 5,
    "netPtsSum": 235.75,
    "wins": 3
   },
   "E_ALL3": {
-   "rows": 24,
+   "rows": 27,
    "closed": 24,
-   "open": 0,
-   "prospective": 1,
+   "open": 3,
+   "prospective": 4,
    "backfilled": 23,
    "netPtsSum": 125.78,
    "wins": 20
   },
   "V20_ON_EXP": {
-   "rows": 10,
+   "rows": 11,
    "closed": 10,
-   "open": 0,
-   "prospective": 1,
+   "open": 1,
+   "prospective": 2,
    "backfilled": 9,
    "netPtsSum": 237.0,
    "wins": 5
