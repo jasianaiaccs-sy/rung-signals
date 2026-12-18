@@ -1,15 +1,20 @@
 {
- "updated": "2026-12-18T15:30:24.225055+00:00",
+ "updated": "2026-12-18T15:31:19.244260+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
    "name": "Edge",
    "title": "Data Edge Study (JS ALGO)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "New mining direction — the NY daily directional family is ex",
+     "busy": true,
+     "updatedAt": 1797607857893
+    },
     {
      "title": "Edge: first NQ mining pass",
      "busy": false,
@@ -21,9 +26,9 @@
      "updatedAt": 1797604264577
     }
    ],
-   "taskTotal": 2,
-   "openTasks": 0,
-   "lastUpdate": 1797607102870
+   "taskTotal": 3,
+   "openTasks": 1,
+   "lastUpdate": 1797607857893
   },
   {
    "id": "53a22069-90a7-4dce-9fb3-2c4d7b5ba261",
@@ -59,7 +64,7 @@
     {
      "title": "URGENT rule check before we recommend the bold play to Jake.",
      "busy": true,
-     "updatedAt": 1797607821966
+     "updatedAt": 1797607867512
     },
     {
      "title": "Firms: rulebook matrix",
@@ -74,7 +79,7 @@
    ],
    "taskTotal": 3,
    "openTasks": 1,
-   "lastUpdate": 1797607821966
+   "lastUpdate": 1797607867512
   },
   {
    "id": "1efb4216-0cd5-492c-bd7f-ebabbec9da03",
@@ -103,10 +108,15 @@
    "id": "c169b5a6-15db-4535-87b4-eaa918b4cb9c",
    "name": "Truth",
    "title": "Deep Verification (JS ALGO)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Final gate — we're about to recommend Jake spend real money",
+     "busy": true,
+     "updatedAt": 1797607862107
+    },
     {
      "title": "Truth: verify round-1",
      "busy": false,
@@ -118,18 +128,23 @@
      "updatedAt": 1797605631641
     }
    ],
-   "taskTotal": 2,
-   "openTasks": 0,
-   "lastUpdate": 1797605721322
+   "taskTotal": 3,
+   "openTasks": 1,
+   "lastUpdate": 1797607862107
   },
   {
    "id": "9e79bbc1-4f6a-49fa-b4c1-7c38aed3738d",
    "name": "Review",
    "title": "Backtest Critic (JS ALGO)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Prove found a bug worth your judgment: seed_common.session_l",
+     "busy": true,
+     "updatedAt": 1797607868186
+    },
     {
      "title": "Review: round-1 audit",
      "busy": false,
@@ -141,9 +156,9 @@
      "updatedAt": 1797605631605
     }
    ],
-   "taskTotal": 2,
-   "openTasks": 0,
-   "lastUpdate": 1797605975767
+   "taskTotal": 3,
+   "openTasks": 1,
+   "lastUpdate": 1797607868186
   },
   {
    "id": "bd40e229-551b-4adf-9ac7-dff4f9d247d2",
@@ -195,9 +210,9 @@
    "id": "aa708ea4-bac7-403a-96ac-8427a77b511c",
    "name": "Chief",
    "title": "From-scratch project (ScratchTrading)",
-   "activity": "working",
-   "busy": true,
-   "waitingForTeammates": false,
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": true,
    "tasks": [
     {
      "title": "Scratch book first inventory",
@@ -206,13 +221,13 @@
     },
     {
      "title": "Main",
-     "busy": true,
-     "updatedAt": 1797607811293
+     "busy": false,
+     "updatedAt": 1797607840247
     }
    ],
    "taskTotal": 2,
-   "openTasks": 1,
-   "lastUpdate": 1797607811293
+   "openTasks": 0,
+   "lastUpdate": 1797607840247
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
