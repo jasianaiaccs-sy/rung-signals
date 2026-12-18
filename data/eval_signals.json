@@ -21,11 +21,10 @@
   "ok": true,
   "why": "ok",
   "version": "2026-12-17.r1",
-  "computed_at": "2026-12-18T09:31:04-05:00",
+  "computed_at": "2026-12-18T10:01:05-05:00",
   "fired": [],
   "down": [],
   "pending": [
-   "w14a_asia_eu_agree",
    "c1a_gapbuy_day"
   ]
  },
