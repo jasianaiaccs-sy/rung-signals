@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T15:10:20.342062+00:00",
+ "updated": "2026-12-18T15:20:29.612734+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -13,7 +13,7 @@
     {
      "title": "Edge: first NQ mining pass",
      "busy": false,
-     "updatedAt": 1797605896627
+     "updatedAt": 1797607102870
     },
     {
      "title": "Main",
@@ -23,20 +23,20 @@
    ],
    "taskTotal": 2,
    "openTasks": 0,
-   "lastUpdate": 1797605896627
+   "lastUpdate": 1797607102870
   },
   {
    "id": "53a22069-90a7-4dce-9fb3-2c4d7b5ba261",
    "name": "Size",
    "title": "Sizing Research (JS ALGO)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Size: pass simulator",
-     "busy": false,
-     "updatedAt": 1797606108323
+     "busy": true,
+     "updatedAt": 1797607227565
     },
     {
      "title": "Main",
@@ -45,8 +45,8 @@
     }
    ],
    "taskTotal": 2,
-   "openTasks": 0,
-   "lastUpdate": 1797606108323
+   "openTasks": 1,
+   "lastUpdate": 1797607227565
   },
   {
    "id": "bf01a03b-ec79-4587-8abf-593d17ab9268",
@@ -151,7 +151,7 @@
     {
      "title": "Prove: engine + baseline",
      "busy": true,
-     "updatedAt": 1797606608955
+     "updatedAt": 1797607202449
     },
     {
      "title": "Main",
@@ -161,20 +161,20 @@
    ],
    "taskTotal": 2,
    "openTasks": 1,
-   "lastUpdate": 1797606608955
+   "lastUpdate": 1797607202449
   },
   {
    "id": "656747b2-ea05-4032-bcc3-271b71318526",
    "name": "Lens",
    "title": "Strategy Research (JS ALGO)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Lens: first strategy sweep",
-     "busy": false,
-     "updatedAt": 1797604679019
+     "busy": true,
+     "updatedAt": 1797607228057
     },
     {
      "title": "Main",
@@ -183,8 +183,8 @@
     }
    ],
    "taskTotal": 2,
-   "openTasks": 0,
-   "lastUpdate": 1797604679019
+   "openTasks": 1,
+   "lastUpdate": 1797607228057
   },
   {
    "id": "aa708ea4-bac7-403a-96ac-8427a77b511c",
@@ -202,12 +202,12 @@
     {
      "title": "Main",
      "busy": false,
-     "updatedAt": 1797606108337
+     "updatedAt": 1797607209516
     }
    ],
    "taskTotal": 2,
    "openTasks": 0,
-   "lastUpdate": 1797606108337
+   "lastUpdate": 1797607209516
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
@@ -1307,7 +1307,7 @@
  ],
  "signals": {
   "asOf": "2026-12-18",
-  "dataThrough": "2026-12-18 09:55 ET",
+  "dataThrough": "2026-12-18 10:05 ET",
   "vixSkip": false,
   "vixPrevClose": 20.38,
   "trailGate": false,
@@ -1339,7 +1339,7 @@
    }
   },
   "signals": [],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-18 09:55 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-18 as of 2026-12-18 09:55 ET. vixSkip=False (prior VIX close 20.38 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1035.7 pts — warming up, needs 20 logged book-days to arm).",
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-18 10:05 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-18 as of 2026-12-18 10:05 ET. vixSkip=False (prior VIX close 20.38 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1035.7 pts — warming up, needs 20 logged book-days to arm).",
   "xsym": {
    "YM": {
     "g5PassToday": false,
