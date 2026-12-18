@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T18:31:15.890972+00:00",
+ "updated": "2026-12-18T18:45:33.194827+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1146,7 +1146,7 @@
     {
      "title": "Wire Q1A280_DROP_TTM eval book and verify Monday readiness",
      "busy": true,
-     "updatedAt": 1797618625138
+     "updatedAt": 1797619525057
     },
     {
      "title": "Forge V-4 live wire",
@@ -1206,7 +1206,7 @@
    ],
    "taskTotal": 30,
    "openTasks": 1,
-   "lastUpdate": 1797618625138
+   "lastUpdate": 1797619525057
   },
   {
    "id": "f8ba5151-12e2-47c8-9c71-aa4ba326826e",
