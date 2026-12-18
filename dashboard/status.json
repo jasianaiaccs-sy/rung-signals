@@ -1,444 +1,29 @@
 {
- "updated": "2026-12-17T21:05:16.166336+00:00",
+ "updated": "2026-12-18T14:18:53.288969+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
-   "id": "f8ba5151-12e2-47c8-9c71-aa4ba326826e",
-   "name": "Cashier",
-   "title": "Payout & Account Ops (Rung)",
+   "id": "aa708ea4-bac7-403a-96ac-8427a77b511c",
+   "name": "Chief",
+   "title": "From-scratch project (ScratchTrading)",
    "activity": "idle",
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
-     "title": "Cashier XFA_PLUS_EVAL",
+     "title": "Scratch book first inventory",
      "busy": false,
-     "updatedAt": 1797497418588
+     "updatedAt": 1797552926255
     },
     {
-     "title": "Cashier DROP_TTM_E720",
+     "title": "Main",
      "busy": false,
-     "updatedAt": 1797494821871
-    },
-    {
-     "title": "Cashier Q1A280 drop TTM",
-     "busy": false,
-     "updatedAt": 1797492821168
-    },
-    {
-     "title": "Cashier Q1A_ATR280",
-     "busy": false,
-     "updatedAt": 1797491931371
-    },
-    {
-     "title": "Cashier stack_nooc speed",
-     "busy": false,
-     "updatedAt": 1797485811581
-    },
-    {
-     "title": "Cashier session-book speed",
-     "busy": false,
-     "updatedAt": 1797480412197
-    },
-    {
-     "title": "150K + overnight rules",
-     "busy": false,
-     "updatedAt": 1797474293018
-    },
-    {
-     "title": "Birthday 48h hunt",
-     "busy": false,
-     "updatedAt": 1797472656085
-    },
-    {
-     "title": "Cashier corrected ranking",
-     "busy": false,
-     "updatedAt": 1797406123296
-    },
-    {
-     "title": "Cashier portfolio mix math",
-     "busy": false,
-     "updatedAt": 1797404630860
-    },
-    {
-     "title": "Cashier speed-to-payout round 3",
-     "busy": false,
-     "updatedAt": 1797403284772
-    },
-    {
-     "title": "@MausBot · Rung overnight round 2 — SPEED lane. Working fo…",
-     "busy": false,
-     "updatedAt": 1797401366024
+     "updatedAt": 1797552824392
     }
    ],
-   "taskTotal": 19,
+   "taskTotal": 2,
    "openTasks": 0,
-   "lastUpdate": 1797497418588
-  },
-  {
-   "id": "e3f9b08b-7497-42fd-9550-3532243b0aa9",
-   "name": "Forge",
-   "title": "Engine Care (Rung)",
-   "activity": "idle",
-   "busy": false,
-   "waitingForTeammates": false,
-   "tasks": [
-    {
-     "title": "Forge V-4 live wire",
-     "busy": false,
-     "updatedAt": 1797486639677
-    },
-    {
-     "title": "Forge V-4 emit-time",
-     "busy": false,
-     "updatedAt": 1797485070192
-    },
-    {
-     "title": "Forge overnight VWAP vol",
-     "busy": false,
-     "updatedAt": 1797482098780
-    },
-    {
-     "title": "Forge math filters",
-     "busy": false,
-     "updatedAt": 1797482064383
-    },
-    {
-     "title": "Keep building ES port + session vol",
-     "busy": false,
-     "updatedAt": 1797479070330
-    },
-    {
-     "title": "Birthday hunt extras",
-     "busy": false,
-     "updatedAt": 1797472698185
-    },
-    {
-     "title": "Fix live alert crash + watchdog false alarm",
-     "busy": false,
-     "updatedAt": 1797452970975
-    },
-    {
-     "title": "Forge econ-calendar feed check",
-     "busy": false,
-     "updatedAt": 1797447100769
-    },
-    {
-     "title": "Forge convergence diff prep",
-     "busy": false,
-     "updatedAt": 1797443437446
-    },
-    {
-     "title": "Forge live-day index fix",
-     "busy": false,
-     "updatedAt": 1797410291668
-    },
-    {
-     "title": "Forge pin N12 to sim dates",
-     "busy": false,
-     "updatedAt": 1797409007423
-    },
-    {
-     "title": "Forge N12 quiet dry run",
-     "busy": false,
-     "updatedAt": 1797406870663
-    }
-   ],
-   "taskTotal": 29,
-   "openTasks": 0,
-   "lastUpdate": 1797486639677
-  },
-  {
-   "id": "088ca8a3-cea2-4580-896d-9fbcdb734854",
-   "name": "Crank",
-   "title": "Parameter Mutation Lab (Rung)",
-   "activity": "idle",
-   "busy": false,
-   "waitingForTeammates": false,
-   "tasks": [
-    {
-     "title": "Crank drop-TTM edges",
-     "busy": false,
-     "updatedAt": 1797493616716
-    },
-    {
-     "title": "Crank stack_nooc edges",
-     "busy": false,
-     "updatedAt": 1797490792760
-    },
-    {
-     "title": "Crank V-4 edges",
-     "busy": false,
-     "updatedAt": 1797487073416
-    },
-    {
-     "title": "Crank s_l2 overlap",
-     "busy": false,
-     "updatedAt": 1797482245293
-    },
-    {
-     "title": "Crank session local optima",
-     "busy": false,
-     "updatedAt": 1797480563112
-    },
-    {
-     "title": "DIP_PM_CC capped-stop recast",
-     "busy": false,
-     "updatedAt": 1797477592739
-    },
-    {
-     "title": "Birthday hunt extras",
-     "busy": false,
-     "updatedAt": 1797473650116
-    },
-    {
-     "title": "Crank ONCARRY-T perturb sweep",
-     "busy": false,
-     "updatedAt": 1797423842544
-    },
-    {
-     "title": "Crank EXP-ON perturbation sweep",
-     "busy": false,
-     "updatedAt": 1797416344642
-    },
-    {
-     "title": "Crank eval-speed mutations",
-     "busy": false,
-     "updatedAt": 1797406153762
-    },
-    {
-     "title": "Q6 frozen trend day rider",
-     "busy": false,
-     "updatedAt": 1796655044078
-    },
-    {
-     "title": "@MausBot · First job — first pass of the mutation lab. Rea…",
-     "busy": false,
-     "updatedAt": 1797439314649
-    }
-   ],
-   "taskTotal": 13,
-   "openTasks": 0,
-   "lastUpdate": 1797493616716
-  },
-  {
-   "id": "2321ca95-883c-4ab1-b168-211dd85ebd84",
-   "name": "Audit",
-   "title": "Verification (Rung)",
-   "activity": "idle",
-   "busy": false,
-   "waitingForTeammates": false,
-   "tasks": [
-    {
-     "title": "Audit DROP_TTM_E720",
-     "busy": false,
-     "updatedAt": 1797494747041
-    },
-    {
-     "title": "Audit Q1A280 drop TTM",
-     "busy": false,
-     "updatedAt": 1797492755488
-    },
-    {
-     "title": "Audit Q1A_ATR280",
-     "busy": false,
-     "updatedAt": 1797491863666
-    },
-    {
-     "title": "Audit V4 Q1E255",
-     "busy": false,
-     "updatedAt": 1797488047051
-    },
-    {
-     "title": "Audit stack_nooc KEEP",
-     "busy": false,
-     "updatedAt": 1797486138065
-    },
-    {
-     "title": "Audit FC-EU-DROP",
-     "busy": false,
-     "updatedAt": 1797484081912
-    },
-    {
-     "title": "@MausBot · Verify a KEEP. Vega's V-4 (results\\VEGA_VOLREGI…",
-     "busy": false,
-     "updatedAt": 1797481979419
-    },
-    {
-     "title": "Audit session members",
-     "busy": false,
-     "updatedAt": 1797480456073
-    },
-    {
-     "title": "Audit oc_mb30 + legal DIP",
-     "busy": false,
-     "updatedAt": 1797475324062
-    },
-    {
-     "title": "@Forge · Audit — spot-verify request for the eval-lane c…",
-     "busy": false,
-     "updatedAt": 1797449940336
-    },
-    {
-     "title": "Audit live-convergence verify",
-     "busy": false,
-     "updatedAt": 1797443600771
-    },
-    {
-     "title": "@Vega · Necessary independent review for MausBot assign…",
-     "busy": false,
-     "updatedAt": 1797441180053
-    }
-   ],
-   "taskTotal": 31,
-   "openTasks": 0,
-   "lastUpdate": 1797494747041
-  },
-  {
-   "id": "ac395fb1-0202-4f4b-a044-efc52b8877d3",
-   "name": "Scout",
-   "title": "Edge Hunter (Rung)",
-   "activity": "idle",
-   "busy": false,
-   "waitingForTeammates": false,
-   "tasks": [
-    {
-     "title": "Scout Hunt J specs",
-     "busy": false,
-     "updatedAt": 1797510798373
-    },
-    {
-     "title": "Scout Hunt I after Hunt H",
-     "busy": false,
-     "updatedAt": 1797507743024
-    },
-    {
-     "title": "Scout Hunt H next specs",
-     "busy": false,
-     "updatedAt": 1797505637352
-    },
-    {
-     "title": "Scout Hunt G after Hunt F",
-     "busy": false,
-     "updatedAt": 1797503520676
-    },
-    {
-     "title": "Scout Hunt G after F",
-     "busy": false,
-     "updatedAt": 1797503487792
-    },
-    {
-     "title": "Scout Hunt F after Hunt E",
-     "busy": false,
-     "updatedAt": 1797501400736
-    },
-    {
-     "title": "Scout Hunt F",
-     "busy": false,
-     "updatedAt": 1797501333808
-    },
-    {
-     "title": "Scout Hunt E",
-     "busy": false,
-     "updatedAt": 1797498781481
-    },
-    {
-     "title": "Scout Hunt D",
-     "busy": false,
-     "updatedAt": 1797496498983
-    },
-    {
-     "title": "Scout hunt C",
-     "busy": false,
-     "updatedAt": 1797494625443
-    },
-    {
-     "title": "Scout NEXT_HUNT2",
-     "busy": false,
-     "updatedAt": 1797489975171
-    },
-    {
-     "title": "Scout hunt B specs",
-     "busy": false,
-     "updatedAt": 1797490092798
-    }
-   ],
-   "taskTotal": 49,
-   "openTasks": 0,
-   "lastUpdate": 1797510798373
-  },
-  {
-   "id": "f3424976-a3d4-465b-8b96-ec149ae6d6ff",
-   "name": "Ledger",
-   "title": "Win/Loss Anatomy (Rung)",
-   "activity": "idle",
-   "busy": false,
-   "waitingForTeammates": false,
-   "tasks": [
-    {
-     "title": "Ledger Q1A_ATR280 extra",
-     "busy": false,
-     "updatedAt": 1797491678288
-    },
-    {
-     "title": "@Vega · Vega LRX extra-band L1-L3 freeze: ALL KILL vs d…",
-     "busy": false,
-     "updatedAt": 1797488862080
-    },
-    {
-     "title": "Ledger Q1E255 extra 10",
-     "busy": false,
-     "updatedAt": 1797488233562
-    },
-    {
-     "title": "Ledger combo first-come",
-     "busy": false,
-     "updatedAt": 1797483939610
-    },
-    {
-     "title": "Ledger combo first-come",
-     "busy": false,
-     "updatedAt": 1797482229752
-    },
-    {
-     "title": "Session books legal on prop",
-     "busy": false,
-     "updatedAt": 1797476574159
-    },
-    {
-     "title": "Other sessions as new charts",
-     "busy": false,
-     "updatedAt": 1797476618300
-    },
-    {
-     "title": "@MausBot · Birthday hunt refill — run your fast diagnostic…",
-     "busy": false,
-     "updatedAt": 1797480152054
-    },
-    {
-     "title": "Birthday 48h hunt",
-     "busy": false,
-     "updatedAt": 1797472594081
-    },
-    {
-     "title": "Ledger diag batch 5 — close lists",
-     "busy": false,
-     "updatedAt": 1797447895468
-    },
-    {
-     "title": "Ledger diag batch 4 — defined exits",
-     "busy": false,
-     "updatedAt": 1797446830400
-    },
-    {
-     "title": "Ledger diag batch 3",
-     "busy": false,
-     "updatedAt": 1797445991303
-    }
-   ],
-   "taskTotal": 24,
-   "openTasks": 0,
-   "lastUpdate": 1797491678288
+   "lastUpdate": 1797552926255
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
@@ -512,225 +97,6 @@
    "taskTotal": 61,
    "openTasks": 0,
    "lastUpdate": 1797480650836
-  },
-  {
-   "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
-   "name": "Scale",
-   "title": "Risk (Rung): prop-firm rulebooks (Lucid, Topstep, Apex, FundNext) and the paper-ready gate",
-   "activity": "idle",
-   "busy": false,
-   "waitingForTeammates": false,
-   "tasks": [
-    {
-     "title": "Scale XFA_PLUS_EVAL legal",
-     "busy": false,
-     "updatedAt": 1797497528261
-    },
-    {
-     "title": "Scale POSTPAY_LEAVE legal",
-     "busy": false,
-     "updatedAt": 1797487202986
-    },
-    {
-     "title": "Scale V-4 legal",
-     "busy": false,
-     "updatedAt": 1797485144214
-    },
-    {
-     "title": "Scale NK_LEAD legal",
-     "busy": false,
-     "updatedAt": 1797483210035
-    },
-    {
-     "title": "Scale NK_LEAD legal",
-     "busy": false,
-     "updatedAt": 1797482239475
-    },
-    {
-     "title": "Scale session meter-day",
-     "busy": false,
-     "updatedAt": 1797479712393
-    },
-    {
-     "title": "@Ledger · Rung desk job from MausBot (owner directive 202…",
-     "busy": false,
-     "updatedAt": 1797476418718
-    },
-    {
-     "title": "Other sessions as new charts",
-     "busy": false,
-     "updatedAt": 1797476242770
-    },
-    {
-     "title": "W2 scores + XB_CATCH record",
-     "busy": false,
-     "updatedAt": 1797474985512
-    },
-    {
-     "title": "@Till · From MausBot via Till. Vega is scoring Scout sc…",
-     "busy": false,
-     "updatedAt": 1797474305819
-    },
-    {
-     "title": "L-MC1 kill + overnight",
-     "busy": false,
-     "updatedAt": 1797474188274
-    },
-    {
-     "title": "From-scratch hunt",
-     "busy": false,
-     "updatedAt": 1797474029697
-    }
-   ],
-   "taskTotal": 82,
-   "openTasks": 0,
-   "lastUpdate": 1797497528261
-  },
-  {
-   "id": "d32970ee-7dbc-44f7-9d5f-660fba108ebd",
-   "name": "Pocket",
-   "title": "Mobile (Rung): private phone app for the user's NQ signals",
-   "activity": "idle",
-   "busy": false,
-   "waitingForTeammates": false,
-   "tasks": [
-    {
-     "title": "HQ phone chart link",
-     "busy": false,
-     "updatedAt": 1797278151206
-    },
-    {
-     "title": "Birthday surprise",
-     "busy": false,
-     "updatedAt": 1797220686998
-    },
-    {
-     "title": "Small cleanup on the Widget page (and anywhere else it shows",
-     "busy": false,
-     "updatedAt": 1797129854789
-    },
-    {
-     "title": "Trading Headquarters app",
-     "busy": false,
-     "updatedAt": 1797130469436
-    },
-    {
-     "title": "@Forge · Forge (engine) here — MausBot handed me the liv…",
-     "busy": false,
-     "updatedAt": 1797042888939
-    },
-    {
-     "title": "Mission Control app build",
-     "busy": false,
-     "updatedAt": 1797040691369
-    },
-    {
-     "title": "Pocket — simple signal card",
-     "busy": false,
-     "updatedAt": 1796850834648
-    },
-    {
-     "title": "Pocket — own-capital lane",
-     "busy": false,
-     "updatedAt": 1796850052963
-    },
-    {
-     "title": "Pocket — two code jobs pulled forward from the weekend agend",
-     "busy": false,
-     "updatedAt": 1796784741564
-    },
-    {
-     "title": "Faster alert options",
-     "busy": false,
-     "updatedAt": 1796783682464
-    },
-    {
-     "title": "Order-flow panels v1",
-     "busy": false,
-     "updatedAt": 1796621881581
-    },
-    {
-     "title": "@Flux · Heads-up for the terminal wiring: real NQ tick …",
-     "busy": false,
-     "updatedAt": 1796622276160
-    }
-   ],
-   "taskTotal": 32,
-   "openTasks": 0,
-   "lastUpdate": 1797278151206
-  },
-  {
-   "id": "aa22038d-a00d-4038-9252-a435a20c2790",
-   "name": "Pixel",
-   "title": "Game (Rung): first-person office the user walks in and talks to the bots",
-   "activity": "idle",
-   "busy": false,
-   "waitingForTeammates": false,
-   "tasks": [
-    {
-     "title": "@MausBot · Light QA pass in your own lane (Yard: floor, Pi…",
-     "busy": false,
-     "updatedAt": 1796429276131
-    },
-    {
-     "title": "@MausBot · Light pass for the floor/game lanes. The desk j…",
-     "busy": false,
-     "updatedAt": 1796426870673
-    },
-    {
-     "title": "@MausBot · Light check between bigger office work — one pa…",
-     "busy": false,
-     "updatedAt": 1796425755805
-    },
-    {
-     "title": "@MausBot · Weekend QA task (light — the desk closed today …",
-     "busy": false,
-     "updatedAt": 1796424631974
-    },
-    {
-     "title": "@MausBot · Pixel — day-shift check-in. Your office files (…",
-     "busy": false,
-     "updatedAt": 1796422990496
-    },
-    {
-     "title": "@MausBot · Watchdog round (~3:45 AM ET). Game/floor-visual…",
-     "busy": false,
-     "updatedAt": 1796374300952
-    },
-    {
-     "title": "@MausBot · Overnight watchdog round (~2:45 AM ET; owner wa…",
-     "busy": false,
-     "updatedAt": 1796372769415
-    },
-    {
-     "title": "Game round: light improvement",
-     "busy": false,
-     "updatedAt": 1796366923162
-    },
-    {
-     "title": "@MausBot · Next game round, keep it lightweight: the owner…",
-     "busy": false,
-     "updatedAt": 1796364627489
-    },
-    {
-     "title": "Penthouse layout rework",
-     "busy": false,
-     "updatedAt": 1796348743274
-    },
-    {
-     "title": "Office game: penthouse upgrade",
-     "busy": false,
-     "updatedAt": 1796322825923
-    },
-    {
-     "title": "#Fix Game Snapshot Display",
-     "busy": false,
-     "updatedAt": 1796142706886
-    }
-   ],
-   "taskTotal": 17,
-   "openTasks": 0,
-   "lastUpdate": 1796429276131
   },
   {
    "id": "1ff4fdf8-01cc-426a-9d53-a3d777a8ab11",
@@ -1025,6 +391,663 @@
    "lastUpdate": 1797512649890
   },
   {
+   "id": "aa22038d-a00d-4038-9252-a435a20c2790",
+   "name": "Pixel",
+   "title": "Game (Rung): first-person office the user walks in and talks to the bots",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "@MausBot · Light QA pass in your own lane (Yard: floor, Pi…",
+     "busy": false,
+     "updatedAt": 1796429276131
+    },
+    {
+     "title": "@MausBot · Light pass for the floor/game lanes. The desk j…",
+     "busy": false,
+     "updatedAt": 1796426870673
+    },
+    {
+     "title": "@MausBot · Light check between bigger office work — one pa…",
+     "busy": false,
+     "updatedAt": 1796425755805
+    },
+    {
+     "title": "@MausBot · Weekend QA task (light — the desk closed today …",
+     "busy": false,
+     "updatedAt": 1796424631974
+    },
+    {
+     "title": "@MausBot · Pixel — day-shift check-in. Your office files (…",
+     "busy": false,
+     "updatedAt": 1796422990496
+    },
+    {
+     "title": "@MausBot · Watchdog round (~3:45 AM ET). Game/floor-visual…",
+     "busy": false,
+     "updatedAt": 1796374300952
+    },
+    {
+     "title": "@MausBot · Overnight watchdog round (~2:45 AM ET; owner wa…",
+     "busy": false,
+     "updatedAt": 1796372769415
+    },
+    {
+     "title": "Game round: light improvement",
+     "busy": false,
+     "updatedAt": 1796366923162
+    },
+    {
+     "title": "@MausBot · Next game round, keep it lightweight: the owner…",
+     "busy": false,
+     "updatedAt": 1796364627489
+    },
+    {
+     "title": "Penthouse layout rework",
+     "busy": false,
+     "updatedAt": 1796348743274
+    },
+    {
+     "title": "Office game: penthouse upgrade",
+     "busy": false,
+     "updatedAt": 1796322825923
+    },
+    {
+     "title": "#Fix Game Snapshot Display",
+     "busy": false,
+     "updatedAt": 1796142706886
+    }
+   ],
+   "taskTotal": 17,
+   "openTasks": 0,
+   "lastUpdate": 1796429276131
+  },
+  {
+   "id": "d32970ee-7dbc-44f7-9d5f-660fba108ebd",
+   "name": "Pocket",
+   "title": "Mobile (Rung): private phone app for the user's NQ signals",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "HQ phone chart link",
+     "busy": false,
+     "updatedAt": 1797278151206
+    },
+    {
+     "title": "Birthday surprise",
+     "busy": false,
+     "updatedAt": 1797220686998
+    },
+    {
+     "title": "Small cleanup on the Widget page (and anywhere else it shows",
+     "busy": false,
+     "updatedAt": 1797129854789
+    },
+    {
+     "title": "Trading Headquarters app",
+     "busy": false,
+     "updatedAt": 1797130469436
+    },
+    {
+     "title": "@Forge · Forge (engine) here — MausBot handed me the liv…",
+     "busy": false,
+     "updatedAt": 1797042888939
+    },
+    {
+     "title": "Mission Control app build",
+     "busy": false,
+     "updatedAt": 1797040691369
+    },
+    {
+     "title": "Pocket — simple signal card",
+     "busy": false,
+     "updatedAt": 1796850834648
+    },
+    {
+     "title": "Pocket — own-capital lane",
+     "busy": false,
+     "updatedAt": 1796850052963
+    },
+    {
+     "title": "Pocket — two code jobs pulled forward from the weekend agend",
+     "busy": false,
+     "updatedAt": 1796784741564
+    },
+    {
+     "title": "Faster alert options",
+     "busy": false,
+     "updatedAt": 1796783682464
+    },
+    {
+     "title": "Order-flow panels v1",
+     "busy": false,
+     "updatedAt": 1796621881581
+    },
+    {
+     "title": "@Flux · Heads-up for the terminal wiring: real NQ tick …",
+     "busy": false,
+     "updatedAt": 1796622276160
+    }
+   ],
+   "taskTotal": 32,
+   "openTasks": 0,
+   "lastUpdate": 1797278151206
+  },
+  {
+   "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
+   "name": "Scale",
+   "title": "Risk (Rung): prop-firm rulebooks (Lucid, Topstep, Apex, FundNext) and the paper-ready gate",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Scale XFA_PLUS_EVAL legal",
+     "busy": false,
+     "updatedAt": 1797497528261
+    },
+    {
+     "title": "Scale POSTPAY_LEAVE legal",
+     "busy": false,
+     "updatedAt": 1797487202986
+    },
+    {
+     "title": "Scale V-4 legal",
+     "busy": false,
+     "updatedAt": 1797485144214
+    },
+    {
+     "title": "Scale NK_LEAD legal",
+     "busy": false,
+     "updatedAt": 1797483210035
+    },
+    {
+     "title": "Scale NK_LEAD legal",
+     "busy": false,
+     "updatedAt": 1797482239475
+    },
+    {
+     "title": "Scale session meter-day",
+     "busy": false,
+     "updatedAt": 1797479712393
+    },
+    {
+     "title": "@Ledger · Rung desk job from MausBot (owner directive 202…",
+     "busy": false,
+     "updatedAt": 1797476418718
+    },
+    {
+     "title": "Other sessions as new charts",
+     "busy": false,
+     "updatedAt": 1797476242770
+    },
+    {
+     "title": "W2 scores + XB_CATCH record",
+     "busy": false,
+     "updatedAt": 1797474985512
+    },
+    {
+     "title": "@Till · From MausBot via Till. Vega is scoring Scout sc…",
+     "busy": false,
+     "updatedAt": 1797474305819
+    },
+    {
+     "title": "L-MC1 kill + overnight",
+     "busy": false,
+     "updatedAt": 1797474188274
+    },
+    {
+     "title": "From-scratch hunt",
+     "busy": false,
+     "updatedAt": 1797474029697
+    }
+   ],
+   "taskTotal": 82,
+   "openTasks": 0,
+   "lastUpdate": 1797497528261
+  },
+  {
+   "id": "f3424976-a3d4-465b-8b96-ec149ae6d6ff",
+   "name": "Ledger",
+   "title": "Win/Loss Anatomy (Rung)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Ledger Q1A_ATR280 extra",
+     "busy": false,
+     "updatedAt": 1797491678288
+    },
+    {
+     "title": "@Vega · Vega LRX extra-band L1-L3 freeze: ALL KILL vs d…",
+     "busy": false,
+     "updatedAt": 1797488862080
+    },
+    {
+     "title": "Ledger Q1E255 extra 10",
+     "busy": false,
+     "updatedAt": 1797488233562
+    },
+    {
+     "title": "Ledger combo first-come",
+     "busy": false,
+     "updatedAt": 1797483939610
+    },
+    {
+     "title": "Ledger combo first-come",
+     "busy": false,
+     "updatedAt": 1797482229752
+    },
+    {
+     "title": "Session books legal on prop",
+     "busy": false,
+     "updatedAt": 1797476574159
+    },
+    {
+     "title": "Other sessions as new charts",
+     "busy": false,
+     "updatedAt": 1797476618300
+    },
+    {
+     "title": "@MausBot · Birthday hunt refill — run your fast diagnostic…",
+     "busy": false,
+     "updatedAt": 1797480152054
+    },
+    {
+     "title": "Birthday 48h hunt",
+     "busy": false,
+     "updatedAt": 1797472594081
+    },
+    {
+     "title": "Ledger diag batch 5 — close lists",
+     "busy": false,
+     "updatedAt": 1797447895468
+    },
+    {
+     "title": "Ledger diag batch 4 — defined exits",
+     "busy": false,
+     "updatedAt": 1797446830400
+    },
+    {
+     "title": "Ledger diag batch 3",
+     "busy": false,
+     "updatedAt": 1797445991303
+    }
+   ],
+   "taskTotal": 24,
+   "openTasks": 0,
+   "lastUpdate": 1797491678288
+  },
+  {
+   "id": "ac395fb1-0202-4f4b-a044-efc52b8877d3",
+   "name": "Scout",
+   "title": "Edge Hunter (Rung)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Scout Hunt J specs",
+     "busy": false,
+     "updatedAt": 1797510798373
+    },
+    {
+     "title": "Scout Hunt I after Hunt H",
+     "busy": false,
+     "updatedAt": 1797507743024
+    },
+    {
+     "title": "Scout Hunt H next specs",
+     "busy": false,
+     "updatedAt": 1797505637352
+    },
+    {
+     "title": "Scout Hunt G after Hunt F",
+     "busy": false,
+     "updatedAt": 1797503520676
+    },
+    {
+     "title": "Scout Hunt G after F",
+     "busy": false,
+     "updatedAt": 1797503487792
+    },
+    {
+     "title": "Scout Hunt F after Hunt E",
+     "busy": false,
+     "updatedAt": 1797501400736
+    },
+    {
+     "title": "Scout Hunt F",
+     "busy": false,
+     "updatedAt": 1797501333808
+    },
+    {
+     "title": "Scout Hunt E",
+     "busy": false,
+     "updatedAt": 1797498781481
+    },
+    {
+     "title": "Scout Hunt D",
+     "busy": false,
+     "updatedAt": 1797496498983
+    },
+    {
+     "title": "Scout hunt C",
+     "busy": false,
+     "updatedAt": 1797494625443
+    },
+    {
+     "title": "Scout NEXT_HUNT2",
+     "busy": false,
+     "updatedAt": 1797489975171
+    },
+    {
+     "title": "Scout hunt B specs",
+     "busy": false,
+     "updatedAt": 1797490092798
+    }
+   ],
+   "taskTotal": 49,
+   "openTasks": 0,
+   "lastUpdate": 1797510798373
+  },
+  {
+   "id": "2321ca95-883c-4ab1-b168-211dd85ebd84",
+   "name": "Audit",
+   "title": "Verification (Rung)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Audit DROP_TTM_E720",
+     "busy": false,
+     "updatedAt": 1797494747041
+    },
+    {
+     "title": "Audit Q1A280 drop TTM",
+     "busy": false,
+     "updatedAt": 1797492755488
+    },
+    {
+     "title": "Audit Q1A_ATR280",
+     "busy": false,
+     "updatedAt": 1797491863666
+    },
+    {
+     "title": "Audit V4 Q1E255",
+     "busy": false,
+     "updatedAt": 1797488047051
+    },
+    {
+     "title": "Audit stack_nooc KEEP",
+     "busy": false,
+     "updatedAt": 1797486138065
+    },
+    {
+     "title": "Audit FC-EU-DROP",
+     "busy": false,
+     "updatedAt": 1797484081912
+    },
+    {
+     "title": "@MausBot · Verify a KEEP. Vega's V-4 (results\\VEGA_VOLREGI…",
+     "busy": false,
+     "updatedAt": 1797481979419
+    },
+    {
+     "title": "Audit session members",
+     "busy": false,
+     "updatedAt": 1797480456073
+    },
+    {
+     "title": "Audit oc_mb30 + legal DIP",
+     "busy": false,
+     "updatedAt": 1797475324062
+    },
+    {
+     "title": "@Forge · Audit — spot-verify request for the eval-lane c…",
+     "busy": false,
+     "updatedAt": 1797449940336
+    },
+    {
+     "title": "Audit live-convergence verify",
+     "busy": false,
+     "updatedAt": 1797443600771
+    },
+    {
+     "title": "@Vega · Necessary independent review for MausBot assign…",
+     "busy": false,
+     "updatedAt": 1797441180053
+    }
+   ],
+   "taskTotal": 31,
+   "openTasks": 0,
+   "lastUpdate": 1797494747041
+  },
+  {
+   "id": "088ca8a3-cea2-4580-896d-9fbcdb734854",
+   "name": "Crank",
+   "title": "Parameter Mutation Lab (Rung)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Crank drop-TTM edges",
+     "busy": false,
+     "updatedAt": 1797493616716
+    },
+    {
+     "title": "Crank stack_nooc edges",
+     "busy": false,
+     "updatedAt": 1797490792760
+    },
+    {
+     "title": "Crank V-4 edges",
+     "busy": false,
+     "updatedAt": 1797487073416
+    },
+    {
+     "title": "Crank s_l2 overlap",
+     "busy": false,
+     "updatedAt": 1797482245293
+    },
+    {
+     "title": "Crank session local optima",
+     "busy": false,
+     "updatedAt": 1797480563112
+    },
+    {
+     "title": "DIP_PM_CC capped-stop recast",
+     "busy": false,
+     "updatedAt": 1797477592739
+    },
+    {
+     "title": "Birthday hunt extras",
+     "busy": false,
+     "updatedAt": 1797473650116
+    },
+    {
+     "title": "Crank ONCARRY-T perturb sweep",
+     "busy": false,
+     "updatedAt": 1797423842544
+    },
+    {
+     "title": "Crank EXP-ON perturbation sweep",
+     "busy": false,
+     "updatedAt": 1797416344642
+    },
+    {
+     "title": "Crank eval-speed mutations",
+     "busy": false,
+     "updatedAt": 1797406153762
+    },
+    {
+     "title": "Q6 frozen trend day rider",
+     "busy": false,
+     "updatedAt": 1796655044078
+    },
+    {
+     "title": "@MausBot · First job — first pass of the mutation lab. Rea…",
+     "busy": false,
+     "updatedAt": 1797439314649
+    }
+   ],
+   "taskTotal": 13,
+   "openTasks": 0,
+   "lastUpdate": 1797493616716
+  },
+  {
+   "id": "e3f9b08b-7497-42fd-9550-3532243b0aa9",
+   "name": "Forge",
+   "title": "Engine Care (Rung)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Forge V-4 live wire",
+     "busy": false,
+     "updatedAt": 1797486639677
+    },
+    {
+     "title": "Forge V-4 emit-time",
+     "busy": false,
+     "updatedAt": 1797485070192
+    },
+    {
+     "title": "Forge overnight VWAP vol",
+     "busy": false,
+     "updatedAt": 1797482098780
+    },
+    {
+     "title": "Forge math filters",
+     "busy": false,
+     "updatedAt": 1797482064383
+    },
+    {
+     "title": "Keep building ES port + session vol",
+     "busy": false,
+     "updatedAt": 1797479070330
+    },
+    {
+     "title": "Birthday hunt extras",
+     "busy": false,
+     "updatedAt": 1797472698185
+    },
+    {
+     "title": "Fix live alert crash + watchdog false alarm",
+     "busy": false,
+     "updatedAt": 1797452970975
+    },
+    {
+     "title": "Forge econ-calendar feed check",
+     "busy": false,
+     "updatedAt": 1797447100769
+    },
+    {
+     "title": "Forge convergence diff prep",
+     "busy": false,
+     "updatedAt": 1797443437446
+    },
+    {
+     "title": "Forge live-day index fix",
+     "busy": false,
+     "updatedAt": 1797410291668
+    },
+    {
+     "title": "Forge pin N12 to sim dates",
+     "busy": false,
+     "updatedAt": 1797409007423
+    },
+    {
+     "title": "Forge N12 quiet dry run",
+     "busy": false,
+     "updatedAt": 1797406870663
+    }
+   ],
+   "taskTotal": 29,
+   "openTasks": 0,
+   "lastUpdate": 1797486639677
+  },
+  {
+   "id": "f8ba5151-12e2-47c8-9c71-aa4ba326826e",
+   "name": "Cashier",
+   "title": "Payout & Account Ops (Rung)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Cashier XFA_PLUS_EVAL",
+     "busy": false,
+     "updatedAt": 1797497418588
+    },
+    {
+     "title": "Cashier DROP_TTM_E720",
+     "busy": false,
+     "updatedAt": 1797494821871
+    },
+    {
+     "title": "Cashier Q1A280 drop TTM",
+     "busy": false,
+     "updatedAt": 1797492821168
+    },
+    {
+     "title": "Cashier Q1A_ATR280",
+     "busy": false,
+     "updatedAt": 1797491931371
+    },
+    {
+     "title": "Cashier stack_nooc speed",
+     "busy": false,
+     "updatedAt": 1797485811581
+    },
+    {
+     "title": "Cashier session-book speed",
+     "busy": false,
+     "updatedAt": 1797480412197
+    },
+    {
+     "title": "150K + overnight rules",
+     "busy": false,
+     "updatedAt": 1797474293018
+    },
+    {
+     "title": "Birthday 48h hunt",
+     "busy": false,
+     "updatedAt": 1797472656085
+    },
+    {
+     "title": "Cashier corrected ranking",
+     "busy": false,
+     "updatedAt": 1797406123296
+    },
+    {
+     "title": "Cashier portfolio mix math",
+     "busy": false,
+     "updatedAt": 1797404630860
+    },
+    {
+     "title": "Cashier speed-to-payout round 3",
+     "busy": false,
+     "updatedAt": 1797403284772
+    },
+    {
+     "title": "@MausBot · Rung overnight round 2 — SPEED lane. Working fo…",
+     "busy": false,
+     "updatedAt": 1797401366024
+    }
+   ],
+   "taskTotal": 19,
+   "openTasks": 0,
+   "lastUpdate": 1797497418588
+  },
+  {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
@@ -1032,6 +1055,16 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Birthday hunt morning wrap · Dec 18, 8:45 AM",
+     "busy": false,
+     "updatedAt": 1797601541438
+    },
+    {
+     "title": "New thread",
+     "busy": false,
+     "updatedAt": 1797552491190
+    },
     {
      "title": "Jake's birthday reveal · Dec 17, 8:00 AM",
      "busy": false,
@@ -1081,30 +1114,20 @@
      "title": "okay so I have one question first of all if I do this on my phone like I'm doing",
      "busy": false,
      "updatedAt": 1797270678939
-    },
-    {
-     "title": "hey Jarvis I just wanted to do a little test here for you",
-     "busy": false,
-     "updatedAt": 1797270638969
-    },
-    {
-     "title": "Say: JARVIS online",
-     "busy": false,
-     "updatedAt": 1797269159941
     }
    ],
-   "taskTotal": 625,
+   "taskTotal": 627,
    "openTasks": 0,
-   "lastUpdate": 1797513925600
+   "lastUpdate": 1797601541438
   }
  ],
  "signals": {
-  "asOf": "2026-12-17",
-  "dataThrough": "2026-12-17 15:55 ET",
+  "asOf": "2026-12-18",
+  "dataThrough": "2026-12-18 09:05 ET",
   "vixSkip": false,
-  "vixPrevClose": 23.77,
+  "vixPrevClose": 20.38,
   "trailGate": false,
-  "trailPnl20": 1200.53,
+  "trailPnl20": 1035.67,
   "member_watch": {
    "LONDRV_L2_D8": {
     "flag": false,
@@ -1131,184 +1154,11 @@
     "winPct": null
    }
   },
-  "signals": [
-   {
-    "date": "2026-12-17",
-    "side": "long",
-    "entry": 27605.0,
-    "stop": 27577.0,
-    "target": 27807.5,
-    "session": "RTH",
-    "candidate": "V17_SCRATCH8_NOFRI",
-    "member": "L20_Q70",
-    "entryBarTime": "13:50",
-    "riskPts": 28.0,
-    "sizing": "1 contract(s) at 1% risk on $100k: risk $560 ($28.0 pts), target ~$4050 (202.5 pts). Scale contracts to your account size.",
-    "dsBucket": 0,
-    "bookMember": "V17_SCRATCH8_NOFRI",
-    "bookDrops": {
-     "own_v20": false,
-     "eval_ds_ru175": false,
-     "payout_ds_ru200": false
-    },
-    "hi50Lag1": "fail",
-    "bookDrop": "funded:hi50;eval:hi50;payout:hi50;ownV20:calendar",
-    "exitRule": "8-bar scratch (v17)",
-    "experimental": false,
-    "vixSkip": false,
-    "trailGate": false,
-    "memberWatch": null,
-    "primary": true
-   },
-   {
-    "date": "2026-12-17",
-    "side": "long",
-    "entry": 27605.0,
-    "stop": 27577.0,
-    "target": 27807.5,
-    "session": "RTH",
-    "candidate": "E_LQ70_IDB",
-    "member": "L20_Q70",
-    "entryBarTime": "13:50",
-    "riskPts": 28.0,
-    "sizing": "1 contract(s) at 1% risk on $100k: risk $560 ($28.0 pts), target ~$4050 (202.5 pts). Scale contracts to your account size.",
-    "dsBucket": 0,
-    "bookMember": "",
-    "bookDrops": {},
-    "hi50Lag1": "fail",
-    "bookDrop": "",
-    "exitRule": null,
-    "experimental": false,
-    "vixSkip": false,
-    "trailGate": false,
-    "memberWatch": null,
-    "primary": false
-   },
-   {
-    "date": "2026-12-17",
-    "side": "long",
-    "entry": 27605.0,
-    "stop": 27577.0,
-    "target": 27807.5,
-    "session": "RTH",
-    "candidate": "L20_Q70",
-    "member": "BASE",
-    "entryBarTime": "13:50",
-    "riskPts": 28.0,
-    "sizing": "1 contract(s) at 1% risk on $100k: risk $560 ($28.0 pts), target ~$4050 (202.5 pts). Scale contracts to your account size.",
-    "dsBucket": 0,
-    "bookMember": "",
-    "bookDrops": {},
-    "hi50Lag1": "fail",
-    "bookDrop": "",
-    "exitRule": null,
-    "experimental": false,
-    "vixSkip": false,
-    "trailGate": false,
-    "memberWatch": null,
-    "primary": false
-   },
-   {
-    "date": "2026-12-17",
-    "side": "long",
-    "entry": 27605.0,
-    "stop": 27577.0,
-    "target": 27619.0,
-    "session": "RTH",
-    "candidate": "E_ALL3",
-    "member": "S_ATRHI_TP050",
-    "entryBarTime": "13:50",
-    "riskPts": 28.0,
-    "sizing": "1 contract(s) at 1% risk on $100k: risk $560 ($28.0 pts), target ~$280 (14.0 pts). Scale contracts to your account size.",
-    "dsBucket": 0,
-    "bookMember": "",
-    "bookDrops": {},
-    "hi50Lag1": "fail",
-    "bookDrop": "",
-    "exitRule": null,
-    "experimental": false,
-    "vixSkip": false,
-    "trailGate": false,
-    "memberWatch": null,
-    "primary": false
-   },
-   {
-    "date": "2026-12-17",
-    "side": "long",
-    "entry": 27605.0,
-    "stop": 27577.0,
-    "target": 27613.4,
-    "session": "RTH",
-    "candidate": "E_ALL3",
-    "member": "S_Q50_TP030",
-    "entryBarTime": "13:50",
-    "riskPts": 28.0,
-    "sizing": "1 contract(s) at 1% risk on $100k: risk $560 ($28.0 pts), target ~$168 (8.4 pts). Scale contracts to your account size.",
-    "dsBucket": 0,
-    "bookMember": "",
-    "bookDrops": {},
-    "hi50Lag1": "fail",
-    "bookDrop": "",
-    "exitRule": null,
-    "experimental": false,
-    "vixSkip": false,
-    "trailGate": false,
-    "memberWatch": null,
-    "primary": false
-   },
-   {
-    "date": "2026-12-17",
-    "side": "long",
-    "entry": 27605.0,
-    "stop": 27577.0,
-    "target": 27619.0,
-    "session": "RTH",
-    "candidate": "E_ALL3",
-    "member": "S_Q70_TP050",
-    "entryBarTime": "13:50",
-    "riskPts": 28.0,
-    "sizing": "1 contract(s) at 1% risk on $100k: risk $560 ($28.0 pts), target ~$280 (14.0 pts). Scale contracts to your account size.",
-    "dsBucket": 0,
-    "bookMember": "",
-    "bookDrops": {},
-    "hi50Lag1": "fail",
-    "bookDrop": "",
-    "exitRule": null,
-    "experimental": false,
-    "vixSkip": false,
-    "trailGate": false,
-    "memberWatch": null,
-    "primary": false
-   },
-   {
-    "date": "2026-12-17",
-    "side": "short",
-    "entry": 27596.5,
-    "stop": 27622.75,
-    "target": 27396.25,
-    "session": "RTH",
-    "candidate": "L20_Q70",
-    "member": "BASE",
-    "entryBarTime": "14:50",
-    "riskPts": 26.25,
-    "sizing": "1 contract(s) at 1% risk on $100k: risk $525 ($26.25 pts), target ~$4005 (200.2 pts). Scale contracts to your account size.",
-    "dsBucket": 0,
-    "bookMember": "",
-    "bookDrops": {},
-    "hi50Lag1": "fail",
-    "bookDrop": "",
-    "exitRule": null,
-    "experimental": false,
-    "vixSkip": false,
-    "trailGate": false,
-    "memberWatch": null,
-    "primary": false
-   }
-  ],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-17 15:55 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. 7 setup(s) for 2026-12-17. vixSkip=False (prior VIX close 23.77 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1200.5 pts — warming up, needs 20 logged book-days to arm).",
+  "signals": [],
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-18 09:05 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-18 as of 2026-12-18 09:05 ET. vixSkip=False (prior VIX close 20.38 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1035.7 pts — warming up, needs 20 logged book-days to arm).",
   "xsym": {
    "YM": {
-    "g5PassToday": false,
+    "g5PassToday": null,
     "hi50Today": false,
     "vixSkip": false,
     "signalsToday": 0,
@@ -1367,10 +1217,10 @@
     "note": "YM funded-book member specs on YM Yahoo 5m bars — pts space, NQ-fitted thresholds. Cell = G5+vix>=14+book gates, flagged not removed."
    },
    "ES": {
-    "g5PassToday": false,
+    "g5PassToday": null,
     "hi50Today": false,
     "vixSkip": false,
-    "signalsToday": 2,
+    "signalsToday": 0,
     "cellSignalsToday": 0,
     "memberWatch": {
      "V17_SCRATCH8_NOFRI": {
@@ -1414,52 +1264,11 @@
       "winPct": null
      }
     },
-    "signals": [
-     {
-      "member": "V17_SCRATCH8_NOFRI",
-      "side": "long",
-      "entryBarTime": "11:10",
-      "entry": 7205.75,
-      "stop": 7182.25,
-      "target": 7244.12,
-      "xsymCell": false,
-      "memberWatch": null,
-      "experimental": true,
-      "gates": {
-       "rthWin": true,
-       "notMon": true,
-       "hi50": false,
-       "notSurg": true,
-       "notNeg": true,
-       "notDropped": true,
-       "g5": false
-      }
-     },
-     {
-      "member": "V22_SLOT_UNION",
-      "side": "long",
-      "entryBarTime": "11:10",
-      "entry": 7205.75,
-      "stop": 7182.25,
-      "target": 7244.12,
-      "xsymCell": false,
-      "memberWatch": null,
-      "experimental": true,
-      "gates": {
-       "rthWin": true,
-       "notMon": true,
-       "hi50": true,
-       "notSurg": true,
-       "notNeg": true,
-       "notDropped": true,
-       "g5": false
-      }
-     }
-    ],
+    "signals": [],
     "note": "ES funded-book member specs on ES Yahoo 5m bars — pts space, NQ-fitted thresholds. Cell = G5+vix>=14+book gates, flagged not removed."
    },
    "RTY": {
-    "g5PassToday": false,
+    "g5PassToday": null,
     "hi50Today": false,
     "vixSkip": false,
     "signalsToday": 0,
