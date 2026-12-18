@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T18:01:18.241415+00:00",
+ "updated": "2026-12-18T18:05:16.595381+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -186,7 +186,7 @@
     {
      "title": "@Chief · Round 9 — Edge found ordinary Thursday-eve over…",
      "busy": true,
-     "updatedAt": 1797616789174
+     "updatedAt": 1797617099208
     },
     {
      "title": "Prove: engine + baseline",
@@ -201,7 +201,7 @@
    ],
    "taskTotal": 3,
    "openTasks": 1,
-   "lastUpdate": 1797616789174
+   "lastUpdate": 1797617099208
   },
   {
    "id": "656747b2-ea05-4032-bcc3-271b71318526",
@@ -1141,7 +1141,7 @@
     {
      "title": "Wire Q1A280_DROP_TTM eval book and verify Monday readiness",
      "busy": true,
-     "updatedAt": 1797616865545
+     "updatedAt": 1797617102408
     },
     {
      "title": "Forge V-4 live wire",
@@ -1201,7 +1201,7 @@
    ],
    "taskTotal": 30,
    "openTasks": 1,
-   "lastUpdate": 1797616865545
+   "lastUpdate": 1797617102408
   },
   {
    "id": "f8ba5151-12e2-47c8-9c71-aa4ba326826e",
