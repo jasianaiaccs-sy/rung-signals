@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-18T15:31:19.244260+00:00",
+ "updated": "2026-12-18T15:40:23.476966+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
    "name": "Edge",
    "title": "Data Edge Study (JS ALGO)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "New mining direction — the NY daily directional family is ex",
-     "busy": true,
-     "updatedAt": 1797607857893
+     "busy": false,
+     "updatedAt": 1797608211646
     },
     {
      "title": "Edge: first NQ mining pass",
@@ -27,8 +27,8 @@
     }
    ],
    "taskTotal": 3,
-   "openTasks": 1,
-   "lastUpdate": 1797607857893
+   "openTasks": 0,
+   "lastUpdate": 1797608211646
   },
   {
    "id": "53a22069-90a7-4dce-9fb3-2c4d7b5ba261",
@@ -57,14 +57,14 @@
    "id": "bf01a03b-ec79-4587-8abf-593d17ab9268",
    "name": "Firms",
    "title": "Prop Firm Research (JS ALGO)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "URGENT rule check before we recommend the bold play to Jake.",
-     "busy": true,
-     "updatedAt": 1797607867512
+     "busy": false,
+     "updatedAt": 1797607925818
     },
     {
      "title": "Firms: rulebook matrix",
@@ -78,8 +78,8 @@
     }
    ],
    "taskTotal": 3,
-   "openTasks": 1,
-   "lastUpdate": 1797607867512
+   "openTasks": 0,
+   "lastUpdate": 1797607925818
   },
   {
    "id": "1efb4216-0cd5-492c-bd7f-ebabbec9da03",
@@ -108,14 +108,14 @@
    "id": "c169b5a6-15db-4535-87b4-eaa918b4cb9c",
    "name": "Truth",
    "title": "Deep Verification (JS ALGO)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Final gate — we're about to recommend Jake spend real money",
-     "busy": true,
-     "updatedAt": 1797607862107
+     "busy": false,
+     "updatedAt": 1797607906030
     },
     {
      "title": "Truth: verify round-1",
@@ -129,21 +129,21 @@
     }
    ],
    "taskTotal": 3,
-   "openTasks": 1,
-   "lastUpdate": 1797607862107
+   "openTasks": 0,
+   "lastUpdate": 1797607906030
   },
   {
    "id": "9e79bbc1-4f6a-49fa-b4c1-7c38aed3738d",
    "name": "Review",
    "title": "Backtest Critic (JS ALGO)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Prove found a bug worth your judgment: seed_common.session_l",
-     "busy": true,
-     "updatedAt": 1797607868186
+     "busy": false,
+     "updatedAt": 1797608266465
     },
     {
      "title": "Review: round-1 audit",
@@ -157,21 +157,21 @@
     }
    ],
    "taskTotal": 3,
-   "openTasks": 1,
-   "lastUpdate": 1797607868186
+   "openTasks": 0,
+   "lastUpdate": 1797608266465
   },
   {
    "id": "bd40e229-551b-4adf-9ac7-dff4f9d247d2",
    "name": "Prove",
    "title": "Backtest Runner (JS ALGO)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Prove: engine + baseline",
-     "busy": false,
-     "updatedAt": 1797607773265
+     "busy": true,
+     "updatedAt": 1797608413769
     },
     {
      "title": "Main",
@@ -180,8 +180,8 @@
     }
    ],
    "taskTotal": 2,
-   "openTasks": 0,
-   "lastUpdate": 1797607773265
+   "openTasks": 1,
+   "lastUpdate": 1797608413769
   },
   {
    "id": "656747b2-ea05-4032-bcc3-271b71318526",
@@ -222,12 +222,12 @@
     {
      "title": "Main",
      "busy": false,
-     "updatedAt": 1797607840247
+     "updatedAt": 1797608309669
     }
    ],
    "taskTotal": 2,
    "openTasks": 0,
-   "lastUpdate": 1797607840247
+   "lastUpdate": 1797608309669
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
@@ -1327,7 +1327,7 @@
  ],
  "signals": {
   "asOf": "2026-12-18",
-  "dataThrough": "2026-12-18 10:20 ET",
+  "dataThrough": "2026-12-18 10:25 ET",
   "vixSkip": false,
   "vixPrevClose": 20.38,
   "trailGate": false,
@@ -1359,7 +1359,7 @@
    }
   },
   "signals": [],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-18 10:20 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-18 as of 2026-12-18 10:20 ET. vixSkip=False (prior VIX close 20.38 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1035.7 pts — warming up, needs 20 logged book-days to arm).",
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-18 10:25 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-18 as of 2026-12-18 10:25 ET. vixSkip=False (prior VIX close 20.38 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1035.7 pts — warming up, needs 20 logged book-days to arm).",
   "xsym": {
    "YM": {
     "g5PassToday": false,
