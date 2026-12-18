@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T15:00:22.855776+00:00",
+ "updated": "2026-12-18T15:01:19.306445+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -36,7 +36,7 @@
     {
      "title": "Size: pass simulator",
      "busy": true,
-     "updatedAt": 1797606020787
+     "updatedAt": 1797606064969
     },
     {
      "title": "Main",
@@ -46,7 +46,7 @@
    ],
    "taskTotal": 2,
    "openTasks": 1,
-   "lastUpdate": 1797606020787
+   "lastUpdate": 1797606064969
   },
   {
    "id": "bf01a03b-ec79-4587-8abf-593d17ab9268",
@@ -151,7 +151,7 @@
     {
      "title": "Prove: engine + baseline",
      "busy": true,
-     "updatedAt": 1797606021637
+     "updatedAt": 1797606037724
     },
     {
      "title": "Main",
@@ -161,7 +161,7 @@
    ],
    "taskTotal": 2,
    "openTasks": 1,
-   "lastUpdate": 1797606021637
+   "lastUpdate": 1797606037724
   },
   {
    "id": "656747b2-ea05-4032-bcc3-271b71318526",
@@ -190,9 +190,9 @@
    "id": "aa708ea4-bac7-403a-96ac-8427a77b511c",
    "name": "Chief",
    "title": "From-scratch project (ScratchTrading)",
-   "activity": "working",
-   "busy": true,
-   "waitingForTeammates": false,
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": true,
    "tasks": [
     {
      "title": "Scratch book first inventory",
@@ -201,13 +201,13 @@
     },
     {
      "title": "Main",
-     "busy": true,
-     "updatedAt": 1797606021537
+     "busy": false,
+     "updatedAt": 1797606025589
     }
    ],
    "taskTotal": 2,
-   "openTasks": 1,
-   "lastUpdate": 1797606021537
+   "openTasks": 0,
+   "lastUpdate": 1797606025589
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
