@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T17:31:16.434679+00:00",
+ "updated": "2026-12-18T17:35:30.988553+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -181,7 +181,7 @@
     {
      "title": "@Chief · Round 9 — Edge found ordinary Thursday-eve over…",
      "busy": true,
-     "updatedAt": 1797615056215
+     "updatedAt": 1797615329767
     },
     {
      "title": "Prove: engine + baseline",
@@ -196,7 +196,7 @@
    ],
    "taskTotal": 3,
    "openTasks": 1,
-   "lastUpdate": 1797615056215
+   "lastUpdate": 1797615329767
   },
   {
    "id": "656747b2-ea05-4032-bcc3-271b71318526",
@@ -1275,8 +1275,8 @@
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
