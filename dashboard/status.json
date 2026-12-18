@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-18T14:31:21.764497+00:00",
+ "updated": "2026-12-18T14:37:50.358574+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
    "name": "Edge",
    "title": "Data Edge Study (JS ALGO)",
-   "activity": "dead",
+   "activity": "idle",
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Edge: first NQ mining pass",
      "busy": false,
-     "updatedAt": 1797604267712
+     "updatedAt": 1797604572820
     },
     {
      "title": "Main",
@@ -23,20 +23,20 @@
    ],
    "taskTotal": 2,
    "openTasks": 0,
-   "lastUpdate": 1797604267712
+   "lastUpdate": 1797604572820
   },
   {
    "id": "53a22069-90a7-4dce-9fb3-2c4d7b5ba261",
    "name": "Size",
    "title": "Sizing Research (JS ALGO)",
-   "activity": "dead",
+   "activity": "idle",
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Size: pass simulator",
      "busy": false,
-     "updatedAt": 1797604268147
+     "updatedAt": 1797604493736
     },
     {
      "title": "Main",
@@ -46,7 +46,7 @@
    ],
    "taskTotal": 2,
    "openTasks": 0,
-   "lastUpdate": 1797604268147
+   "lastUpdate": 1797604493736
   },
   {
    "id": "bf01a03b-ec79-4587-8abf-593d17ab9268",
@@ -59,7 +59,7 @@
     {
      "title": "Firms: rulebook matrix",
      "busy": true,
-     "updatedAt": 1797604274898
+     "updatedAt": 1797604657037
     },
     {
      "title": "Main",
@@ -69,23 +69,30 @@
    ],
    "taskTotal": 2,
    "openTasks": 1,
-   "lastUpdate": 1797604274898
+   "lastUpdate": 1797604657037
   },
   {
    "id": "1efb4216-0cd5-492c-bd7f-ebabbec9da03",
    "name": "Coach",
    "title": "Research Coach (JS ALGO)",
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "@Chief · First job. Read notes\\CHARTER.md in C:\\Users\\ja…",
+     "busy": false,
+     "updatedAt": 1797604426489
+    },
+    {
      "title": "Main",
      "busy": false,
-     "updatedAt": 1797604214121
+     "updatedAt": 1797604385126
     }
    ],
-   "taskTotal": 1,
+   "taskTotal": 2,
    "openTasks": 0,
-   "lastUpdate": 1797604214121
+   "lastUpdate": 1797604426489
   },
   {
    "id": "c169b5a6-15db-4535-87b4-eaa918b4cb9c",
@@ -130,7 +137,7 @@
     {
      "title": "Prove: engine + baseline",
      "busy": true,
-     "updatedAt": 1797604276369
+     "updatedAt": 1797604600588
     },
     {
      "title": "Main",
@@ -140,7 +147,7 @@
    ],
    "taskTotal": 2,
    "openTasks": 1,
-   "lastUpdate": 1797604276369
+   "lastUpdate": 1797604600588
   },
   {
    "id": "656747b2-ea05-4032-bcc3-271b71318526",
@@ -153,7 +160,7 @@
     {
      "title": "Lens: first strategy sweep",
      "busy": true,
-     "updatedAt": 1797604264821
+     "updatedAt": 1797604660794
     },
     {
      "title": "Main",
@@ -163,7 +170,7 @@
    ],
    "taskTotal": 2,
    "openTasks": 1,
-   "lastUpdate": 1797604264821
+   "lastUpdate": 1797604660794
   },
   {
    "id": "aa708ea4-bac7-403a-96ac-8427a77b511c",
@@ -181,12 +188,12 @@
     {
      "title": "Main",
      "busy": false,
-     "updatedAt": 1797604280277
+     "updatedAt": 1797604600209
     }
    ],
    "taskTotal": 2,
    "openTasks": 0,
-   "lastUpdate": 1797604280277
+   "lastUpdate": 1797604600209
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
@@ -1214,8 +1221,8 @@
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
