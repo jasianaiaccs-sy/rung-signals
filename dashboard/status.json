@@ -1,7 +1,1643 @@
 {
- "updated": "2026-12-18T21:06:15.407567+00:00",
+ "updated": "2026-12-21T14:21:35.180306+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
+  {
+   "id": "ca37cc07-8dff-42bc-bf34-c43628843f9b",
+   "name": "Wire",
+   "title": "Events Desk (JS ALGO)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Desk resume — free-models round",
+     "busy": false,
+     "updatedAt": 1797817146485
+    },
+    {
+     "title": "Restart: Wire events desk",
+     "busy": false,
+     "updatedAt": 1797655937791
+    },
+    {
+     "title": "@Chief · You are live as a JS ALGO market desk. First jo…",
+     "busy": false,
+     "updatedAt": 1797653488306
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1797652682853
+    }
+   ],
+   "taskTotal": 4,
+   "openTasks": 0,
+   "lastUpdate": 1797817146485
+  },
+  {
+   "id": "4c4bd2a7-bee4-4167-9aa4-dee40534899d",
+   "name": "Globex",
+   "title": "Evening Desk (JS ALGO)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Desk resume — free-models round",
+     "busy": false,
+     "updatedAt": 1797817087403
+    },
+    {
+     "title": "Restart: Globex evening desk",
+     "busy": false,
+     "updatedAt": 1797656026346
+    },
+    {
+     "title": "@Chief · You are live as a JS ALGO market desk. First jo…",
+     "busy": false,
+     "updatedAt": 1797653093584
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1797652682807
+    }
+   ],
+   "taskTotal": 4,
+   "openTasks": 0,
+   "lastUpdate": 1797817087403
+  },
+  {
+   "id": "663a5355-bf14-49bb-ba88-7e6d6ea76d8d",
+   "name": "Drift",
+   "title": "NY PM Desk (JS ALGO)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Desk resume — free-models round",
+     "busy": false,
+     "updatedAt": 1797817180881
+    },
+    {
+     "title": "Restart: Drift NY PM desk",
+     "busy": false,
+     "updatedAt": 1797655869457
+    },
+    {
+     "title": "@York · Drift — dedup consult per Atlas's desk-wide rul…",
+     "busy": false,
+     "updatedAt": 1797652838489
+    },
+    {
+     "title": "@Chief · You are live as a JS ALGO market desk. First jo…",
+     "busy": false,
+     "updatedAt": 1797652884285
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1797655315946
+    }
+   ],
+   "taskTotal": 5,
+   "openTasks": 0,
+   "lastUpdate": 1797817180881
+  },
+  {
+   "id": "477f0aac-60d5-4b74-8679-1b8a1cf75321",
+   "name": "Bell",
+   "title": "NY AM Desk (JS ALGO)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Desk resume — free-models round",
+     "busy": false,
+     "updatedAt": 1797817042166
+    },
+    {
+     "title": "Restart: Bell NY AM desk",
+     "busy": false,
+     "updatedAt": 1797656052846
+    },
+    {
+     "title": "@Chief · You are live as a JS ALGO market desk. First jo…",
+     "busy": false,
+     "updatedAt": 1797652976204
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1797652680313
+    }
+   ],
+   "taskTotal": 4,
+   "openTasks": 0,
+   "lastUpdate": 1797817042166
+  },
+  {
+   "id": "c430da67-7b87-4f94-b7e0-b2fa39356f48",
+   "name": "Sterling",
+   "title": "London Session Desk (JS ALGO)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Desk resume — free-models round",
+     "busy": false,
+     "updatedAt": 1797817091885
+    },
+    {
+     "title": "Restart: Sterling London desk",
+     "busy": false,
+     "updatedAt": 1797655849896
+    },
+    {
+     "title": "@Chief · You are live as a JS ALGO market desk. First jo…",
+     "busy": false,
+     "updatedAt": 1797653024401
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1797652680273
+    }
+   ],
+   "taskTotal": 4,
+   "openTasks": 0,
+   "lastUpdate": 1797817091885
+  },
+  {
+   "id": "b6f8079d-c5a3-4aa8-ae3f-df2ce26ce8dd",
+   "name": "Zen",
+   "title": "Asia Session Desk (JS ALGO)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Desk resume — free-models round",
+     "busy": false,
+     "updatedAt": 1797817916502
+    },
+    {
+     "title": "@Chief · JS ALGO RESTART | ModelGo Zen checkpoint",
+     "busy": false,
+     "updatedAt": 1797655851917
+    },
+    {
+     "title": "@Chief · You are live as a JS ALGO market desk. First jo…",
+     "busy": false,
+     "updatedAt": 1797653314148
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1797652680235
+    }
+   ],
+   "taskTotal": 4,
+   "openTasks": 0,
+   "lastUpdate": 1797817916502
+  },
+  {
+   "id": "74e6bdd5-01ae-46f7-b47f-f056a032ac6c",
+   "name": "Volt Check",
+   "title": "Backtest Critic — Volt (Regimes)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "@Master · Priority audit — fill-check the H9 backtest, cu…",
+     "busy": false,
+     "updatedAt": 1797827985800
+    },
+    {
+     "title": "Volt Check — open_reversal v3 audit",
+     "busy": false,
+     "updatedAt": 1797820827865
+    },
+    {
+     "title": "Volt Check — next2 audit",
+     "busy": false,
+     "updatedAt": 1797818329611
+    },
+    {
+     "title": "Volt Check — volt_next verdict",
+     "busy": false,
+     "updatedAt": 1797816817995
+    },
+    {
+     "title": "Volt Check — volt_next review",
+     "busy": false,
+     "updatedAt": 1797816478738
+    },
+    {
+     "title": "Volt Check — volt_next review",
+     "busy": false,
+     "updatedAt": 1797755305734
+    },
+    {
+     "title": "Volt Check — volt_next review",
+     "busy": false,
+     "updatedAt": 1797754788630
+    },
+    {
+     "title": "Volt Check — finish review",
+     "busy": false,
+     "updatedAt": 1797754775318
+    },
+    {
+     "title": "Volt Check — finish review",
+     "busy": false,
+     "updatedAt": 1797751588394
+    },
+    {
+     "title": "@Pivot · work",
+     "busy": false,
+     "updatedAt": 1797750957349
+    },
+    {
+     "title": "Volt Check — finish review",
+     "busy": false,
+     "updatedAt": 1797750940740
+    },
+    {
+     "title": "Volt Check — finish review",
+     "busy": false,
+     "updatedAt": 1797750516312
+    }
+   ],
+   "taskTotal": 18,
+   "openTasks": 0,
+   "lastUpdate": 1797827985800
+  },
+  {
+   "id": "4c9115fe-765f-4a0d-a724-1256cb6491a5",
+   "name": "Volt Run",
+   "title": "Backtest Runner — Volt (Regimes)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Volt Run — open_reversal backtest",
+     "busy": false,
+     "updatedAt": 1797819991263
+    },
+    {
+     "title": "Volt Run — next2 backtest",
+     "busy": false,
+     "updatedAt": 1797817798780
+    },
+    {
+     "title": "@Pivot · Independent reproduction of close_drive v1. Run…",
+     "busy": false,
+     "updatedAt": 1797751010405
+    },
+    {
+     "title": "Volt Run — next spec backtest",
+     "busy": false,
+     "updatedAt": 1797747749725
+    },
+    {
+     "title": "Volt Run — daily_range backtest",
+     "busy": false,
+     "updatedAt": 1797745759903
+    },
+    {
+     "title": "@Volt · First volt-lane backtest. Implement and run rul…",
+     "busy": false,
+     "updatedAt": 1797653494009
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1797817737250
+    }
+   ],
+   "taskTotal": 7,
+   "openTasks": 0,
+   "lastUpdate": 1797819991263
+  },
+  {
+   "id": "34d6a298-3fd4-4ba8-9d3c-83c1dc33098e",
+   "name": "Volt",
+   "title": "NY High-Volatility Lead (Regimes)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Volt — next hypothesis after v3 kill",
+     "busy": false,
+     "updatedAt": 1797821018804
+    },
+    {
+     "title": "Desk-wide order (Jake): every bot runs under written rules.",
+     "busy": false,
+     "updatedAt": 1797820509689
+    },
+    {
+     "title": "Volt — v3 spec after next2 KILL (retry)",
+     "busy": false,
+     "updatedAt": 1797819444948
+    },
+    {
+     "title": "Volt — v3 spec after next2 KILL",
+     "busy": false,
+     "updatedAt": 1797818530505
+    },
+    {
+     "title": "Lane: Volt. volt_next (-$2.80 full / +$0.36 brittle OOS) is",
+     "busy": false,
+     "updatedAt": 1797817450611
+    },
+    {
+     "title": "Volt — next2 spec",
+     "busy": false,
+     "updatedAt": 1797816957166
+    },
+    {
+     "title": "Volt — next hypothesis",
+     "busy": false,
+     "updatedAt": 1797746675342
+    },
+    {
+     "title": "Volt lane — exit sweep",
+     "busy": false,
+     "updatedAt": 1797745315108
+    },
+    {
+     "title": "Lane restarts — Volt Surge Calm Pivot",
+     "busy": false,
+     "updatedAt": 1797745114629
+    },
+    {
+     "title": "@Master · work",
+     "busy": false,
+     "updatedAt": 1797708878344
+    },
+    {
+     "title": "@Atlas · work",
+     "busy": false,
+     "updatedAt": 1797656765470
+    },
+    {
+     "title": "Adaptive checkpoint resume",
+     "busy": false,
+     "updatedAt": 1797654203069
+    }
+   ],
+   "taskTotal": 15,
+   "openTasks": 0,
+   "lastUpdate": 1797821018804
+  },
+  {
+   "id": "a6bab680-1af9-415c-8e1d-36b25cbe141d",
+   "name": "Pivot Check",
+   "title": "Backtest Critic — Pivot (Regimes)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Pivot Check — close_drive verdict",
+     "busy": false,
+     "updatedAt": 1797816612300
+    },
+    {
+     "title": "Pivot Check: close_drive audit",
+     "busy": false,
+     "updatedAt": 1797814492016
+    },
+    {
+     "title": "Pivot Check: close_drive audit",
+     "busy": false,
+     "updatedAt": 1797764195137
+    },
+    {
+     "title": "Pivot Check — close_drive",
+     "busy": false,
+     "updatedAt": 1797760298078
+    },
+    {
+     "title": "@Pivot · work",
+     "busy": false,
+     "updatedAt": 1797750940691
+    },
+    {
+     "title": "Check: pivot ON H/L break v1",
+     "busy": false,
+     "updatedAt": 1797653398755
+    },
+    {
+     "title": "Check: pivot ON H/L retest fade v1",
+     "busy": false,
+     "updatedAt": 1797653129532
+    },
+    {
+     "title": "Check: pivot asia-london sweep fade v1",
+     "busy": false,
+     "updatedAt": 1797652864991
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1797756594254
+    }
+   ],
+   "taskTotal": 9,
+   "openTasks": 0,
+   "lastUpdate": 1797816612300
+  },
+  {
+   "id": "8114767c-206f-443c-b3e7-a54f58ad34f2",
+   "name": "Pivot Run",
+   "title": "Backtest Runner — Pivot (Regimes)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "@Pivot · work",
+     "busy": false,
+     "updatedAt": 1797655951607
+    },
+    {
+     "title": "Run: pivot Sunday gap fill",
+     "busy": false,
+     "updatedAt": 1797653590147
+    },
+    {
+     "title": "Run: pivot ON H/L break-continuation",
+     "busy": false,
+     "updatedAt": 1797653205527
+    },
+    {
+     "title": "Run: pivot ON H/L retest fade at NY open",
+     "busy": false,
+     "updatedAt": 1797652983177
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1797652724504
+    }
+   ],
+   "taskTotal": 5,
+   "openTasks": 0,
+   "lastUpdate": 1797655951607
+  },
+  {
+   "id": "090e55e0-d64c-40b0-859b-171d65cca200",
+   "name": "Calm Check",
+   "title": "Backtest Critic — Calm (Regimes)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "@Master · Formal Check needed before the ~9 AM ET freeze …",
+     "busy": false,
+     "updatedAt": 1797844687999
+    },
+    {
+     "title": "@Master · Priority audit — fill-check the H9 backtest, cu…",
+     "busy": false,
+     "updatedAt": 1797827987057
+    },
+    {
+     "title": "Calm Check — H8 or30_harvest audit",
+     "busy": false,
+     "updatedAt": 1797819683984
+    },
+    {
+     "title": "Calm Check — H7 audit + loop-6 review (retry)",
+     "busy": false,
+     "updatedAt": 1797817975679
+    },
+    {
+     "title": "Calm Check — H7 audit + loop-6 review",
+     "busy": false,
+     "updatedAt": 1797817724685
+    },
+    {
+     "title": "#Calm loop-6 Check review",
+     "busy": false,
+     "updatedAt": 1797750696306
+    },
+    {
+     "title": "@Calm · work",
+     "busy": false,
+     "updatedAt": 1797749421290
+    },
+    {
+     "title": "@Calm · Calm | audit drift_ride loop 5",
+     "busy": false,
+     "updatedAt": 1797656054295
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1797817721194
+    }
+   ],
+   "taskTotal": 9,
+   "openTasks": 0,
+   "lastUpdate": 1797844687999
+  },
+  {
+   "id": "0c51c0ca-afc3-415d-8da0-26d4055f9d06",
+   "name": "Calm Run",
+   "title": "Backtest Runner — Calm (Regimes)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Calm Run — H9 calmday_overlay backtest",
+     "busy": false,
+     "updatedAt": 1797823084448
+    },
+    {
+     "title": "Calm Run — H8 or30_harvest backtest",
+     "busy": false,
+     "updatedAt": 1797819346314
+    },
+    {
+     "title": "Calm Run — H7 backtest (retry 3)",
+     "busy": false,
+     "updatedAt": 1797817700291
+    },
+    {
+     "title": "Calm Run — H7 backtest (retry 2)",
+     "busy": false,
+     "updatedAt": 1797817541151
+    },
+    {
+     "title": "Calm Run — H7 backtest (retry)",
+     "busy": false,
+     "updatedAt": 1797817517854
+    },
+    {
+     "title": "Calm Run — H7 backtest",
+     "busy": false,
+     "updatedAt": 1797817114787
+    },
+    {
+     "title": "@Calm · Calm | drift",
+     "busy": false,
+     "updatedAt": 1797656053488
+    },
+    {
+     "title": "@Calm · Calm Run — first backtest for the Calm (low-vol…",
+     "busy": false,
+     "updatedAt": 1797653484234
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1797816543666
+    }
+   ],
+   "taskTotal": 9,
+   "openTasks": 0,
+   "lastUpdate": 1797823084448
+  },
+  {
+   "id": "f28a03b6-e47f-4cd5-92b6-7a332b3a09bd",
+   "name": "Surge Check",
+   "title": "Backtest Critic — Surge (Regimes)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Surge Check — next3 audit (finish)",
+     "busy": false,
+     "updatedAt": 1797818513657
+    },
+    {
+     "title": "Surge Check — next3 audit (retry 2)",
+     "busy": false,
+     "updatedAt": 1797818252709
+    },
+    {
+     "title": "Surge Check — next3 audit (retry)",
+     "busy": false,
+     "updatedAt": 1797817828636
+    },
+    {
+     "title": "Surge Check — next3 audit",
+     "busy": false,
+     "updatedAt": 1797817737698
+    },
+    {
+     "title": "Lane: Surge (high-vol). Job: finish auditing surge_next2 V2",
+     "busy": false,
+     "updatedAt": 1797817150912
+    },
+    {
+     "title": "Surge Check — next2 audit",
+     "busy": false,
+     "updatedAt": 1797816646198
+    },
+    {
+     "title": "Surge Check: next2 audit",
+     "busy": false,
+     "updatedAt": 1797815031827
+    },
+    {
+     "title": "Surge Check: next2 audit",
+     "busy": false,
+     "updatedAt": 1797763835292
+    },
+    {
+     "title": "Surge Check — audit next2 v2",
+     "busy": false,
+     "updatedAt": 1797760040192
+    },
+    {
+     "title": "Surge Check — audit next2 (Claude)",
+     "busy": false,
+     "updatedAt": 1797757983804
+    },
+    {
+     "title": "Surge Check — audit next2",
+     "busy": false,
+     "updatedAt": 1797755647788
+    },
+    {
+     "title": "Surge Check — audit surge_next",
+     "busy": false,
+     "updatedAt": 1797755153995
+    }
+   ],
+   "taskTotal": 15,
+   "openTasks": 0,
+   "lastUpdate": 1797818513657
+  },
+  {
+   "id": "c306f0dc-2a0e-43f4-bbbd-b77bb671e173",
+   "name": "Surge Run",
+   "title": "Backtest Runner — Surge (Regimes)",
+   "activity": "dead",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Surge ports — groq",
+     "busy": false,
+     "updatedAt": 1797851291999
+    },
+    {
+     "title": "Overnight ports — openaiCompat",
+     "busy": false,
+     "updatedAt": 1797848267535
+    },
+    {
+     "title": "Overnight ports — grok",
+     "busy": false,
+     "updatedAt": 1797843004331
+    },
+    {
+     "title": "Overnight ports — kimi",
+     "busy": false,
+     "updatedAt": 1797842988946
+    },
+    {
+     "title": "@Master · Port assignment from Master — matrix in C:\\User…",
+     "busy": false,
+     "updatedAt": 1797851272775
+    },
+    {
+     "title": "Surge Run — next3 backtest",
+     "busy": false,
+     "updatedAt": 1797817054853
+    },
+    {
+     "title": "Surge Run — IV backwardation",
+     "busy": false,
+     "updatedAt": 1797755582458
+    },
+    {
+     "title": "Surge Run — DST sweep",
+     "busy": false,
+     "updatedAt": 1797755088603
+    },
+    {
+     "title": "Surge Run — HV backtest",
+     "busy": false,
+     "updatedAt": 1797755011770
+    },
+    {
+     "title": "Surge Run — finish HV backtest",
+     "busy": false,
+     "updatedAt": 1797754625006
+    },
+    {
+     "title": "Surge Run — finish HV backtest",
+     "busy": false,
+     "updatedAt": 1797754432507
+    },
+    {
+     "title": "Surge Run — finish HV backtest",
+     "busy": false,
+     "updatedAt": 1797754415393
+    }
+   ],
+   "taskTotal": 25,
+   "openTasks": 0,
+   "lastUpdate": 1797851291999
+  },
+  {
+   "id": "6749185c-c66e-4362-957e-cdadb8411d17",
+   "name": "York Check",
+   "title": "Backtest Critic — York (Regimes)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "@York · work",
+     "busy": false,
+     "updatedAt": 1797656003973
+    },
+    {
+     "title": "@York · York Check — fresh-eyes review of RULES_YORK_pr…",
+     "busy": false,
+     "updatedAt": 1797653485658
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1797652846426
+    }
+   ],
+   "taskTotal": 3,
+   "openTasks": 0,
+   "lastUpdate": 1797656003973
+  },
+  {
+   "id": "fd9cd869-62bc-42a8-bd71-cd3fdd3c8efe",
+   "name": "York Run",
+   "title": "Backtest Runner — York (Regimes)",
+   "activity": "dead",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "York ports — cerebras",
+     "busy": false,
+     "updatedAt": 1797851289580
+    },
+    {
+     "title": "Overnight ports — openaiCompat",
+     "busy": false,
+     "updatedAt": 1797847310647
+    },
+    {
+     "title": "Overnight ports — grok",
+     "busy": false,
+     "updatedAt": 1797843004680
+    },
+    {
+     "title": "Overnight ports — kimi",
+     "busy": false,
+     "updatedAt": 1797842989054
+    },
+    {
+     "title": "@Master · Port assignment from Master — port matrix lives…",
+     "busy": false,
+     "updatedAt": 1797851267769
+    },
+    {
+     "title": "@York · York Run — independent re-run + sensitivity gri…",
+     "busy": false,
+     "updatedAt": 1797653248434
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1797842812540
+    }
+   ],
+   "taskTotal": 7,
+   "openTasks": 0,
+   "lastUpdate": 1797851289580
+  },
+  {
+   "id": "1dd1b840-3a24-4775-85ee-5a6c31ee559a",
+   "name": "London Check",
+   "title": "Backtest Critic — London (Regimes)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "@London · DuckDB parquet rebuild | open checks verdict",
+     "busy": false,
+     "updatedAt": 1797655889228
+    },
+    {
+     "title": "#London Check: asia_carry v2 full review",
+     "busy": false,
+     "updatedAt": 1797655780889
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1797655504883
+    }
+   ],
+   "taskTotal": 3,
+   "openTasks": 0,
+   "lastUpdate": 1797655889228
+  },
+  {
+   "id": "ec2e5bf5-4198-4a82-a235-9f107fd86c8c",
+   "name": "London Run",
+   "title": "Backtest Runner — London (Regimes)",
+   "activity": "dead",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "SWP_LC port — llama",
+     "busy": false,
+     "updatedAt": 1797851301194
+    },
+    {
+     "title": "SWP_LC port — nemotron",
+     "busy": false,
+     "updatedAt": 1797851257593
+    },
+    {
+     "title": "SWP_LC port — openrouter",
+     "busy": false,
+     "updatedAt": 1797851233932
+    },
+    {
+     "title": "SWP_LC port — qwen",
+     "busy": false,
+     "updatedAt": 1797851181732
+    },
+    {
+     "title": "Overnight ports — openaiCompat",
+     "busy": false,
+     "updatedAt": 1797848087545
+    },
+    {
+     "title": "Overnight ports — grok",
+     "busy": false,
+     "updatedAt": 1797843002447
+    },
+    {
+     "title": "Overnight ports — kimi",
+     "busy": false,
+     "updatedAt": 1797842988833
+    },
+    {
+     "title": "@Master · Port assignment from Master — port matrix lives…",
+     "busy": false,
+     "updatedAt": 1797842974579
+    },
+    {
+     "title": "asia_carry v3 exit sweep",
+     "busy": false,
+     "updatedAt": 1797654196913
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1797842812498
+    }
+   ],
+   "taskTotal": 10,
+   "openTasks": 0,
+   "lastUpdate": 1797851301194
+  },
+  {
+   "id": "b63d842f-f144-4f9f-a787-45f50ddbaae7",
+   "name": "Asia Check",
+   "title": "Backtest Critic — Asia (Regimes)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "@Asia · Asia Check | Finish loop-3 review",
+     "busy": false,
+     "updatedAt": 1797655891094
+    },
+    {
+     "title": "@Asia · Heads-up / queued for you (Asia Check, C:\\Users…",
+     "busy": false,
+     "updatedAt": 1797653507383
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1797652616692
+    }
+   ],
+   "taskTotal": 3,
+   "openTasks": 0,
+   "lastUpdate": 1797655891094
+  },
+  {
+   "id": "11c4a9e8-de70-46f2-a47c-71d663ca3d8c",
+   "name": "Asia Run",
+   "title": "Backtest Runner — Asia (Regimes)",
+   "activity": "dead",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "@Master · work",
+     "busy": false,
+     "updatedAt": 1797860418461
+    },
+    {
+     "title": "ASIADRV port — opus",
+     "busy": false,
+     "updatedAt": 1797850968170
+    },
+    {
+     "title": "asia-30min-push · Dec 21, 4:36 AM",
+     "busy": false,
+     "updatedAt": 1797859495915
+    },
+    {
+     "title": "Overnight ports — openaiCompat",
+     "busy": false,
+     "updatedAt": 1797849027221
+    },
+    {
+     "title": "Overnight ports — grok",
+     "busy": false,
+     "updatedAt": 1797843002274
+    },
+    {
+     "title": "Overnight ports — kimi",
+     "busy": false,
+     "updatedAt": 1797842988641
+    },
+    {
+     "title": "@Master · Priority audit — fill-check the H9 backtest, cu…",
+     "busy": false,
+     "updatedAt": 1797842974550
+    },
+    {
+     "title": "Asia Run — drift-fade backtest",
+     "busy": false,
+     "updatedAt": 1797819449512
+    },
+    {
+     "title": "@Asia · Asia Run — Loop 7 backtest job (Asia lane, spec…",
+     "busy": false,
+     "updatedAt": 1797817097183
+    },
+    {
+     "title": "PostRTH drift fade v1: run",
+     "busy": false,
+     "updatedAt": 1797817146010
+    },
+    {
+     "title": "ACLB v1: Asia contraction -> London break",
+     "busy": false,
+     "updatedAt": 1797749781250
+    },
+    {
+     "title": "@Asia · Asia Run | impulse continuation backtest",
+     "busy": false,
+     "updatedAt": 1797655986529
+    }
+   ],
+   "taskTotal": 14,
+   "openTasks": 0,
+   "lastUpdate": 1797860418461
+  },
+  {
+   "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
+   "name": "Meridian",
+   "title": "All-Regime Generalist (Regimes)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Desk-wide order (Jake): every bot runs under written rules.",
+     "busy": false,
+     "updatedAt": 1797820506703
+    },
+    {
+     "title": "@Master · work",
+     "busy": false,
+     "updatedAt": 1797708775867
+    },
+    {
+     "title": "@Atlas · work",
+     "busy": false,
+     "updatedAt": 1797657327491
+    },
+    {
+     "title": "Meridian: shared regime map",
+     "busy": false,
+     "updatedAt": 1797652582101
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1797708771029
+    }
+   ],
+   "taskTotal": 5,
+   "openTasks": 0,
+   "lastUpdate": 1797820506703
+  },
+  {
+   "id": "2d311cd2-9112-446c-a1db-424858fb69b4",
+   "name": "Pivot",
+   "title": "Session Handoffs & Transitions (Regimes)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Desk-wide order (Jake): every bot runs under written rules.",
+     "busy": false,
+     "updatedAt": 1797820506644
+    },
+    {
+     "title": "Pivot lane — close_drive",
+     "busy": false,
+     "updatedAt": 1797751017905
+    },
+    {
+     "title": "Pivot lane — close_drive",
+     "busy": false,
+     "updatedAt": 1797745158995
+    },
+    {
+     "title": "Lane restarts — Volt Surge Calm Pivot",
+     "busy": false,
+     "updatedAt": 1797744575419
+    },
+    {
+     "title": "Recovery check",
+     "busy": false,
+     "updatedAt": 1797656200095
+    },
+    {
+     "title": "#ModelGo restart: Pivot lane",
+     "busy": false,
+     "updatedAt": 1797655952497
+    },
+    {
+     "title": "Adaptive checkpoint resume",
+     "busy": false,
+     "updatedAt": 1797654159014
+    },
+    {
+     "title": "Pivot: handoff windows + first loop",
+     "busy": false,
+     "updatedAt": 1797653591619
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1797656193098
+    }
+   ],
+   "taskTotal": 9,
+   "openTasks": 0,
+   "lastUpdate": 1797820506644
+  },
+  {
+   "id": "a9605212-ec1d-4bea-a9c7-fe00c556e2eb",
+   "name": "Probe",
+   "title": "Outside Research (Regimes)",
+   "activity": "dead",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Probe — outside research sweep",
+     "busy": false,
+     "updatedAt": 1797821018660
+    },
+    {
+     "title": "Probe — daily condition scorecard (attempt 3)",
+     "busy": false,
+     "updatedAt": 1797820083682
+    },
+    {
+     "title": "Probe — daily condition scorecard (retry)",
+     "busy": false,
+     "updatedAt": 1797819386519
+    },
+    {
+     "title": "Probe — daily condition scorecard",
+     "busy": false,
+     "updatedAt": 1797819313411
+    },
+    {
+     "title": "@Atlas · Atlas | Resume outside research from disk",
+     "busy": false,
+     "updatedAt": 1797655809611
+    },
+    {
+     "title": "Probe: Asia/London spec batch",
+     "busy": false,
+     "updatedAt": 1797652627272
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1797819313025
+    }
+   ],
+   "taskTotal": 7,
+   "openTasks": 0,
+   "lastUpdate": 1797821018660
+  },
+  {
+   "id": "16ce2ae2-af14-45ad-a496-99baa95bcfc4",
+   "name": "Gauge",
+   "title": "Verification & Honest Numbers (Regimes)",
+   "activity": "dead",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "@Master · Independent verification needed before the ~9 A…",
+     "busy": false,
+     "updatedAt": 1797844690452
+    },
+    {
+     "title": "Gauge — re-confirm volt v3 + clear queue",
+     "busy": false,
+     "updatedAt": 1797821016734
+    },
+    {
+     "title": "Gauge — file volt_open_reversal KILL",
+     "busy": false,
+     "updatedAt": 1797820843929
+    },
+    {
+     "title": "Gauge — write DESK_RULEBOOK.md",
+     "busy": false,
+     "updatedAt": 1797820486534
+    },
+    {
+     "title": "Gauge — file calm_or30_harvest KILL",
+     "busy": false,
+     "updatedAt": 1797819936255
+    },
+    {
+     "title": "Gauge — file asia_postrth_drift_fade KILL",
+     "busy": false,
+     "updatedAt": 1797819806259
+    },
+    {
+     "title": "Gauge — surge_next3 filing",
+     "busy": false,
+     "updatedAt": 1797819627025
+    },
+    {
+     "title": "Gauge — calm H7 + loop-6 filings",
+     "busy": false,
+     "updatedAt": 1797818603331
+    },
+    {
+     "title": "Gauge — KILL filing + verifications",
+     "busy": false,
+     "updatedAt": 1797816783329
+    },
+    {
+     "title": "Gauge: verdicts + filings",
+     "busy": false,
+     "updatedAt": 1797815708755
+    },
+    {
+     "title": "Gauge — Asia drift verdict v2",
+     "busy": false,
+     "updatedAt": 1797759893304
+    },
+    {
+     "title": "Gauge — Asia drift verdict",
+     "busy": false,
+     "updatedAt": 1797757399438
+    }
+   ],
+   "taskTotal": 26,
+   "openTasks": 0,
+   "lastUpdate": 1797844690452
+  },
+  {
+   "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
+   "name": "Calm",
+   "title": "Low-Volatility Specialist (Regimes)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Desk-wide order (Jake): every bot runs under written rules.",
+     "busy": false,
+     "updatedAt": 1797820509499
+    },
+    {
+     "title": "Calm — H9 hypothesis spec",
+     "busy": false,
+     "updatedAt": 1797819679380
+    },
+    {
+     "title": "Calm — loop 8 spec (retry)",
+     "busy": false,
+     "updatedAt": 1797818504395
+    },
+    {
+     "title": "Calm — loop 8 spec",
+     "busy": false,
+     "updatedAt": 1797817721628
+    },
+    {
+     "title": "Lane: Calm. loop 6 (lowvol_thin_extreme_fade) FAILED the >=8",
+     "busy": false,
+     "updatedAt": 1797817106142
+    },
+    {
+     "title": "Calm — loop6 closeout + next spec",
+     "busy": false,
+     "updatedAt": 1797816310450
+    },
+    {
+     "title": "Calm: loop 6",
+     "busy": false,
+     "updatedAt": 1797815719395
+    },
+    {
+     "title": "Calm: loop 6",
+     "busy": false,
+     "updatedAt": 1797762943307
+    },
+    {
+     "title": "Calm — loop 6 retry",
+     "busy": false,
+     "updatedAt": 1797758592010
+    },
+    {
+     "title": "Calm — loop 6 run",
+     "busy": false,
+     "updatedAt": 1797756025729
+    },
+    {
+     "title": "Calm — loop 6 run",
+     "busy": false,
+     "updatedAt": 1797754595416
+    },
+    {
+     "title": "Calm lane — loop 6",
+     "busy": false,
+     "updatedAt": 1797750706310
+    }
+   ],
+   "taskTotal": 20,
+   "openTasks": 0,
+   "lastUpdate": 1797820509499
+  },
+  {
+   "id": "579c76c2-5094-49e7-b825-a92dbc51a01d",
+   "name": "Surge",
+   "title": "High-Volatility Specialist (Regimes)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Desk-wide order (Jake): every bot runs under written rules.",
+     "busy": false,
+     "updatedAt": 1797820505512
+    },
+    {
+     "title": "Surge — next3 spec",
+     "busy": false,
+     "updatedAt": 1797816331540
+    },
+    {
+     "title": "Surge: next3 spec (V2)",
+     "busy": false,
+     "updatedAt": 1797815929668
+    },
+    {
+     "title": "Surge: next3 spec (V2)",
+     "busy": false,
+     "updatedAt": 1797764015265
+    },
+    {
+     "title": "Surge — V2 spec v2",
+     "busy": false,
+     "updatedAt": 1797760229452
+    },
+    {
+     "title": "Surge — V2 spec (Claude)",
+     "busy": false,
+     "updatedAt": 1797758163796
+    },
+    {
+     "title": "Surge — V2 spec",
+     "busy": false,
+     "updatedAt": 1797755663477
+    },
+    {
+     "title": "Surge — next hypothesis",
+     "busy": false,
+     "updatedAt": 1797755356291
+    },
+    {
+     "title": "Surge — next hypothesis",
+     "busy": false,
+     "updatedAt": 1797747342472
+    },
+    {
+     "title": "Surge lane — cascade_snapback",
+     "busy": false,
+     "updatedAt": 1797745906559
+    },
+    {
+     "title": "Lane restarts — Volt Surge Calm Pivot",
+     "busy": false,
+     "updatedAt": 1797745451075
+    },
+    {
+     "title": "#ModelGo restart: Surge lane",
+     "busy": false,
+     "updatedAt": 1797656005485
+    }
+   ],
+   "taskTotal": 15,
+   "openTasks": 0,
+   "lastUpdate": 1797820505512
+  },
+  {
+   "id": "27cadd1b-0e68-427f-a77f-87f3dc30d613",
+   "name": "York",
+   "title": "New York Extended Regimes (Regimes)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Desk-wide order (Jake): every bot runs under written rules.",
+     "busy": false,
+     "updatedAt": 1797820506990
+    },
+    {
+     "title": "#ModelGo restart: York lane",
+     "busy": false,
+     "updatedAt": 1797656005210
+    },
+    {
+     "title": "Adaptive checkpoint resume",
+     "busy": false,
+     "updatedAt": 1797654137758
+    },
+    {
+     "title": "Lane kickoff: slice check + first loop",
+     "busy": false,
+     "updatedAt": 1797653486499
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1797820505796
+    }
+   ],
+   "taskTotal": 5,
+   "openTasks": 0,
+   "lastUpdate": 1797820506990
+  },
+  {
+   "id": "90e8c562-7663-42c5-bf9d-fe9654613fd1",
+   "name": "London",
+   "title": "London Session Edge Hunter (Regimes)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Desk-wide order (Jake): every bot runs under written rules.",
+     "busy": false,
+     "updatedAt": 1797820506673
+    },
+    {
+     "title": "Lane: London. asia_carry is VERIFIED but FAILS BAR (62-64% b",
+     "busy": false,
+     "updatedAt": 1797817095819
+    },
+    {
+     "title": "#ModelGo restart: London lane",
+     "busy": false,
+     "updatedAt": 1797655989049
+    },
+    {
+     "title": "Adaptive checkpoint resume",
+     "busy": false,
+     "updatedAt": 1797654197505
+    },
+    {
+     "title": "Lane kickoff: slice check + first loop",
+     "busy": false,
+     "updatedAt": 1797653490197
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1797820505766
+    }
+   ],
+   "taskTotal": 6,
+   "openTasks": 0,
+   "lastUpdate": 1797820506673
+  },
+  {
+   "id": "8052629c-69cb-4608-8fdc-536d3948c74c",
+   "name": "Asia",
+   "title": "Asia Session Edge Hunter (Regimes)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Desk-wide order (Jake): every bot runs under written rules.",
+     "busy": false,
+     "updatedAt": 1797820505435
+    },
+    {
+     "title": "Asia — drift-fade spec (retry 3)",
+     "busy": false,
+     "updatedAt": 1797817701414
+    },
+    {
+     "title": "Asia — drift-fade spec (retry 2)",
+     "busy": false,
+     "updatedAt": 1797817538090
+    },
+    {
+     "title": "Asia — drift-fade spec (retry)",
+     "busy": false,
+     "updatedAt": 1797817512478
+    },
+    {
+     "title": "Lane: Asia. research\\09 hypothesis_next.md holds a post-RTH",
+     "busy": false,
+     "updatedAt": 1797817097772
+    },
+    {
+     "title": "Asia — drift-fade spec",
+     "busy": false,
+     "updatedAt": 1797817146284
+    },
+    {
+     "title": "Asia: next hypothesis spec",
+     "busy": false,
+     "updatedAt": 1797816049330
+    },
+    {
+     "title": "Asia — next hypothesis",
+     "busy": false,
+     "updatedAt": 1797750357992
+    },
+    {
+     "title": "Asia — next hypothesis",
+     "busy": false,
+     "updatedAt": 1797745154361
+    },
+    {
+     "title": "Asia lane — next hypothesis",
+     "busy": false,
+     "updatedAt": 1797745114664
+    },
+    {
+     "title": "@Atlas · work",
+     "busy": false,
+     "updatedAt": 1797731479135
+    },
+    {
+     "title": "@Master · Health check only. Do not use tools. Reply with…",
+     "busy": false,
+     "updatedAt": 1797708772129
+    }
+   ],
+   "taskTotal": 16,
+   "openTasks": 0,
+   "lastUpdate": 1797820505435
+  },
+  {
+   "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
+   "name": "Atlas",
+   "title": "Chief of Staff (Regimes)",
+   "activity": "idle",
+   "busy": false,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Atlas: STANDINGS catchup",
+     "busy": false,
+     "updatedAt": 1797817450842
+    },
+    {
+     "title": "Atlas: STANDINGS catchup",
+     "busy": false,
+     "updatedAt": 1797763492924
+    },
+    {
+     "title": "Atlas — STANDINGS catchup",
+     "busy": false,
+     "updatedAt": 1797758385009
+    },
+    {
+     "title": "Problems to look at",
+     "busy": false,
+     "updatedAt": 1797860428455
+    },
+    {
+     "title": "Recovery check",
+     "busy": false,
+     "updatedAt": 1797656368141
+    },
+    {
+     "title": "ModelGo working — restart Regimes now",
+     "busy": false,
+     "updatedAt": 1797656057440
+    },
+    {
+     "title": "Grok switch — all lanes live",
+     "busy": false,
+     "updatedAt": 1797654557027
+    },
+    {
+     "title": "Regimes: resume all lanes on Adaptive",
+     "busy": false,
+     "updatedAt": 1797654204398
+    },
+    {
+     "title": "@MausBot · Quick verification for the user's sign-off on t…",
+     "busy": false,
+     "updatedAt": 1797652582663
+    },
+    {
+     "title": "@Master · Kickoff for the Regimes desk. Full context you …",
+     "busy": false,
+     "updatedAt": 1797737018626
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1797654068120
+    }
+   ],
+   "taskTotal": 11,
+   "openTasks": 0,
+   "lastUpdate": 1797860428455
+  },
+  {
+   "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
+   "name": "Master",
+   "title": "",
+   "activity": "working",
+   "busy": true,
+   "waitingForTeammates": false,
+   "tasks": [
+    {
+     "title": "Master desk work loop · Dec 21, 4:17 AM",
+     "busy": true,
+     "updatedAt": 1797862784780
+    },
+    {
+     "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
+     "busy": false,
+     "updatedAt": 1797816647939
+    },
+    {
+     "title": "Main",
+     "busy": false,
+     "updatedAt": 1797853734630
+    }
+   ],
+   "taskTotal": 3,
+   "openTasks": 1,
+   "lastUpdate": 1797862784780
+  },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
    "name": "Edge",
@@ -11,9 +1647,29 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "#Engine-restart",
+     "busy": false,
+     "updatedAt": 1797733701648
+    },
+    {
+     "title": "@Master · work",
+     "busy": false,
+     "updatedAt": 1797708775824
+    },
+    {
+     "title": "@Chief · JS ALGO RESTART | verify checkpoint state",
+     "busy": false,
+     "updatedAt": 1797724854255
+    },
+    {
+     "title": "@MausBot · The desk's payout math has a structural wall: p…",
+     "busy": false,
+     "updatedAt": 1797637810185
+    },
+    {
      "title": "@Chief · New mining question — the ONLY verified edge le…",
      "busy": false,
-     "updatedAt": 1797625716808
+     "updatedAt": 1797638451583
     },
     {
      "title": "New mining direction — the NY daily directional family is ex",
@@ -23,17 +1679,17 @@
     {
      "title": "Edge: first NQ mining pass",
      "busy": false,
-     "updatedAt": 1797607102870
+     "updatedAt": 1797630608444
     },
     {
      "title": "Main",
      "busy": false,
-     "updatedAt": 1797604264577
+     "updatedAt": 1797728863927
     }
    ],
-   "taskTotal": 4,
+   "taskTotal": 8,
    "openTasks": 0,
-   "lastUpdate": 1797625716808
+   "lastUpdate": 1797733701648
   },
   {
    "id": "53a22069-90a7-4dce-9fb3-2c4d7b5ba261",
@@ -44,9 +1700,14 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "@Chief · JS ALGO | Restart from verified checkpoint",
+     "busy": false,
+     "updatedAt": 1797655911168
+    },
+    {
      "title": "@Chief · Economics update — the book just got its first …",
      "busy": false,
-     "updatedAt": 1797624527510
+     "updatedAt": 1797640690985
     },
     {
      "title": "Size: pass simulator",
@@ -59,9 +1720,9 @@
      "updatedAt": 1797604265946
     }
    ],
-   "taskTotal": 3,
+   "taskTotal": 4,
    "openTasks": 0,
-   "lastUpdate": 1797624527510
+   "lastUpdate": 1797655911168
   },
   {
    "id": "bf01a03b-ec79-4587-8abf-593d17ab9268",
@@ -72,9 +1733,14 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "@Chief · work",
+     "busy": false,
+     "updatedAt": 1797655868756
+    },
+    {
      "title": "@Chief · Non-firm research task (Lens is rate-limited): …",
      "busy": false,
-     "updatedAt": 1797618576566
+     "updatedAt": 1797640656615
     },
     {
      "title": "URGENT rule check before we recommend the bold play to Jake.",
@@ -92,9 +1758,9 @@
      "updatedAt": 1797604265299
     }
    ],
-   "taskTotal": 4,
+   "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1797618576566
+   "lastUpdate": 1797655868756
   },
   {
    "id": "1efb4216-0cd5-492c-bd7f-ebabbec9da03",
@@ -104,6 +1770,11 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "@Chief · work",
+     "busy": false,
+     "updatedAt": 1797655819064
+    },
     {
      "title": "@Chief · First job. Read notes\\CHARTER.md in C:\\Users\\ja…",
      "busy": false,
@@ -115,9 +1786,9 @@
      "updatedAt": 1797604385126
     }
    ],
-   "taskTotal": 2,
+   "taskTotal": 3,
    "openTasks": 0,
-   "lastUpdate": 1797622919914
+   "lastUpdate": 1797655819064
   },
   {
    "id": "c169b5a6-15db-4535-87b4-eaa918b4cb9c",
@@ -127,6 +1798,16 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "#Engine-restart",
+     "busy": false,
+     "updatedAt": 1797736259362
+    },
+    {
+     "title": "@Chief · JS ALGO | Resume verified checkpoint",
+     "busy": false,
+     "updatedAt": 1797713806203
+    },
     {
      "title": "@Chief · Holdout test — Tue/Wed day-of-week conditioner …",
      "busy": false,
@@ -148,9 +1829,9 @@
      "updatedAt": 1797605631641
     }
    ],
-   "taskTotal": 4,
+   "taskTotal": 6,
    "openTasks": 0,
-   "lastUpdate": 1797625767624
+   "lastUpdate": 1797736259362
   },
   {
    "id": "9e79bbc1-4f6a-49fa-b4c1-7c38aed3738d",
@@ -160,6 +1841,16 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "#Engine-restart",
+     "busy": false,
+     "updatedAt": 1797733521708
+    },
+    {
+     "title": "@Chief · JS ALGO restart | verify checkpoint state",
+     "busy": false,
+     "updatedAt": 1797712671203
+    },
     {
      "title": "Prove found a bug worth your judgment: seed_common.session_l",
      "busy": false,
@@ -176,9 +1867,9 @@
      "updatedAt": 1797605631605
     }
    ],
-   "taskTotal": 3,
+   "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1797608266465
+   "lastUpdate": 1797733521708
   },
   {
    "id": "bd40e229-551b-4adf-9ac7-dff4f9d247d2",
@@ -189,9 +1880,19 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "#Engine-restart",
+     "busy": false,
+     "updatedAt": 1797738239636
+    },
+    {
+     "title": "@Chief · work",
+     "busy": false,
+     "updatedAt": 1797727050593
+    },
+    {
      "title": "@Chief · Round 9 — Edge found ordinary Thursday-eve over…",
      "busy": false,
-     "updatedAt": 1797625638552
+     "updatedAt": 1797639735718
     },
     {
      "title": "Prove: engine + baseline",
@@ -204,9 +1905,9 @@
      "updatedAt": 1797604265603
     }
    ],
-   "taskTotal": 3,
+   "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1797625638552
+   "lastUpdate": 1797738239636
   },
   {
    "id": "656747b2-ea05-4032-bcc3-271b71318526",
@@ -217,9 +1918,14 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "@Chief · JS ALGO | Resume verified checkpoint",
+     "busy": false,
+     "updatedAt": 1797655939663
+    },
+    {
      "title": "@Chief · User decision: NO purchases — free data only. R…",
      "busy": false,
-     "updatedAt": 1797623236033
+     "updatedAt": 1797637427600
     },
     {
      "title": "Lens: first strategy sweep",
@@ -232,9 +1938,9 @@
      "updatedAt": 1797604264616
     }
    ],
-   "taskTotal": 3,
+   "taskTotal": 4,
    "openTasks": 0,
-   "lastUpdate": 1797623236033
+   "lastUpdate": 1797655939663
   },
   {
    "id": "aa708ea4-bac7-403a-96ac-8427a77b511c",
@@ -245,6 +1951,36 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Chief — switch JS ALGO fleet off dead router",
+     "busy": false,
+     "updatedAt": 1797817916865
+    },
+    {
+     "title": "JS ALGO restart on ModelGo",
+     "busy": false,
+     "updatedAt": 1797656081332
+    },
+    {
+     "title": "Grok switch — JS ALGO teams live",
+     "busy": false,
+     "updatedAt": 1797654558897
+    },
+    {
+     "title": "Retry — your earlier copy hit the old model's rate limit. Ja",
+     "busy": false,
+     "updatedAt": 1797654072431
+    },
+    {
+     "title": "@Master · From Jake (founder), standing order relayed by …",
+     "busy": false,
+     "updatedAt": 1797741581358
+    },
+    {
+     "title": "@Edge · Relayed from the user (his words): \"Keep workin…",
+     "busy": false,
+     "updatedAt": 1797630722482
+    },
+    {
      "title": "Scratch book first inventory",
      "busy": false,
      "updatedAt": 1797552926255
@@ -252,12 +1988,12 @@
     {
      "title": "Main",
      "busy": false,
-     "updatedAt": 1797625791668
+     "updatedAt": 1797652496325
     }
    ],
-   "taskTotal": 2,
+   "taskTotal": 8,
    "openTasks": 0,
-   "lastUpdate": 1797625791668
+   "lastUpdate": 1797817916865
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
@@ -267,6 +2003,11 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "@MausBot · work",
+     "busy": false,
+     "updatedAt": 1797655934591
+    },
     {
      "title": "@Prove · Consultation only, no implementation. Chief ass…",
      "busy": false,
@@ -321,16 +2062,11 @@
      "title": "Pass-23 Grok restart",
      "busy": false,
      "updatedAt": 1796477126599
-    },
-    {
-     "title": "@MausBot · Pass-16 — ship the inventory-only CLEAR candida…",
-     "busy": false,
-     "updatedAt": 1796463818766
     }
    ],
-   "taskTotal": 62,
+   "taskTotal": 63,
    "openTasks": 0,
-   "lastUpdate": 1797616587191
+   "lastUpdate": 1797655934591
   },
   {
    "id": "1ff4fdf8-01cc-426a-9d53-a3d777a8ab11",
@@ -340,6 +2076,16 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "@MausBot · rung | Restart after model outage",
+     "busy": false,
+     "updatedAt": 1797656028554
+    },
+    {
+     "title": "AI health check",
+     "busy": false,
+     "updatedAt": 1797654861109
+    },
     {
      "title": "Till math-spec log",
      "busy": false,
@@ -389,21 +2135,11 @@
      "title": "DIP_PM_CC union + record",
      "busy": false,
      "updatedAt": 1797475406447
-    },
-    {
-     "title": "W2 scores + XB_CATCH record",
-     "busy": false,
-     "updatedAt": 1797474946069
-    },
-    {
-     "title": "L-MC1 kill + overnight",
-     "busy": false,
-     "updatedAt": 1797474326577
     }
    ],
-   "taskTotal": 30,
+   "taskTotal": 32,
    "openTasks": 0,
-   "lastUpdate": 1797482094105
+   "lastUpdate": 1797656028554
   },
   {
    "id": "d7d0e73f-0aa7-446b-ad12-55d0255fe0c2",
@@ -413,6 +2149,16 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "@MausBot · work",
+     "busy": false,
+     "updatedAt": 1797655868843
+    },
+    {
+     "title": "AI health check",
+     "busy": false,
+     "updatedAt": 1797654588460
+    },
     {
      "title": "@MausBot · Light QA pass in your own lane (Yard: floor, Pi…",
      "busy": false,
@@ -462,21 +2208,11 @@
      "title": "Floor Snapshot Reconciliation",
      "busy": false,
      "updatedAt": 1796142484643
-    },
-    {
-     "title": "#3D Rung floor",
-     "busy": false,
-     "updatedAt": 1796139232203
-    },
-    {
-     "title": "#3D Rung floor",
-     "busy": false,
-     "updatedAt": 1796052910492
     }
    ],
-   "taskTotal": 13,
+   "taskTotal": 15,
    "openTasks": 0,
-   "lastUpdate": 1796429277242
+   "lastUpdate": 1797655868843
   },
   {
    "id": "adeca43e-299d-4d8a-9cbb-e7f1fe71e2b2",
@@ -486,6 +2222,16 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "@MausBot · work",
+     "busy": false,
+     "updatedAt": 1797655776807
+    },
+    {
+     "title": "AI health check",
+     "busy": false,
+     "updatedAt": 1797654588566
+    },
     {
      "title": "@Forge · Consult on the chart-PNG endpoint you own on da…",
      "busy": false,
@@ -535,21 +2281,11 @@
      "title": "@MausBot · Overnight watchdog round (~2:45 AM ET; owner wa…",
      "busy": false,
      "updatedAt": 1796372795969
-    },
-    {
-     "title": "Dashboard round: combined-stream candidate",
-     "busy": false,
-     "updatedAt": 1796367017299
-    },
-    {
-     "title": "@MausBot · Next dashboard round: Vega's overnight campaign…",
-     "busy": false,
-     "updatedAt": 1796364865440
     }
    ],
-   "taskTotal": 22,
+   "taskTotal": 24,
    "openTasks": 0,
-   "lastUpdate": 1797379850700
+   "lastUpdate": 1797655776807
   },
   {
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
@@ -559,6 +2295,31 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "@Scout · @Vega — Hunt K is filed: `C:\\Users\\jasia\\.openm…",
+     "busy": false,
+     "updatedAt": 1797817853313
+    },
+    {
+     "title": "Vega · next frozen test on Zen",
+     "busy": false,
+     "updatedAt": 1797817500305
+    },
+    {
+     "title": "@MausBot · work",
+     "busy": false,
+     "updatedAt": 1797751405943
+    },
+    {
+     "title": "@MausBot · work",
+     "busy": false,
+     "updatedAt": 1797730614007
+    },
+    {
+     "title": "Rung restart — Vega: next frozen test",
+     "busy": false,
+     "updatedAt": 1797656004918
+    },
     {
      "title": "Vega EMASTK_NYG Hunt J",
      "busy": false,
@@ -593,36 +2354,11 @@
      "title": "Vega OPEN_HOLD_NYG Hunt I",
      "busy": false,
      "updatedAt": 1797510220783
-    },
-    {
-     "title": "Vega JUMP_NYG Hunt I",
-     "busy": false,
-     "updatedAt": 1797509296375
-    },
-    {
-     "title": "Vega ADX_NY_SUP Hunt I",
-     "busy": false,
-     "updatedAt": 1797508870970
-    },
-    {
-     "title": "Vega HURST_NY_SUP Hunt I",
-     "busy": false,
-     "updatedAt": 1797508629037
-    },
-    {
-     "title": "Vega VXN_LO_SUP Hunt I",
-     "busy": false,
-     "updatedAt": 1797508223642
-    },
-    {
-     "title": "Vega ONRNG_NYG Hunt I",
-     "busy": false,
-     "updatedAt": 1797507991152
     }
    ],
-   "taskTotal": 218,
+   "taskTotal": 223,
    "openTasks": 0,
-   "lastUpdate": 1797512649890
+   "lastUpdate": 1797817853313
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
@@ -632,6 +2368,11 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "@MausBot · work",
+     "busy": false,
+     "updatedAt": 1797655950072
+    },
     {
      "title": "@MausBot · Light QA pass in your own lane (Yard: floor, Pi…",
      "busy": false,
@@ -686,16 +2427,11 @@
      "title": "Office game: penthouse upgrade",
      "busy": false,
      "updatedAt": 1796322825923
-    },
-    {
-     "title": "#Fix Game Snapshot Display",
-     "busy": false,
-     "updatedAt": 1796142706886
     }
    ],
-   "taskTotal": 17,
+   "taskTotal": 18,
    "openTasks": 0,
-   "lastUpdate": 1796429276131
+   "lastUpdate": 1797655950072
   },
   {
    "id": "d32970ee-7dbc-44f7-9d5f-660fba108ebd",
@@ -705,6 +2441,16 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "@MausBot · rung | post-outage restart",
+     "busy": false,
+     "updatedAt": 1797656017876
+    },
+    {
+     "title": "AI health check",
+     "busy": false,
+     "updatedAt": 1797654591767
+    },
     {
      "title": "HQ phone chart link",
      "busy": false,
@@ -754,21 +2500,11 @@
      "title": "Faster alert options",
      "busy": false,
      "updatedAt": 1796783682464
-    },
-    {
-     "title": "Order-flow panels v1",
-     "busy": false,
-     "updatedAt": 1796621881581
-    },
-    {
-     "title": "@Flux · Heads-up for the terminal wiring: real NQ tick …",
-     "busy": false,
-     "updatedAt": 1796622276160
     }
    ],
-   "taskTotal": 32,
+   "taskTotal": 34,
    "openTasks": 0,
-   "lastUpdate": 1797278151206
+   "lastUpdate": 1797656017876
   },
   {
    "id": "596cb041-7cef-46f6-be2e-9b4b7978217d",
@@ -778,6 +2514,21 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "@MausBot · work",
+     "busy": false,
+     "updatedAt": 1797743134606
+    },
+    {
+     "title": "@MausBot · rung | single-job outage restart",
+     "busy": false,
+     "updatedAt": 1797655867802
+    },
+    {
+     "title": "@Atlas · Regimes desk needs the exact standard-eval rule…",
+     "busy": false,
+     "updatedAt": 1797652619950
+    },
     {
      "title": "Scale Monday readiness check for wired Q1A eval book",
      "busy": false,
@@ -822,26 +2573,11 @@
      "title": "Other sessions as new charts",
      "busy": false,
      "updatedAt": 1797476242770
-    },
-    {
-     "title": "W2 scores + XB_CATCH record",
-     "busy": false,
-     "updatedAt": 1797474985512
-    },
-    {
-     "title": "@Till · From MausBot via Till. Vega is scoring Scout sc…",
-     "busy": false,
-     "updatedAt": 1797474305819
-    },
-    {
-     "title": "L-MC1 kill + overnight",
-     "busy": false,
-     "updatedAt": 1797474188274
     }
    ],
-   "taskTotal": 83,
+   "taskTotal": 86,
    "openTasks": 0,
-   "lastUpdate": 1797619863248
+   "lastUpdate": 1797743134606
   },
   {
    "id": "f3424976-a3d4-465b-8b96-ec149ae6d6ff",
@@ -851,6 +2587,21 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "@MausBot · work",
+     "busy": false,
+     "updatedAt": 1797733341852
+    },
+    {
+     "title": "@MausBot · Rung | restart after model outage",
+     "busy": false,
+     "updatedAt": 1797655806941
+    },
+    {
+     "title": "AI health check",
+     "busy": false,
+     "updatedAt": 1797654963619
+    },
     {
      "title": "Ledger Q1A_ATR280 extra",
      "busy": false,
@@ -895,26 +2646,11 @@
      "title": "Birthday 48h hunt",
      "busy": false,
      "updatedAt": 1797472594081
-    },
-    {
-     "title": "Ledger diag batch 5 — close lists",
-     "busy": false,
-     "updatedAt": 1797447895468
-    },
-    {
-     "title": "Ledger diag batch 4 — defined exits",
-     "busy": false,
-     "updatedAt": 1797446830400
-    },
-    {
-     "title": "Ledger diag batch 3",
-     "busy": false,
-     "updatedAt": 1797445991303
     }
    ],
-   "taskTotal": 24,
+   "taskTotal": 27,
    "openTasks": 0,
-   "lastUpdate": 1797491678288
+   "lastUpdate": 1797733341852
   },
   {
    "id": "ac395fb1-0202-4f4b-a044-efc52b8877d3",
@@ -924,6 +2660,21 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Scout · next hunt spec on Zen",
+     "busy": false,
+     "updatedAt": 1797817912519
+    },
+    {
+     "title": "@MausBot · work",
+     "busy": false,
+     "updatedAt": 1797744214622
+    },
+    {
+     "title": "Rung restart — Scout: Hunt K specs",
+     "busy": false,
+     "updatedAt": 1797655941907
+    },
     {
      "title": "Scout Hunt J specs",
      "busy": false,
@@ -968,26 +2719,11 @@
      "title": "Scout Hunt D",
      "busy": false,
      "updatedAt": 1797496498983
-    },
-    {
-     "title": "Scout hunt C",
-     "busy": false,
-     "updatedAt": 1797494625443
-    },
-    {
-     "title": "Scout NEXT_HUNT2",
-     "busy": false,
-     "updatedAt": 1797489975171
-    },
-    {
-     "title": "Scout hunt B specs",
-     "busy": false,
-     "updatedAt": 1797490092798
     }
    ],
-   "taskTotal": 49,
+   "taskTotal": 52,
    "openTasks": 0,
-   "lastUpdate": 1797510798373
+   "lastUpdate": 1797817912519
   },
   {
    "id": "2321ca95-883c-4ab1-b168-211dd85ebd84",
@@ -997,6 +2733,26 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Audit · next independent recomputation",
+     "busy": false,
+     "updatedAt": 1797817101806
+    },
+    {
+     "title": "@MausBot · work",
+     "busy": false,
+     "updatedAt": 1797747785226
+    },
+    {
+     "title": "Rung restart — Audit: recompute promoted book",
+     "busy": false,
+     "updatedAt": 1797655815672
+    },
+    {
+     "title": "AI health check",
+     "busy": false,
+     "updatedAt": 1797654906489
+    },
     {
      "title": "Audit Forge Q1A280_DROP_TTM live wiring for Monday",
      "busy": false,
@@ -1036,31 +2792,11 @@
      "title": "@MausBot · Verify a KEEP. Vega's V-4 (results\\VEGA_VOLREGI…",
      "busy": false,
      "updatedAt": 1797481979419
-    },
-    {
-     "title": "Audit session members",
-     "busy": false,
-     "updatedAt": 1797480456073
-    },
-    {
-     "title": "Audit oc_mb30 + legal DIP",
-     "busy": false,
-     "updatedAt": 1797475324062
-    },
-    {
-     "title": "@Forge · Audit — spot-verify request for the eval-lane c…",
-     "busy": false,
-     "updatedAt": 1797449940336
-    },
-    {
-     "title": "Audit live-convergence verify",
-     "busy": false,
-     "updatedAt": 1797443600771
     }
    ],
-   "taskTotal": 32,
+   "taskTotal": 36,
    "openTasks": 0,
-   "lastUpdate": 1797621969993
+   "lastUpdate": 1797817101806
   },
   {
    "id": "088ca8a3-cea2-4580-896d-9fbcdb734854",
@@ -1070,6 +2806,36 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Crank · next parameter sweep on Zen",
+     "busy": false,
+     "updatedAt": 1797817136468
+    },
+    {
+     "title": "@MausBot · work",
+     "busy": false,
+     "updatedAt": 1797747245233
+    },
+    {
+     "title": "@MausBot · work",
+     "busy": false,
+     "updatedAt": 1797721337737
+    },
+    {
+     "title": "Recovery check",
+     "busy": false,
+     "updatedAt": 1797656119885
+    },
+    {
+     "title": "Rung restart — Crank: parameter sweep",
+     "busy": false,
+     "updatedAt": 1797655964633
+    },
+    {
+     "title": "AI health check",
+     "busy": false,
+     "updatedAt": 1797654908487
+    },
     {
      "title": "Crank drop-TTM edges",
      "busy": false,
@@ -1099,41 +2865,11 @@
      "title": "DIP_PM_CC capped-stop recast",
      "busy": false,
      "updatedAt": 1797477592739
-    },
-    {
-     "title": "Birthday hunt extras",
-     "busy": false,
-     "updatedAt": 1797473650116
-    },
-    {
-     "title": "Crank ONCARRY-T perturb sweep",
-     "busy": false,
-     "updatedAt": 1797423842544
-    },
-    {
-     "title": "Crank EXP-ON perturbation sweep",
-     "busy": false,
-     "updatedAt": 1797416344642
-    },
-    {
-     "title": "Crank eval-speed mutations",
-     "busy": false,
-     "updatedAt": 1797406153762
-    },
-    {
-     "title": "Q6 frozen trend day rider",
-     "busy": false,
-     "updatedAt": 1796655044078
-    },
-    {
-     "title": "@MausBot · First job — first pass of the mutation lab. Rea…",
-     "busy": false,
-     "updatedAt": 1797439314649
     }
    ],
-   "taskTotal": 13,
+   "taskTotal": 19,
    "openTasks": 0,
-   "lastUpdate": 1797493616716
+   "lastUpdate": 1797817136468
   },
   {
    "id": "e3f9b08b-7497-42fd-9550-3532243b0aa9",
@@ -1143,6 +2879,41 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Forge · EVE_MOMO guard + first emit tonight",
+     "busy": false,
+     "updatedAt": 1797816915734
+    },
+    {
+     "title": "@MausBot · work",
+     "busy": false,
+     "updatedAt": 1797744034612
+    },
+    {
+     "title": "@MausBot · work",
+     "busy": false,
+     "updatedAt": 1797721904590
+    },
+    {
+     "title": "Recovery check",
+     "busy": false,
+     "updatedAt": 1797656120785
+    },
+    {
+     "title": "Rung restart — Forge: EVE_MOMO wiring check",
+     "busy": false,
+     "updatedAt": 1797655922926
+    },
+    {
+     "title": "AI health check",
+     "busy": false,
+     "updatedAt": 1797654902008
+    },
+    {
+     "title": "@MausBot · Small defect found in today's run, Rung folder …",
+     "busy": false,
+     "updatedAt": 1797633412728
+    },
     {
      "title": "Wire Q1A280_DROP_TTM eval book and verify Monday readiness",
      "busy": false,
@@ -1167,46 +2938,11 @@
      "title": "Forge math filters",
      "busy": false,
      "updatedAt": 1797482064383
-    },
-    {
-     "title": "Keep building ES port + session vol",
-     "busy": false,
-     "updatedAt": 1797479070330
-    },
-    {
-     "title": "Birthday hunt extras",
-     "busy": false,
-     "updatedAt": 1797472698185
-    },
-    {
-     "title": "Fix live alert crash + watchdog false alarm",
-     "busy": false,
-     "updatedAt": 1797452970975
-    },
-    {
-     "title": "Forge econ-calendar feed check",
-     "busy": false,
-     "updatedAt": 1797447100769
-    },
-    {
-     "title": "Forge convergence diff prep",
-     "busy": false,
-     "updatedAt": 1797443437446
-    },
-    {
-     "title": "Forge live-day index fix",
-     "busy": false,
-     "updatedAt": 1797410291668
-    },
-    {
-     "title": "Forge pin N12 to sim dates",
-     "busy": false,
-     "updatedAt": 1797409007423
     }
    ],
-   "taskTotal": 30,
+   "taskTotal": 37,
    "openTasks": 0,
-   "lastUpdate": 1797619688214
+   "lastUpdate": 1797816915734
   },
   {
    "id": "f8ba5151-12e2-47c8-9c71-aa4ba326826e",
@@ -1216,6 +2952,31 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "@Master · Engine health check",
+     "busy": false,
+     "updatedAt": 1797708778283
+    },
+    {
+     "title": "Recovery check",
+     "busy": false,
+     "updatedAt": 1797656121141
+    },
+    {
+     "title": "@MausBot · rung | single-job outage restart",
+     "busy": false,
+     "updatedAt": 1797655835118
+    },
+    {
+     "title": "@York · York lane | RULES preopen drift eval",
+     "busy": false,
+     "updatedAt": 1797655109793
+    },
+    {
+     "title": "AI health check",
+     "busy": false,
+     "updatedAt": 1797654902991
+    },
     {
      "title": "Cashier XFA_PLUS_EVAL",
      "busy": false,
@@ -1250,36 +3011,11 @@
      "title": "150K + overnight rules",
      "busy": false,
      "updatedAt": 1797474293018
-    },
-    {
-     "title": "Birthday 48h hunt",
-     "busy": false,
-     "updatedAt": 1797472656085
-    },
-    {
-     "title": "Cashier corrected ranking",
-     "busy": false,
-     "updatedAt": 1797406123296
-    },
-    {
-     "title": "Cashier portfolio mix math",
-     "busy": false,
-     "updatedAt": 1797404630860
-    },
-    {
-     "title": "Cashier speed-to-payout round 3",
-     "busy": false,
-     "updatedAt": 1797403284772
-    },
-    {
-     "title": "@MausBot · Rung overnight round 2 — SPEED lane. Working fo…",
-     "busy": false,
-     "updatedAt": 1797401366024
     }
    ],
-   "taskTotal": 19,
+   "taskTotal": 24,
    "openTasks": 0,
-   "lastUpdate": 1797497418588
+   "lastUpdate": 1797708778283
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
@@ -1289,6 +3025,36 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "MausBot — switch Rung fleet off dead router",
+     "busy": false,
+     "updatedAt": 1797817914166
+    },
+    {
+     "title": "Rung model migration — resumable",
+     "busy": false,
+     "updatedAt": 1797752642332
+    },
+    {
+     "title": "Rung restart on ModelGo",
+     "busy": false,
+     "updatedAt": 1797656029600
+    },
+    {
+     "title": "Grok switch — Rung teams live",
+     "busy": false,
+     "updatedAt": 1797654553672
+    },
+    {
+     "title": "Retry — your earlier copy hit the old model's rate limit. Ja",
+     "busy": false,
+     "updatedAt": 1797654072336
+    },
+    {
+     "title": "@Master · From Jake (founder), standing order relayed by …",
+     "busy": false,
+     "updatedAt": 1797735905484
+    },
     {
      "title": "Resume live trading Dec 18 · Dec 18, 9:20 AM",
      "busy": false,
@@ -1318,48 +3084,18 @@
      "title": "Rung morning rundown · Dec 16, 8:45 AM",
      "busy": false,
      "updatedAt": 1797428748979
-    },
-    {
-     "title": "Rung overnight wrap-up 3 AM · Dec 16, 3:00 AM",
-     "busy": false,
-     "updatedAt": 1797408166517
-    },
-    {
-     "title": "Rung overnight research drive · Dec 16, 1:00 AM",
-     "busy": false,
-     "updatedAt": 1797401404008
-    },
-    {
-     "title": "Hey Jarvis",
-     "busy": false,
-     "updatedAt": 1797272674997
-    },
-    {
-     "title": "say ok",
-     "busy": false,
-     "updatedAt": 1797271959090
-    },
-    {
-     "title": "say ok",
-     "busy": false,
-     "updatedAt": 1797271807078
-    },
-    {
-     "title": "say exactly: jarvis phone works",
-     "busy": false,
-     "updatedAt": 1797271636074
     }
    ],
-   "taskTotal": 628,
+   "taskTotal": 634,
    "openTasks": 0,
-   "lastUpdate": 1797603619492
+   "lastUpdate": 1797817914166
   }
  ],
  "signals": {
-  "asOf": "2026-12-18",
-  "dataThrough": "2026-12-18 15:50 ET",
+  "asOf": "2026-12-21",
+  "dataThrough": "2026-12-21 09:05 ET",
   "vixSkip": false,
-  "vixPrevClose": 20.38,
+  "vixPrevClose": 17.39,
   "trailGate": false,
   "trailPnl20": 1035.67,
   "member_watch": {
@@ -1389,10 +3125,10 @@
    }
   },
   "signals": [],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-18 15:50 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-18 as of 2026-12-18 15:50 ET. vixSkip=False (prior VIX close 20.38 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1035.7 pts — warming up, needs 20 logged book-days to arm).",
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-21 09:05 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-21 as of 2026-12-21 09:05 ET. vixSkip=False (prior VIX close 17.39 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1035.7 pts — warming up, needs 20 logged book-days to arm).",
   "xsym": {
    "YM": {
-    "g5PassToday": false,
+    "g5PassToday": null,
     "hi50Today": false,
     "vixSkip": false,
     "signalsToday": 0,
@@ -1451,7 +3187,7 @@
     "note": "YM funded-book member specs on YM Yahoo 5m bars — pts space, NQ-fitted thresholds. Cell = G5+vix>=14+book gates, flagged not removed."
    },
    "ES": {
-    "g5PassToday": false,
+    "g5PassToday": null,
     "hi50Today": false,
     "vixSkip": false,
     "signalsToday": 0,
@@ -1502,7 +3238,7 @@
     "note": "ES funded-book member specs on ES Yahoo 5m bars — pts space, NQ-fitted thresholds. Cell = G5+vix>=14+book gates, flagged not removed."
    },
    "RTY": {
-    "g5PassToday": false,
+    "g5PassToday": null,
     "hi50Today": false,
     "vixSkip": false,
     "signalsToday": 0,
