@@ -1,16 +1,16 @@
 {
- "generatedAt": "2026-12-21 15:01 ET",
+ "generatedAt": "2026-12-21 15:31 ET",
  "source": "results/forward_paper_log.csv",
  "trackingStart": "2026-12-01",
  "definitions": {
   "prospective": "firstSeenAt inside the signal's own RTH session (same ET date, >= entry bar time, <=16:00 ET)",
   "backfilled": "signal computed on sessions already loaded in the CSV when tracking began"
  },
- "totalRows": 1202,
+ "totalRows": 1213,
  "closedRows": 1189,
- "openRows": 13,
+ "openRows": 24,
  "backfilledRows": 708,
- "prospectiveRows": 494,
+ "prospectiveRows": 505,
  "latestSignalDate": "2026-12-21",
  "byCandidate": {
   "MINE_LONDRV12_L2_S4": {
@@ -104,10 +104,10 @@
    "wins": 5
   },
   "MINE_SWP3_W0_S20_R150_PM": {
-   "rows": 13,
+   "rows": 14,
    "closed": 13,
-   "open": 0,
-   "prospective": 4,
+   "open": 1,
+   "prospective": 5,
    "backfilled": 9,
    "netPtsSum": -29.36,
    "wins": 5
@@ -275,10 +275,10 @@
    "wins": 1
   },
   "MINE_SWP10_WIDECALM2_PM_P45": {
-   "rows": 8,
+   "rows": 9,
    "closed": 8,
-   "open": 0,
-   "prospective": 4,
+   "open": 1,
+   "prospective": 5,
    "backfilled": 4,
    "netPtsSum": -143.0,
    "wins": 2
@@ -293,10 +293,10 @@
    "wins": 1
   },
   "MINE_SWP12_RNG_BIG": {
-   "rows": 4,
+   "rows": 5,
    "closed": 4,
-   "open": 0,
-   "prospective": 2,
+   "open": 1,
+   "prospective": 3,
    "backfilled": 2,
    "netPtsSum": -54.0,
    "wins": 1
@@ -329,19 +329,19 @@
    "wins": 1
   },
   "MINE_SWP12_WC2_S125": {
-   "rows": 8,
+   "rows": 9,
    "closed": 8,
-   "open": 0,
-   "prospective": 4,
+   "open": 1,
+   "prospective": 5,
    "backfilled": 4,
    "netPtsSum": -84.2,
    "wins": 2
   },
   "MINE_SWP12_WC2_S15": {
-   "rows": 8,
+   "rows": 9,
    "closed": 8,
-   "open": 0,
-   "prospective": 4,
+   "open": 1,
+   "prospective": 5,
    "backfilled": 4,
    "netPtsSum": -95.27,
    "wins": 2
@@ -356,10 +356,10 @@
    "wins": 0
   },
   "MINE_SWP6_VOLDN_PM": {
-   "rows": 4,
+   "rows": 5,
    "closed": 4,
-   "open": 0,
-   "prospective": 2,
+   "open": 1,
+   "prospective": 3,
    "backfilled": 2,
    "netPtsSum": -60.36,
    "wins": 1
@@ -374,10 +374,10 @@
    "wins": 2
   },
   "MINE_SWP7_WIDECALM2_PM": {
-   "rows": 8,
+   "rows": 9,
    "closed": 8,
-   "open": 0,
-   "prospective": 4,
+   "open": 1,
+   "prospective": 5,
    "backfilled": 4,
    "netPtsSum": -124.36,
    "wins": 2
@@ -392,37 +392,37 @@
    "wins": 2
   },
   "MINE_SWP7_WIDECALM_PM": {
-   "rows": 8,
+   "rows": 9,
    "closed": 8,
-   "open": 0,
-   "prospective": 4,
+   "open": 1,
+   "prospective": 5,
    "backfilled": 4,
    "netPtsSum": -124.36,
    "wins": 2
   },
   "MINE_SWP8_WIDECALM2_PM_R125": {
-   "rows": 8,
+   "rows": 9,
    "closed": 8,
-   "open": 0,
-   "prospective": 4,
+   "open": 1,
+   "prospective": 5,
    "backfilled": 4,
    "netPtsSum": -144.36,
    "wins": 2
   },
   "MINE_SWP8_WIDECALM2_PM_R175": {
-   "rows": 8,
+   "rows": 9,
    "closed": 8,
-   "open": 0,
-   "prospective": 4,
+   "open": 1,
+   "prospective": 5,
    "backfilled": 4,
    "netPtsSum": -104.36,
    "wins": 2
   },
   "MINE_SWP9_WIDECALM2_PM_P40": {
-   "rows": 8,
+   "rows": 9,
    "closed": 8,
-   "open": 0,
-   "prospective": 4,
+   "open": 1,
+   "prospective": 5,
    "backfilled": 4,
    "netPtsSum": -128.0,
    "wins": 2
