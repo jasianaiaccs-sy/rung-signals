@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T21:06:18.076931+00:00",
+ "updated": "2026-12-22T14:20:02.160159+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -287,6 +287,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "@Asia · Fallback backtest task (Asia Run's provider is …",
+     "busy": false,
+     "updatedAt": 1797935740800
+    },
+    {
      "title": "Volt Run — open_reversal backtest",
      "busy": false,
      "updatedAt": 1797819991263
@@ -319,12 +324,12 @@
     {
      "title": "Main",
      "busy": false,
-     "updatedAt": 1797817737250
+     "updatedAt": 1797935516177
     }
    ],
-   "taskTotal": 7,
+   "taskTotal": 8,
    "openTasks": 0,
-   "lastUpdate": 1797819991263
+   "lastUpdate": 1797935740800
   },
   {
    "id": "34d6a298-3fd4-4ba8-9d3c-83c1dc33098e",
@@ -504,6 +509,16 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Re-verify frozen eval book (OpenRouter retry)",
+     "busy": false,
+     "updatedAt": 1797887868524
+    },
+    {
+     "title": "Re-verify frozen eval book (Gemini retry)",
+     "busy": false,
+     "updatedAt": 1797887849553
+    },
+    {
      "title": "Re-verify frozen eval book (ModelGo retry)",
      "busy": false,
      "updatedAt": 1797884783788
@@ -552,21 +567,11 @@
      "title": "@Calm · work",
      "busy": false,
      "updatedAt": 1797749421290
-    },
-    {
-     "title": "@Calm · Calm | audit drift_ride loop 5",
-     "busy": false,
-     "updatedAt": 1797656054295
-    },
-    {
-     "title": "Main",
-     "busy": false,
-     "updatedAt": 1797817721194
     }
    ],
-   "taskTotal": 12,
+   "taskTotal": 14,
    "openTasks": 0,
-   "lastUpdate": 1797884783788
+   "lastUpdate": 1797887868524
   },
   {
    "id": "0c51c0ca-afc3-415d-8da0-26d4055f9d06",
@@ -948,6 +953,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "@Asia · Independent recompute of RULES_asia_on_drift_ra…",
+     "busy": false,
+     "updatedAt": 1797937133492
+    },
+    {
      "title": "@Asia · Asia Check | Finish loop-3 review",
      "busy": false,
      "updatedAt": 1797655891094
@@ -963,22 +973,32 @@
      "updatedAt": 1797652616692
     }
    ],
-   "taskTotal": 3,
+   "taskTotal": 4,
    "openTasks": 0,
-   "lastUpdate": 1797655891094
+   "lastUpdate": 1797937133492
   },
   {
    "id": "11c4a9e8-de70-46f2-a47c-71d663ca3d8c",
    "name": "Asia Run",
    "title": "Backtest Runner — Asia (Regimes)",
-   "activity": "dead",
+   "activity": "idle",
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "@Asia · work",
+     "busy": false,
+     "updatedAt": 1797935487495
+    },
+    {
+     "title": "#Asia Run asia_clb_tight corrected brief",
+     "busy": false,
+     "updatedAt": 1797931802992
+    },
+    {
      "title": "@Master · work",
      "busy": false,
-     "updatedAt": 1797860418461
+     "updatedAt": 1797943858573
     },
     {
      "title": "ASIADRV port — opus",
@@ -988,7 +1008,7 @@
     {
      "title": "asia-30min-push · Dec 21, 4:36 AM",
      "busy": false,
-     "updatedAt": 1797875715853
+     "updatedAt": 1797948948428
     },
     {
      "title": "Overnight ports — openaiCompat",
@@ -1024,21 +1044,11 @@
      "title": "PostRTH drift fade v1: run",
      "busy": false,
      "updatedAt": 1797817146010
-    },
-    {
-     "title": "ACLB v1: Asia contraction -> London break",
-     "busy": false,
-     "updatedAt": 1797749781250
-    },
-    {
-     "title": "@Asia · Asia Run | impulse continuation backtest",
-     "busy": false,
-     "updatedAt": 1797655986529
     }
    ],
-   "taskTotal": 14,
+   "taskTotal": 16,
    "openTasks": 0,
-   "lastUpdate": 1797875715853
+   "lastUpdate": 1797948948428
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1493,6 +1503,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "@Master · Lane status after tonight's kills: asia_drift m…",
+     "busy": false,
+     "updatedAt": 1797937282728
+    },
+    {
      "title": "Desk-wide order (Jake): every bot runs under written rules.",
      "busy": false,
      "updatedAt": 1797820505435
@@ -1546,16 +1561,11 @@
      "title": "@Atlas · work",
      "busy": false,
      "updatedAt": 1797731479135
-    },
-    {
-     "title": "@Master · Health check only. Do not use tools. Reply with…",
-     "busy": false,
-     "updatedAt": 1797708772129
     }
    ],
-   "taskTotal": 16,
+   "taskTotal": 17,
    "openTasks": 0,
-   "lastUpdate": 1797820505435
+   "lastUpdate": 1797937282728
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -1588,7 +1598,7 @@
     {
      "title": "Problems to look at",
      "busy": false,
-     "updatedAt": 1797860428455
+     "updatedAt": 1797948955849
     },
     {
      "title": "Recovery check",
@@ -1628,7 +1638,7 @@
    ],
    "taskTotal": 12,
    "openTasks": 0,
-   "lastUpdate": 1797884257723
+   "lastUpdate": 1797948955849
   },
   {
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
@@ -1641,7 +1651,7 @@
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
      "busy": false,
-     "updatedAt": 1797884783869
+     "updatedAt": 1797949041962
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -1651,12 +1661,12 @@
     {
      "title": "Main",
      "busy": false,
-     "updatedAt": 1797868055348
+     "updatedAt": 1797929652035
     }
    ],
    "taskTotal": 3,
    "openTasks": 0,
-   "lastUpdate": 1797884783869
+   "lastUpdate": 1797949041962
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
@@ -3112,12 +3122,12 @@
   }
  ],
  "signals": {
-  "asOf": "2026-12-21",
-  "dataThrough": "2026-12-21 15:55 ET",
+  "asOf": "2026-12-22",
+  "dataThrough": "2026-12-22 09:05 ET",
   "vixSkip": false,
-  "vixPrevClose": 17.39,
+  "vixPrevClose": 17.0,
   "trailGate": false,
-  "trailPnl20": 1035.67,
+  "trailPnl20": 1024.67,
   "member_watch": {
    "LONDRV_L2_D8": {
     "flag": false,
@@ -3144,36 +3154,11 @@
     "winPct": null
    }
   },
-  "signals": [
-   {
-    "date": "2026-12-21",
-    "side": "short",
-    "entry": 28132.75,
-    "stop": 28142.75,
-    "target": 28129.75,
-    "session": "RTH",
-    "candidate": "E_ALL3",
-    "member": "S_Q50_TP030",
-    "entryBarTime": "10:55",
-    "riskPts": 10.0,
-    "sizing": "5 contract(s) at 1% risk on $100k: risk $1000 ($10.0 pts), target ~$300 (3.0 pts). Scale contracts to your account size.",
-    "dsBucket": 2,
-    "bookMember": "",
-    "bookDrops": {},
-    "hi50Lag1": "fail",
-    "bookDrop": "",
-    "exitRule": null,
-    "experimental": false,
-    "vixSkip": false,
-    "trailGate": false,
-    "memberWatch": null,
-    "primary": false
-   }
-  ],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-21 15:55 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. 1 setup(s) for 2026-12-21. vixSkip=False (prior VIX close 17.39 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1035.7 pts — warming up, needs 20 logged book-days to arm).",
+  "signals": [],
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-22 09:05 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-22 as of 2026-12-22 09:05 ET. vixSkip=False (prior VIX close 17.0 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1024.7 pts — warming up, needs 20 logged book-days to arm).",
   "xsym": {
    "YM": {
-    "g5PassToday": false,
+    "g5PassToday": null,
     "hi50Today": false,
     "vixSkip": false,
     "signalsToday": 0,
@@ -3232,7 +3217,7 @@
     "note": "YM funded-book member specs on YM Yahoo 5m bars — pts space, NQ-fitted thresholds. Cell = G5+vix>=14+book gates, flagged not removed."
    },
    "ES": {
-    "g5PassToday": false,
+    "g5PassToday": null,
     "hi50Today": false,
     "vixSkip": false,
     "signalsToday": 0,
@@ -3283,7 +3268,7 @@
     "note": "ES funded-book member specs on ES Yahoo 5m bars — pts space, NQ-fitted thresholds. Cell = G5+vix>=14+book gates, flagged not removed."
    },
    "RTY": {
-    "g5PassToday": false,
+    "g5PassToday": null,
     "hi50Today": false,
     "vixSkip": false,
     "signalsToday": 0,
