@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T14:47:18.276980+00:00",
+ "updated": "2026-12-22T14:49:15.101157+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -981,8 +981,8 @@
    "id": "11c4a9e8-de70-46f2-a47c-71d663ca3d8c",
    "name": "Asia Run",
    "title": "Backtest Runner — Asia (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -997,8 +997,8 @@
     },
     {
      "title": "@Master · work",
-     "busy": false,
-     "updatedAt": 1797943858573
+     "busy": true,
+     "updatedAt": 1797950943837
     },
     {
      "title": "ASIADRV port — opus",
@@ -1047,8 +1047,8 @@
     }
    ],
    "taskTotal": 16,
-   "openTasks": 0,
-   "lastUpdate": 1797948948428
+   "openTasks": 1,
+   "lastUpdate": 1797950943837
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1644,14 +1644,14 @@
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
-     "busy": true,
-     "updatedAt": 1797950825315
+     "busy": false,
+     "updatedAt": 1797950899354
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -1665,8 +1665,8 @@
     }
    ],
    "taskTotal": 3,
-   "openTasks": 1,
-   "lastUpdate": 1797950825315
+   "openTasks": 0,
+   "lastUpdate": 1797950899354
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
