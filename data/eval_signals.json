@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-23",
- "dataThrough": "2026-12-23 15:45 ET",
+ "dataThrough": "2026-12-23 15:50 ET",
  "book": "eval_ds_ru175_stack4_4mnq",
  "frozenSpecEval": true,
  "v4ArbSkip": {
@@ -21,7 +21,7 @@
   "ok": true,
   "why": "ok",
   "version": "2026-12-17.r1",
-  "computed_at": "2026-12-23T15:51:05-05:00",
+  "computed_at": "2026-12-23T15:56:05-05:00",
   "fired": [],
   "down": [],
   "pending": [
@@ -40,5 +40,5 @@
   }
  },
  "signals": [],
- "note": "Eval book forward paper tracking (frozen promoted-book spec (FROZEN_SPEC_EVAL_20261216 ON): all 9 UNIV members incl. retired names, no eval-only static gates (monskip/SURG4/hi50/ds-stretch off), no 03:00-15:00 window; promoted w5+M33C stack unchanged. Eval trades days the funded book skips: no barred-date or news-day filter in this feed. Yahoo NQ=F 5m delayed feed; bars through 2026-12-23 15:45 ET. Signals are intraday events \u00e2\u20ac\u201d rerun after each refresh. No eval setup for 2026-12-23 as of 2026-12-23 15:45 ET. 0 row(s) dropped by eval gates, 0 outside the entry window. 0 row(s) suppressed by promoted gate flags. V-4 ARB skip=False (atr_prev=782.241015625, vxn_prev=23.59; 0 ARB row(s) dropped). vixSkip=False (informational \u00e2\u20ac\u201d not an eval gate). Promoted gates fired: none"
+ "note": "Eval book forward paper tracking (frozen promoted-book spec (FROZEN_SPEC_EVAL_20261216 ON): all 9 UNIV members incl. retired names, no eval-only static gates (monskip/SURG4/hi50/ds-stretch off), no 03:00-15:00 window; promoted w5+M33C stack unchanged. Eval trades days the funded book skips: no barred-date or news-day filter in this feed. Yahoo NQ=F 5m delayed feed; bars through 2026-12-23 15:50 ET. Signals are intraday events \u00e2\u20ac\u201d rerun after each refresh. No eval setup for 2026-12-23 as of 2026-12-23 15:50 ET. 0 row(s) dropped by eval gates, 0 outside the entry window. 0 row(s) suppressed by promoted gate flags. V-4 ARB skip=False (atr_prev=782.241015625, vxn_prev=23.59; 0 ARB row(s) dropped). vixSkip=False (informational \u00e2\u20ac\u201d not an eval gate). Promoted gates fired: none"
 }
