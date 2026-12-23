@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T13:42:18.284986+00:00",
+ "updated": "2026-12-23T13:44:18.593877+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1018,7 +1018,7 @@
     {
      "title": "asia-30min-push · Dec 21, 4:36 AM",
      "busy": true,
-     "updatedAt": 1798033327476
+     "updatedAt": 1798033418094
     },
     {
      "title": "Overnight ports — openaiCompat",
@@ -1053,7 +1053,7 @@
    ],
    "taskTotal": 17,
    "openTasks": 1,
-   "lastUpdate": 1798033327476
+   "lastUpdate": 1798033418094
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
