@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23 15:46 ET",
+ "generatedAt": "2026-12-23 15:51 ET",
  "source": "results/forward_paper_log.csv",
  "trackingStart": "2026-12-01",
  "definitions": {
@@ -7,8 +7,8 @@
   "backfilled": "signal computed on sessions already loaded in the CSV when tracking began"
  },
  "totalRows": 1234,
- "closedRows": 1232,
- "openRows": 2,
+ "closedRows": 1233,
+ "openRows": 1,
  "backfilledRows": 708,
  "prospectiveRows": 526,
  "latestSignalDate": "2026-12-23",
@@ -1131,11 +1131,11 @@
   },
   "SMT_DIV": {
    "rows": 6,
-   "closed": 5,
-   "open": 1,
+   "closed": 6,
+   "open": 0,
    "prospective": 5,
    "backfilled": 1,
-   "netPtsSum": 519.25,
+   "netPtsSum": 388.5,
    "wins": 3
   },
   "MINE_NR10_VOLDN_P40_R150": {
@@ -1715,6 +1715,10 @@
   {
    "date": "2026-12-22",
    "net": 148.4
+  },
+  {
+   "date": "2026-12-23",
+   "net": -130.75
   }
  ],
  "note": "Forward paper tracking only \u00e2\u20ac\u201d delayed Yahoo NQ=F feed, frozen rules, 1-point cost model. Not live trading, not a profitability claim."
