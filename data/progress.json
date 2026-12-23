@@ -1,16 +1,16 @@
 {
- "generatedAt": "2026-12-23 15:51 ET",
+ "generatedAt": "2026-12-23 15:56 ET",
  "source": "results/forward_paper_log.csv",
  "trackingStart": "2026-12-01",
  "definitions": {
   "prospective": "firstSeenAt inside the signal's own RTH session (same ET date, >= entry bar time, <=16:00 ET)",
   "backfilled": "signal computed on sessions already loaded in the CSV when tracking began"
  },
- "totalRows": 1234,
- "closedRows": 1233,
- "openRows": 1,
+ "totalRows": 1235,
+ "closedRows": 1235,
+ "openRows": 0,
  "backfilledRows": 708,
- "prospectiveRows": 526,
+ "prospectiveRows": 527,
  "latestSignalDate": "2026-12-23",
  "byCandidate": {
   "MINE_LONDRV12_L2_S4": {
@@ -149,21 +149,21 @@
    "wins": 3
   },
   "XSYM_RTY": {
-   "rows": 73,
-   "closed": 73,
+   "rows": 74,
+   "closed": 74,
    "open": 0,
-   "prospective": 6,
+   "prospective": 7,
    "backfilled": 67,
-   "netPtsSum": -149.03,
-   "wins": 26
+   "netPtsSum": -132.43,
+   "wins": 27
   },
   "XSYM_ES": {
    "rows": 82,
-   "closed": 81,
-   "open": 1,
+   "closed": 82,
+   "open": 0,
    "prospective": 11,
    "backfilled": 71,
-   "netPtsSum": -267.63,
+   "netPtsSum": -309.13,
    "wins": 25
   },
   "XSYM_YM": {
@@ -1718,7 +1718,7 @@
   },
   {
    "date": "2026-12-23",
-   "net": -130.75
+   "net": -155.65
   }
  ],
  "note": "Forward paper tracking only \u00e2\u20ac\u201d delayed Yahoo NQ=F feed, frozen rules, 1-point cost model. Not live trading, not a profitability claim."
