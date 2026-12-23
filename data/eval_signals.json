@@ -1,12 +1,12 @@
 {
- "asOf": "2026-12-22",
- "dataThrough": "2026-12-22 15:55 ET",
+ "asOf": "2026-12-23",
+ "dataThrough": "2026-12-23 02:50 ET",
  "book": "eval_ds_ru175_stack4_4mnq",
  "frozenSpecEval": true,
  "v4ArbSkip": {
   "skip": false,
-  "atr_prev": 847.753515625,
-  "vxn_prev": 23.93,
+  "atr_prev": 782.241015625,
+  "vxn_prev": 23.59,
   "q1": false,
   "hi_vxn": false,
   "q1_edge": 245.72,
@@ -21,12 +21,11 @@
   "ok": true,
   "why": "ok",
   "version": "2026-12-17.r1",
-  "computed_at": "2026-12-22T16:06:03-05:00",
-  "fired": [
-   "w14a_asia_eu_agree"
-  ],
+  "computed_at": "2026-12-23T02:56:05-05:00",
+  "fired": [],
   "down": [],
   "pending": [
+   "w14a_asia_eu_agree",
    "c1a_gapbuy_day"
   ]
  },
@@ -36,65 +35,11 @@
   "emittedIntraday": 0,
   "streamMode": "off",
   "diag": {
-   "atr_prev": 847.753515625,
+   "atr_prev": 782.241015625,
    "emitted": [],
    "skip": "atr_band"
   }
  },
- "signals": [
-  {
-   "date": "2026-12-22",
-   "side": "long",
-   "entry": 27784.25,
-   "stop": 27709.25,
-   "target": 27896.75,
-   "session": "RTH",
-   "candidate": "MINE_LONDRV_L2_D8",
-   "member": "MINE_LONDRV_L2_D8",
-   "entryBarTime": "07:50",
-   "riskPts": 75.0,
-   "sizing": "S2 decides at order time (x1.25 early/low-DD, x0.75 dd > $1,200, else flat 4 MNQ). Flat-4 reference: risk $600 ($75.0 pts at $2/pt), target ~$900 (112.5 pts).",
-   "dsBucket": 2,
-   "bookMember": "LONDRV_L2_D8",
-   "bookDrops": {
-    "own_v20": true,
-    "eval_ds_ru175": true,
-    "payout_ds_ru200": true
-   },
-   "hi50Lag1": "fail",
-   "bookDrop": "funded:hi50;funded:ds;eval:hi50;eval:ds;payout:hi50;payout:ds;ownV20:ds",
-   "exitRule": null,
-   "experimental": false,
-   "vixSkip": false,
-   "trailGate": false,
-   "book": "eval"
-  },
-  {
-   "date": "2026-12-22",
-   "side": "long",
-   "entry": 27725.75,
-   "stop": 27650.75,
-   "target": 27838.25,
-   "session": "RTH",
-   "candidate": "MINE_LONDRV_L3_D8_WIDECALM2",
-   "member": "MINE_LONDRV_L3_D8_WIDECALM2",
-   "entryBarTime": "08:05",
-   "riskPts": 75.0,
-   "sizing": "S2 decides at order time (x1.25 early/low-DD, x0.75 dd > $1,200, else flat 4 MNQ). Flat-4 reference: risk $600 ($75.0 pts at $2/pt), target ~$900 (112.5 pts).",
-   "dsBucket": 2,
-   "bookMember": "LONDRV_L3_D8_WIDECALM2",
-   "bookDrops": {
-    "eval_ds_ru175": true,
-    "payout_ds_ru200": true
-   },
-   "hi50Lag1": "fail",
-   "bookDrop": "funded:ds;eval:ds;payout:ds",
-   "exitRule": null,
-   "experimental": false,
-   "vixSkip": false,
-   "trailGate": false,
-   "book": "eval"
-  }
- ],
- "note": "Eval book forward paper tracking (frozen promoted-book spec (FROZEN_SPEC_EVAL_20261216 ON): all 9 UNIV members incl. retired names, no eval-only static gates (monskip/SURG4/hi50/ds-stretch off), no 03:00-15:00 window; promoted w5+M33C stack unchanged. Eval trades days the funded book skips: no barred-date or news-day filter in this feed. Yahoo NQ=F 5m delayed feed; bars through 2026-12-22 15:55 ET. Signals are intraday events \u00e2\u20ac\u201d rerun after each refresh. 2 eval setup(s) for 2026-12-22. 0 row(s) dropped by eval gates, 0 outside the entry window. 0 row(s) suppressed by promoted gate flags. V-4 ARB skip=False (atr_prev=847.753515625, vxn_prev=23.93; 0 ARB row(s) dropped). vixSkip=False (informational \u00e2\u20ac\u201d not an eval gate). Promoted gates fired: w14a_asia_eu_agree"
+ "signals": [],
+ "note": "Eval book forward paper tracking (frozen promoted-book spec (FROZEN_SPEC_EVAL_20261216 ON): all 9 UNIV members incl. retired names, no eval-only static gates (monskip/SURG4/hi50/ds-stretch off), no 03:00-15:00 window; promoted w5+M33C stack unchanged. Eval trades days the funded book skips: no barred-date or news-day filter in this feed. Yahoo NQ=F 5m delayed feed; bars through 2026-12-23 02:50 ET. Signals are intraday events \u00e2\u20ac\u201d rerun after each refresh. No eval setup for 2026-12-23 as of 2026-12-23 02:50 ET. 0 row(s) dropped by eval gates, 0 outside the entry window. 0 row(s) suppressed by promoted gate flags. V-4 ARB skip=False (atr_prev=782.241015625, vxn_prev=23.59; 0 ARB row(s) dropped). vixSkip=False (informational \u00e2\u20ac\u201d not an eval gate). Promoted gates fired: none"
 }
