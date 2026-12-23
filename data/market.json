@@ -1,6 +1,6 @@
 {
  "sessionDate": "2026-12-22",
- "dataThrough": "2026-12-22 15:55 ET",
+ "dataThrough": "2026-12-23 02:50 ET",
  "isFriday": false,
  "dow": 2,
  "onExp": true,
@@ -28,7 +28,7 @@
    "flag": false,
    "state": "CLEAR",
    "n": 21,
-   "mean": 17.1,
+   "mean": 17.05,
    "winPct": 0.619
   },
   "LONDRV_L3_D8_WIDECALM2": {
