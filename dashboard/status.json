@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T15:36:21.448067+00:00",
+ "updated": "2026-12-23T15:41:21.598805+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -986,8 +986,8 @@
    "id": "11c4a9e8-de70-46f2-a47c-71d663ca3d8c",
    "name": "Asia Run",
    "title": "Backtest Runner — Asia (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -1017,8 +1017,8 @@
     },
     {
      "title": "asia-30min-push · Dec 21, 4:36 AM",
-     "busy": false,
-     "updatedAt": 1798038502683
+     "busy": true,
+     "updatedAt": 1798040400635
     },
     {
      "title": "Overnight ports — openaiCompat",
@@ -1052,8 +1052,8 @@
     }
    ],
    "taskTotal": 17,
-   "openTasks": 0,
-   "lastUpdate": 1798038502683
+   "openTasks": 1,
+   "lastUpdate": 1798040400635
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1097,10 +1097,15 @@
    "id": "2d311cd2-9112-446c-a1db-424858fb69b4",
    "name": "Pivot",
    "title": "Session Handoffs & Transitions (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "@Master · Pivot — new job from Master. York was assigned …",
+     "busy": true,
+     "updatedAt": 1798040477372
+    },
     {
      "title": "Desk-wide order (Jake): every bot runs under written rules.",
      "busy": false,
@@ -1147,9 +1152,9 @@
      "updatedAt": 1797656193098
     }
    ],
-   "taskTotal": 9,
-   "openTasks": 0,
-   "lastUpdate": 1797820506644
+   "taskTotal": 10,
+   "openTasks": 1,
+   "lastUpdate": 1798040477372
   },
   {
    "id": "a9605212-ec1d-4bea-a9c7-fe00c556e2eb",
@@ -1427,6 +1432,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "@Master · York — new job from Master. Research file: C:\\U…",
+     "busy": false,
+     "updatedAt": 1798040419163
+    },
+    {
      "title": "@Master · Re-routed from Asia lane: hypothesis class 'Asi…",
      "busy": false,
      "updatedAt": 1797996015575
@@ -1457,9 +1467,9 @@
      "updatedAt": 1797820505796
     }
    ],
-   "taskTotal": 6,
+   "taskTotal": 7,
    "openTasks": 0,
-   "lastUpdate": 1797996015575
+   "lastUpdate": 1798040419163
   },
   {
    "id": "90e8c562-7663-42c5-bf9d-fe9654613fd1",
@@ -1656,7 +1666,7 @@
    "title": "",
    "activity": "idle",
    "busy": false,
-   "waitingForTeammates": false,
+   "waitingForTeammates": true,
    "tasks": [
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -1671,12 +1681,12 @@
     {
      "title": "Main",
      "busy": false,
-     "updatedAt": 1798039765697
+     "updatedAt": 1798040436456
     }
    ],
    "taskTotal": 3,
    "openTasks": 0,
-   "lastUpdate": 1798039765697
+   "lastUpdate": 1798040436456
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
