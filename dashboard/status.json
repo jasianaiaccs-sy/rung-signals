@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T15:46:19.962358+00:00",
+ "updated": "2026-12-23T15:51:21.261871+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1104,7 +1104,7 @@
     {
      "title": "@Master · Pivot — new job from Master. York was assigned …",
      "busy": true,
-     "updatedAt": 1798040730424
+     "updatedAt": 1798041038701
     },
     {
      "title": "Desk-wide order (Jake): every bot runs under written rules.",
@@ -1154,7 +1154,7 @@
    ],
    "taskTotal": 10,
    "openTasks": 1,
-   "lastUpdate": 1798040730424
+   "lastUpdate": 1798041038701
   },
   {
    "id": "a9605212-ec1d-4bea-a9c7-fe00c556e2eb",
@@ -1671,7 +1671,7 @@
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
      "busy": false,
-     "updatedAt": 1798039043482
+     "updatedAt": 1798040844188
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -1681,12 +1681,12 @@
     {
      "title": "Main",
      "busy": false,
-     "updatedAt": 1798040654586
+     "updatedAt": 1798041041904
     }
    ],
    "taskTotal": 3,
    "openTasks": 0,
-   "lastUpdate": 1798040654586
+   "lastUpdate": 1798041041904
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
