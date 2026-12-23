@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T16:06:20.482575+00:00",
+ "updated": "2026-12-23T16:11:20.749456+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -209,14 +209,14 @@
    "id": "74e6bdd5-01ae-46f7-b47f-f056a032ac6c",
    "name": "Volt Check",
    "title": "Backtest Critic — Volt (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "@Master · Priority audit — fill-check the H9 backtest, cu…",
-     "busy": false,
-     "updatedAt": 1797827985800
+     "busy": true,
+     "updatedAt": 1798042274974
     },
     {
      "title": "Volt Check — open_reversal v3 audit",
@@ -275,8 +275,8 @@
     }
    ],
    "taskTotal": 18,
-   "openTasks": 0,
-   "lastUpdate": 1797827985800
+   "openTasks": 1,
+   "lastUpdate": 1798042274974
   },
   {
    "id": "4c9115fe-765f-4a0d-a724-1256cb6491a5",
@@ -413,6 +413,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "@Master · Pivot Check — audit job from Master. Your lane …",
+     "busy": false,
+     "updatedAt": 1798042100583
+    },
+    {
      "title": "Pivot Check — close_drive verdict",
      "busy": false,
      "updatedAt": 1797816612300
@@ -458,9 +463,9 @@
      "updatedAt": 1797756594254
     }
    ],
-   "taskTotal": 9,
+   "taskTotal": 10,
    "openTasks": 0,
-   "lastUpdate": 1797816612300
+   "lastUpdate": 1798042100583
   },
   {
    "id": "8114767c-206f-443c-b3e7-a54f58ad34f2",
@@ -986,8 +991,8 @@
    "id": "11c4a9e8-de70-46f2-a47c-71d663ca3d8c",
    "name": "Asia Run",
    "title": "Backtest Runner — Asia (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -1017,8 +1022,8 @@
     },
     {
      "title": "asia-30min-push · Dec 21, 4:36 AM",
-     "busy": false,
-     "updatedAt": 1798040579020
+     "busy": true,
+     "updatedAt": 1798042276006
     },
     {
      "title": "Overnight ports — openaiCompat",
@@ -1052,8 +1057,8 @@
     }
    ],
    "taskTotal": 17,
-   "openTasks": 0,
-   "lastUpdate": 1798040579020
+   "openTasks": 1,
+   "lastUpdate": 1798042276006
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1097,14 +1102,14 @@
    "id": "2d311cd2-9112-446c-a1db-424858fb69b4",
    "name": "Pivot",
    "title": "Session Handoffs & Transitions (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "@Master · Pivot — new job from Master. York was assigned …",
-     "busy": true,
-     "updatedAt": 1798041977396
+     "busy": false,
+     "updatedAt": 1798042050635
     },
     {
      "title": "Desk-wide order (Jake): every bot runs under written rules.",
@@ -1153,8 +1158,8 @@
     }
    ],
    "taskTotal": 10,
-   "openTasks": 1,
-   "lastUpdate": 1798041977396
+   "openTasks": 0,
+   "lastUpdate": 1798042050635
   },
   {
    "id": "a9605212-ec1d-4bea-a9c7-fe00c556e2eb",
@@ -1681,12 +1686,12 @@
     {
      "title": "Main",
      "busy": false,
-     "updatedAt": 1798041041904
+     "updatedAt": 1798042161317
     }
    ],
    "taskTotal": 3,
    "openTasks": 0,
-   "lastUpdate": 1798041041904
+   "lastUpdate": 1798042161317
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
@@ -3143,7 +3148,7 @@
  ],
  "signals": {
   "asOf": "2026-12-23",
-  "dataThrough": "2026-12-23 11:00 ET",
+  "dataThrough": "2026-12-23 11:05 ET",
   "vixSkip": false,
   "vixPrevClose": 17.0,
   "trailGate": false,
@@ -3200,7 +3205,7 @@
     "primary": false
    }
   ],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-23 11:00 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. 1 setup(s) for 2026-12-23. vixSkip=False (prior VIX close 17.0 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1024.7 pts — warming up, needs 20 logged book-days to arm).",
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-23 11:05 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. 1 setup(s) for 2026-12-23. vixSkip=False (prior VIX close 17.0 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1024.7 pts — warming up, needs 20 logged book-days to arm).",
   "xsym": {
    "YM": {
     "g5PassToday": false,
