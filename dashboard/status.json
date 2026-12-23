@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T13:36:18.246807+00:00",
+ "updated": "2026-12-23T13:38:18.302616+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -986,8 +986,8 @@
    "id": "11c4a9e8-de70-46f2-a47c-71d663ca3d8c",
    "name": "Asia Run",
    "title": "Backtest Runner — Asia (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -1017,8 +1017,8 @@
     },
     {
      "title": "asia-30min-push · Dec 21, 4:36 AM",
-     "busy": false,
-     "updatedAt": 1798031216118
+     "busy": true,
+     "updatedAt": 1798033082241
     },
     {
      "title": "Overnight ports — openaiCompat",
@@ -1052,8 +1052,8 @@
     }
    ],
    "taskTotal": 17,
-   "openTasks": 0,
-   "lastUpdate": 1798031216118
+   "openTasks": 1,
+   "lastUpdate": 1798033082241
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
