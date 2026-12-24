@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T21:16:18.548418+00:00",
+ "updated": "2026-12-24T07:43:50.542858+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -723,7 +723,7 @@
    "id": "c306f0dc-2a0e-43f4-bbbd-b77bb671e173",
    "name": "Surge Run",
    "title": "Backtest Runner — Surge (Regimes)",
-   "activity": "dead",
+   "activity": "idle",
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
@@ -824,7 +824,7 @@
    "id": "fd9cd869-62bc-42a8-bd71-cd3fdd3c8efe",
    "name": "York Run",
    "title": "Backtest Runner — York (Regimes)",
-   "activity": "dead",
+   "activity": "idle",
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
@@ -900,7 +900,7 @@
    "id": "ec2e5bf5-4198-4a82-a235-9f107fd86c8c",
    "name": "London Run",
    "title": "Backtest Runner — London (Regimes)",
-   "activity": "dead",
+   "activity": "idle",
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
@@ -1210,7 +1210,7 @@
    "id": "a9605212-ec1d-4bea-a9c7-fe00c556e2eb",
    "name": "Probe",
    "title": "Outside Research (Regimes)",
-   "activity": "dead",
+   "activity": "idle",
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
@@ -1258,7 +1258,7 @@
    "id": "16ce2ae2-af14-45ad-a496-99baa95bcfc4",
    "name": "Gauge",
    "title": "Verification & Honest Numbers (Regimes)",
-   "activity": "dead",
+   "activity": "idle",
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
@@ -1721,7 +1721,7 @@
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
      "busy": false,
-     "updatedAt": 1798058838685
+     "updatedAt": 1798096636759
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -1731,12 +1731,12 @@
     {
      "title": "Main",
      "busy": false,
-     "updatedAt": 1798048357354
+     "updatedAt": 1798094945699
     }
    ],
    "taskTotal": 3,
    "openTasks": 0,
-   "lastUpdate": 1798058838685
+   "lastUpdate": 1798096636759
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
@@ -3192,10 +3192,10 @@
   }
  ],
  "signals": {
-  "asOf": "2026-12-23",
-  "dataThrough": "2026-12-23 16:10 ET",
+  "asOf": "2026-12-24",
+  "dataThrough": "2026-12-24 02:35 ET",
   "vixSkip": false,
-  "vixPrevClose": 17.0,
+  "vixPrevClose": 15.68,
   "trailGate": false,
   "trailPnl20": 1024.67,
   "member_watch": {
@@ -3224,36 +3224,11 @@
     "winPct": null
    }
   },
-  "signals": [
-   {
-    "date": "2026-12-23",
-    "side": "short",
-    "entry": 27856.25,
-    "stop": 27986.0,
-    "target": 27577.75,
-    "session": "RTH",
-    "candidate": "SMT_DIV",
-    "member": "SMT_DIV",
-    "entryBarTime": "10:19",
-    "riskPts": 129.75,
-    "sizing": "0 contract(s) at 1% risk on $100k: risk $0 ($129.75 pts), target ~$0 (278.5 pts). Scale contracts to your account size.",
-    "dsBucket": 0,
-    "bookMember": "",
-    "bookDrops": {},
-    "hi50Lag1": "fail",
-    "bookDrop": "",
-    "exitRule": null,
-    "experimental": true,
-    "vixSkip": false,
-    "trailGate": false,
-    "memberWatch": null,
-    "primary": false
-   }
-  ],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-23 16:10 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. 1 setup(s) for 2026-12-23. vixSkip=False (prior VIX close 17.0 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1024.7 pts — warming up, needs 20 logged book-days to arm).",
+  "signals": [],
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-24 02:35 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-24 as of 2026-12-24 02:35 ET. vixSkip=False (prior VIX close 15.68 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1024.7 pts — warming up, needs 20 logged book-days to arm).",
   "xsym": {
    "YM": {
-    "g5PassToday": false,
+    "g5PassToday": null,
     "hi50Today": false,
     "vixSkip": false,
     "signalsToday": 0,
@@ -3312,10 +3287,10 @@
     "note": "YM funded-book member specs on YM Yahoo 5m bars — pts space, NQ-fitted thresholds. Cell = G5+vix>=14+book gates, flagged not removed."
    },
    "ES": {
-    "g5PassToday": false,
+    "g5PassToday": null,
     "hi50Today": false,
     "vixSkip": false,
-    "signalsToday": 1,
+    "signalsToday": 0,
     "cellSignalsToday": 0,
     "memberWatch": {
      "V17_SCRATCH8_NOFRI": {
@@ -3359,35 +3334,14 @@
       "winPct": null
      }
     },
-    "signals": [
-     {
-      "member": "NR8_VOLDN_DAY_P40",
-      "side": "short",
-      "entryBarTime": "11:00",
-      "entry": 7385.75,
-      "stop": 7425.75,
-      "target": 7325.75,
-      "xsymCell": false,
-      "memberWatch": null,
-      "experimental": true,
-      "gates": {
-       "rthWin": true,
-       "notMon": true,
-       "hi50": true,
-       "notSurg": true,
-       "notNeg": true,
-       "notDropped": true,
-       "g5": false
-      }
-     }
-    ],
+    "signals": [],
     "note": "ES funded-book member specs on ES Yahoo 5m bars — pts space, NQ-fitted thresholds. Cell = G5+vix>=14+book gates, flagged not removed."
    },
    "RTY": {
-    "g5PassToday": false,
+    "g5PassToday": null,
     "hi50Today": false,
     "vixSkip": false,
-    "signalsToday": 1,
+    "signalsToday": 0,
     "cellSignalsToday": 0,
     "memberWatch": {
      "V17_SCRATCH8_NOFRI": {
@@ -3439,28 +3393,7 @@
       "winPct": null
      }
     },
-    "signals": [
-     {
-      "member": "NR8_VOLDN_DAY_P40",
-      "side": "long",
-      "entryBarTime": "10:45",
-      "entry": 2689.9,
-      "stop": 2649.9,
-      "target": 2749.9,
-      "xsymCell": false,
-      "memberWatch": null,
-      "experimental": true,
-      "gates": {
-       "rthWin": true,
-       "notMon": true,
-       "hi50": true,
-       "notSurg": true,
-       "notNeg": true,
-       "notDropped": true,
-       "g5": false
-      }
-     }
-    ],
+    "signals": [],
     "note": "RTY funded-book member specs on RTY Yahoo 5m bars — pts space, NQ-fitted thresholds. Cell = G5+vix>=14+book gates, flagged not removed."
    }
   }
