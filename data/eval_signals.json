@@ -1,12 +1,12 @@
 {
- "asOf": "2026-12-23",
- "dataThrough": "2026-12-23 16:10 ET",
+ "asOf": "2026-12-24",
+ "dataThrough": "2026-12-24 02:45 ET",
  "book": "eval_ds_ru175_stack4_4mnq",
  "frozenSpecEval": true,
  "v4ArbSkip": {
   "skip": false,
-  "atr_prev": 782.241015625,
-  "vxn_prev": 23.59,
+  "atr_prev": 761.341015625,
+  "vxn_prev": 23.64,
   "q1": false,
   "hi_vxn": false,
   "q1_edge": 245.72,
@@ -14,17 +14,18 @@
   "rowsDropped": 0
  },
  "vixSkip": false,
- "vixPrevClose": 17.0,
+ "vixPrevClose": 15.68,
  "trailGate": false,
  "gateFlags": {
   "file": "data/gate_flags_daily.json",
   "ok": true,
   "why": "ok",
   "version": "2026-12-17.r1",
-  "computed_at": "2026-12-23T16:16:05-05:00",
+  "computed_at": "2026-12-24T02:56:05-05:00",
   "fired": [],
   "down": [],
   "pending": [
+   "w14a_asia_eu_agree",
    "c1a_gapbuy_day"
   ]
  },
@@ -34,11 +35,11 @@
   "emittedIntraday": 0,
   "streamMode": "off",
   "diag": {
-   "atr_prev": 782.241015625,
+   "atr_prev": 761.341015625,
    "emitted": [],
    "skip": "atr_band"
   }
  },
  "signals": [],
- "note": "Eval book forward paper tracking (frozen promoted-book spec (FROZEN_SPEC_EVAL_20261216 ON): all 9 UNIV members incl. retired names, no eval-only static gates (monskip/SURG4/hi50/ds-stretch off), no 03:00-15:00 window; promoted w5+M33C stack unchanged. Eval trades days the funded book skips: no barred-date or news-day filter in this feed. Yahoo NQ=F 5m delayed feed; bars through 2026-12-23 16:10 ET. Signals are intraday events \u00e2\u20ac\u201d rerun after each refresh. No eval setup for 2026-12-23 as of 2026-12-23 16:10 ET. 0 row(s) dropped by eval gates, 0 outside the entry window. 0 row(s) suppressed by promoted gate flags. V-4 ARB skip=False (atr_prev=782.241015625, vxn_prev=23.59; 0 ARB row(s) dropped). vixSkip=False (informational \u00e2\u20ac\u201d not an eval gate). Promoted gates fired: none"
+ "note": "Eval book forward paper tracking (frozen promoted-book spec (FROZEN_SPEC_EVAL_20261216 ON): all 9 UNIV members incl. retired names, no eval-only static gates (monskip/SURG4/hi50/ds-stretch off), no 03:00-15:00 window; promoted w5+M33C stack unchanged. Eval trades days the funded book skips: no barred-date or news-day filter in this feed. Yahoo NQ=F 5m delayed feed; bars through 2026-12-24 02:45 ET. Signals are intraday events \u00e2\u20ac\u201d rerun after each refresh. No eval setup for 2026-12-24 as of 2026-12-24 02:45 ET. 0 row(s) dropped by eval gates, 0 outside the entry window. 0 row(s) suppressed by promoted gate flags. V-4 ARB skip=False (atr_prev=761.341015625, vxn_prev=23.64; 0 ARB row(s) dropped). vixSkip=False (informational \u00e2\u20ac\u201d not an eval gate). Promoted gates fired: none"
 }
