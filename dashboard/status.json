@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T15:26:13.740514+00:00",
+ "updated": "2026-12-24T15:29:57.336227+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1714,8 +1714,8 @@
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -1730,13 +1730,13 @@
     },
     {
      "title": "Main",
-     "busy": true,
-     "updatedAt": 1798125966649
+     "busy": false,
+     "updatedAt": 1798126155780
     }
    ],
    "taskTotal": 3,
-   "openTasks": 1,
-   "lastUpdate": 1798125966649
+   "openTasks": 0,
+   "lastUpdate": 1798126155780
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
