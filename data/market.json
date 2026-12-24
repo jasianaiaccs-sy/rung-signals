@@ -1,6 +1,6 @@
 {
  "sessionDate": "2026-12-23",
- "dataThrough": "2026-12-23 16:10 ET",
+ "dataThrough": "2026-12-24 02:45 ET",
  "isFriday": false,
  "dow": 3,
  "onExp": false,
@@ -18,7 +18,7 @@
  "rngLE85": true,
  "rngLE90": true,
  "rngLE95": true,
- "vixPrevClose": 17.0,
+ "vixPrevClose": 17.35,
  "vixSkip": false,
  "trailGate": false,
  "trailPnl20": 1024.67,
