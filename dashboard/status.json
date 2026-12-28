@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T16:55:15.640390+00:00",
+ "updated": "2026-12-28T16:56:19.361918+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1073,7 +1073,7 @@
     {
      "title": "#Asia Run restart - ASIADRV + filtered-drift port test",
      "busy": true,
-     "updatedAt": 1798476905563
+     "updatedAt": 1798476954745
     },
     {
      "title": "@Asia · Run the new Asia overnight lane spec: C:\\Users\\…",
@@ -1133,7 +1133,7 @@
    ],
    "taskTotal": 23,
    "openTasks": 1,
-   "lastUpdate": 1798476905563
+   "lastUpdate": 1798476954745
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1330,7 +1330,7 @@
     {
      "title": "#Gauge restart - re-audit latest results",
      "busy": true,
-     "updatedAt": 1798476914397
+     "updatedAt": 1798476974884
     },
     {
      "title": "Gauge: verify IDB_OVN_V17V22 kill + asia_carry union check",
@@ -1390,7 +1390,7 @@
    ],
    "taskTotal": 28,
    "openTasks": 1,
-   "lastUpdate": 1798476914397
+   "lastUpdate": 1798476974884
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
@@ -1650,7 +1650,7 @@
     {
      "title": "#Asia restart - next overnight idea spec",
      "busy": true,
-     "updatedAt": 1798476902059
+     "updatedAt": 1798476943713
     },
     {
      "title": "#Asia — next overnight idea (restart 2/4)",
@@ -1710,7 +1710,7 @@
    ],
    "taskTotal": 21,
    "openTasks": 1,
-   "lastUpdate": 1798476902059
+   "lastUpdate": 1798476943713
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -1829,7 +1829,7 @@
     {
      "title": "Mine event-fade families",
      "busy": true,
-     "updatedAt": 1798476859223
+     "updatedAt": 1798476969827
     },
     {
      "title": "Study resume — Edge (data edges) Dec 28",
@@ -1879,7 +1879,7 @@
    ],
    "taskTotal": 10,
    "openTasks": 1,
-   "lastUpdate": 1798476859223
+   "lastUpdate": 1798476969827
   },
   {
    "id": "53a22069-90a7-4dce-9fb3-2c4d7b5ba261",
@@ -1930,7 +1930,7 @@
     {
      "title": "EVT-FADE news rules check",
      "busy": true,
-     "updatedAt": 1798476914267
+     "updatedAt": 1798476967293
     },
     {
      "title": "Firms resume — Firms (rulebook) Dec 28",
@@ -1965,7 +1965,7 @@
    ],
    "taskTotal": 7,
    "openTasks": 1,
-   "lastUpdate": 1798476914267
+   "lastUpdate": 1798476967293
   },
   {
    "id": "1efb4216-0cd5-492c-bd7f-ebabbec9da03",
@@ -1978,7 +1978,7 @@
     {
      "title": "Coach priorities update Dec 28",
      "busy": true,
-     "updatedAt": 1798476913256
+     "updatedAt": 1798476942275
     },
     {
      "title": "Coach resume — sprint book Dec 28",
@@ -2003,7 +2003,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 1,
-   "lastUpdate": 1798476913256
+   "lastUpdate": 1798476942275
   },
   {
    "id": "c169b5a6-15db-4535-87b4-eaa918b4cb9c",
@@ -2016,7 +2016,7 @@
     {
      "title": "Verify EVT-FADE clean CPI+NFP",
      "busy": true,
-     "updatedAt": 1798476883139
+     "updatedAt": 1798476967810
     },
     {
      "title": "Verification resume — Truth Dec 28",
@@ -2056,20 +2056,20 @@
    ],
    "taskTotal": 8,
    "openTasks": 1,
-   "lastUpdate": 1798476883139
+   "lastUpdate": 1798476967810
   },
   {
    "id": "9e79bbc1-4f6a-49fa-b4c1-7c38aed3738d",
    "name": "Review",
    "title": "Backtest Critic (JS ALGO)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Critic audit EVT-FADE clean",
-     "busy": true,
-     "updatedAt": 1798476898377
+     "busy": false,
+     "updatedAt": 1798476934783
     },
     {
      "title": "Review resume — Review (critic) Dec 28",
@@ -2103,8 +2103,8 @@
     }
    ],
    "taskTotal": 7,
-   "openTasks": 1,
-   "lastUpdate": 1798476898377
+   "openTasks": 0,
+   "lastUpdate": 1798476934783
   },
   {
    "id": "bd40e229-551b-4adf-9ac7-dff4f9d247d2",
@@ -2198,7 +2198,7 @@
     {
      "title": "JS ALGO restart — stalled work",
      "busy": false,
-     "updatedAt": 1798476806670
+     "updatedAt": 1798476934802
     },
     {
      "title": "JS ALGO restart — stalled work (03:51)",
@@ -2258,7 +2258,7 @@
    ],
    "taskTotal": 13,
    "openTasks": 0,
-   "lastUpdate": 1798476806670
+   "lastUpdate": 1798476934802
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
@@ -2563,7 +2563,7 @@
     {
      "title": "Rung restart — orphaned jobs",
      "busy": true,
-     "updatedAt": 1798476913518
+     "updatedAt": 1798476972443
     },
     {
      "title": "Score Hunt K six specs",
@@ -2623,7 +2623,7 @@
    ],
    "taskTotal": 228,
    "openTasks": 1,
-   "lastUpdate": 1798476913518
+   "lastUpdate": 1798476972443
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
@@ -2928,7 +2928,7 @@
     {
      "title": "Rung restart — orphaned jobs",
      "busy": true,
-     "updatedAt": 1798476908833
+     "updatedAt": 1798476978047
     },
     {
      "title": "Scout next hunt file",
@@ -2988,7 +2988,7 @@
    ],
    "taskTotal": 54,
    "openTasks": 1,
-   "lastUpdate": 1798476908833
+   "lastUpdate": 1798476978047
   },
   {
    "id": "2321ca95-883c-4ab1-b168-211dd85ebd84",
@@ -3286,8 +3286,8 @@
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
