@@ -1,15 +1,20 @@
 {
- "updated": "2026-12-28T09:04:23.552718+00:00",
+ "updated": "2026-12-28T09:06:25.073437+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
    "id": "ca37cc07-8dff-42bc-bf34-c43628843f9b",
    "name": "Wire",
    "title": "Events Desk (JS ALGO)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Desk resume — Wire (Events) Dec 28",
+     "busy": true,
+     "updatedAt": 1798448757723
+    },
     {
      "title": "Desk resume — Wire (post slug rotation)",
      "busy": false,
@@ -36,9 +41,9 @@
      "updatedAt": 1797652682853
     }
    ],
-   "taskTotal": 5,
-   "openTasks": 0,
-   "lastUpdate": 1798426992692
+   "taskTotal": 6,
+   "openTasks": 1,
+   "lastUpdate": 1798448757723
   },
   {
    "id": "4c4bd2a7-bee4-4167-9aa4-dee40534899d",
@@ -206,14 +211,14 @@
    "id": "b6f8079d-c5a3-4aa8-ae3f-df2ce26ce8dd",
    "name": "Zen",
    "title": "Asia Session Desk (JS ALGO)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Desk resume — Zen (Asia) Dec 28",
-     "busy": true,
-     "updatedAt": 1798448646931
+     "busy": false,
+     "updatedAt": 1798448665859
     },
     {
      "title": "Desk resume — free-models round",
@@ -237,8 +242,8 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 1,
-   "lastUpdate": 1798448646931
+   "openTasks": 0,
+   "lastUpdate": 1798448665859
   },
   {
    "id": "74e6bdd5-01ae-46f7-b47f-f056a032ac6c",
@@ -1645,7 +1650,7 @@
     {
      "title": "#Asia — next overnight idea (restart 2/4)",
      "busy": true,
-     "updatedAt": 1798448648554
+     "updatedAt": 1798448763398
     },
     {
      "title": "Asia overnight member port — next spec",
@@ -1705,7 +1710,7 @@
    ],
    "taskTotal": 20,
    "openTasks": 1,
-   "lastUpdate": 1798448648554
+   "lastUpdate": 1798448763398
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -1817,10 +1822,15 @@
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
    "name": "Edge",
    "title": "Data Edge Study (JS ALGO)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Study resume — Edge (data edges) Dec 28",
+     "busy": true,
+     "updatedAt": 1798448773025
+    },
     {
      "title": "#Engine-restart",
      "busy": false,
@@ -1862,9 +1872,9 @@
      "updatedAt": 1797728863927
     }
    ],
-   "taskTotal": 8,
-   "openTasks": 0,
-   "lastUpdate": 1797733701648
+   "taskTotal": 9,
+   "openTasks": 1,
+   "lastUpdate": 1798448773025
   },
   {
    "id": "53a22069-90a7-4dce-9fb3-2c4d7b5ba261",
@@ -1969,10 +1979,15 @@
    "id": "c169b5a6-15db-4535-87b4-eaa918b4cb9c",
    "name": "Truth",
    "title": "Deep Verification (JS ALGO)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Verification resume — Truth Dec 28",
+     "busy": true,
+     "updatedAt": 1798448776643
+    },
     {
      "title": "#Engine-restart",
      "busy": false,
@@ -2004,18 +2019,23 @@
      "updatedAt": 1797605631641
     }
    ],
-   "taskTotal": 6,
-   "openTasks": 0,
-   "lastUpdate": 1797736259362
+   "taskTotal": 7,
+   "openTasks": 1,
+   "lastUpdate": 1798448776643
   },
   {
    "id": "9e79bbc1-4f6a-49fa-b4c1-7c38aed3738d",
    "name": "Review",
    "title": "Backtest Critic (JS ALGO)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Review resume — Review (critic) Dec 28",
+     "busy": true,
+     "updatedAt": 1798448729179
+    },
     {
      "title": "#Engine-restart",
      "busy": false,
@@ -2042,18 +2062,23 @@
      "updatedAt": 1797605631605
     }
    ],
-   "taskTotal": 5,
-   "openTasks": 0,
-   "lastUpdate": 1797733521708
+   "taskTotal": 6,
+   "openTasks": 1,
+   "lastUpdate": 1798448729179
   },
   {
    "id": "bd40e229-551b-4adf-9ac7-dff4f9d247d2",
    "name": "Prove",
    "title": "Backtest Runner (JS ALGO)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Backtest resume — Prove Dec 28",
+     "busy": true,
+     "updatedAt": 1798448774384
+    },
     {
      "title": "#Engine-restart",
      "busy": false,
@@ -2080,9 +2105,9 @@
      "updatedAt": 1797604265603
     }
    ],
-   "taskTotal": 5,
-   "openTasks": 0,
-   "lastUpdate": 1797738239636
+   "taskTotal": 6,
+   "openTasks": 1,
+   "lastUpdate": 1798448774384
   },
   {
    "id": "656747b2-ea05-4032-bcc3-271b71318526",
@@ -2128,7 +2153,7 @@
     {
      "title": "JS ALGO restart — stalled work (03:51)",
      "busy": false,
-     "updatedAt": 1798448514916
+     "updatedAt": 1798448727355
     },
     {
      "title": "JS ALGO restart — stalled work",
@@ -2188,7 +2213,7 @@
    ],
    "taskTotal": 12,
    "openTasks": 0,
-   "lastUpdate": 1798448514916
+   "lastUpdate": 1798448727355
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
@@ -3288,7 +3313,7 @@
  ],
  "signals": {
   "asOf": "2026-12-28",
-  "dataThrough": "2026-12-28 03:55 ET",
+  "dataThrough": "2026-12-28 04:00 ET",
   "vixSkip": false,
   "vixPrevClose": 14.82,
   "trailGate": false,
@@ -3320,7 +3345,7 @@
    }
   },
   "signals": [],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-28 03:55 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-28 as of 2026-12-28 03:55 ET. vixSkip=False (prior VIX close 14.82 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1024.7 pts — warming up, needs 20 logged book-days to arm).",
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-28 04:00 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-28 as of 2026-12-28 04:00 ET. vixSkip=False (prior VIX close 14.82 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1024.7 pts — warming up, needs 20 logged book-days to arm).",
   "xsym": {
    "YM": {
     "g5PassToday": null,
