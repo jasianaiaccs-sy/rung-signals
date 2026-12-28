@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T16:51:17.694571+00:00",
+ "updated": "2026-12-28T16:55:15.640390+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1067,9 +1067,14 @@
    "name": "Asia Run",
    "title": "Backtest Runner — Asia (Regimes)",
    "activity": "waiting-on-you",
-   "busy": false,
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "#Asia Run restart - ASIADRV + filtered-drift port test",
+     "busy": true,
+     "updatedAt": 1798476905563
+    },
     {
      "title": "@Asia · Run the new Asia overnight lane spec: C:\\Users\\…",
      "busy": false,
@@ -1124,16 +1129,11 @@
      "title": "asia-30min-push · Dec 21, 4:36 AM",
      "busy": false,
      "updatedAt": 1798052835139
-    },
-    {
-     "title": "Overnight ports — openaiCompat",
-     "busy": false,
-     "updatedAt": 1797849027221
     }
    ],
-   "taskTotal": 22,
-   "openTasks": 0,
-   "lastUpdate": 1798449466863
+   "taskTotal": 23,
+   "openTasks": 1,
+   "lastUpdate": 1798476905563
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1323,10 +1323,15 @@
    "id": "16ce2ae2-af14-45ad-a496-99baa95bcfc4",
    "name": "Gauge",
    "title": "Verification & Honest Numbers (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "#Gauge restart - re-audit latest results",
+     "busy": true,
+     "updatedAt": 1798476914397
+    },
     {
      "title": "Gauge: verify IDB_OVN_V17V22 kill + asia_carry union check",
      "busy": false,
@@ -1381,16 +1386,11 @@
      "title": "Gauge: verdicts + filings",
      "busy": false,
      "updatedAt": 1797815708755
-    },
-    {
-     "title": "Gauge — Asia drift verdict v2",
-     "busy": false,
-     "updatedAt": 1797759893304
     }
    ],
-   "taskTotal": 27,
-   "openTasks": 0,
-   "lastUpdate": 1798428984615
+   "taskTotal": 28,
+   "openTasks": 1,
+   "lastUpdate": 1798476914397
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
@@ -1474,6 +1474,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "#Surge restart - first overnight test SWPOVN + NR8",
+     "busy": false,
+     "updatedAt": 1798476854099
+    },
+    {
      "title": "#Surge — SWPOVN + NR8-overnight test (restart 3/4)",
      "busy": false,
      "updatedAt": 1798449636213
@@ -1527,16 +1532,11 @@
      "title": "Surge lane — cascade_snapback",
      "busy": false,
      "updatedAt": 1797745906559
-    },
-    {
-     "title": "Lane restarts — Volt Surge Calm Pivot",
-     "busy": false,
-     "updatedAt": 1797745451075
     }
    ],
-   "taskTotal": 16,
+   "taskTotal": 17,
    "openTasks": 0,
-   "lastUpdate": 1798449636213
+   "lastUpdate": 1798476854099
   },
   {
    "id": "27cadd1b-0e68-427f-a77f-87f3dc30d613",
@@ -1643,10 +1643,15 @@
    "id": "8052629c-69cb-4608-8fdc-536d3948c74c",
    "name": "Asia",
    "title": "Asia Session Edge Hunter (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "#Asia restart - next overnight idea spec",
+     "busy": true,
+     "updatedAt": 1798476902059
+    },
     {
      "title": "#Asia — next overnight idea (restart 2/4)",
      "busy": false,
@@ -1701,29 +1706,29 @@
      "title": "Asia: next hypothesis spec",
      "busy": false,
      "updatedAt": 1797816049330
-    },
-    {
-     "title": "Asia — next hypothesis",
-     "busy": false,
-     "updatedAt": 1797750357992
     }
    ],
-   "taskTotal": 20,
-   "openTasks": 0,
-   "lastUpdate": 1798449505441
+   "taskTotal": 21,
+   "openTasks": 1,
+   "lastUpdate": 1798476902059
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
    "name": "Atlas",
    "title": "Chief of Staff (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Regimes restart — overnight queue",
+     "busy": false,
+     "updatedAt": 1798476854114
+    },
+    {
      "title": "Engine check — Atlas (11:50)",
-     "busy": true,
-     "updatedAt": 1798476674031
+     "busy": false,
+     "updatedAt": 1798476679204
     },
     {
      "title": "Engine check — Atlas (10:50)",
@@ -1774,16 +1779,11 @@
      "title": "Regimes restart — overnight queue",
      "busy": false,
      "updatedAt": 1798442935054
-    },
-    {
-     "title": "Engine check — Atlas (02:28)",
-     "busy": false,
-     "updatedAt": 1798442917777
     }
    ],
-   "taskTotal": 35,
-   "openTasks": 1,
-   "lastUpdate": 1798476674031
+   "taskTotal": 36,
+   "openTasks": 0,
+   "lastUpdate": 1798476854114
   },
   {
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
@@ -1796,7 +1796,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798476675550
+     "updatedAt": 1798476765591
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -1816,16 +1816,21 @@
    ],
    "taskTotal": 4,
    "openTasks": 0,
-   "lastUpdate": 1798476675550
+   "lastUpdate": 1798476765591
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
    "name": "Edge",
    "title": "Data Edge Study (JS ALGO)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Mine event-fade families",
+     "busy": true,
+     "updatedAt": 1798476859223
+    },
     {
      "title": "Study resume — Edge (data edges) Dec 28",
      "busy": false,
@@ -1872,9 +1877,9 @@
      "updatedAt": 1797728863927
     }
    ],
-   "taskTotal": 9,
-   "openTasks": 0,
-   "lastUpdate": 1798449559173
+   "taskTotal": 10,
+   "openTasks": 1,
+   "lastUpdate": 1798476859223
   },
   {
    "id": "53a22069-90a7-4dce-9fb3-2c4d7b5ba261",
@@ -1918,10 +1923,15 @@
    "id": "bf01a03b-ec79-4587-8abf-593d17ab9268",
    "name": "Firms",
    "title": "Prop Firm Research (JS ALGO)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "EVT-FADE news rules check",
+     "busy": true,
+     "updatedAt": 1798476914267
+    },
     {
      "title": "Firms resume — Firms (rulebook) Dec 28",
      "busy": false,
@@ -1953,18 +1963,23 @@
      "updatedAt": 1797604265299
     }
    ],
-   "taskTotal": 6,
-   "openTasks": 0,
-   "lastUpdate": 1798449597286
+   "taskTotal": 7,
+   "openTasks": 1,
+   "lastUpdate": 1798476914267
   },
   {
    "id": "1efb4216-0cd5-492c-bd7f-ebabbec9da03",
    "name": "Coach",
    "title": "Research Coach (JS ALGO)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Coach priorities update Dec 28",
+     "busy": true,
+     "updatedAt": 1798476913256
+    },
     {
      "title": "Coach resume — sprint book Dec 28",
      "busy": false,
@@ -1986,18 +2001,23 @@
      "updatedAt": 1797604385126
     }
    ],
-   "taskTotal": 4,
-   "openTasks": 0,
-   "lastUpdate": 1798449596786
+   "taskTotal": 5,
+   "openTasks": 1,
+   "lastUpdate": 1798476913256
   },
   {
    "id": "c169b5a6-15db-4535-87b4-eaa918b4cb9c",
    "name": "Truth",
    "title": "Deep Verification (JS ALGO)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Verify EVT-FADE clean CPI+NFP",
+     "busy": true,
+     "updatedAt": 1798476883139
+    },
     {
      "title": "Verification resume — Truth Dec 28",
      "busy": false,
@@ -2034,18 +2054,23 @@
      "updatedAt": 1797605631641
     }
    ],
-   "taskTotal": 7,
-   "openTasks": 0,
-   "lastUpdate": 1798448884918
+   "taskTotal": 8,
+   "openTasks": 1,
+   "lastUpdate": 1798476883139
   },
   {
    "id": "9e79bbc1-4f6a-49fa-b4c1-7c38aed3738d",
    "name": "Review",
    "title": "Backtest Critic (JS ALGO)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Critic audit EVT-FADE clean",
+     "busy": true,
+     "updatedAt": 1798476898377
+    },
     {
      "title": "Review resume — Review (critic) Dec 28",
      "busy": false,
@@ -2077,9 +2102,9 @@
      "updatedAt": 1797605631605
     }
    ],
-   "taskTotal": 6,
-   "openTasks": 0,
-   "lastUpdate": 1798448919075
+   "taskTotal": 7,
+   "openTasks": 1,
+   "lastUpdate": 1798476898377
   },
   {
    "id": "bd40e229-551b-4adf-9ac7-dff4f9d247d2",
@@ -2171,6 +2196,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "JS ALGO restart — stalled work",
+     "busy": false,
+     "updatedAt": 1798476806670
+    },
+    {
      "title": "JS ALGO restart — stalled work (03:51)",
      "busy": false,
      "updatedAt": 1798449636492
@@ -2224,16 +2254,11 @@
      "title": "Scratch book first inventory",
      "busy": false,
      "updatedAt": 1797552926255
-    },
-    {
-     "title": "Main",
-     "busy": false,
-     "updatedAt": 1797652496325
     }
    ],
-   "taskTotal": 12,
+   "taskTotal": 13,
    "openTasks": 0,
-   "lastUpdate": 1798449636492
+   "lastUpdate": 1798476806670
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
@@ -2531,10 +2556,15 @@
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "dead",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Rung restart — orphaned jobs",
+     "busy": true,
+     "updatedAt": 1798476913518
+    },
     {
      "title": "Score Hunt K six specs",
      "busy": false,
@@ -2589,16 +2619,11 @@
      "title": "Vega RVOL_NYG Hunt J",
      "busy": false,
      "updatedAt": 1797512422048
-    },
-    {
-     "title": "Vega IBH_NYG Hunt J",
-     "busy": false,
-     "updatedAt": 1797511991283
     }
    ],
-   "taskTotal": 227,
-   "openTasks": 0,
-   "lastUpdate": 1798466735222
+   "taskTotal": 228,
+   "openTasks": 1,
+   "lastUpdate": 1798476913518
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
@@ -2828,6 +2853,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Rung restart — orphaned jobs",
+     "busy": false,
+     "updatedAt": 1798476747291
+    },
+    {
      "title": "Ledger union-book anatomy",
      "busy": false,
      "updatedAt": 1798433511488
@@ -2881,25 +2911,25 @@
      "title": "Session books legal on prop",
      "busy": false,
      "updatedAt": 1797476574159
-    },
-    {
-     "title": "Other sessions as new charts",
-     "busy": false,
-     "updatedAt": 1797476618300
     }
    ],
-   "taskTotal": 29,
+   "taskTotal": 30,
    "openTasks": 0,
-   "lastUpdate": 1798433511488
+   "lastUpdate": 1798476747291
   },
   {
    "id": "ac395fb1-0202-4f4b-a044-efc52b8877d3",
    "name": "Scout",
    "title": "Edge Hunter (Rung)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Rung restart — orphaned jobs",
+     "busy": true,
+     "updatedAt": 1798476908833
+    },
     {
      "title": "Scout next hunt file",
      "busy": false,
@@ -2954,16 +2984,11 @@
      "title": "Scout Hunt F",
      "busy": false,
      "updatedAt": 1797501333808
-    },
-    {
-     "title": "Scout Hunt E",
-     "busy": false,
-     "updatedAt": 1797498781481
     }
    ],
-   "taskTotal": 53,
-   "openTasks": 0,
-   "lastUpdate": 1798433511694
+   "taskTotal": 54,
+   "openTasks": 1,
+   "lastUpdate": 1798476908833
   },
   {
    "id": "2321ca95-883c-4ab1-b168-211dd85ebd84",
@@ -3120,6 +3145,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Rung restart — orphaned jobs",
+     "busy": false,
+     "updatedAt": 1798476765577
+    },
+    {
      "title": "EVE_MOMO guard pre-tonight",
      "busy": false,
      "updatedAt": 1798433515084
@@ -3173,16 +3203,11 @@
      "title": "Forge V-4 emit-time",
      "busy": false,
      "updatedAt": 1797485070192
-    },
-    {
-     "title": "Forge overnight VWAP vol",
-     "busy": false,
-     "updatedAt": 1797482098780
     }
    ],
-   "taskTotal": 38,
+   "taskTotal": 39,
    "openTasks": 0,
-   "lastUpdate": 1798433515084
+   "lastUpdate": 1798476765577
   },
   {
    "id": "f8ba5151-12e2-47c8-9c71-aa4ba326826e",
@@ -3261,8 +3286,8 @@
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -3333,7 +3358,7 @@
  ],
  "signals": {
   "asOf": "2026-12-28",
-  "dataThrough": "2026-12-28 11:45 ET",
+  "dataThrough": "2026-12-28 11:50 ET",
   "vixSkip": false,
   "vixPrevClose": 14.82,
   "trailGate": false,
@@ -3365,7 +3390,7 @@
    }
   },
   "signals": [],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-28 11:45 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-28 as of 2026-12-28 11:45 ET. vixSkip=False (prior VIX close 14.82 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1024.7 pts — warming up, needs 20 logged book-days to arm).",
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-28 11:50 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-28 as of 2026-12-28 11:50 ET. vixSkip=False (prior VIX close 14.82 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1024.7 pts — warming up, needs 20 logged book-days to arm).",
   "xsym": {
    "YM": {
     "g5PassToday": false,
