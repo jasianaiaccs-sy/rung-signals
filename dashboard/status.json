@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T08:56:22.748670+00:00",
+ "updated": "2026-12-28T08:58:24.116275+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -51,7 +51,7 @@
     {
      "title": "Desk resume — Globex (Evening) Dec 28",
      "busy": true,
-     "updatedAt": 1798448113488
+     "updatedAt": 1798448269594
     },
     {
      "title": "Desk resume — Globex (post slug rotation)",
@@ -81,7 +81,7 @@
    ],
    "taskTotal": 6,
    "openTasks": 1,
-   "lastUpdate": 1798448113488
+   "lastUpdate": 1798448269594
   },
   {
    "id": "663a5355-bf14-49bb-ba88-7e6d6ea76d8d",
@@ -94,7 +94,7 @@
     {
      "title": "Desk resume — Drift (NY PM) Dec 28",
      "busy": true,
-     "updatedAt": 1798448179929
+     "updatedAt": 1798448277864
     },
     {
      "title": "Desk resume — free-models round",
@@ -124,20 +124,20 @@
    ],
    "taskTotal": 6,
    "openTasks": 1,
-   "lastUpdate": 1798448179929
+   "lastUpdate": 1798448277864
   },
   {
    "id": "477f0aac-60d5-4b74-8679-1b8a1cf75321",
    "name": "Bell",
    "title": "NY AM Desk (JS ALGO)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Desk resume — Bell (NY AM) Dec 28",
-     "busy": true,
-     "updatedAt": 1798448178707
+     "busy": false,
+     "updatedAt": 1798448266940
     },
     {
      "title": "Desk resume — free-models round",
@@ -161,21 +161,21 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 1,
-   "lastUpdate": 1798448178707
+   "openTasks": 0,
+   "lastUpdate": 1798448266940
   },
   {
    "id": "c430da67-7b87-4f94-b7e0-b2fa39356f48",
    "name": "Sterling",
    "title": "London Session Desk (JS ALGO)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Desk resume — Sterling (London) Dec 28",
-     "busy": true,
-     "updatedAt": 1798448177118
+     "busy": false,
+     "updatedAt": 1798448267280
     },
     {
      "title": "Desk resume — free-models round",
@@ -199,8 +199,8 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 1,
-   "lastUpdate": 1798448177118
+   "openTasks": 0,
+   "lastUpdate": 1798448267280
   },
   {
    "id": "b6f8079d-c5a3-4aa8-ae3f-df2ce26ce8dd",
@@ -213,7 +213,7 @@
     {
      "title": "Desk resume — Zen (Asia) Dec 28",
      "busy": true,
-     "updatedAt": 1798448159490
+     "updatedAt": 1798448269085
     },
     {
      "title": "Desk resume — free-models round",
@@ -238,7 +238,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 1,
-   "lastUpdate": 1798448159490
+   "lastUpdate": 1798448269085
   },
   {
    "id": "74e6bdd5-01ae-46f7-b47f-f056a032ac6c",
@@ -1062,13 +1062,13 @@
    "name": "Asia Run",
    "title": "Backtest Runner — Asia (Regimes)",
    "activity": "waiting-on-you",
-   "busy": true,
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "#Asia Run — ASIADRV port test restart",
-     "busy": true,
-     "updatedAt": 1798448160021
+     "busy": false,
+     "updatedAt": 1798448225344
     },
     {
      "title": "Asia Run: IDB_OVN_V17V22 backtest",
@@ -1127,8 +1127,8 @@
     }
    ],
    "taskTotal": 21,
-   "openTasks": 1,
-   "lastUpdate": 1798448160021
+   "openTasks": 0,
+   "lastUpdate": 1798448225344
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1638,10 +1638,15 @@
    "id": "8052629c-69cb-4608-8fdc-536d3948c74c",
    "name": "Asia",
    "title": "Asia Session Edge Hunter (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "#Asia — next overnight idea (restart 2/4)",
+     "busy": true,
+     "updatedAt": 1798448293395
+    },
     {
      "title": "Asia overnight member port — next spec",
      "busy": false,
@@ -1696,16 +1701,11 @@
      "title": "Asia — next hypothesis",
      "busy": false,
      "updatedAt": 1797750357992
-    },
-    {
-     "title": "Asia — next hypothesis",
-     "busy": false,
-     "updatedAt": 1797745154361
     }
    ],
-   "taskTotal": 19,
-   "openTasks": 0,
-   "lastUpdate": 1798428584541
+   "taskTotal": 20,
+   "openTasks": 1,
+   "lastUpdate": 1798448293395
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -1718,7 +1718,7 @@
     {
      "title": "Regimes restart — overnight queue (03:51)",
      "busy": false,
-     "updatedAt": 1798447907619
+     "updatedAt": 1798448234742
     },
     {
      "title": "Engine check — Atlas (03:50)",
@@ -1778,7 +1778,7 @@
    ],
    "taskTotal": 28,
    "openTasks": 0,
-   "lastUpdate": 1798447907619
+   "lastUpdate": 1798448234742
   },
   {
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
@@ -2128,7 +2128,7 @@
     {
      "title": "JS ALGO restart — stalled work (03:51)",
      "busy": false,
-     "updatedAt": 1798448154905
+     "updatedAt": 1798448267297
     },
     {
      "title": "JS ALGO restart — stalled work",
@@ -2188,7 +2188,7 @@
    ],
    "taskTotal": 12,
    "openTasks": 0,
-   "lastUpdate": 1798448154905
+   "lastUpdate": 1798448267297
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
