@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T08:28:21.609093+00:00",
+ "updated": "2026-12-28T08:30:21.933501+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1708,7 +1708,7 @@
     {
      "title": "Engine check — Atlas (01:50)",
      "busy": false,
-     "updatedAt": 1798440683030
+     "updatedAt": 1798446535066
     },
     {
      "title": "Engine check — Atlas (00:50)",
@@ -1753,7 +1753,7 @@
    ],
    "taskTotal": 26,
    "openTasks": 0,
-   "lastUpdate": 1798443484745
+   "lastUpdate": 1798446535066
   },
   {
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
