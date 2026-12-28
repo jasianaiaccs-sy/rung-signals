@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T13:51:16.571972+00:00",
+ "updated": "2026-12-28T13:54:15.956535+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1716,14 +1716,14 @@
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
    "name": "Atlas",
    "title": "Chief of Staff (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Engine check — Atlas (08:50)",
-     "busy": true,
-     "updatedAt": 1798465874057
+     "busy": false,
+     "updatedAt": 1798465881019
     },
     {
      "title": "Engine check — Atlas (07:50)",
@@ -1782,8 +1782,8 @@
     }
    ],
    "taskTotal": 32,
-   "openTasks": 1,
-   "lastUpdate": 1798465874057
+   "openTasks": 0,
+   "lastUpdate": 1798465881019
   },
   {
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
@@ -1796,7 +1796,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798465875257
+     "updatedAt": 1798465885036
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -1816,7 +1816,7 @@
    ],
    "taskTotal": 4,
    "openTasks": 0,
-   "lastUpdate": 1798465875257
+   "lastUpdate": 1798465885036
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
