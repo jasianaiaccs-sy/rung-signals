@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T09:18:25.804679+00:00",
+ "updated": "2026-12-28T09:20:23.936425+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1469,10 +1469,15 @@
    "id": "579c76c2-5094-49e7-b825-a92dbc51a01d",
    "name": "Surge",
    "title": "High-Volatility Specialist (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "#Surge — SWPOVN + NR8-overnight test (restart 3/4)",
+     "busy": true,
+     "updatedAt": 1798449614684
+    },
     {
      "title": "Desk-wide order (Jake): every bot runs under written rules.",
      "busy": false,
@@ -1527,16 +1532,11 @@
      "title": "Lane restarts — Volt Surge Calm Pivot",
      "busy": false,
      "updatedAt": 1797745451075
-    },
-    {
-     "title": "#ModelGo restart: Surge lane",
-     "busy": false,
-     "updatedAt": 1797656005485
     }
    ],
-   "taskTotal": 15,
-   "openTasks": 0,
-   "lastUpdate": 1797820505512
+   "taskTotal": 16,
+   "openTasks": 1,
+   "lastUpdate": 1798449614684
   },
   {
    "id": "27cadd1b-0e68-427f-a77f-87f3dc30d613",
@@ -1643,14 +1643,14 @@
    "id": "8052629c-69cb-4608-8fdc-536d3948c74c",
    "name": "Asia",
    "title": "Asia Session Edge Hunter (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "#Asia — next overnight idea (restart 2/4)",
-     "busy": true,
-     "updatedAt": 1798449498038
+     "busy": false,
+     "updatedAt": 1798449505441
     },
     {
      "title": "Asia overnight member port — next spec",
@@ -1709,8 +1709,8 @@
     }
    ],
    "taskTotal": 20,
-   "openTasks": 1,
-   "lastUpdate": 1798449498038
+   "openTasks": 0,
+   "lastUpdate": 1798449505441
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -1723,7 +1723,7 @@
     {
      "title": "Regimes restart — overnight queue (03:51)",
      "busy": false,
-     "updatedAt": 1798448234742
+     "updatedAt": 1798449516264
     },
     {
      "title": "Engine check — Atlas (03:50)",
@@ -1783,14 +1783,14 @@
    ],
    "taskTotal": 28,
    "openTasks": 0,
-   "lastUpdate": 1798448234742
+   "lastUpdate": 1798449516264
   },
   {
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -1800,8 +1800,8 @@
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
-     "busy": true,
-     "updatedAt": 1798449488714
+     "busy": false,
+     "updatedAt": 1798449582473
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -1815,21 +1815,21 @@
     }
    ],
    "taskTotal": 4,
-   "openTasks": 1,
-   "lastUpdate": 1798449488714
+   "openTasks": 0,
+   "lastUpdate": 1798449582473
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
    "name": "Edge",
    "title": "Data Edge Study (JS ALGO)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Study resume — Edge (data edges) Dec 28",
-     "busy": true,
-     "updatedAt": 1798449502277
+     "busy": false,
+     "updatedAt": 1798449559173
     },
     {
      "title": "#Engine-restart",
@@ -1873,8 +1873,8 @@
     }
    ],
    "taskTotal": 9,
-   "openTasks": 1,
-   "lastUpdate": 1798449502277
+   "openTasks": 0,
+   "lastUpdate": 1798449559173
   },
   {
    "id": "53a22069-90a7-4dce-9fb3-2c4d7b5ba261",
@@ -1884,6 +1884,11 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Sizing resume — Size Dec 28",
+     "busy": false,
+     "updatedAt": 1798449595801
+    },
     {
      "title": "@Chief · JS ALGO | Restart from verified checkpoint",
      "busy": false,
@@ -1905,9 +1910,9 @@
      "updatedAt": 1797604265946
     }
    ],
-   "taskTotal": 4,
+   "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1797655911168
+   "lastUpdate": 1798449595801
   },
   {
    "id": "bf01a03b-ec79-4587-8abf-593d17ab9268",
@@ -1917,6 +1922,11 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Firms resume — Firms (rulebook) Dec 28",
+     "busy": false,
+     "updatedAt": 1798449597286
+    },
     {
      "title": "@Chief · work",
      "busy": false,
@@ -1943,9 +1953,9 @@
      "updatedAt": 1797604265299
     }
    ],
-   "taskTotal": 5,
+   "taskTotal": 6,
    "openTasks": 0,
-   "lastUpdate": 1797655868756
+   "lastUpdate": 1798449597286
   },
   {
    "id": "1efb4216-0cd5-492c-bd7f-ebabbec9da03",
@@ -1955,6 +1965,11 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Coach resume — sprint book Dec 28",
+     "busy": false,
+     "updatedAt": 1798449596786
+    },
     {
      "title": "@Chief · work",
      "busy": false,
@@ -1971,9 +1986,9 @@
      "updatedAt": 1797604385126
     }
    ],
-   "taskTotal": 3,
+   "taskTotal": 4,
    "openTasks": 0,
-   "lastUpdate": 1797655819064
+   "lastUpdate": 1798449596786
   },
   {
    "id": "c169b5a6-15db-4535-87b4-eaa918b4cb9c",
@@ -2113,10 +2128,15 @@
    "id": "656747b2-ea05-4032-bcc3-271b71318526",
    "name": "Lens",
    "title": "Strategy Research (JS ALGO)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Strategy resume — Lens Dec 28",
+     "busy": true,
+     "updatedAt": 1798449619478
+    },
     {
      "title": "@Chief · JS ALGO | Resume verified checkpoint",
      "busy": false,
@@ -2138,9 +2158,9 @@
      "updatedAt": 1797604264616
     }
    ],
-   "taskTotal": 4,
-   "openTasks": 0,
-   "lastUpdate": 1797655939663
+   "taskTotal": 5,
+   "openTasks": 1,
+   "lastUpdate": 1798449619478
   },
   {
    "id": "aa708ea4-bac7-403a-96ac-8427a77b511c",
@@ -2153,7 +2173,7 @@
     {
      "title": "JS ALGO restart — stalled work (03:51)",
      "busy": false,
-     "updatedAt": 1798449086657
+     "updatedAt": 1798449603616
     },
     {
      "title": "JS ALGO restart — stalled work",
@@ -2213,7 +2233,7 @@
    ],
    "taskTotal": 12,
    "openTasks": 0,
-   "lastUpdate": 1798449086657
+   "lastUpdate": 1798449603616
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
