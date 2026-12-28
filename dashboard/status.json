@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T08:52:21.011023+00:00",
+ "updated": "2026-12-28T08:54:22.858984+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -120,10 +120,15 @@
    "id": "477f0aac-60d5-4b74-8679-1b8a1cf75321",
    "name": "Bell",
    "title": "NY AM Desk (JS ALGO)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Desk resume — Bell (NY AM) Dec 28",
+     "busy": true,
+     "updatedAt": 1798448062215
+    },
     {
      "title": "Desk resume — free-models round",
      "busy": false,
@@ -145,18 +150,23 @@
      "updatedAt": 1797652680313
     }
    ],
-   "taskTotal": 4,
-   "openTasks": 0,
-   "lastUpdate": 1797817042166
+   "taskTotal": 5,
+   "openTasks": 1,
+   "lastUpdate": 1798448062215
   },
   {
    "id": "c430da67-7b87-4f94-b7e0-b2fa39356f48",
    "name": "Sterling",
    "title": "London Session Desk (JS ALGO)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Desk resume — Sterling (London) Dec 28",
+     "busy": true,
+     "updatedAt": 1798448061965
+    },
     {
      "title": "Desk resume — free-models round",
      "busy": false,
@@ -178,18 +188,23 @@
      "updatedAt": 1797652680273
     }
    ],
-   "taskTotal": 4,
-   "openTasks": 0,
-   "lastUpdate": 1797817091885
+   "taskTotal": 5,
+   "openTasks": 1,
+   "lastUpdate": 1798448061965
   },
   {
    "id": "b6f8079d-c5a3-4aa8-ae3f-df2ce26ce8dd",
    "name": "Zen",
    "title": "Asia Session Desk (JS ALGO)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Desk resume — Zen (Asia) Dec 28",
+     "busy": true,
+     "updatedAt": 1798448056395
+    },
     {
      "title": "Desk resume — free-models round",
      "busy": false,
@@ -211,9 +226,9 @@
      "updatedAt": 1797652680235
     }
    ],
-   "taskTotal": 4,
-   "openTasks": 0,
-   "lastUpdate": 1797817916502
+   "taskTotal": 5,
+   "openTasks": 1,
+   "lastUpdate": 1798448056395
   },
   {
    "id": "74e6bdd5-01ae-46f7-b47f-f056a032ac6c",
@@ -1043,7 +1058,7 @@
     {
      "title": "#Asia Run — ASIADRV port test restart",
      "busy": true,
-     "updatedAt": 1798447927493
+     "updatedAt": 1798447962603
     },
     {
      "title": "Asia Run: IDB_OVN_V17V22 backtest",
@@ -1103,7 +1118,7 @@
    ],
    "taskTotal": 21,
    "openTasks": 1,
-   "lastUpdate": 1798447927493
+   "lastUpdate": 1798447962603
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -2103,7 +2118,7 @@
     {
      "title": "JS ALGO restart — stalled work (03:51)",
      "busy": true,
-     "updatedAt": 1798447939543
+     "updatedAt": 1798448054996
     },
     {
      "title": "JS ALGO restart — stalled work",
@@ -2163,7 +2178,7 @@
    ],
    "taskTotal": 12,
    "openTasks": 1,
-   "lastUpdate": 1798447939543
+   "lastUpdate": 1798448054996
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
