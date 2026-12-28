@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T08:58:24.116275+00:00",
+ "updated": "2026-12-28T09:00:21.280721+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -44,14 +44,14 @@
    "id": "4c4bd2a7-bee4-4167-9aa4-dee40534899d",
    "name": "Globex",
    "title": "Evening Desk (JS ALGO)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Desk resume — Globex (Evening) Dec 28",
-     "busy": true,
-     "updatedAt": 1798448269594
+     "busy": false,
+     "updatedAt": 1798448413376
     },
     {
      "title": "Desk resume — Globex (post slug rotation)",
@@ -80,8 +80,8 @@
     }
    ],
    "taskTotal": 6,
-   "openTasks": 1,
-   "lastUpdate": 1798448269594
+   "openTasks": 0,
+   "lastUpdate": 1798448413376
   },
   {
    "id": "663a5355-bf14-49bb-ba88-7e6d6ea76d8d",
@@ -94,7 +94,7 @@
     {
      "title": "Desk resume — Drift (NY PM) Dec 28",
      "busy": true,
-     "updatedAt": 1798448277864
+     "updatedAt": 1798448393457
     },
     {
      "title": "Desk resume — free-models round",
@@ -124,7 +124,7 @@
    ],
    "taskTotal": 6,
    "openTasks": 1,
-   "lastUpdate": 1798448277864
+   "lastUpdate": 1798448393457
   },
   {
    "id": "477f0aac-60d5-4b74-8679-1b8a1cf75321",
@@ -213,7 +213,7 @@
     {
      "title": "Desk resume — Zen (Asia) Dec 28",
      "busy": true,
-     "updatedAt": 1798448269085
+     "updatedAt": 1798448418114
     },
     {
      "title": "Desk resume — free-models round",
@@ -238,7 +238,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 1,
-   "lastUpdate": 1798448269085
+   "lastUpdate": 1798448418114
   },
   {
    "id": "74e6bdd5-01ae-46f7-b47f-f056a032ac6c",
@@ -1645,7 +1645,7 @@
     {
      "title": "#Asia — next overnight idea (restart 2/4)",
      "busy": true,
-     "updatedAt": 1798448293395
+     "updatedAt": 1798448384546
     },
     {
      "title": "Asia overnight member port — next spec",
@@ -1705,7 +1705,7 @@
    ],
    "taskTotal": 20,
    "openTasks": 1,
-   "lastUpdate": 1798448293395
+   "lastUpdate": 1798448384546
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -2128,7 +2128,7 @@
     {
      "title": "JS ALGO restart — stalled work (03:51)",
      "busy": false,
-     "updatedAt": 1798448267297
+     "updatedAt": 1798448413396
     },
     {
      "title": "JS ALGO restart — stalled work",
@@ -2188,7 +2188,7 @@
    ],
    "taskTotal": 12,
    "openTasks": 0,
-   "lastUpdate": 1798448267297
+   "lastUpdate": 1798448413396
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
