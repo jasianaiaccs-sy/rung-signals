@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-28T20:15:19.726763+00:00",
- "totalRows": 1153,
+ "generated": "2026-12-28T20:16:26.895413+00:00",
+ "totalRows": 1235,
  "dataThrough": "2026-12-28 15:10 ET",
  "symbols": {
   "NQ": {
@@ -10,6 +10,10 @@
   "YM": {
    "rows": 73,
    "inCell": 0
+  },
+  "ES": {
+   "rows": 82,
+   "inCell": 3
   },
   "RTY": {
    "rows": 74,
