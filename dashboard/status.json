@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T20:15:19.757048+00:00",
+ "updated": "2026-12-28T20:16:26.923537+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -3286,8 +3286,8 @@
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -3450,6 +3450,57 @@
     },
     "signals": [],
     "note": "YM funded-book member specs on YM Yahoo 5m bars — pts space, NQ-fitted thresholds. Cell = G5+vix>=14+book gates, flagged not removed."
+   },
+   "ES": {
+    "g5PassToday": false,
+    "hi50Today": false,
+    "vixSkip": false,
+    "signalsToday": 0,
+    "cellSignalsToday": 0,
+    "memberWatch": {
+     "V17_SCRATCH8_NOFRI": {
+      "flag": false,
+      "state": "INSUFFICIENT",
+      "n": 0,
+      "sum": null,
+      "mean": null,
+      "winPct": null
+     },
+     "V22_SLOT_UNION": {
+      "flag": false,
+      "state": "INSUFFICIENT",
+      "n": 0,
+      "sum": null,
+      "mean": null,
+      "winPct": null
+     },
+     "NEWSSP5_AM_K7_R25": {
+      "flag": false,
+      "state": "INSUFFICIENT",
+      "n": 0,
+      "sum": null,
+      "mean": null,
+      "winPct": null
+     },
+     "NR8_VOLDN_DAY_P40": {
+      "flag": false,
+      "state": "INSUFFICIENT",
+      "n": 0,
+      "sum": null,
+      "mean": null,
+      "winPct": null
+     },
+     "SWP9_RNGCON_P40_R175": {
+      "flag": false,
+      "state": "INSUFFICIENT",
+      "n": 0,
+      "sum": null,
+      "mean": null,
+      "winPct": null
+     }
+    },
+    "signals": [],
+    "note": "ES funded-book member specs on ES Yahoo 5m bars — pts space, NQ-fitted thresholds. Cell = G5+vix>=14+book gates, flagged not removed."
    },
    "RTY": {
     "g5PassToday": false,
