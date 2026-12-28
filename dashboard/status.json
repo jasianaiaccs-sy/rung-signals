@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T09:02:24.115690+00:00",
+ "updated": "2026-12-28T09:04:23.552718+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -213,7 +213,7 @@
     {
      "title": "Desk resume — Zen (Asia) Dec 28",
      "busy": true,
-     "updatedAt": 1798448540952
+     "updatedAt": 1798448646931
     },
     {
      "title": "Desk resume — free-models round",
@@ -238,7 +238,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 1,
-   "lastUpdate": 1798448540952
+   "lastUpdate": 1798448646931
   },
   {
    "id": "74e6bdd5-01ae-46f7-b47f-f056a032ac6c",
@@ -1645,7 +1645,7 @@
     {
      "title": "#Asia — next overnight idea (restart 2/4)",
      "busy": true,
-     "updatedAt": 1798448531570
+     "updatedAt": 1798448648554
     },
     {
      "title": "Asia overnight member port — next spec",
@@ -1705,7 +1705,7 @@
    ],
    "taskTotal": 20,
    "openTasks": 1,
-   "lastUpdate": 1798448531570
+   "lastUpdate": 1798448648554
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
