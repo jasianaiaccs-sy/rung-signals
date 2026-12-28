@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-28T09:06:25.073437+00:00",
+ "updated": "2026-12-28T09:08:24.044756+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
    "id": "ca37cc07-8dff-42bc-bf34-c43628843f9b",
    "name": "Wire",
    "title": "Events Desk (JS ALGO)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Desk resume — Wire (Events) Dec 28",
-     "busy": true,
-     "updatedAt": 1798448757723
+     "busy": false,
+     "updatedAt": 1798448853514
     },
     {
      "title": "Desk resume — Wire (post slug rotation)",
@@ -42,8 +42,8 @@
     }
    ],
    "taskTotal": 6,
-   "openTasks": 1,
-   "lastUpdate": 1798448757723
+   "openTasks": 0,
+   "lastUpdate": 1798448853514
   },
   {
    "id": "4c4bd2a7-bee4-4167-9aa4-dee40534899d",
@@ -1650,7 +1650,7 @@
     {
      "title": "#Asia — next overnight idea (restart 2/4)",
      "busy": true,
-     "updatedAt": 1798448763398
+     "updatedAt": 1798448847529
     },
     {
      "title": "Asia overnight member port — next spec",
@@ -1710,7 +1710,7 @@
    ],
    "taskTotal": 20,
    "openTasks": 1,
-   "lastUpdate": 1798448763398
+   "lastUpdate": 1798448847529
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -1829,7 +1829,7 @@
     {
      "title": "Study resume — Edge (data edges) Dec 28",
      "busy": true,
-     "updatedAt": 1798448773025
+     "updatedAt": 1798448901758
     },
     {
      "title": "#Engine-restart",
@@ -1874,7 +1874,7 @@
    ],
    "taskTotal": 9,
    "openTasks": 1,
-   "lastUpdate": 1798448773025
+   "lastUpdate": 1798448901758
   },
   {
    "id": "53a22069-90a7-4dce-9fb3-2c4d7b5ba261",
@@ -1979,14 +1979,14 @@
    "id": "c169b5a6-15db-4535-87b4-eaa918b4cb9c",
    "name": "Truth",
    "title": "Deep Verification (JS ALGO)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Verification resume — Truth Dec 28",
-     "busy": true,
-     "updatedAt": 1798448776643
+     "busy": false,
+     "updatedAt": 1798448884918
     },
     {
      "title": "#Engine-restart",
@@ -2020,8 +2020,8 @@
     }
    ],
    "taskTotal": 7,
-   "openTasks": 1,
-   "lastUpdate": 1798448776643
+   "openTasks": 0,
+   "lastUpdate": 1798448884918
   },
   {
    "id": "9e79bbc1-4f6a-49fa-b4c1-7c38aed3738d",
@@ -2034,7 +2034,7 @@
     {
      "title": "Review resume — Review (critic) Dec 28",
      "busy": true,
-     "updatedAt": 1798448729179
+     "updatedAt": 1798448854167
     },
     {
      "title": "#Engine-restart",
@@ -2064,7 +2064,7 @@
    ],
    "taskTotal": 6,
    "openTasks": 1,
-   "lastUpdate": 1798448729179
+   "lastUpdate": 1798448854167
   },
   {
    "id": "bd40e229-551b-4adf-9ac7-dff4f9d247d2",
@@ -2077,7 +2077,7 @@
     {
      "title": "Backtest resume — Prove Dec 28",
      "busy": true,
-     "updatedAt": 1798448774384
+     "updatedAt": 1798448903347
     },
     {
      "title": "#Engine-restart",
@@ -2107,7 +2107,7 @@
    ],
    "taskTotal": 6,
    "openTasks": 1,
-   "lastUpdate": 1798448774384
+   "lastUpdate": 1798448903347
   },
   {
    "id": "656747b2-ea05-4032-bcc3-271b71318526",
@@ -2153,7 +2153,7 @@
     {
      "title": "JS ALGO restart — stalled work (03:51)",
      "busy": false,
-     "updatedAt": 1798448727355
+     "updatedAt": 1798448884939
     },
     {
      "title": "JS ALGO restart — stalled work",
@@ -2213,7 +2213,7 @@
    ],
    "taskTotal": 12,
    "openTasks": 0,
-   "lastUpdate": 1798448727355
+   "lastUpdate": 1798448884939
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
