@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T09:12:23.426049+00:00",
+ "updated": "2026-12-28T09:14:24.062779+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1073,7 +1073,7 @@
     {
      "title": "@Asia · Run the new Asia overnight lane spec: C:\\Users\\…",
      "busy": true,
-     "updatedAt": 1798449129498
+     "updatedAt": 1798449261665
     },
     {
      "title": "#Asia Run — ASIADRV port test restart",
@@ -1133,7 +1133,7 @@
    ],
    "taskTotal": 22,
    "openTasks": 1,
-   "lastUpdate": 1798449129498
+   "lastUpdate": 1798449261665
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1829,7 +1829,7 @@
     {
      "title": "Study resume — Edge (data edges) Dec 28",
      "busy": true,
-     "updatedAt": 1798449089357
+     "updatedAt": 1798449193335
     },
     {
      "title": "#Engine-restart",
@@ -1874,7 +1874,7 @@
    ],
    "taskTotal": 9,
    "openTasks": 1,
-   "lastUpdate": 1798449089357
+   "lastUpdate": 1798449193335
   },
   {
    "id": "53a22069-90a7-4dce-9fb3-2c4d7b5ba261",
