@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T08:50:17.546560+00:00",
+ "updated": "2026-12-28T08:52:21.011023+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1037,9 +1037,14 @@
    "name": "Asia Run",
    "title": "Backtest Runner — Asia (Regimes)",
    "activity": "waiting-on-you",
-   "busy": false,
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "#Asia Run — ASIADRV port test restart",
+     "busy": true,
+     "updatedAt": 1798447927493
+    },
     {
      "title": "Asia Run: IDB_OVN_V17V22 backtest",
      "busy": false,
@@ -1094,16 +1099,11 @@
      "title": "Overnight ports — grok",
      "busy": false,
      "updatedAt": 1797843002274
-    },
-    {
-     "title": "Overnight ports — kimi",
-     "busy": false,
-     "updatedAt": 1797842988641
     }
    ],
-   "taskTotal": 20,
-   "openTasks": 0,
-   "lastUpdate": 1798428775993
+   "taskTotal": 21,
+   "openTasks": 1,
+   "lastUpdate": 1798447927493
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1691,6 +1691,16 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Regimes restart — overnight queue (03:51)",
+     "busy": false,
+     "updatedAt": 1798447907619
+    },
+    {
+     "title": "Engine check — Atlas (03:50)",
+     "busy": false,
+     "updatedAt": 1798447875988
+    },
+    {
      "title": "Engine check — Atlas (02:37)",
      "busy": false,
      "updatedAt": 1798443484745
@@ -1739,21 +1749,11 @@
      "title": "Engine check — Atlas (codex)",
      "busy": false,
      "updatedAt": 1798429014861
-    },
-    {
-     "title": "Overnight restart — antigravity crew",
-     "busy": false,
-     "updatedAt": 1798428984767
-    },
-    {
-     "title": "Engine check — Atlas (antigravity)",
-     "busy": false,
-     "updatedAt": 1798428347258
     }
    ],
-   "taskTotal": 26,
+   "taskTotal": 28,
    "openTasks": 0,
-   "lastUpdate": 1798446535066
+   "lastUpdate": 1798447907619
   },
   {
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
@@ -1766,7 +1766,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798444305250
+     "updatedAt": 1798447890109
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -1786,7 +1786,7 @@
    ],
    "taskTotal": 4,
    "openTasks": 0,
-   "lastUpdate": 1798447656861
+   "lastUpdate": 1798447890109
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
@@ -2096,10 +2096,15 @@
    "id": "aa708ea4-bac7-403a-96ac-8427a77b511c",
    "name": "Chief",
    "title": "From-scratch project (ScratchTrading)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "JS ALGO restart — stalled work (03:51)",
+     "busy": true,
+     "updatedAt": 1798447939543
+    },
     {
      "title": "JS ALGO restart — stalled work",
      "busy": false,
@@ -2156,9 +2161,9 @@
      "updatedAt": 1797652496325
     }
    ],
-   "taskTotal": 11,
-   "openTasks": 0,
-   "lastUpdate": 1798442931781
+   "taskTotal": 12,
+   "openTasks": 1,
+   "lastUpdate": 1798447939543
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
@@ -3258,7 +3263,7 @@
  ],
  "signals": {
   "asOf": "2026-12-28",
-  "dataThrough": "2026-12-28 03:40 ET",
+  "dataThrough": "2026-12-28 03:45 ET",
   "vixSkip": false,
   "vixPrevClose": 14.82,
   "trailGate": false,
@@ -3290,7 +3295,7 @@
    }
   },
   "signals": [],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-28 03:40 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-28 as of 2026-12-28 03:40 ET. vixSkip=False (prior VIX close 14.82 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1024.7 pts — warming up, needs 20 logged book-days to arm).",
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-28 03:45 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-28 as of 2026-12-28 03:45 ET. vixSkip=False (prior VIX close 14.82 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1024.7 pts — warming up, needs 20 logged book-days to arm).",
   "xsym": {
    "YM": {
     "g5PassToday": null,
