@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T09:16:26.407299+00:00",
+ "updated": "2026-12-28T09:18:25.804679+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1067,13 +1067,13 @@
    "name": "Asia Run",
    "title": "Backtest Runner — Asia (Regimes)",
    "activity": "waiting-on-you",
-   "busy": true,
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "@Asia · Run the new Asia overnight lane spec: C:\\Users\\…",
-     "busy": true,
-     "updatedAt": 1798449374885
+     "busy": false,
+     "updatedAt": 1798449466863
     },
     {
      "title": "#Asia Run — ASIADRV port test restart",
@@ -1132,8 +1132,8 @@
     }
    ],
    "taskTotal": 22,
-   "openTasks": 1,
-   "lastUpdate": 1798449374885
+   "openTasks": 0,
+   "lastUpdate": 1798449466863
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1643,14 +1643,14 @@
    "id": "8052629c-69cb-4608-8fdc-536d3948c74c",
    "name": "Asia",
    "title": "Asia Session Edge Hunter (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "#Asia — next overnight idea (restart 2/4)",
-     "busy": false,
-     "updatedAt": 1798449044177
+     "busy": true,
+     "updatedAt": 1798449498038
     },
     {
      "title": "Asia overnight member port — next spec",
@@ -1709,8 +1709,8 @@
     }
    ],
    "taskTotal": 20,
-   "openTasks": 0,
-   "lastUpdate": 1798449044177
+   "openTasks": 1,
+   "lastUpdate": 1798449498038
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -1789,8 +1789,8 @@
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -1800,8 +1800,8 @@
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
-     "busy": false,
-     "updatedAt": 1798447656861
+     "busy": true,
+     "updatedAt": 1798449488714
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -1815,8 +1815,8 @@
     }
    ],
    "taskTotal": 4,
-   "openTasks": 0,
-   "lastUpdate": 1798447890109
+   "openTasks": 1,
+   "lastUpdate": 1798449488714
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
@@ -1829,7 +1829,7 @@
     {
      "title": "Study resume — Edge (data edges) Dec 28",
      "busy": true,
-     "updatedAt": 1798449362541
+     "updatedAt": 1798449502277
     },
     {
      "title": "#Engine-restart",
@@ -1874,7 +1874,7 @@
    ],
    "taskTotal": 9,
    "openTasks": 1,
-   "lastUpdate": 1798449362541
+   "lastUpdate": 1798449502277
   },
   {
    "id": "53a22069-90a7-4dce-9fb3-2c4d7b5ba261",
