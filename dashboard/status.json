@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T08:18:21.332440+00:00",
+ "updated": "2026-12-29T08:20:21.203611+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1189,14 +1189,14 @@
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
    "name": "Meridian",
    "title": "All-Regime Generalist (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Meridian: respec rthopen entry",
-     "busy": true,
-     "updatedAt": 1798532298422
+     "busy": false,
+     "updatedAt": 1798532355415
     },
     {
      "title": "Meridian: fade at funded sizing",
@@ -1255,8 +1255,8 @@
     }
    ],
    "taskTotal": 29,
-   "openTasks": 1,
-   "lastUpdate": 1798532298422
+   "openTasks": 0,
+   "lastUpdate": 1798532355415
   },
   {
    "id": "2d311cd2-9112-446c-a1db-424858fb69b4",
@@ -1866,7 +1866,7 @@
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
      "busy": false,
-     "updatedAt": 1798532289390
+     "updatedAt": 1798532365216
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -1881,7 +1881,7 @@
    ],
    "taskTotal": 4,
    "openTasks": 0,
-   "lastUpdate": 1798532289390
+   "lastUpdate": 1798532365216
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
