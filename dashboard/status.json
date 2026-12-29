@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T08:08:22.526586+00:00",
+ "updated": "2026-12-29T08:10:22.150174+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -2240,7 +2240,7 @@
     {
      "title": "Strategy resume — Lens (Asia spec) Dec 29",
      "busy": true,
-     "updatedAt": 1798531670174
+     "updatedAt": 1798531800597
     },
     {
      "title": "Strategy resume — Lens Dec 28",
@@ -2270,7 +2270,7 @@
    ],
    "taskTotal": 6,
    "openTasks": 1,
-   "lastUpdate": 1798531670174
+   "lastUpdate": 1798531800597
   },
   {
    "id": "aa708ea4-bac7-403a-96ac-8427a77b511c",
