@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T09:58:19.754136+00:00",
+ "updated": "2026-12-29T10:00:18.615863+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1715,7 +1715,7 @@
     {
      "title": "#Atlas overnight 04:51 2/4 - Asia fix deadslot gate",
      "busy": true,
-     "updatedAt": 1798538217415
+     "updatedAt": 1798538335000
     },
     {
      "title": "Asia: respec rthopen entry",
@@ -1775,7 +1775,7 @@
    ],
    "taskTotal": 30,
    "openTasks": 1,
-   "lastUpdate": 1798538217415
+   "lastUpdate": 1798538335000
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -2260,7 +2260,7 @@
     {
      "title": "@Chief · Project folder: C:\\Users\\jasia\\ScratchTrading. …",
      "busy": true,
-     "updatedAt": 1798538253715
+     "updatedAt": 1798538406363
     },
     {
      "title": "Strategy resume — Lens (Asia spec) Dec 29",
@@ -2295,7 +2295,7 @@
    ],
    "taskTotal": 7,
    "openTasks": 1,
-   "lastUpdate": 1798538253715
+   "lastUpdate": 1798538406363
   },
   {
    "id": "aa708ea4-bac7-403a-96ac-8427a77b511c",
