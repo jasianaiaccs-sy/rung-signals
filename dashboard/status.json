@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T10:26:18.919393+00:00",
+ "updated": "2026-12-29T10:28:18.601696+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1189,14 +1189,14 @@
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
    "name": "Meridian",
    "title": "All-Regime Generalist (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Meridian: fix+run deadslot spec",
-     "busy": true,
-     "updatedAt": 1798539972257
+     "busy": false,
+     "updatedAt": 1798540081417
     },
     {
      "title": "Meridian: respec rthopen entry",
@@ -1255,8 +1255,8 @@
     }
    ],
    "taskTotal": 30,
-   "openTasks": 1,
-   "lastUpdate": 1798539972257
+   "openTasks": 0,
+   "lastUpdate": 1798540081417
   },
   {
    "id": "2d311cd2-9112-446c-a1db-424858fb69b4",
@@ -1866,7 +1866,7 @@
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
      "busy": false,
-     "updatedAt": 1798539453184
+     "updatedAt": 1798540095078
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -1881,7 +1881,7 @@
    ],
    "taskTotal": 4,
    "openTasks": 0,
-   "lastUpdate": 1798539453184
+   "lastUpdate": 1798540095078
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
