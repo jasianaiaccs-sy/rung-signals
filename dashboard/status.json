@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T10:08:18.625074+00:00",
+ "updated": "2026-12-29T10:10:18.371340+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1708,14 +1708,14 @@
    "id": "8052629c-69cb-4608-8fdc-536d3948c74c",
    "name": "Asia",
    "title": "Asia Session Edge Hunter (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "#Atlas overnight 04:51 2/4 - Asia fix deadslot gate",
-     "busy": true,
-     "updatedAt": 1798538890366
+     "busy": false,
+     "updatedAt": 1798539017615
     },
     {
      "title": "Asia: respec rthopen entry",
@@ -1774,21 +1774,21 @@
     }
    ],
    "taskTotal": 30,
-   "openTasks": 1,
-   "lastUpdate": 1798538890366
+   "openTasks": 0,
+   "lastUpdate": 1798539017615
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
    "name": "Atlas",
    "title": "Chief of Staff (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Regimes restart — overnight queue",
-     "busy": false,
-     "updatedAt": 1798538238682
+     "busy": true,
+     "updatedAt": 1798539017756
     },
     {
      "title": "Engine ping — Atlas",
@@ -1847,8 +1847,8 @@
     }
    ],
    "taskTotal": 55,
-   "openTasks": 0,
-   "lastUpdate": 1798538238682
+   "openTasks": 1,
+   "lastUpdate": 1798539017756
   },
   {
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
@@ -2260,7 +2260,7 @@
     {
      "title": "@Chief · Project folder: C:\\Users\\jasia\\ScratchTrading. …",
      "busy": true,
-     "updatedAt": 1798538891327
+     "updatedAt": 1798538998304
     },
     {
      "title": "Strategy resume — Lens (Asia spec) Dec 29",
@@ -2295,7 +2295,7 @@
    ],
    "taskTotal": 7,
    "openTasks": 1,
-   "lastUpdate": 1798538891327
+   "lastUpdate": 1798538998304
   },
   {
    "id": "aa708ea4-bac7-403a-96ac-8427a77b511c",
