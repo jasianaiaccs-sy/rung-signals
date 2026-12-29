@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T12:50:18.617917+00:00",
+ "updated": "2026-12-29T12:52:19.680182+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1781,14 +1781,24 @@
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
    "name": "Atlas",
    "title": "Chief of Staff (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Regimes restart — overnight queue",
+     "busy": true,
+     "updatedAt": 1798548734146
+    },
+    {
      "title": "Engine ping — Atlas",
      "busy": false,
-     "updatedAt": 1798545080594
+     "updatedAt": 1798548702044
+    },
+    {
+     "title": "Engine ping — Atlas",
+     "busy": false,
+     "updatedAt": 1798548677395
     },
     {
      "title": "Engine ping — Atlas",
@@ -1834,21 +1844,11 @@
      "title": "Engine ping — Atlas",
      "busy": false,
      "updatedAt": 1798523486150
-    },
-    {
-     "title": "Engine ping — Atlas",
-     "busy": false,
-     "updatedAt": 1798519873670
-    },
-    {
-     "title": "Engine ping — Atlas",
-     "busy": false,
-     "updatedAt": 1798510308853
     }
    ],
-   "taskTotal": 57,
-   "openTasks": 0,
-   "lastUpdate": 1798545080594
+   "taskTotal": 59,
+   "openTasks": 1,
+   "lastUpdate": 1798548734146
   },
   {
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
@@ -1861,7 +1861,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798545083894
+     "updatedAt": 1798548722353
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -1881,7 +1881,7 @@
    ],
    "taskTotal": 4,
    "openTasks": 0,
-   "lastUpdate": 1798548442670
+   "lastUpdate": 1798548722353
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
@@ -2301,10 +2301,15 @@
    "id": "aa708ea4-bac7-403a-96ac-8427a77b511c",
    "name": "Chief",
    "title": "From-scratch project (ScratchTrading)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "JS ALGO restart — batch 2",
+     "busy": true,
+     "updatedAt": 1798548737023
+    },
     {
      "title": "JS ALGO restart — batch 2",
      "busy": false,
@@ -2359,16 +2364,11 @@
      "title": "Chief — switch JS ALGO fleet off dead router",
      "busy": false,
      "updatedAt": 1797817916865
-    },
-    {
-     "title": "JS ALGO restart on ModelGo",
-     "busy": false,
-     "updatedAt": 1797656081332
     }
    ],
-   "taskTotal": 18,
-   "openTasks": 0,
-   "lastUpdate": 1798539207575
+   "taskTotal": 19,
+   "openTasks": 1,
+   "lastUpdate": 1798548737023
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
@@ -3031,10 +3031,15 @@
    "id": "ac395fb1-0202-4f4b-a044-efc52b8877d3",
    "name": "Scout",
    "title": "Edge Hunter (Rung)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Rung resume — Scout",
+     "busy": true,
+     "updatedAt": 1798548736545
+    },
     {
      "title": "Rung resume — Scout",
      "busy": false,
@@ -3089,16 +3094,11 @@
      "title": "Scout Hunt J specs",
      "busy": false,
      "updatedAt": 1797510798373
-    },
-    {
-     "title": "Scout Hunt I after Hunt H",
-     "busy": false,
-     "updatedAt": 1797507743024
     }
    ],
-   "taskTotal": 59,
-   "openTasks": 0,
-   "lastUpdate": 1798538240073
+   "taskTotal": 60,
+   "openTasks": 1,
+   "lastUpdate": 1798548736545
   },
   {
    "id": "2321ca95-883c-4ab1-b168-211dd85ebd84",
@@ -3468,7 +3468,7 @@
  ],
  "signals": {
   "asOf": "2026-12-29",
-  "dataThrough": "2026-12-29 07:40 ET",
+  "dataThrough": "2026-12-29 07:45 ET",
   "vixSkip": false,
   "vixPrevClose": 15.43,
   "trailGate": false,
@@ -3500,7 +3500,7 @@
    }
   },
   "signals": [],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-29 07:40 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-29 as of 2026-12-29 07:40 ET. vixSkip=False (prior VIX close 15.43 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1024.7 pts — warming up, needs 20 logged book-days to arm).",
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-29 07:45 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-29 as of 2026-12-29 07:45 ET. vixSkip=False (prior VIX close 15.43 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1024.7 pts — warming up, needs 20 logged book-days to arm).",
   "xsym": {
    "YM": {
     "g5PassToday": null,
