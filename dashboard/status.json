@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T10:02:18.452354+00:00",
+ "updated": "2026-12-29T10:04:18.984967+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -2260,7 +2260,7 @@
     {
      "title": "@Chief · Project folder: C:\\Users\\jasia\\ScratchTrading. …",
      "busy": true,
-     "updatedAt": 1798538507428
+     "updatedAt": 1798538656075
     },
     {
      "title": "Strategy resume — Lens (Asia spec) Dec 29",
@@ -2295,7 +2295,7 @@
    ],
    "taskTotal": 7,
    "openTasks": 1,
-   "lastUpdate": 1798538507428
+   "lastUpdate": 1798538656075
   },
   {
    "id": "aa708ea4-bac7-403a-96ac-8427a77b511c",
