@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T12:52:19.680182+00:00",
+ "updated": "2026-12-29T12:54:22.563374+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -808,6 +808,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "#Surge Run hv_ovn_drive first test — 2026-12-29 07:51",
+     "busy": false,
+     "updatedAt": 1798548833795
+    },
+    {
      "title": "Surge ports — groq",
      "busy": false,
      "updatedAt": 1797851291999
@@ -861,16 +866,11 @@
      "title": "Surge Run — finish HV backtest",
      "busy": false,
      "updatedAt": 1797754432507
-    },
-    {
-     "title": "Surge Run — finish HV backtest",
-     "busy": false,
-     "updatedAt": 1797754415393
     }
    ],
-   "taskTotal": 25,
+   "taskTotal": 26,
    "openTasks": 0,
-   "lastUpdate": 1797851291999
+   "lastUpdate": 1798548833795
   },
   {
    "id": "6749185c-c66e-4362-957e-cdadb8411d17",
@@ -1117,9 +1117,14 @@
    "name": "Asia Run",
    "title": "Backtest Runner — Asia (Regimes)",
    "activity": "waiting-on-you",
-   "busy": false,
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "#Asia Run deadslot v1.1 confirm — 2026-12-29 07:51",
+     "busy": true,
+     "updatedAt": 1798548858679
+    },
     {
      "title": "#Atlas overnight 04:51 1/4 - Asia Run deadslot check",
      "busy": false,
@@ -1174,16 +1179,11 @@
      "title": "#Asia Run subwindow long run",
      "busy": false,
      "updatedAt": 1797951128516
-    },
-    {
-     "title": "@Asia · work",
-     "busy": false,
-     "updatedAt": 1797935487495
     }
    ],
-   "taskTotal": 27,
-   "openTasks": 0,
-   "lastUpdate": 1798538130586
+   "taskTotal": 28,
+   "openTasks": 1,
+   "lastUpdate": 1798548858679
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1388,6 +1388,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "#Gauge re-audit batch 3 — 2026-12-29 07:51",
+     "busy": false,
+     "updatedAt": 1798548831317
+    },
+    {
      "title": "#Atlas overnight 04:51 4/4 - Gauge re-audit batch 2",
      "busy": false,
      "updatedAt": 1798538111172
@@ -1441,16 +1446,11 @@
      "title": "Gauge — write DESK_RULEBOOK.md",
      "busy": false,
      "updatedAt": 1797820486534
-    },
-    {
-     "title": "Gauge — file calm_or30_harvest KILL",
-     "busy": false,
-     "updatedAt": 1797819936255
     }
    ],
-   "taskTotal": 33,
+   "taskTotal": 34,
    "openTasks": 0,
-   "lastUpdate": 1798538111172
+   "lastUpdate": 1798548831317
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
@@ -1708,10 +1708,15 @@
    "id": "8052629c-69cb-4608-8fdc-536d3948c74c",
    "name": "Asia",
    "title": "Asia Session Edge Hunter (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "#Asia next overnight idea spec — 2026-12-29 07:51",
+     "busy": true,
+     "updatedAt": 1798548861724
+    },
     {
      "title": "#Atlas overnight 04:51 2/4 - Asia fix deadslot gate",
      "busy": false,
@@ -1766,29 +1771,24 @@
      "title": "#Asia — next overnight idea (restart 2/4)",
      "busy": false,
      "updatedAt": 1798449505441
-    },
-    {
-     "title": "Asia overnight member port — next spec",
-     "busy": false,
-     "updatedAt": 1798428584541
     }
    ],
-   "taskTotal": 30,
-   "openTasks": 0,
-   "lastUpdate": 1798539017615
+   "taskTotal": 31,
+   "openTasks": 1,
+   "lastUpdate": 1798548861724
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
    "name": "Atlas",
    "title": "Chief of Staff (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Regimes restart — overnight queue",
-     "busy": true,
-     "updatedAt": 1798548734146
+     "busy": false,
+     "updatedAt": 1798548833815
     },
     {
      "title": "Engine ping — Atlas",
@@ -1847,8 +1847,8 @@
     }
    ],
    "taskTotal": 59,
-   "openTasks": 1,
-   "lastUpdate": 1798548734146
+   "openTasks": 0,
+   "lastUpdate": 1798548833815
   },
   {
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
@@ -1861,7 +1861,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798548722353
+     "updatedAt": 1798548830021
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -1881,7 +1881,7 @@
    ],
    "taskTotal": 4,
    "openTasks": 0,
-   "lastUpdate": 1798548722353
+   "lastUpdate": 1798548830021
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
@@ -2008,6 +2008,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Firms restart — EVT-FADE news rules",
+     "busy": false,
+     "updatedAt": 1798548840864
+    },
+    {
      "title": "@Chief · Project folder: C:\\Users\\jasia\\ScratchTrading. …",
      "busy": false,
      "updatedAt": 1798538242891
@@ -2048,9 +2053,9 @@
      "updatedAt": 1797604265299
     }
    ],
-   "taskTotal": 8,
+   "taskTotal": 9,
    "openTasks": 0,
-   "lastUpdate": 1798538242891
+   "lastUpdate": 1798548840864
   },
   {
    "id": "1efb4216-0cd5-492c-bd7f-ebabbec9da03",
@@ -2253,10 +2258,15 @@
    "id": "656747b2-ea05-4032-bcc3-271b71318526",
    "name": "Lens",
    "title": "Strategy Research (JS ALGO)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Strategy restart — Lens (Asia candidate)",
+     "busy": true,
+     "updatedAt": 1798548851540
+    },
     {
      "title": "@Chief · Project folder: C:\\Users\\jasia\\ScratchTrading. …",
      "busy": false,
@@ -2293,22 +2303,22 @@
      "updatedAt": 1797604264616
     }
    ],
-   "taskTotal": 7,
-   "openTasks": 0,
-   "lastUpdate": 1798539207329
+   "taskTotal": 8,
+   "openTasks": 1,
+   "lastUpdate": 1798548851540
   },
   {
    "id": "aa708ea4-bac7-403a-96ac-8427a77b511c",
    "name": "Chief",
    "title": "From-scratch project (ScratchTrading)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "JS ALGO restart — batch 2",
-     "busy": true,
-     "updatedAt": 1798548737023
+     "busy": false,
+     "updatedAt": 1798548840887
     },
     {
      "title": "JS ALGO restart — batch 2",
@@ -2367,8 +2377,8 @@
     }
    ],
    "taskTotal": 19,
-   "openTasks": 1,
-   "lastUpdate": 1798548737023
+   "openTasks": 0,
+   "lastUpdate": 1798548840887
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
@@ -3031,14 +3041,14 @@
    "id": "ac395fb1-0202-4f4b-a044-efc52b8877d3",
    "name": "Scout",
    "title": "Edge Hunter (Rung)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Rung resume — Scout",
-     "busy": true,
-     "updatedAt": 1798548736545
+     "busy": false,
+     "updatedAt": 1798548829999
     },
     {
      "title": "Rung resume — Scout",
@@ -3097,8 +3107,8 @@
     }
    ],
    "taskTotal": 60,
-   "openTasks": 1,
-   "lastUpdate": 1798548736545
+   "openTasks": 0,
+   "lastUpdate": 1798548829999
   },
   {
    "id": "2321ca95-883c-4ab1-b168-211dd85ebd84",
