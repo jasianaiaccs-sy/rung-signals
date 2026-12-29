@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T07:58:26.126617+00:00",
+ "updated": "2026-12-29T08:00:25.492198+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -13,7 +13,7 @@
     {
      "title": "Desk resume — Wire (EVT-FADE freeze) Dec 29",
      "busy": true,
-     "updatedAt": 1798531100374
+     "updatedAt": 1798531204509
     },
     {
      "title": "Desk resume — Wire (Events) Dec 28",
@@ -48,7 +48,7 @@
    ],
    "taskTotal": 7,
    "openTasks": 1,
-   "lastUpdate": 1798531100374
+   "lastUpdate": 1798531204509
   },
   {
    "id": "4c4bd2a7-bee4-4167-9aa4-dee40534899d",
@@ -1123,7 +1123,7 @@
     {
      "title": "Atlas overnight queue job 1/4 — Asia Run. FRESH thread, one",
      "busy": true,
-     "updatedAt": 1798530939380
+     "updatedAt": 1798531217081
     },
     {
      "title": "Asia Run — ASIADRV + filtered-drift port",
@@ -1183,7 +1183,7 @@
    ],
    "taskTotal": 26,
    "openTasks": 1,
-   "lastUpdate": 1798530939380
+   "lastUpdate": 1798531217081
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1390,7 +1390,7 @@
     {
      "title": "Atlas overnight queue job 4/4 — Gauge re-audit. FRESH thread",
      "busy": true,
-     "updatedAt": 1798531104960
+     "updatedAt": 1798531221711
     },
     {
      "title": "Gauge — re-audit latest results",
@@ -1450,7 +1450,7 @@
    ],
    "taskTotal": 32,
    "openTasks": 1,
-   "lastUpdate": 1798531104960
+   "lastUpdate": 1798531221711
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
@@ -1536,7 +1536,7 @@
     {
      "title": "Atlas overnight queue job 3/4 — Surge chief. FRESH thread, o",
      "busy": true,
-     "updatedAt": 1798531001887
+     "updatedAt": 1798531212410
     },
     {
      "title": "Surge — first overnight test SWPOVN+NR8",
@@ -1596,7 +1596,7 @@
    ],
    "taskTotal": 20,
    "openTasks": 1,
-   "lastUpdate": 1798531001887
+   "lastUpdate": 1798531212410
   },
   {
    "id": "27cadd1b-0e68-427f-a77f-87f3dc30d613",
@@ -1715,7 +1715,7 @@
     {
      "title": "Atlas overnight queue job 2/4 — Asia chief. FRESH thread, on",
      "busy": true,
-     "updatedAt": 1798531100834
+     "updatedAt": 1798531153690
     },
     {
      "title": "Asia: next hypothesis spec",
@@ -1775,7 +1775,7 @@
    ],
    "taskTotal": 28,
    "openTasks": 1,
-   "lastUpdate": 1798531100834
+   "lastUpdate": 1798531153690
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -1894,7 +1894,7 @@
     {
      "title": "Study resume — Edge (EVT-FADE other events) Dec 29",
      "busy": true,
-     "updatedAt": 1798531051368
+     "updatedAt": 1798531217240
     },
     {
      "title": "Mine event-fade families",
@@ -1949,20 +1949,20 @@
    ],
    "taskTotal": 11,
    "openTasks": 1,
-   "lastUpdate": 1798531051368
+   "lastUpdate": 1798531217240
   },
   {
    "id": "53a22069-90a7-4dce-9fb3-2c4d7b5ba261",
    "name": "Size",
    "title": "Sizing Research (JS ALGO)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Sizing resume — Size (fixed vs ramping) Dec 29",
-     "busy": true,
-     "updatedAt": 1798531104374
+     "busy": false,
+     "updatedAt": 1798531106799
     },
     {
      "title": "Sizing resume — Size Dec 28",
@@ -1991,8 +1991,8 @@
     }
    ],
    "taskTotal": 6,
-   "openTasks": 1,
-   "lastUpdate": 1798531104374
+   "openTasks": 0,
+   "lastUpdate": 1798531106799
   },
   {
    "id": "bf01a03b-ec79-4587-8abf-593d17ab9268",
@@ -2185,14 +2185,14 @@
    "id": "bd40e229-551b-4adf-9ac7-dff4f9d247d2",
    "name": "Prove",
    "title": "Backtest Runner (JS ALGO)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Backtest resume — Prove (Round 24 EVT-FADE cross-asset) Dec 29",
-     "busy": true,
-     "updatedAt": 1798531105139
+     "busy": false,
+     "updatedAt": 1798531159357
     },
     {
      "title": "Backtest resume — Prove Dec 28",
@@ -2226,8 +2226,8 @@
     }
    ],
    "taskTotal": 7,
-   "openTasks": 1,
-   "lastUpdate": 1798531105139
+   "openTasks": 0,
+   "lastUpdate": 1798531159357
   },
   {
    "id": "656747b2-ea05-4032-bcc3-271b71318526",
@@ -2240,7 +2240,7 @@
     {
      "title": "Strategy resume — Lens (Asia spec) Dec 29",
      "busy": true,
-     "updatedAt": 1798531104059
+     "updatedAt": 1798531217004
     },
     {
      "title": "Strategy resume — Lens Dec 28",
@@ -2270,7 +2270,7 @@
    ],
    "taskTotal": 6,
    "openTasks": 1,
-   "lastUpdate": 1798531104059
+   "lastUpdate": 1798531217004
   },
   {
    "id": "aa708ea4-bac7-403a-96ac-8427a77b511c",
@@ -2283,7 +2283,7 @@
     {
      "title": "JS ALGO restart — batch 2",
      "busy": false,
-     "updatedAt": 1798531038499
+     "updatedAt": 1798531159385
     },
     {
      "title": "JS ALGO restart — batch 2",
@@ -2343,7 +2343,7 @@
    ],
    "taskTotal": 17,
    "openTasks": 0,
-   "lastUpdate": 1798531038499
+   "lastUpdate": 1798531159385
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
@@ -3013,7 +3013,7 @@
     {
      "title": "Rung resume — Scout",
      "busy": true,
-     "updatedAt": 1798531105180
+     "updatedAt": 1798531190483
     },
     {
      "title": "Rung resume — Scout + Vega",
@@ -3073,7 +3073,7 @@
    ],
    "taskTotal": 58,
    "openTasks": 1,
-   "lastUpdate": 1798531105180
+   "lastUpdate": 1798531190483
   },
   {
    "id": "2321ca95-883c-4ab1-b168-211dd85ebd84",
