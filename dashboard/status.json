@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T14:51:21.339844+00:00",
+ "updated": "2026-12-29T14:52:40.650373+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1781,14 +1781,14 @@
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
    "name": "Atlas",
    "title": "Chief of Staff (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Engine ping — Atlas",
-     "busy": true,
-     "updatedAt": 1798555877887
+     "busy": false,
+     "updatedAt": 1798555885178
     },
     {
      "title": "Engine ping — Atlas",
@@ -1847,8 +1847,8 @@
     }
    ],
    "taskTotal": 62,
-   "openTasks": 1,
-   "lastUpdate": 1798555877887
+   "openTasks": 0,
+   "lastUpdate": 1798555885178
   },
   {
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
@@ -1860,8 +1860,8 @@
    "tasks": [
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
-     "busy": true,
-     "updatedAt": 1798555877857
+     "busy": false,
+     "updatedAt": 1798555888252
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -1876,12 +1876,12 @@
     {
      "title": "Main",
      "busy": true,
-     "updatedAt": 1798555855623
+     "updatedAt": 1798555950289
     }
    ],
    "taskTotal": 4,
-   "openTasks": 2,
-   "lastUpdate": 1798555877857
+   "openTasks": 1,
+   "lastUpdate": 1798555950289
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
@@ -3406,8 +3406,8 @@
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -3514,14 +3514,14 @@
     "date": "2026-12-29",
     "side": "short",
     "entry": 28144.25,
-    "stop": 28212.5,
+    "stop": 28207.25,
     "target": 27918.25,
     "session": "RTH",
     "candidate": "SMT_DIV",
     "member": "SMT_DIV",
     "entryBarTime": "09:46",
-    "riskPts": 68.25,
-    "sizing": "0 contract(s) at 1% risk on $100k: risk $0 ($68.25 pts), target ~$0 (226.0 pts). Scale contracts to your account size.",
+    "riskPts": 63.0,
+    "sizing": "0 contract(s) at 1% risk on $100k: risk $0 ($63.0 pts), target ~$0 (226.0 pts). Scale contracts to your account size.",
     "dsBucket": 1,
     "bookMember": "",
     "bookDrops": {},
