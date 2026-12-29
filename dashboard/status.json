@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T09:50:17.827420+00:00",
+ "updated": "2026-12-29T09:52:19.924392+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1781,10 +1781,20 @@
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
    "name": "Atlas",
    "title": "Chief of Staff (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Regimes restart — overnight queue",
+     "busy": true,
+     "updatedAt": 1798537936069
+    },
+    {
+     "title": "Engine ping — Atlas",
+     "busy": false,
+     "updatedAt": 1798537879957
+    },
     {
      "title": "Engine ping — Atlas",
      "busy": false,
@@ -1834,21 +1844,11 @@
      "title": "Engine check — Atlas (20:50)",
      "busy": false,
      "updatedAt": 1798509076095
-    },
-    {
-     "title": "Regimes restart — overnight queue",
-     "busy": false,
-     "updatedAt": 1798501892867
-    },
-    {
-     "title": "Engine check — Atlas (18:50)",
-     "busy": false,
-     "updatedAt": 1798501870049
     }
    ],
-   "taskTotal": 53,
-   "openTasks": 0,
-   "lastUpdate": 1798534280377
+   "taskTotal": 55,
+   "openTasks": 1,
+   "lastUpdate": 1798537936069
   },
   {
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
@@ -1861,7 +1861,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798534284444
+     "updatedAt": 1798537901898
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -1881,7 +1881,7 @@
    ],
    "taskTotal": 4,
    "openTasks": 0,
-   "lastUpdate": 1798537638649
+   "lastUpdate": 1798537901898
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
@@ -2276,10 +2276,15 @@
    "id": "aa708ea4-bac7-403a-96ac-8427a77b511c",
    "name": "Chief",
    "title": "From-scratch project (ScratchTrading)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "JS ALGO restart — batch 2",
+     "busy": true,
+     "updatedAt": 1798537939202
+    },
     {
      "title": "JS ALGO restart — batch 2",
      "busy": false,
@@ -2334,16 +2339,11 @@
      "title": "JS ALGO restart on ModelGo",
      "busy": false,
      "updatedAt": 1797656081332
-    },
-    {
-     "title": "Grok switch — JS ALGO teams live",
-     "busy": false,
-     "updatedAt": 1797654558897
     }
    ],
-   "taskTotal": 17,
-   "openTasks": 0,
-   "lastUpdate": 1798531904700
+   "taskTotal": 18,
+   "openTasks": 1,
+   "lastUpdate": 1798537939202
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
@@ -2641,10 +2641,15 @@
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Rung resume — Vega",
+     "busy": true,
+     "updatedAt": 1798537937666
+    },
     {
      "title": "Rung resume — Vega",
      "busy": false,
@@ -2699,16 +2704,11 @@
      "title": "Vega · next frozen test on Zen",
      "busy": false,
      "updatedAt": 1797817500305
-    },
-    {
-     "title": "@MausBot · work",
-     "busy": false,
-     "updatedAt": 1797751405943
     }
    ],
-   "taskTotal": 232,
-   "openTasks": 0,
-   "lastUpdate": 1798532476137
+   "taskTotal": 233,
+   "openTasks": 1,
+   "lastUpdate": 1798537937666
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
@@ -3006,10 +3006,15 @@
    "id": "ac395fb1-0202-4f4b-a044-efc52b8877d3",
    "name": "Scout",
    "title": "Edge Hunter (Rung)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Rung resume — Scout",
+     "busy": true,
+     "updatedAt": 1798537936680
+    },
     {
      "title": "Rung resume — Scout",
      "busy": false,
@@ -3064,16 +3069,11 @@
      "title": "Scout Hunt I after Hunt H",
      "busy": false,
      "updatedAt": 1797507743024
-    },
-    {
-     "title": "Scout Hunt H next specs",
-     "busy": false,
-     "updatedAt": 1797505637352
     }
    ],
-   "taskTotal": 58,
-   "openTasks": 0,
-   "lastUpdate": 1798531334180
+   "taskTotal": 59,
+   "openTasks": 1,
+   "lastUpdate": 1798537936680
   },
   {
    "id": "2321ca95-883c-4ab1-b168-211dd85ebd84",
@@ -3443,7 +3443,7 @@
  ],
  "signals": {
   "asOf": "2026-12-29",
-  "dataThrough": "2026-12-29 04:40 ET",
+  "dataThrough": "2026-12-29 04:45 ET",
   "vixSkip": false,
   "vixPrevClose": 15.43,
   "trailGate": false,
@@ -3475,7 +3475,7 @@
    }
   },
   "signals": [],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-29 04:40 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-29 as of 2026-12-29 04:40 ET. vixSkip=False (prior VIX close 15.43 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1024.7 pts — warming up, needs 20 logged book-days to arm).",
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-29 04:45 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-29 as of 2026-12-29 04:45 ET. vixSkip=False (prior VIX close 15.43 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1024.7 pts — warming up, needs 20 logged book-days to arm).",
   "xsym": {
    "YM": {
     "g5PassToday": null,
