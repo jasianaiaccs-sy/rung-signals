@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T08:02:21.369860+00:00",
+ "updated": "2026-12-29T08:04:22.235269+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1117,13 +1117,13 @@
    "name": "Asia Run",
    "title": "Backtest Runner — Asia (Regimes)",
    "activity": "waiting-on-you",
-   "busy": true,
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Atlas overnight queue job 1/4 — Asia Run. FRESH thread, one",
-     "busy": true,
-     "updatedAt": 1798531330076
+     "busy": false,
+     "updatedAt": 1798531350586
     },
     {
      "title": "Asia Run — ASIADRV + filtered-drift port",
@@ -1182,8 +1182,8 @@
     }
    ],
    "taskTotal": 26,
-   "openTasks": 1,
-   "lastUpdate": 1798531330076
+   "openTasks": 0,
+   "lastUpdate": 1798531350586
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1715,7 +1715,7 @@
     {
      "title": "Atlas overnight queue job 2/4 — Asia chief. FRESH thread, on",
      "busy": true,
-     "updatedAt": 1798531321453
+     "updatedAt": 1798531442197
     },
     {
      "title": "Asia: next hypothesis spec",
@@ -1775,7 +1775,7 @@
    ],
    "taskTotal": 28,
    "openTasks": 1,
-   "lastUpdate": 1798531321453
+   "lastUpdate": 1798531442197
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -1788,7 +1788,7 @@
     {
      "title": "Regimes restart — overnight queue",
      "busy": false,
-     "updatedAt": 1798531316876
+     "updatedAt": 1798531350610
     },
     {
      "title": "Engine ping — Atlas",
@@ -1848,7 +1848,7 @@
    ],
    "taskTotal": 52,
    "openTasks": 0,
-   "lastUpdate": 1798531316876
+   "lastUpdate": 1798531350610
   },
   {
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
@@ -2240,7 +2240,7 @@
     {
      "title": "Strategy resume — Lens (Asia spec) Dec 29",
      "busy": true,
-     "updatedAt": 1798531330895
+     "updatedAt": 1798531451227
     },
     {
      "title": "Strategy resume — Lens Dec 28",
@@ -2270,7 +2270,7 @@
    ],
    "taskTotal": 6,
    "openTasks": 1,
-   "lastUpdate": 1798531330895
+   "lastUpdate": 1798531451227
   },
   {
    "id": "aa708ea4-bac7-403a-96ac-8427a77b511c",
