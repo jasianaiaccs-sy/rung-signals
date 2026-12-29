@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T15:00:26.221626+00:00",
+ "updated": "2026-12-29T15:01:23.179835+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1876,12 +1876,12 @@
     {
      "title": "Main",
      "busy": true,
-     "updatedAt": 1798556414851
+     "updatedAt": 1798556478006
     }
    ],
    "taskTotal": 4,
    "openTasks": 1,
-   "lastUpdate": 1798556414851
+   "lastUpdate": 1798556478006
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
@@ -3413,7 +3413,7 @@
     {
      "title": "Funded lane: all non-eval signals onto PRAC",
      "busy": true,
-     "updatedAt": 1798556394209
+     "updatedAt": 1798556445611
     },
     {
      "title": "Restart Rung queue — engine back",
@@ -3473,7 +3473,7 @@
    ],
    "taskTotal": 637,
    "openTasks": 1,
-   "lastUpdate": 1798556394209
+   "lastUpdate": 1798556445611
   }
  ],
  "signals": {
