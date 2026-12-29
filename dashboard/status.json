@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T12:54:22.563374+00:00",
+ "updated": "2026-12-29T12:56:19.999069+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1123,7 +1123,7 @@
     {
      "title": "#Asia Run deadslot v1.1 confirm — 2026-12-29 07:51",
      "busy": true,
-     "updatedAt": 1798548858679
+     "updatedAt": 1798548964742
     },
     {
      "title": "#Atlas overnight 04:51 1/4 - Asia Run deadslot check",
@@ -1183,7 +1183,7 @@
    ],
    "taskTotal": 28,
    "openTasks": 1,
-   "lastUpdate": 1798548858679
+   "lastUpdate": 1798548964742
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1715,7 +1715,7 @@
     {
      "title": "#Asia next overnight idea spec — 2026-12-29 07:51",
      "busy": true,
-     "updatedAt": 1798548861724
+     "updatedAt": 1798548978543
     },
     {
      "title": "#Atlas overnight 04:51 2/4 - Asia fix deadslot gate",
@@ -1775,7 +1775,7 @@
    ],
    "taskTotal": 31,
    "openTasks": 1,
-   "lastUpdate": 1798548861724
+   "lastUpdate": 1798548978543
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -2265,7 +2265,7 @@
     {
      "title": "Strategy restart — Lens (Asia candidate)",
      "busy": true,
-     "updatedAt": 1798548851540
+     "updatedAt": 1798548979149
     },
     {
      "title": "@Chief · Project folder: C:\\Users\\jasia\\ScratchTrading. …",
@@ -2305,7 +2305,7 @@
    ],
    "taskTotal": 8,
    "openTasks": 1,
-   "lastUpdate": 1798548851540
+   "lastUpdate": 1798548979149
   },
   {
    "id": "aa708ea4-bac7-403a-96ac-8427a77b511c",
