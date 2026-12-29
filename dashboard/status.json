@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T08:05:39.415055+00:00",
+ "updated": "2026-12-29T08:08:22.526586+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1708,14 +1708,14 @@
    "id": "8052629c-69cb-4608-8fdc-536d3948c74c",
    "name": "Asia",
    "title": "Asia Session Edge Hunter (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Atlas overnight queue job 2/4 — Asia chief. FRESH thread, on",
-     "busy": true,
-     "updatedAt": 1798531532406
+     "busy": false,
+     "updatedAt": 1798531632410
     },
     {
      "title": "Asia: next hypothesis spec",
@@ -1774,8 +1774,8 @@
     }
    ],
    "taskTotal": 28,
-   "openTasks": 1,
-   "lastUpdate": 1798531532406
+   "openTasks": 0,
+   "lastUpdate": 1798531632410
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -1788,7 +1788,7 @@
     {
      "title": "Regimes restart — overnight queue",
      "busy": false,
-     "updatedAt": 1798531350610
+     "updatedAt": 1798531636352
     },
     {
      "title": "Engine ping — Atlas",
@@ -1848,7 +1848,7 @@
    ],
    "taskTotal": 52,
    "openTasks": 0,
-   "lastUpdate": 1798531350610
+   "lastUpdate": 1798531636352
   },
   {
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
@@ -1861,7 +1861,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798531334202
+     "updatedAt": 1798531636382
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -1881,7 +1881,7 @@
    ],
    "taskTotal": 4,
    "openTasks": 0,
-   "lastUpdate": 1798531334202
+   "lastUpdate": 1798531636382
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
@@ -2240,7 +2240,7 @@
     {
      "title": "Strategy resume — Lens (Asia spec) Dec 29",
      "busy": true,
-     "updatedAt": 1798531530998
+     "updatedAt": 1798531670174
     },
     {
      "title": "Strategy resume — Lens Dec 28",
@@ -2270,7 +2270,7 @@
    ],
    "taskTotal": 6,
    "openTasks": 1,
-   "lastUpdate": 1798531530998
+   "lastUpdate": 1798531670174
   },
   {
    "id": "aa708ea4-bac7-403a-96ac-8427a77b511c",
