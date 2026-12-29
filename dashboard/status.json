@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T10:12:17.902463+00:00",
+ "updated": "2026-12-29T10:14:17.882079+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1861,7 +1861,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798539018384
+     "updatedAt": 1798539218300
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -1881,7 +1881,7 @@
    ],
    "taskTotal": 4,
    "openTasks": 0,
-   "lastUpdate": 1798539018384
+   "lastUpdate": 1798539218300
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
@@ -2253,14 +2253,14 @@
    "id": "656747b2-ea05-4032-bcc3-271b71318526",
    "name": "Lens",
    "title": "Strategy Research (JS ALGO)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "@Chief · Project folder: C:\\Users\\jasia\\ScratchTrading. …",
-     "busy": true,
-     "updatedAt": 1798539132279
+     "busy": false,
+     "updatedAt": 1798539207329
     },
     {
      "title": "Strategy resume — Lens (Asia spec) Dec 29",
@@ -2294,8 +2294,8 @@
     }
    ],
    "taskTotal": 7,
-   "openTasks": 1,
-   "lastUpdate": 1798539132279
+   "openTasks": 0,
+   "lastUpdate": 1798539207329
   },
   {
    "id": "aa708ea4-bac7-403a-96ac-8427a77b511c",
@@ -2308,7 +2308,7 @@
     {
      "title": "JS ALGO restart — batch 2",
      "busy": false,
-     "updatedAt": 1798538242910
+     "updatedAt": 1798539207575
     },
     {
      "title": "JS ALGO restart — batch 2",
@@ -2368,7 +2368,7 @@
    ],
    "taskTotal": 18,
    "openTasks": 0,
-   "lastUpdate": 1798538242910
+   "lastUpdate": 1798539207575
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
