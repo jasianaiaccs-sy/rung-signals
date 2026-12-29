@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T13:22:18.222855+00:00",
+ "updated": "2026-12-29T13:24:19.118943+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -2265,7 +2265,7 @@
     {
      "title": "Strategy restart — Lens (Asia candidate)",
      "busy": true,
-     "updatedAt": 1798550497689
+     "updatedAt": 1798550604451
     },
     {
      "title": "@Chief · Project folder: C:\\Users\\jasia\\ScratchTrading. …",
@@ -2305,7 +2305,7 @@
    ],
    "taskTotal": 8,
    "openTasks": 1,
-   "lastUpdate": 1798550497689
+   "lastUpdate": 1798550604451
   },
   {
    "id": "aa708ea4-bac7-403a-96ac-8427a77b511c",
