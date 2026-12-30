@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T12:27:15.129187+00:00",
+ "updated": "2026-12-30T12:29:15.152897+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1395,7 +1395,7 @@
     {
      "title": "Verify liq_sweep_reclaim",
      "busy": true,
-     "updatedAt": 1798633560927
+     "updatedAt": 1798633718915
     },
     {
      "title": "Gauge — verify asia_box_break_dailyatr",
@@ -1455,7 +1455,7 @@
    ],
    "taskTotal": 49,
    "openTasks": 1,
-   "lastUpdate": 1798633560927
+   "lastUpdate": 1798633718915
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
