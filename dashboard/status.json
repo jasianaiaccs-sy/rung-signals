@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T08:15:15.322109+00:00",
+ "updated": "2026-12-30T08:17:16.117126+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1720,7 +1720,7 @@
     {
      "title": "Asia next spec — post triple-KILL",
      "busy": true,
-     "updatedAt": 1798618506854
+     "updatedAt": 1798618630975
     },
     {
      "title": "Spec: prior_rtr v1.1 lookahead patch",
@@ -1780,7 +1780,7 @@
    ],
    "taskTotal": 36,
    "openTasks": 1,
-   "lastUpdate": 1798618506854
+   "lastUpdate": 1798618630975
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -1859,8 +1859,8 @@
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -1875,8 +1875,8 @@
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
-     "busy": false,
-     "updatedAt": 1798616843625
+     "busy": true,
+     "updatedAt": 1798618625319
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -1890,8 +1890,8 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 0,
-   "lastUpdate": 1798618435877
+   "openTasks": 1,
+   "lastUpdate": 1798618625319
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
