@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T11:43:15.095617+00:00",
+ "updated": "2026-12-30T11:45:15.526384+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1122,9 +1122,14 @@
    "name": "Asia Run",
    "title": "Backtest Runner — Asia (Regimes)",
    "activity": "waiting-on-you",
-   "busy": false,
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Test liq_sweep_reclaim",
+     "busy": true,
+     "updatedAt": 1798631097973
+    },
     {
      "title": "Asia Run — bt asia_box_break_dailyatr",
      "busy": false,
@@ -1179,16 +1184,11 @@
      "title": "#Atlas overnight 04:51 1/4 - Asia Run deadslot check",
      "busy": false,
      "updatedAt": 1798538130586
-    },
-    {
-     "title": "Atlas overnight queue job 1/4 — Asia Run. FRESH thread, one",
-     "busy": false,
-     "updatedAt": 1798531350586
     }
    ],
-   "taskTotal": 37,
-   "openTasks": 0,
-   "lastUpdate": 1798628132920
+   "taskTotal": 38,
+   "openTasks": 1,
+   "lastUpdate": 1798631097973
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1388,19 +1388,19 @@
    "id": "16ce2ae2-af14-45ad-a496-99baa95bcfc4",
    "name": "Gauge",
    "title": "Verification & Honest Numbers (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Gauge — verify asia_box_break_dailyatr",
-     "busy": true,
-     "updatedAt": 1798630923453
+     "busy": false,
+     "updatedAt": 1798631101043
     },
     {
      "title": "Verify box_break_dailyatr",
-     "busy": true,
-     "updatedAt": 1798630956848
+     "busy": false,
+     "updatedAt": 1798631023057
     },
     {
      "title": "Gauge finish box_break verdict",
@@ -1454,8 +1454,8 @@
     }
    ],
    "taskTotal": 48,
-   "openTasks": 2,
-   "lastUpdate": 1798630956848
+   "openTasks": 0,
+   "lastUpdate": 1798631101043
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
@@ -1859,8 +1859,8 @@
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -1870,13 +1870,13 @@
     },
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
-     "busy": false,
-     "updatedAt": 1798630564093
+     "busy": true,
+     "updatedAt": 1798631101248
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
      "busy": false,
-     "updatedAt": 1798630125077
+     "updatedAt": 1798631045609
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -1890,8 +1890,8 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 0,
-   "lastUpdate": 1798630564093
+   "openTasks": 1,
+   "lastUpdate": 1798631101248
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
