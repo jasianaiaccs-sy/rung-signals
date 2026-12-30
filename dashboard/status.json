@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T10:00:15.960918+00:00",
+ "updated": "2026-12-30T10:01:15.914399+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1720,7 +1720,7 @@
     {
      "title": "Asia next spec — 5th hypothesis",
      "busy": true,
-     "updatedAt": 1798624813685
+     "updatedAt": 1798624840568
     },
     {
      "title": "Asia next spec — post triple-KILL",
@@ -1780,7 +1780,7 @@
    ],
    "taskTotal": 37,
    "openTasks": 1,
-   "lastUpdate": 1798624813685
+   "lastUpdate": 1798624840568
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
