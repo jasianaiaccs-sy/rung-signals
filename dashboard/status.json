@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T10:40:15.279114+00:00",
+ "updated": "2026-12-30T10:41:15.317290+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -2768,7 +2768,7 @@
     {
      "title": "Vega — score streams r7",
      "busy": true,
-     "updatedAt": 1798627212808
+     "updatedAt": 1798627270286
     },
     {
      "title": "Vega — reconcile streams6 rejects",
@@ -2828,7 +2828,7 @@
    ],
    "taskTotal": 247,
    "openTasks": 1,
-   "lastUpdate": 1798627212808
+   "lastUpdate": 1798627270286
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
