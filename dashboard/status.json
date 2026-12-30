@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T08:41:14.844136+00:00",
+ "updated": "2026-12-30T08:43:14.894441+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1400,7 +1400,7 @@
     {
      "title": "Gauge verify asia_prior_rtr v1.1",
      "busy": true,
-     "updatedAt": 1798619805917
+     "updatedAt": 1798620184434
     },
     {
      "title": "Restart stalled jobs — pool reopened",
@@ -1455,7 +1455,7 @@
    ],
    "taskTotal": 45,
    "openTasks": 2,
-   "lastUpdate": 1798620053587
+   "lastUpdate": 1798620184434
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
