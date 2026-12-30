@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T12:17:15.040128+00:00",
+ "updated": "2026-12-30T12:19:15.066495+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1122,7 +1122,7 @@
    "name": "Asia Run",
    "title": "Backtest Runner — Asia (Regimes)",
    "activity": "waiting-on-you",
-   "busy": true,
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -1132,8 +1132,8 @@
     },
     {
      "title": "Test liq_sweep_reclaim",
-     "busy": true,
-     "updatedAt": 1798632946448
+     "busy": false,
+     "updatedAt": 1798633105279
     },
     {
      "title": "Asia Run — bt asia_box_break_dailyatr",
@@ -1187,8 +1187,8 @@
     }
    ],
    "taskTotal": 39,
-   "openTasks": 1,
-   "lastUpdate": 1798632946448
+   "openTasks": 0,
+   "lastUpdate": 1798633105279
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1388,10 +1388,15 @@
    "id": "16ce2ae2-af14-45ad-a496-99baa95bcfc4",
    "name": "Gauge",
    "title": "Verification & Honest Numbers (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Verify liq_sweep_reclaim",
+     "busy": true,
+     "updatedAt": 1798633146918
+    },
     {
      "title": "Gauge — verify asia_box_break_dailyatr",
      "busy": false,
@@ -1446,16 +1451,11 @@
      "title": "Re-dispatch: nqes_disloc run + spec sanity",
      "busy": false,
      "updatedAt": 1798600686072
-    },
-    {
-     "title": "Gauge spec sanity: Asia handoff_range_fade + Surge nqes_disloc",
-     "busy": false,
-     "updatedAt": 1798594274429
     }
    ],
-   "taskTotal": 48,
-   "openTasks": 0,
-   "lastUpdate": 1798631101043
+   "taskTotal": 49,
+   "openTasks": 1,
+   "lastUpdate": 1798633146918
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
@@ -1713,10 +1713,15 @@
    "id": "8052629c-69cb-4608-8fdc-536d3948c74c",
    "name": "Asia",
    "title": "Asia Session Edge Hunter (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Next Asia class spec 2",
+     "busy": true,
+     "updatedAt": 1798633148775
+    },
     {
      "title": "Asia — next hypothesis spec (#6)",
      "busy": false,
@@ -1771,16 +1776,11 @@
      "title": "Asia: respec rthopen entry",
      "busy": false,
      "updatedAt": 1798532277935
-    },
-    {
-     "title": "Atlas overnight queue job 2/4 — Asia chief. FRESH thread, on",
-     "busy": false,
-     "updatedAt": 1798531632410
     }
    ],
-   "taskTotal": 39,
-   "openTasks": 0,
-   "lastUpdate": 1798630467378
+   "taskTotal": 40,
+   "openTasks": 1,
+   "lastUpdate": 1798633148775
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -1876,7 +1876,7 @@
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
      "busy": false,
-     "updatedAt": 1798631045609
+     "updatedAt": 1798633139767
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -1891,7 +1891,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1798633025239
+   "lastUpdate": 1798633139767
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
