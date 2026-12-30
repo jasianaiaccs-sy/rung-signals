@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T11:27:17.418950+00:00",
+ "updated": "2026-12-30T11:29:16.023134+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1395,7 +1395,7 @@
     {
      "title": "Verify box_break_dailyatr",
      "busy": true,
-     "updatedAt": 1798629667982
+     "updatedAt": 1798630132846
     },
     {
      "title": "Gauge finish box_break verdict",
@@ -1455,7 +1455,7 @@
    ],
    "taskTotal": 47,
    "openTasks": 1,
-   "lastUpdate": 1798629667982
+   "lastUpdate": 1798630132846
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
@@ -1713,14 +1713,14 @@
    "id": "8052629c-69cb-4608-8fdc-536d3948c74c",
    "name": "Asia",
    "title": "Asia Session Edge Hunter (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Next Asia class spec",
-     "busy": true,
-     "updatedAt": 1798629938437
+     "busy": false,
+     "updatedAt": 1798630125063
     },
     {
      "title": "Asia next spec — 5th hypothesis",
@@ -1779,8 +1779,8 @@
     }
    ],
    "taskTotal": 38,
-   "openTasks": 1,
-   "lastUpdate": 1798629938437
+   "openTasks": 0,
+   "lastUpdate": 1798630125063
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -1876,7 +1876,7 @@
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
      "busy": false,
-     "updatedAt": 1798629506895
+     "updatedAt": 1798630125077
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -1891,7 +1891,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1798629506895
+   "lastUpdate": 1798630125077
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
