@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T08:23:16.132135+00:00",
+ "updated": "2026-12-30T08:25:15.941127+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1122,13 +1122,13 @@
    "name": "Asia Run",
    "title": "Backtest Runner — Asia (Regimes)",
    "activity": "waiting-on-you",
-   "busy": true,
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Asia prior_rtr v1.1 first test",
-     "busy": true,
-     "updatedAt": 1798618971740
+     "busy": false,
+     "updatedAt": 1798619096041
     },
     {
      "title": "Restart stalled jobs — pool reopened",
@@ -1187,8 +1187,8 @@
     }
    ],
    "taskTotal": 35,
-   "openTasks": 1,
-   "lastUpdate": 1798618971740
+   "openTasks": 0,
+   "lastUpdate": 1798619096041
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1388,10 +1388,15 @@
    "id": "16ce2ae2-af14-45ad-a496-99baa95bcfc4",
    "name": "Gauge",
    "title": "Verification & Honest Numbers (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Gauge verify asia_prior_rtr v1.1",
+     "busy": true,
+     "updatedAt": 1798619115259
+    },
     {
      "title": "Restart stalled jobs — pool reopened",
      "busy": false,
@@ -1446,16 +1451,11 @@
      "title": "#Atlas overnight 04:51 4/4 - Gauge re-audit batch 2",
      "busy": false,
      "updatedAt": 1798538111172
-    },
-    {
-     "title": "Atlas overnight queue job 4/4 — Gauge re-audit. FRESH thread",
-     "busy": false,
-     "updatedAt": 1798531257278
     }
    ],
-   "taskTotal": 43,
-   "openTasks": 0,
-   "lastUpdate": 1798618002796
+   "taskTotal": 44,
+   "openTasks": 1,
+   "lastUpdate": 1798619115259
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
@@ -1720,7 +1720,7 @@
     {
      "title": "Asia next spec — post triple-KILL",
      "busy": true,
-     "updatedAt": 1798618944666
+     "updatedAt": 1798619088464
     },
     {
      "title": "Spec: prior_rtr v1.1 lookahead patch",
@@ -1780,16 +1780,21 @@
    ],
    "taskTotal": 36,
    "openTasks": 1,
-   "lastUpdate": 1798618944666
+   "lastUpdate": 1798619088464
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
    "name": "Atlas",
    "title": "Chief of Staff (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Atlas queue update 03:25",
+     "busy": true,
+     "updatedAt": 1798619113691
+    },
     {
      "title": "Engine ping — Atlas",
      "busy": false,
@@ -1844,23 +1849,18 @@
      "title": "Regimes restart — overnight queue",
      "busy": false,
      "updatedAt": 1798591915547
-    },
-    {
-     "title": "Engine ping — Atlas",
-     "busy": false,
-     "updatedAt": 1798595474848
     }
    ],
-   "taskTotal": 84,
-   "openTasks": 0,
-   "lastUpdate": 1798617081737
+   "taskTotal": 85,
+   "openTasks": 1,
+   "lastUpdate": 1798619113691
   },
   {
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -1875,8 +1875,8 @@
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
-     "busy": false,
-     "updatedAt": 1798618677518
+     "busy": true,
+     "updatedAt": 1798619113490
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -1890,8 +1890,8 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 0,
-   "lastUpdate": 1798618677518
+   "openTasks": 1,
+   "lastUpdate": 1798619113490
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
@@ -3563,7 +3563,7 @@
  ],
  "signals": {
   "asOf": "2026-12-30",
-  "dataThrough": "2026-12-30 03:15 ET",
+  "dataThrough": "2026-12-30 03:20 ET",
   "vixSkip": false,
   "vixPrevClose": 15.55,
   "trailGate": false,
@@ -3595,7 +3595,7 @@
    }
   },
   "signals": [],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-30 03:15 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-30 as of 2026-12-30 03:15 ET. vixSkip=False (prior VIX close 15.55 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1024.7 pts — warming up, needs 20 logged book-days to arm).",
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-30 03:20 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-30 as of 2026-12-30 03:20 ET. vixSkip=False (prior VIX close 15.55 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1024.7 pts — warming up, needs 20 logged book-days to arm).",
   "xsym": {
    "YM": {
     "g5PassToday": null,
