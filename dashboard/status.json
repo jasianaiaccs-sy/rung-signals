@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T10:51:16.272923+00:00",
+ "updated": "2026-12-30T10:53:15.705719+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -803,10 +803,15 @@
    "id": "c306f0dc-2a0e-43f4-bbbd-b77bb671e173",
    "name": "Surge Run",
    "title": "Backtest Runner — Surge (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Surge Run — reconcile nqes_disloc rerun",
+     "busy": true,
+     "updatedAt": 1798627944873
+    },
     {
      "title": "Surge Run nqes_disloc rerun check",
      "busy": false,
@@ -861,16 +866,11 @@
      "title": "Overnight ports — kimi",
      "busy": false,
      "updatedAt": 1797842988946
-    },
-    {
-     "title": "@Master · Port assignment from Master — matrix in C:\\User…",
-     "busy": false,
-     "updatedAt": 1797851272775
     }
    ],
-   "taskTotal": 32,
-   "openTasks": 0,
-   "lastUpdate": 1798624225865
+   "taskTotal": 33,
+   "openTasks": 1,
+   "lastUpdate": 1798627944873
   },
   {
    "id": "6749185c-c66e-4362-957e-cdadb8411d17",
@@ -1122,9 +1122,14 @@
    "name": "Asia Run",
    "title": "Backtest Runner — Asia (Regimes)",
    "activity": "waiting-on-you",
-   "busy": false,
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Asia Run — bt asia_box_break_dailyatr",
+     "busy": true,
+     "updatedAt": 1798627982266
+    },
     {
      "title": "Asia Run — box_break first test",
      "busy": false,
@@ -1179,16 +1184,11 @@
      "title": "Atlas overnight queue job 1/4 — Asia Run. FRESH thread, one",
      "busy": false,
      "updatedAt": 1798531350586
-    },
-    {
-     "title": "Asia Run — ASIADRV + filtered-drift port",
-     "busy": false,
-     "updatedAt": 1798509320618
     }
    ],
-   "taskTotal": 36,
-   "openTasks": 0,
-   "lastUpdate": 1798619916071
+   "taskTotal": 37,
+   "openTasks": 1,
+   "lastUpdate": 1798627982266
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1791,6 +1791,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Engine ping — Atlas",
+     "busy": false,
+     "updatedAt": 1798627884125
+    },
+    {
      "title": "Atlas queue update 03:25",
      "busy": false,
      "updatedAt": 1798619213514
@@ -1844,23 +1849,18 @@
      "title": "Atlas restart on iceman",
      "busy": false,
      "updatedAt": 1798600937038
-    },
-    {
-     "title": "Regimes restart — overnight queue",
-     "busy": false,
-     "updatedAt": 1798591915547
     }
    ],
-   "taskTotal": 85,
+   "taskTotal": 86,
    "openTasks": 0,
-   "lastUpdate": 1798619213514
+   "lastUpdate": 1798627884125
   },
   {
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -1870,8 +1870,8 @@
     },
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
-     "busy": true,
-     "updatedAt": 1798627859046
+     "busy": false,
+     "updatedAt": 1798627909003
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -1890,8 +1890,8 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 1,
-   "lastUpdate": 1798627859046
+   "openTasks": 0,
+   "lastUpdate": 1798627909003
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
@@ -2761,14 +2761,14 @@
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Vega — score streams r7",
-     "busy": true,
-     "updatedAt": 1798627490548
+     "busy": false,
+     "updatedAt": 1798627963150
     },
     {
      "title": "Vega — reconcile streams6 rejects",
@@ -2827,8 +2827,8 @@
     }
    ],
    "taskTotal": 247,
-   "openTasks": 1,
-   "lastUpdate": 1798627490548
+   "openTasks": 0,
+   "lastUpdate": 1798627963150
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
@@ -3491,9 +3491,9 @@
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "idle",
-   "busy": false,
-   "waitingForTeammates": true,
+   "activity": "working",
+   "busy": true,
+   "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Executor verification pass",
