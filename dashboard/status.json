@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T12:45:15.186484+00:00",
+ "updated": "2026-12-30T12:47:15.116637+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1388,14 +1388,14 @@
    "id": "16ce2ae2-af14-45ad-a496-99baa95bcfc4",
    "name": "Gauge",
    "title": "Verification & Honest Numbers (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Finish liq_sweep verify",
-     "busy": true,
-     "updatedAt": 1798634693316
+     "busy": false,
+     "updatedAt": 1798634765200
     },
     {
      "title": "Verify liq_sweep_reclaim",
@@ -1454,8 +1454,8 @@
     }
    ],
    "taskTotal": 50,
-   "openTasks": 1,
-   "lastUpdate": 1798634693316
+   "openTasks": 0,
+   "lastUpdate": 1798634765200
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
@@ -1876,7 +1876,7 @@
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
      "busy": false,
-     "updatedAt": 1798634121368
+     "updatedAt": 1798634765214
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -1891,7 +1891,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1798634121368
+   "lastUpdate": 1798634765214
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
