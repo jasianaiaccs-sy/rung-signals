@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T08:37:14.939893+00:00",
+ "updated": "2026-12-30T08:39:24.919982+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1122,13 +1122,13 @@
    "name": "Asia Run",
    "title": "Backtest Runner — Asia (Regimes)",
    "activity": "waiting-on-you",
-   "busy": true,
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Asia Run — box_break first test",
-     "busy": true,
-     "updatedAt": 1798619809438
+     "busy": false,
+     "updatedAt": 1798619916071
     },
     {
      "title": "Asia prior_rtr v1.1 first test",
@@ -1187,8 +1187,8 @@
     }
    ],
    "taskTotal": 36,
-   "openTasks": 1,
-   "lastUpdate": 1798619809438
+   "openTasks": 0,
+   "lastUpdate": 1798619916071
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1393,6 +1393,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Gauge verify — asia_box_break",
+     "busy": true,
+     "updatedAt": 1798619940508
+    },
+    {
      "title": "Gauge verify asia_prior_rtr v1.1",
      "busy": true,
      "updatedAt": 1798619805917
@@ -1446,16 +1451,11 @@
      "title": "#Gauge re-audit batch 3 — 2026-12-29 07:51",
      "busy": false,
      "updatedAt": 1798548831317
-    },
-    {
-     "title": "#Atlas overnight 04:51 4/4 - Gauge re-audit batch 2",
-     "busy": false,
-     "updatedAt": 1798538111172
     }
    ],
-   "taskTotal": 44,
-   "openTasks": 1,
-   "lastUpdate": 1798619805917
+   "taskTotal": 45,
+   "openTasks": 2,
+   "lastUpdate": 1798619940508
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
@@ -1871,7 +1871,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798619326229
+     "updatedAt": 1798619934429
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -1891,7 +1891,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1798619326229
+   "lastUpdate": 1798619934429
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
