@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T08:11:16.281997+00:00",
+ "updated": "2026-12-30T08:13:16.394704+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -803,14 +803,14 @@
    "id": "c306f0dc-2a0e-43f4-bbbd-b77bb671e173",
    "name": "Surge Run",
    "title": "Backtest Runner — Surge (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Restart stalled jobs — pool reopened",
-     "busy": true,
-     "updatedAt": 1798617161916
+     "busy": false,
+     "updatedAt": 1798618371666
     },
     {
      "title": "First test: nqes_disloc overnight reversion",
@@ -869,8 +869,8 @@
     }
    ],
    "taskTotal": 31,
-   "openTasks": 1,
-   "lastUpdate": 1798617161916
+   "openTasks": 0,
+   "lastUpdate": 1798618371666
   },
   {
    "id": "6749185c-c66e-4362-957e-cdadb8411d17",
@@ -1859,8 +1859,8 @@
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -1870,8 +1870,8 @@
     },
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
-     "busy": false,
-     "updatedAt": 1798618002815
+     "busy": true,
+     "updatedAt": 1798618393116
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -1890,8 +1890,8 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 0,
-   "lastUpdate": 1798618002815
+   "openTasks": 1,
+   "lastUpdate": 1798618393116
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
