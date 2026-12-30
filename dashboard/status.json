@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T11:20:16.960280+00:00",
+ "updated": "2026-12-30T11:21:17.383690+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1395,7 +1395,7 @@
     {
      "title": "Verify box_break_dailyatr",
      "busy": true,
-     "updatedAt": 1798629560416
+     "updatedAt": 1798629667982
     },
     {
      "title": "Gauge finish box_break verdict",
@@ -1455,7 +1455,7 @@
    ],
    "taskTotal": 47,
    "openTasks": 1,
-   "lastUpdate": 1798629560416
+   "lastUpdate": 1798629667982
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
