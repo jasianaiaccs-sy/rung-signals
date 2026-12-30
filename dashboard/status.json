@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T21:15:17.042413+00:00",
+ "updated": "2026-12-30T07:46:20.987465+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -808,6 +808,26 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "First test: nqes_disloc overnight reversion",
+     "busy": false,
+     "updatedAt": 1798601783891
+    },
+    {
+     "title": "Re-dispatch: nqes_disloc run + spec sanity",
+     "busy": false,
+     "updatedAt": 1798600689328
+    },
+    {
+     "title": "Surge Run nqes_disloc first test",
+     "busy": false,
+     "updatedAt": 1798594282750
+    },
+    {
+     "title": "Surge Run hv_ovn_drive first test — 19:50",
+     "busy": false,
+     "updatedAt": 1798592796035
+    },
+    {
      "title": "#Surge Run hv_ovn_drive first test — 2026-12-29 07:51",
      "busy": false,
      "updatedAt": 1798548833795
@@ -846,31 +866,11 @@
      "title": "Surge Run — IV backwardation",
      "busy": false,
      "updatedAt": 1797755582458
-    },
-    {
-     "title": "Surge Run — DST sweep",
-     "busy": false,
-     "updatedAt": 1797755088603
-    },
-    {
-     "title": "Surge Run — HV backtest",
-     "busy": false,
-     "updatedAt": 1797755011770
-    },
-    {
-     "title": "Surge Run — finish HV backtest",
-     "busy": false,
-     "updatedAt": 1797754625006
-    },
-    {
-     "title": "Surge Run — finish HV backtest",
-     "busy": false,
-     "updatedAt": 1797754432507
     }
    ],
-   "taskTotal": 26,
+   "taskTotal": 30,
    "openTasks": 0,
-   "lastUpdate": 1798548833795
+   "lastUpdate": 1798601783891
   },
   {
    "id": "6749185c-c66e-4362-957e-cdadb8411d17",
@@ -1126,6 +1126,31 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "First test: prior_rtr v1.1",
+     "busy": false,
+     "updatedAt": 1798606118174
+    },
+    {
+     "title": "First test: deadslot break retest hold",
+     "busy": false,
+     "updatedAt": 1798604800107
+    },
+    {
+     "title": "First test: handoff vwap fade",
+     "busy": false,
+     "updatedAt": 1798603425694
+    },
+    {
+     "title": "Asia Run handoff_range_fade first test",
+     "busy": false,
+     "updatedAt": 1798594593466
+    },
+    {
+     "title": "Asia Run prior_rtr_range_fade v1 first test — 19:50",
+     "busy": false,
+     "updatedAt": 1798592252198
+    },
+    {
      "title": "#Asia Run deadslot v1.1 confirm — 2026-12-29 07:51",
      "busy": false,
      "updatedAt": 1798549005284
@@ -1159,36 +1184,11 @@
      "title": "@Asia · Run the new Asia overnight lane spec: C:\\Users\\…",
      "busy": false,
      "updatedAt": 1798449466863
-    },
-    {
-     "title": "#Asia Run — ASIADRV port test restart",
-     "busy": false,
-     "updatedAt": 1798448225344
-    },
-    {
-     "title": "Asia Run: IDB_OVN_V17V22 backtest",
-     "busy": false,
-     "updatedAt": 1798428775993
-    },
-    {
-     "title": "Asia Run: postrth drift fade v1.2",
-     "busy": false,
-     "updatedAt": 1798426763121
-    },
-    {
-     "title": "Union sim: variant B (Asia Run)",
-     "busy": false,
-     "updatedAt": 1798048091091
-    },
-    {
-     "title": "#Asia Run subwindow long run",
-     "busy": false,
-     "updatedAt": 1797951128516
     }
    ],
-   "taskTotal": 28,
+   "taskTotal": 33,
    "openTasks": 0,
-   "lastUpdate": 1798549005284
+   "lastUpdate": 1798606118174
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1393,6 +1393,46 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Verify deadslot retest-hold result",
+     "busy": false,
+     "updatedAt": 1798608444826
+    },
+    {
+     "title": "@Atlas · Atlas (23:03 ET). One job: sanity-verify Asia h…",
+     "busy": false,
+     "updatedAt": 1798608444770
+    },
+    {
+     "title": "Spec sanity + result verification",
+     "busy": false,
+     "updatedAt": 1798604558750
+    },
+    {
+     "title": "First test: nqes_disloc overnight reversion",
+     "busy": false,
+     "updatedAt": 1798604558696
+    },
+    {
+     "title": "Re-dispatch: nqes_disloc run + spec sanity",
+     "busy": false,
+     "updatedAt": 1798600686072
+    },
+    {
+     "title": "Gauge spec sanity: Asia handoff_range_fade + Surge nqes_disloc",
+     "busy": false,
+     "updatedAt": 1798594274429
+    },
+    {
+     "title": "Gauge verify 19:50 first-test runs (Asia prior_rtr + Surge hv_ovn)",
+     "busy": false,
+     "updatedAt": 1798594249340
+    },
+    {
+     "title": "Gauge re-audit batch 3 — deadslot v1.1 + hv_ovn spec",
+     "busy": false,
+     "updatedAt": 1798592035843
+    },
+    {
      "title": "#Gauge re-audit batch 3 — 2026-12-29 07:51",
      "busy": false,
      "updatedAt": 1798548831317
@@ -1411,51 +1451,11 @@
      "title": "Gauge — re-audit latest results",
      "busy": false,
      "updatedAt": 1798509433614
-    },
-    {
-     "title": "Gauge union-sim: asia_carry + NR8-OVN",
-     "busy": false,
-     "updatedAt": 1798499878213
-    },
-    {
-     "title": "Gauge: union sim of new candidates + IDB kill filing",
-     "busy": false,
-     "updatedAt": 1798491186479
-    },
-    {
-     "title": "#Gauge restart - re-audit latest results",
-     "busy": false,
-     "updatedAt": 1798477022501
-    },
-    {
-     "title": "Gauge: verify IDB_OVN_V17V22 kill + asia_carry union check",
-     "busy": false,
-     "updatedAt": 1798428984615
-    },
-    {
-     "title": "@Master · Independent verification needed before the ~9 A…",
-     "busy": false,
-     "updatedAt": 1798150669770
-    },
-    {
-     "title": "Gauge — re-confirm volt v3 + clear queue",
-     "busy": false,
-     "updatedAt": 1797821016734
-    },
-    {
-     "title": "Gauge — file volt_open_reversal KILL",
-     "busy": false,
-     "updatedAt": 1797820843929
-    },
-    {
-     "title": "Gauge — write DESK_RULEBOOK.md",
-     "busy": false,
-     "updatedAt": 1797820486534
     }
    ],
-   "taskTotal": 34,
+   "taskTotal": 42,
    "openTasks": 0,
-   "lastUpdate": 1798548831317
+   "lastUpdate": 1798608444826
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
@@ -1539,6 +1539,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Surge next spec — hv_ovn_drive KILLED under flagged spec",
+     "busy": false,
+     "updatedAt": 1798593417508
+    },
+    {
      "title": "#Atlas overnight 04:51 3/4 - Surge file hv_ovn spec",
      "busy": false,
      "updatedAt": 1798538238661
@@ -1592,16 +1597,11 @@
      "title": "Surge — V2 spec v2",
      "busy": false,
      "updatedAt": 1797760229452
-    },
-    {
-     "title": "Surge — V2 spec (Claude)",
-     "busy": false,
-     "updatedAt": 1797758163796
     }
    ],
-   "taskTotal": 21,
+   "taskTotal": 22,
    "openTasks": 0,
-   "lastUpdate": 1798538238661
+   "lastUpdate": 1798593417508
   },
   {
    "id": "27cadd1b-0e68-427f-a77f-87f3dc30d613",
@@ -1718,6 +1718,26 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Spec: prior_rtr v1.1 lookahead patch",
+     "busy": false,
+     "updatedAt": 1798608444947
+    },
+    {
+     "title": "@Atlas · Atlas (23:03 ET). One job: write the NEXT Asia …",
+     "busy": false,
+     "updatedAt": 1798604221471
+    },
+    {
+     "title": "Asia next overnight spec - 22:37",
+     "busy": false,
+     "updatedAt": 1798602976525
+    },
+    {
+     "title": "Asia next spec — prior_rtr_range_fade KILLED",
+     "busy": false,
+     "updatedAt": 1798593375020
+    },
+    {
      "title": "#Asia next overnight idea spec — 2026-12-29 07:51",
      "busy": false,
      "updatedAt": 1798549830246
@@ -1756,31 +1776,11 @@
      "title": "Asia next hypothesis #2",
      "busy": false,
      "updatedAt": 1798505498565
-    },
-    {
-     "title": "Asia next hypothesis after signflip kill",
-     "busy": false,
-     "updatedAt": 1798501570057
-    },
-    {
-     "title": "Asia: corrected first-hour continuation spec",
-     "busy": false,
-     "updatedAt": 1798491186230
-    },
-    {
-     "title": "#Asia restart - next overnight idea spec",
-     "busy": false,
-     "updatedAt": 1798477003935
-    },
-    {
-     "title": "#Asia — next overnight idea (restart 2/4)",
-     "busy": false,
-     "updatedAt": 1798449505441
     }
    ],
-   "taskTotal": 31,
+   "taskTotal": 35,
    "openTasks": 0,
-   "lastUpdate": 1798549830246
+   "lastUpdate": 1798608444947
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -1793,67 +1793,67 @@
     {
      "title": "Engine ping — Atlas",
      "busy": false,
-     "updatedAt": 1798577483854
+     "updatedAt": 1798613471512
+    },
+    {
+     "title": "Engine ping",
+     "busy": false,
+     "updatedAt": 1798613247262
     },
     {
      "title": "Engine ping — Atlas",
      "busy": false,
-     "updatedAt": 1798576095390
+     "updatedAt": 1798613472611
+    },
+    {
+     "title": "Engine ping",
+     "busy": false,
+     "updatedAt": 1798607856234
     },
     {
      "title": "Engine ping — Atlas",
      "busy": false,
-     "updatedAt": 1798570273999
+     "updatedAt": 1798613472591
     },
     {
-     "title": "Engine ping — Atlas",
+     "title": "retest-hold result — next Asia class",
      "busy": false,
-     "updatedAt": 1798573873978
+     "updatedAt": 1798604818243
     },
     {
-     "title": "Engine ping — Atlas",
+     "title": "vwap_fade void — pick Asia's next class",
      "busy": false,
-     "updatedAt": 1798563081585
+     "updatedAt": 1798604350845
     },
     {
-     "title": "Engine ping — Atlas",
+     "title": "Kills confirmed — next lane moves",
      "busy": false,
-     "updatedAt": 1798559470868
+     "updatedAt": 1798603060230
     },
     {
-     "title": "Engine ping — Atlas",
+     "title": "Atlas restart on iceman",
      "busy": false,
-     "updatedAt": 1798559481689
-    },
-    {
-     "title": "Engine ping — Atlas",
-     "busy": false,
-     "updatedAt": 1798552274796
-    },
-    {
-     "title": "Engine ping — Atlas",
-     "busy": false,
-     "updatedAt": 1798550828156
+     "updatedAt": 1798600937038
     },
     {
      "title": "Regimes restart — overnight queue",
      "busy": false,
-     "updatedAt": 1798549830801
+     "updatedAt": 1798591915547
     },
     {
      "title": "Engine ping — Atlas",
      "busy": false,
-     "updatedAt": 1798548702044
+     "updatedAt": 1798595474848
     },
     {
-     "title": "Engine ping — Atlas",
+     "title": "Stalled 07:51 batch — re-dispatch",
      "busy": false,
-     "updatedAt": 1798548677395
+     "updatedAt": 1798595276353
     }
    ],
-   "taskTotal": 68,
+   "taskTotal": 83,
    "openTasks": 0,
-   "lastUpdate": 1798577483854
+   "lastUpdate": 1798613472611
   },
   {
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
@@ -1871,12 +1871,12 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798577486592
+     "updatedAt": 1798613475238
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
      "busy": false,
-     "updatedAt": 1798577246358
+     "updatedAt": 1798615048522
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -1886,12 +1886,12 @@
     {
      "title": "Main",
      "busy": false,
-     "updatedAt": 1798577486597
+     "updatedAt": 1798613475243
     }
    ],
    "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1798577486597
+   "lastUpdate": 1798615048522
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
@@ -1901,6 +1901,21 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Edge — forward tracker refresh Dec 29",
+     "busy": false,
+     "updatedAt": 1798592220624
+    },
+    {
+     "title": "Edge — empty-day session mining (re-dispatch)",
+     "busy": false,
+     "updatedAt": 1798587069844
+    },
+    {
+     "title": "Edge — empty-day session mining",
+     "busy": false,
+     "updatedAt": 1798590258489
+    },
     {
      "title": "@Chief · Project folder: C:\\Users\\jasia\\ScratchTrading. …",
      "busy": false,
@@ -1945,26 +1960,11 @@
      "title": "@Chief · New mining question — the ONLY verified edge le…",
      "busy": false,
      "updatedAt": 1797638451583
-    },
-    {
-     "title": "New mining direction — the NY daily directional family is ex",
-     "busy": false,
-     "updatedAt": 1797608648905
-    },
-    {
-     "title": "Edge: first NQ mining pass",
-     "busy": false,
-     "updatedAt": 1797630608444
-    },
-    {
-     "title": "Main",
-     "busy": false,
-     "updatedAt": 1797728863927
     }
    ],
-   "taskTotal": 12,
+   "taskTotal": 15,
    "openTasks": 0,
-   "lastUpdate": 1798538207962
+   "lastUpdate": 1798592220624
   },
   {
    "id": "53a22069-90a7-4dce-9fb3-2c4d7b5ba261",
@@ -1974,6 +1974,21 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Size — close 3 funded-stage mechanics",
+     "busy": false,
+     "updatedAt": 1798604331086
+    },
+    {
+     "title": "Size — conditional funded sizing",
+     "busy": false,
+     "updatedAt": 1798599545449
+    },
+    {
+     "title": "@MausBot · The funded bottleneck is now proven twice (Ledg…",
+     "busy": false,
+     "updatedAt": 1798595884410
+    },
     {
      "title": "Sizing resume — Size (fixed vs ramping) Dec 29",
      "busy": false,
@@ -2002,21 +2017,41 @@
     {
      "title": "Main",
      "busy": false,
-     "updatedAt": 1797604265946
+     "updatedAt": 1798595881170
     }
    ],
-   "taskTotal": 6,
+   "taskTotal": 9,
    "openTasks": 0,
-   "lastUpdate": 1798531106799
+   "lastUpdate": 1798604331086
   },
   {
    "id": "bf01a03b-ec79-4587-8abf-593d17ab9268",
    "name": "Firms",
    "title": "Prop Firm Research (JS ALGO)",
-   "activity": "idle",
+   "activity": "dead",
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Firms resume — EVT-FADE news rules Dec 29 PM",
+     "busy": false,
+     "updatedAt": 1798592255031
+    },
+    {
+     "title": "Firm speed ranking (retry #2)",
+     "busy": false,
+     "updatedAt": 1798582943338
+    },
+    {
+     "title": "Firm speed-to-payout ranking (retry)",
+     "busy": false,
+     "updatedAt": 1798582619499
+    },
+    {
+     "title": "Firm speed-to-payout ranking for our book",
+     "busy": false,
+     "updatedAt": 1798582486436
+    },
     {
      "title": "Firms restart — EVT-FADE news rules",
      "busy": false,
@@ -2056,16 +2091,11 @@
      "title": "Firms: rulebook matrix",
      "busy": false,
      "updatedAt": 1797604726266
-    },
-    {
-     "title": "Main",
-     "busy": false,
-     "updatedAt": 1797604265299
     }
    ],
-   "taskTotal": 9,
+   "taskTotal": 13,
    "openTasks": 0,
-   "lastUpdate": 1798548840864
+   "lastUpdate": 1798592255031
   },
   {
    "id": "1efb4216-0cd5-492c-bd7f-ebabbec9da03",
@@ -2075,6 +2105,11 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "What cuts time-to-payout — perspective sweep",
+     "busy": false,
+     "updatedAt": 1798581382165
+    },
     {
      "title": "@Chief · Project folder: C:\\Users\\jasia\\ScratchTrading. …",
      "busy": false,
@@ -2103,12 +2138,12 @@
     {
      "title": "Main",
      "busy": false,
-     "updatedAt": 1797604385126
+     "updatedAt": 1798581378920
     }
    ],
-   "taskTotal": 6,
+   "taskTotal": 7,
    "openTasks": 0,
-   "lastUpdate": 1798538153976
+   "lastUpdate": 1798581382165
   },
   {
    "id": "c169b5a6-15db-4535-87b4-eaa918b4cb9c",
@@ -2118,6 +2153,11 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Verify — Truth (NYAM H2 single holdout)",
+     "busy": false,
+     "updatedAt": 1798592452743
+    },
     {
      "title": "Verify LONDRV pending-emit path",
      "busy": false,
@@ -2166,12 +2206,12 @@
     {
      "title": "Main",
      "busy": false,
-     "updatedAt": 1798559643964
+     "updatedAt": 1798592313325
     }
    ],
-   "taskTotal": 10,
+   "taskTotal": 11,
    "openTasks": 0,
-   "lastUpdate": 1798559644136
+   "lastUpdate": 1798592452743
   },
   {
    "id": "9e79bbc1-4f6a-49fa-b4c1-7c38aed3738d",
@@ -2181,6 +2221,11 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Review — NY AM H2 capped-risk audit Dec 29",
+     "busy": false,
+     "updatedAt": 1798592288641
+    },
     {
      "title": "Critic audit EVT-FADE clean",
      "busy": false,
@@ -2217,9 +2262,9 @@
      "updatedAt": 1797605631605
     }
    ],
-   "taskTotal": 7,
+   "taskTotal": 8,
    "openTasks": 0,
-   "lastUpdate": 1798476934783
+   "lastUpdate": 1798592288641
   },
   {
    "id": "bd40e229-551b-4adf-9ac7-dff4f9d247d2",
@@ -2229,6 +2274,11 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Backtest — Prove (Asia A1-AFH-MOM tune)",
+     "busy": false,
+     "updatedAt": 1798592553469
+    },
     {
      "title": "Backtest resume — Prove (Round 24 EVT-FADE cross-asset) Dec 29",
      "busy": false,
@@ -2265,9 +2315,9 @@
      "updatedAt": 1797604265603
     }
    ],
-   "taskTotal": 7,
+   "taskTotal": 8,
    "openTasks": 0,
-   "lastUpdate": 1798531159357
+   "lastUpdate": 1798592553469
   },
   {
    "id": "656747b2-ea05-4032-bcc3-271b71318526",
@@ -2277,6 +2327,31 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Strategy resume — Lens (Asia candidate) Dec 29 PM",
+     "busy": false,
+     "updatedAt": 1798592176367
+    },
+    {
+     "title": "Lens — outside stream hunt",
+     "busy": false,
+     "updatedAt": 1798590191613
+    },
+    {
+     "title": "Outside sweep (retry #2)",
+     "busy": false,
+     "updatedAt": 1798582924349
+    },
+    {
+     "title": "Outside sweep — how real firms-rinsers do it (retry)",
+     "busy": false,
+     "updatedAt": 1798582633601
+    },
+    {
+     "title": "Outside sweep — how real firms-rinsers do it",
+     "busy": false,
+     "updatedAt": 1798582486562
+    },
     {
      "title": "Strategy restart — Lens (Asia candidate)",
      "busy": false,
@@ -2311,16 +2386,11 @@
      "title": "Lens: first strategy sweep",
      "busy": false,
      "updatedAt": 1797613496772
-    },
-    {
-     "title": "Main",
-     "busy": false,
-     "updatedAt": 1797604264616
     }
    ],
-   "taskTotal": 8,
+   "taskTotal": 13,
    "openTasks": 0,
-   "lastUpdate": 1798550734871
+   "lastUpdate": 1798592176367
   },
   {
    "id": "aa708ea4-bac7-403a-96ac-8427a77b511c",
@@ -2330,6 +2400,11 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "JS ALGO restart — batch 2",
+     "busy": false,
+     "updatedAt": 1798592567561
+    },
     {
      "title": "JS ALGO restart — batch 2",
      "busy": false,
@@ -2384,16 +2459,11 @@
      "title": "@Master · Fleet watchdog notice from Master (Chief of Sta…",
      "busy": false,
      "updatedAt": 1798427262047
-    },
-    {
-     "title": "Chief — switch JS ALGO fleet off dead router",
-     "busy": false,
-     "updatedAt": 1797817916865
     }
    ],
-   "taskTotal": 19,
+   "taskTotal": 20,
    "openTasks": 0,
-   "lastUpdate": 1798550735110
+   "lastUpdate": 1798592567561
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
@@ -2696,6 +2766,51 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Vega — score streams4",
+     "busy": false,
+     "updatedAt": 1798599203430
+    },
+    {
+     "title": "Vega — MOC wider-era check",
+     "busy": false,
+     "updatedAt": 1798597998276
+    },
+    {
+     "title": "Vega — score streams3",
+     "busy": false,
+     "updatedAt": 1798597709483
+    },
+    {
+     "title": "Vega — score streams2 batch",
+     "busy": false,
+     "updatedAt": 1798594447579
+    },
+    {
+     "title": "Vega — score Lens streams",
+     "busy": false,
+     "updatedAt": 1798593185850
+    },
+    {
+     "title": "Vega — score Scout streams2",
+     "busy": false,
+     "updatedAt": 1798587582155
+    },
+    {
+     "title": "Score Scout #1 stream + dead-day causal hunt",
+     "busy": false,
+     "updatedAt": 1798585271568
+    },
+    {
+     "title": "Everything-we-have inventory (retry)",
+     "busy": false,
+     "updatedAt": 1798582915028
+    },
+    {
+     "title": "Everything-we-have inventory — unwired verified edges",
+     "busy": false,
+     "updatedAt": 1798582608005
+    },
+    {
      "title": "Executor verification pass",
      "busy": false,
      "updatedAt": 1798558006727
@@ -2709,56 +2824,11 @@
      "title": "Rung resume — Vega",
      "busy": false,
      "updatedAt": 1798532476137
-    },
-    {
-     "title": "Rung resume — Scout + Vega",
-     "busy": false,
-     "updatedAt": 1798510273775
-    },
-    {
-     "title": "Rung resume — Scout + Vega",
-     "busy": false,
-     "updatedAt": 1798501893814
-    },
-    {
-     "title": "Rung resume — Scout + Vega",
-     "busy": false,
-     "updatedAt": 1798491100879
-    },
-    {
-     "title": "Rung restart — orphaned jobs",
-     "busy": false,
-     "updatedAt": 1798477023847
-    },
-    {
-     "title": "Score Hunt K six specs",
-     "busy": false,
-     "updatedAt": 1798466735222
-    },
-    {
-     "title": "Score Hunt K six specs",
-     "busy": false,
-     "updatedAt": 1798466712219
-    },
-    {
-     "title": "Score Hunt K six specs",
-     "busy": false,
-     "updatedAt": 1798466633525
-    },
-    {
-     "title": "Vega next backtest step",
-     "busy": false,
-     "updatedAt": 1798433511666
-    },
-    {
-     "title": "@Scout · @Vega — Hunt K is filed: `C:\\Users\\jasia\\.openm…",
-     "busy": false,
-     "updatedAt": 1797817853313
     }
    ],
-   "taskTotal": 234,
+   "taskTotal": 243,
    "openTasks": 0,
-   "lastUpdate": 1798558006727
+   "lastUpdate": 1798599203430
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
@@ -2988,6 +3058,31 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Ledger — qualifier anatomy (consume)",
+     "busy": false,
+     "updatedAt": 1798600705209
+    },
+    {
+     "title": "Ledger — qualifier anatomy (finish)",
+     "busy": false,
+     "updatedAt": 1798600256066
+    },
+    {
+     "title": "Ledger — qualifier anatomy (retry)",
+     "busy": false,
+     "updatedAt": 1798599983932
+    },
+    {
+     "title": "Ledger — funded qualifier anatomy",
+     "busy": false,
+     "updatedAt": 1798599467523
+    },
+    {
+     "title": "Funded sprint sizing — verify Cashier claim",
+     "busy": false,
+     "updatedAt": 1798582201570
+    },
+    {
      "title": "Rung restart — orphaned jobs",
      "busy": false,
      "updatedAt": 1798476747291
@@ -3021,36 +3116,11 @@
      "title": "Ledger Q1A_ATR280 extra",
      "busy": false,
      "updatedAt": 1797491678288
-    },
-    {
-     "title": "@Vega · Vega LRX extra-band L1-L3 freeze: ALL KILL vs d…",
-     "busy": false,
-     "updatedAt": 1797488862080
-    },
-    {
-     "title": "Ledger Q1E255 extra 10",
-     "busy": false,
-     "updatedAt": 1797488233562
-    },
-    {
-     "title": "Ledger combo first-come",
-     "busy": false,
-     "updatedAt": 1797483939610
-    },
-    {
-     "title": "Ledger combo first-come",
-     "busy": false,
-     "updatedAt": 1797482229752
-    },
-    {
-     "title": "Session books legal on prop",
-     "busy": false,
-     "updatedAt": 1797476574159
     }
    ],
-   "taskTotal": 30,
+   "taskTotal": 35,
    "openTasks": 0,
-   "lastUpdate": 1798476747291
+   "lastUpdate": 1798600705209
   },
   {
    "id": "ac395fb1-0202-4f4b-a044-efc52b8877d3",
@@ -3060,6 +3130,41 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Scout — streams round 4 (non-price triggers)",
+     "busy": false,
+     "updatedAt": 1798598358250
+    },
+    {
+     "title": "Scout — streams round 3",
+     "busy": false,
+     "updatedAt": 1798596574836
+    },
+    {
+     "title": "Rung resume — Scout",
+     "busy": false,
+     "updatedAt": 1798591981513
+    },
+    {
+     "title": "Scout streams2 — wider-net hunt",
+     "busy": false,
+     "updatedAt": 1798586934446
+    },
+    {
+     "title": "Stream hunt v3 — on Kimi",
+     "busy": false,
+     "updatedAt": 1798582895842
+    },
+    {
+     "title": "Stream hunt v2 — everything past + new",
+     "busy": false,
+     "updatedAt": 1798582608266
+    },
+    {
+     "title": "Stream hunt — decorrelated legs for qualifying days",
+     "busy": false,
+     "updatedAt": 1798582482637
+    },
     {
      "title": "Rung resume — Scout",
      "busy": false,
@@ -3084,46 +3189,11 @@
      "title": "Rung resume — Scout + Vega",
      "busy": false,
      "updatedAt": 1798501893649
-    },
-    {
-     "title": "Rung resume — Scout + Vega",
-     "busy": false,
-     "updatedAt": 1798491101526
-    },
-    {
-     "title": "Rung restart — orphaned jobs",
-     "busy": false,
-     "updatedAt": 1798477022312
-    },
-    {
-     "title": "Scout next hunt file",
-     "busy": false,
-     "updatedAt": 1798433511694
-    },
-    {
-     "title": "Scout · next hunt spec on Zen",
-     "busy": false,
-     "updatedAt": 1797817912519
-    },
-    {
-     "title": "@MausBot · work",
-     "busy": false,
-     "updatedAt": 1797744214622
-    },
-    {
-     "title": "Rung restart — Scout: Hunt K specs",
-     "busy": false,
-     "updatedAt": 1797655941907
-    },
-    {
-     "title": "Scout Hunt J specs",
-     "busy": false,
-     "updatedAt": 1797510798373
     }
    ],
-   "taskTotal": 60,
+   "taskTotal": 67,
    "openTasks": 0,
-   "lastUpdate": 1798548829999
+   "lastUpdate": 1798598358250
   },
   {
    "id": "2321ca95-883c-4ab1-b168-211dd85ebd84",
@@ -3133,6 +3203,16 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Audit — verify ONCARRY_S52 funded",
+     "busy": false,
+     "updatedAt": 1798593954778
+    },
+    {
+     "title": "Verify ONCARRY funded stream",
+     "busy": false,
+     "updatedAt": 1798585727859
+    },
     {
      "title": "Verify LONDRV pending-emit path",
      "busy": false,
@@ -3182,21 +3262,11 @@
      "title": "Audit Q1A_ATR280",
      "busy": false,
      "updatedAt": 1797491863666
-    },
-    {
-     "title": "Audit V4 Q1E255",
-     "busy": false,
-     "updatedAt": 1797488047051
-    },
-    {
-     "title": "Audit stack_nooc KEEP",
-     "busy": false,
-     "updatedAt": 1797486138065
     }
    ],
-   "taskTotal": 38,
+   "taskTotal": 40,
    "openTasks": 0,
-   "lastUpdate": 1798559605994
+   "lastUpdate": 1798593954778
   },
   {
    "id": "088ca8a3-cea2-4580-896d-9fbcdb734854",
@@ -3280,6 +3350,16 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Backfill 2025-26 1m bars (retry)",
+     "busy": false,
+     "updatedAt": 1798585031386
+    },
+    {
+     "title": "Backfill 2025-26 1m bars",
+     "busy": false,
+     "updatedAt": 1798584713571
+    },
+    {
      "title": "@MausBot · Small engine-care fix, low priority, do when fr…",
      "busy": false,
      "updatedAt": 1798560684382
@@ -3328,21 +3408,11 @@
      "title": "AI health check",
      "busy": false,
      "updatedAt": 1797654902008
-    },
-    {
-     "title": "@MausBot · Small defect found in today's run, Rung folder …",
-     "busy": false,
-     "updatedAt": 1797633412728
-    },
-    {
-     "title": "Wire Q1A280_DROP_TTM eval book and verify Monday readiness",
-     "busy": false,
-     "updatedAt": 1797619688214
     }
    ],
-   "taskTotal": 41,
+   "taskTotal": 43,
    "openTasks": 0,
-   "lastUpdate": 1798560684382
+   "lastUpdate": 1798585031386
   },
   {
    "id": "f8ba5151-12e2-47c8-9c71-aa4ba326826e",
@@ -3352,6 +3422,21 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Qualifying-day manufacturing math (retry)",
+     "busy": false,
+     "updatedAt": 1798583138824
+    },
+    {
+     "title": "What cuts time-to-payout — Cashier on Grok",
+     "busy": false,
+     "updatedAt": 1798582536515
+    },
+    {
+     "title": "What cuts time-to-payout — perspective sweep (Cashier)",
+     "busy": false,
+     "updatedAt": 1798581396250
+    },
     {
      "title": "Cashier · payout plan money math",
      "busy": false,
@@ -3396,26 +3481,11 @@
      "title": "Cashier Q1A280 drop TTM",
      "busy": false,
      "updatedAt": 1797492821168
-    },
-    {
-     "title": "Cashier Q1A_ATR280",
-     "busy": false,
-     "updatedAt": 1797491931371
-    },
-    {
-     "title": "Cashier stack_nooc speed",
-     "busy": false,
-     "updatedAt": 1797485811581
-    },
-    {
-     "title": "Cashier session-book speed",
-     "busy": false,
-     "updatedAt": 1797480412197
     }
    ],
-   "taskTotal": 25,
+   "taskTotal": 28,
    "openTasks": 0,
-   "lastUpdate": 1798426804295
+   "lastUpdate": 1798583138824
   },
   {
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
@@ -3492,10 +3562,10 @@
   }
  ],
  "signals": {
-  "asOf": "2026-12-29",
-  "dataThrough": "2026-12-29 16:10 ET",
+  "asOf": "2026-12-30",
+  "dataThrough": "2026-12-30 02:30 ET",
   "vixSkip": false,
-  "vixPrevClose": 15.43,
+  "vixPrevClose": 15.55,
   "trailGate": false,
   "trailPnl20": 1024.67,
   "member_watch": {
@@ -3524,36 +3594,11 @@
     "winPct": null
    }
   },
-  "signals": [
-   {
-    "date": "2026-12-29",
-    "side": "short",
-    "entry": 28144.25,
-    "stop": 28207.25,
-    "target": 27918.25,
-    "session": "RTH",
-    "candidate": "SMT_DIV",
-    "member": "SMT_DIV",
-    "entryBarTime": "09:46",
-    "riskPts": 63.0,
-    "sizing": "0 contract(s) at 1% risk on $100k: risk $0 ($63.0 pts), target ~$0 (226.0 pts). Scale contracts to your account size.",
-    "dsBucket": 1,
-    "bookMember": "",
-    "bookDrops": {},
-    "hi50Lag1": "fail",
-    "bookDrop": "",
-    "exitRule": null,
-    "experimental": true,
-    "vixSkip": false,
-    "trailGate": false,
-    "memberWatch": null,
-    "primary": false
-   }
-  ],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-29 16:10 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. 1 setup(s) for 2026-12-29. vixSkip=False (prior VIX close 15.43 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1024.7 pts — warming up, needs 20 logged book-days to arm).",
+  "signals": [],
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-30 02:30 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-30 as of 2026-12-30 02:30 ET. vixSkip=False (prior VIX close 15.55 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1024.7 pts — warming up, needs 20 logged book-days to arm).",
   "xsym": {
    "YM": {
-    "g5PassToday": false,
+    "g5PassToday": null,
     "hi50Today": false,
     "vixSkip": false,
     "signalsToday": 0,
@@ -3612,10 +3657,10 @@
     "note": "YM funded-book member specs on YM Yahoo 5m bars — pts space, NQ-fitted thresholds. Cell = G5+vix>=14+book gates, flagged not removed."
    },
    "ES": {
-    "g5PassToday": false,
+    "g5PassToday": null,
     "hi50Today": false,
     "vixSkip": false,
-    "signalsToday": 2,
+    "signalsToday": 0,
     "cellSignalsToday": 0,
     "memberWatch": {
      "V17_SCRATCH8_NOFRI": {
@@ -3659,55 +3704,14 @@
       "winPct": null
      }
     },
-    "signals": [
-     {
-      "member": "NR8_VOLDN_DAY_P40",
-      "side": "long",
-      "entryBarTime": "13:40",
-      "entry": 7442.0,
-      "stop": 7402.0,
-      "target": 7502.0,
-      "xsymCell": false,
-      "memberWatch": null,
-      "experimental": true,
-      "gates": {
-       "rthWin": true,
-       "notMon": true,
-       "hi50": true,
-       "notSurg": true,
-       "notNeg": true,
-       "notDropped": true,
-       "g5": false
-      }
-     },
-     {
-      "member": "SWP9_RNGCON_P40_R175",
-      "side": "long",
-      "entryBarTime": "13:40",
-      "entry": 7442.0,
-      "stop": 7402.0,
-      "target": 7512.0,
-      "xsymCell": false,
-      "memberWatch": null,
-      "experimental": true,
-      "gates": {
-       "rthWin": true,
-       "notMon": true,
-       "hi50": true,
-       "notSurg": true,
-       "notNeg": true,
-       "notDropped": true,
-       "g5": false
-      }
-     }
-    ],
+    "signals": [],
     "note": "ES funded-book member specs on ES Yahoo 5m bars — pts space, NQ-fitted thresholds. Cell = G5+vix>=14+book gates, flagged not removed."
    },
    "RTY": {
-    "g5PassToday": false,
+    "g5PassToday": null,
     "hi50Today": false,
     "vixSkip": false,
-    "signalsToday": 2,
+    "signalsToday": 0,
     "cellSignalsToday": 0,
     "memberWatch": {
      "V17_SCRATCH8_NOFRI": {
@@ -3759,48 +3763,7 @@
       "winPct": null
      }
     },
-    "signals": [
-     {
-      "member": "NR8_VOLDN_DAY_P40",
-      "side": "long",
-      "entryBarTime": "10:45",
-      "entry": 2707.2,
-      "stop": 2667.2,
-      "target": 2767.2,
-      "xsymCell": false,
-      "memberWatch": null,
-      "experimental": true,
-      "gates": {
-       "rthWin": true,
-       "notMon": true,
-       "hi50": true,
-       "notSurg": true,
-       "notNeg": true,
-       "notDropped": true,
-       "g5": false
-      }
-     },
-     {
-      "member": "SWP9_RNGCON_P40_R175",
-      "side": "long",
-      "entryBarTime": "12:15",
-      "entry": 2705.6,
-      "stop": 2665.6,
-      "target": 2775.6,
-      "xsymCell": false,
-      "memberWatch": null,
-      "experimental": true,
-      "gates": {
-       "rthWin": true,
-       "notMon": true,
-       "hi50": true,
-       "notSurg": true,
-       "notNeg": true,
-       "notDropped": true,
-       "g5": false
-      }
-     }
-    ],
+    "signals": [],
     "note": "RTY funded-book member specs on RTY Yahoo 5m bars — pts space, NQ-fitted thresholds. Cell = G5+vix>=14+book gates, flagged not removed."
    }
   }
