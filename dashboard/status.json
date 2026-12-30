@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T12:20:15.354519+00:00",
+ "updated": "2026-12-30T12:21:15.293268+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1395,7 +1395,7 @@
     {
      "title": "Verify liq_sweep_reclaim",
      "busy": true,
-     "updatedAt": 1798633175062
+     "updatedAt": 1798633274327
     },
     {
      "title": "Gauge — verify asia_box_break_dailyatr",
@@ -1455,7 +1455,7 @@
    ],
    "taskTotal": 49,
    "openTasks": 1,
-   "lastUpdate": 1798633175062
+   "lastUpdate": 1798633274327
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
@@ -1720,7 +1720,7 @@
     {
      "title": "Next Asia class spec 2",
      "busy": true,
-     "updatedAt": 1798633195828
+     "updatedAt": 1798633274575
     },
     {
      "title": "Asia — next hypothesis spec (#6)",
@@ -1780,7 +1780,7 @@
    ],
    "taskTotal": 40,
    "openTasks": 1,
-   "lastUpdate": 1798633195828
+   "lastUpdate": 1798633274575
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
