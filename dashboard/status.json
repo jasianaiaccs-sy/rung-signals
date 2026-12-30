@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T09:50:15.526801+00:00",
+ "updated": "2026-12-30T09:51:16.211059+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -803,14 +803,14 @@
    "id": "c306f0dc-2a0e-43f4-bbbd-b77bb671e173",
    "name": "Surge Run",
    "title": "Backtest Runner — Surge (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Surge Run nqes_disloc rerun check",
-     "busy": true,
-     "updatedAt": 1798624179977
+     "busy": false,
+     "updatedAt": 1798624225865
     },
     {
      "title": "Restart stalled jobs — pool reopened",
@@ -869,8 +869,8 @@
     }
    ],
    "taskTotal": 32,
-   "openTasks": 1,
-   "lastUpdate": 1798624179977
+   "openTasks": 0,
+   "lastUpdate": 1798624225865
   },
   {
    "id": "6749185c-c66e-4362-957e-cdadb8411d17",
@@ -1859,8 +1859,8 @@
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -1870,13 +1870,13 @@
     },
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
-     "busy": false,
-     "updatedAt": 1798620659058
+     "busy": true,
+     "updatedAt": 1798624273135
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
      "busy": false,
-     "updatedAt": 1798624130060
+     "updatedAt": 1798624233310
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -1890,8 +1890,8 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 0,
-   "lastUpdate": 1798624130060
+   "openTasks": 1,
+   "lastUpdate": 1798624273135
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
@@ -2768,7 +2768,7 @@
     {
      "title": "Vega — score Lens streams r2",
      "busy": true,
-     "updatedAt": 1798624212743
+     "updatedAt": 1798624267040
     },
     {
      "title": "Vega — score streams round 5",
@@ -2828,7 +2828,7 @@
    ],
    "taskTotal": 245,
    "openTasks": 1,
-   "lastUpdate": 1798624212743
+   "lastUpdate": 1798624267040
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
