@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T12:35:14.890354+00:00",
+ "updated": "2026-12-30T12:37:15.163026+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1122,9 +1122,14 @@
    "name": "Asia Run",
    "title": "Backtest Runner — Asia (Regimes)",
    "activity": "waiting-on-you",
-   "busy": false,
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Test prelondon_momentum",
+     "busy": true,
+     "updatedAt": 1798634229690
+    },
     {
      "title": "Asia Run — bt asia_liq_sweep_reclaim",
      "busy": false,
@@ -1179,16 +1184,11 @@
      "title": "Asia Run prior_rtr_range_fade v1 first test — 19:50",
      "busy": false,
      "updatedAt": 1798592252198
-    },
-    {
-     "title": "#Asia Run deadslot v1.1 confirm — 2026-12-29 07:51",
-     "busy": false,
-     "updatedAt": 1798549005284
     }
    ],
-   "taskTotal": 39,
-   "openTasks": 0,
-   "lastUpdate": 1798633105279
+   "taskTotal": 40,
+   "openTasks": 1,
+   "lastUpdate": 1798634229690
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1388,10 +1388,15 @@
    "id": "16ce2ae2-af14-45ad-a496-99baa95bcfc4",
    "name": "Gauge",
    "title": "Verification & Honest Numbers (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Finish liq_sweep verify",
+     "busy": true,
+     "updatedAt": 1798634166394
+    },
     {
      "title": "Verify liq_sweep_reclaim",
      "busy": false,
@@ -1446,16 +1451,11 @@
      "title": "First test: nqes_disloc overnight reversion",
      "busy": false,
      "updatedAt": 1798604558696
-    },
-    {
-     "title": "Re-dispatch: nqes_disloc run + spec sanity",
-     "busy": false,
-     "updatedAt": 1798600686072
     }
    ],
-   "taskTotal": 49,
-   "openTasks": 0,
-   "lastUpdate": 1798634089689
+   "taskTotal": 50,
+   "openTasks": 1,
+   "lastUpdate": 1798634166394
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
@@ -1859,8 +1859,8 @@
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -1875,8 +1875,8 @@
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
-     "busy": true,
-     "updatedAt": 1798634089849
+     "busy": false,
+     "updatedAt": 1798634121368
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -1890,8 +1890,8 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 1,
-   "lastUpdate": 1798634089849
+   "openTasks": 0,
+   "lastUpdate": 1798634121368
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
