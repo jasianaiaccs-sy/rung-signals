@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T10:57:16.269351+00:00",
+ "updated": "2026-12-30T10:59:15.938713+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -3060,7 +3060,7 @@
     {
      "title": "Ledger — funded blow anatomy",
      "busy": true,
-     "updatedAt": 1798628223543
+     "updatedAt": 1798628348667
     },
     {
      "title": "Ledger — qualifier anatomy (consume)",
@@ -3120,7 +3120,7 @@
    ],
    "taskTotal": 36,
    "openTasks": 1,
-   "lastUpdate": 1798628223543
+   "lastUpdate": 1798628348667
   },
   {
    "id": "ac395fb1-0202-4f4b-a044-efc52b8877d3",
