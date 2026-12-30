@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T08:35:16.956820+00:00",
+ "updated": "2026-12-30T08:37:14.939893+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1128,7 +1128,7 @@
     {
      "title": "Asia Run — box_break first test",
      "busy": true,
-     "updatedAt": 1798619714398
+     "updatedAt": 1798619809438
     },
     {
      "title": "Asia prior_rtr v1.1 first test",
@@ -1188,7 +1188,7 @@
    ],
    "taskTotal": 36,
    "openTasks": 1,
-   "lastUpdate": 1798619714398
+   "lastUpdate": 1798619809438
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1395,7 +1395,7 @@
     {
      "title": "Gauge verify asia_prior_rtr v1.1",
      "busy": true,
-     "updatedAt": 1798619278897
+     "updatedAt": 1798619805917
     },
     {
      "title": "Restart stalled jobs — pool reopened",
@@ -1455,7 +1455,7 @@
    ],
    "taskTotal": 44,
    "openTasks": 1,
-   "lastUpdate": 1798619278897
+   "lastUpdate": 1798619805917
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
