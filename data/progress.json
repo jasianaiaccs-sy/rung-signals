@@ -1,16 +1,16 @@
 {
- "generatedAt": "2026-12-30 10:45 ET",
+ "generatedAt": "2026-12-30 10:50 ET",
  "source": "results/forward_paper_log.csv",
  "trackingStart": "2026-12-01",
  "definitions": {
   "prospective": "firstSeenAt inside the signal's own RTH session (same ET date, >= entry bar time, <=16:00 ET)",
   "backfilled": "signal computed on sessions already loaded in the CSV when tracking began"
  },
- "totalRows": 1334,
+ "totalRows": 1341,
  "closedRows": 1259,
- "openRows": 75,
+ "openRows": 82,
  "backfilledRows": 732,
- "prospectiveRows": 602,
+ "prospectiveRows": 609,
  "latestSignalDate": "2026-12-30",
  "byCandidate": {
   "MINE_LONDRV12_L2_S4": {
@@ -176,46 +176,46 @@
    "wins": 33
   },
   "E_LQ70_IDB": {
-   "rows": 16,
+   "rows": 17,
    "closed": 16,
-   "open": 0,
-   "prospective": 2,
+   "open": 1,
+   "prospective": 3,
    "backfilled": 14,
    "netPtsSum": 390.13,
    "wins": 8
   },
   "V17_SCRATCH8_NOFRI": {
-   "rows": 14,
+   "rows": 15,
    "closed": 14,
-   "open": 0,
-   "prospective": 2,
+   "open": 1,
+   "prospective": 3,
    "backfilled": 12,
    "netPtsSum": 320.5,
    "wins": 7
   },
   "V21_DOW_LATEWK": {
-   "rows": 9,
+   "rows": 10,
    "closed": 9,
-   "open": 0,
-   "prospective": 2,
+   "open": 1,
+   "prospective": 3,
    "backfilled": 7,
    "netPtsSum": 264.0,
    "wins": 5
   },
   "V21_CONF_FVG": {
-   "rows": 6,
+   "rows": 7,
    "closed": 6,
-   "open": 0,
-   "prospective": 1,
+   "open": 1,
+   "prospective": 2,
    "backfilled": 5,
    "netPtsSum": 187.0,
    "wins": 3
   },
   "V22_SLOT_UNION": {
-   "rows": 6,
+   "rows": 7,
    "closed": 6,
-   "open": 0,
-   "prospective": 1,
+   "open": 1,
+   "prospective": 2,
    "backfilled": 5,
    "netPtsSum": 187.0,
    "wins": 3
@@ -554,10 +554,10 @@
    "wins": 3
   },
   "V21_RNG_CON": {
-   "rows": 5,
+   "rows": 6,
    "closed": 5,
-   "open": 0,
-   "prospective": 1,
+   "open": 1,
+   "prospective": 2,
    "backfilled": 4,
    "netPtsSum": 57.0,
    "wins": 2
@@ -599,10 +599,10 @@
    "wins": 2
   },
   "V21_ATRLO": {
-   "rows": 2,
+   "rows": 3,
    "closed": 2,
-   "open": 0,
-   "prospective": 1,
+   "open": 1,
+   "prospective": 2,
    "backfilled": 1,
    "netPtsSum": 163.5,
    "wins": 2
