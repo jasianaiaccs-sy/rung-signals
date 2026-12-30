@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T08:21:15.197932+00:00",
+ "updated": "2026-12-30T08:23:16.132135+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1128,7 +1128,7 @@
     {
      "title": "Asia prior_rtr v1.1 first test",
      "busy": true,
-     "updatedAt": 1798618841513
+     "updatedAt": 1798618971740
     },
     {
      "title": "Restart stalled jobs — pool reopened",
@@ -1188,7 +1188,7 @@
    ],
    "taskTotal": 35,
    "openTasks": 1,
-   "lastUpdate": 1798618841513
+   "lastUpdate": 1798618971740
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1720,7 +1720,7 @@
     {
      "title": "Asia next spec — post triple-KILL",
      "busy": true,
-     "updatedAt": 1798618796744
+     "updatedAt": 1798618944666
     },
     {
      "title": "Spec: prior_rtr v1.1 lookahead patch",
@@ -1780,7 +1780,7 @@
    ],
    "taskTotal": 36,
    "openTasks": 1,
-   "lastUpdate": 1798618796744
+   "lastUpdate": 1798618944666
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
