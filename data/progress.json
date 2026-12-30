@@ -1,17 +1,17 @@
 {
- "generatedAt": "2026-12-30 06:59 ET",
+ "generatedAt": "2026-12-30 07:00 ET",
  "source": "results/forward_paper_log.csv",
  "trackingStart": "2026-12-01",
  "definitions": {
   "prospective": "firstSeenAt inside the signal's own RTH session (same ET date, >= entry bar time, <=16:00 ET)",
   "backfilled": "signal computed on sessions already loaded in the CSV when tracking began"
  },
- "totalRows": 1259,
+ "totalRows": 1260,
  "closedRows": 1259,
- "openRows": 0,
+ "openRows": 1,
  "backfilledRows": 732,
- "prospectiveRows": 527,
- "latestSignalDate": "2026-12-29",
+ "prospectiveRows": 528,
+ "latestSignalDate": "2026-12-30",
  "byCandidate": {
   "MINE_LONDRV12_L2_S4": {
    "rows": 22,
@@ -1472,10 +1472,10 @@
    "wins": 1
   },
   "MINE_ARBSQ_A0_PRE_Q7": {
-   "rows": 3,
+   "rows": 4,
    "closed": 3,
-   "open": 0,
-   "prospective": 3,
+   "open": 1,
+   "prospective": 4,
    "backfilled": 0,
    "netPtsSum": 8.5,
    "wins": 1
