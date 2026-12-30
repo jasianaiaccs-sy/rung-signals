@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T11:31:15.032463+00:00",
+ "updated": "2026-12-30T11:33:16.135352+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -803,14 +803,14 @@
    "id": "c306f0dc-2a0e-43f4-bbbd-b77bb671e173",
    "name": "Surge Run",
    "title": "Backtest Runner — Surge (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Surge Run — reconcile nqes_disloc rerun",
-     "busy": true,
-     "updatedAt": 1798627944873
+     "busy": false,
+     "updatedAt": 1798630375944
     },
     {
      "title": "Surge Run nqes_disloc rerun check",
@@ -869,8 +869,8 @@
     }
    ],
    "taskTotal": 33,
-   "openTasks": 1,
-   "lastUpdate": 1798627944873
+   "openTasks": 0,
+   "lastUpdate": 1798630375944
   },
   {
    "id": "6749185c-c66e-4362-957e-cdadb8411d17",
@@ -1395,7 +1395,7 @@
     {
      "title": "Verify box_break_dailyatr",
      "busy": true,
-     "updatedAt": 1798630132846
+     "updatedAt": 1798630370581
     },
     {
      "title": "Gauge finish box_break verdict",
@@ -1455,7 +1455,7 @@
    ],
    "taskTotal": 47,
    "openTasks": 1,
-   "lastUpdate": 1798630132846
+   "lastUpdate": 1798630370581
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
@@ -1859,8 +1859,8 @@
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -1870,8 +1870,8 @@
     },
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
-     "busy": false,
-     "updatedAt": 1798628132936
+     "busy": true,
+     "updatedAt": 1798630394249
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -1890,8 +1890,8 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 0,
-   "lastUpdate": 1798630125077
+   "openTasks": 1,
+   "lastUpdate": 1798630394249
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
