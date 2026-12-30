@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T21:00:22.345653+00:00",
+ "updated": "2026-12-30T21:06:14.858992+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -2573,7 +2573,7 @@
     {
      "title": "JS ALGO engine check",
      "busy": false,
-     "updatedAt": 1798660855486
+     "updatedAt": 1798664451814
     },
     {
      "title": "JS ALGO restart — batch 2",
@@ -2633,7 +2633,7 @@
    ],
    "taskTotal": 21,
    "openTasks": 0,
-   "lastUpdate": 1798660855486
+   "lastUpdate": 1798664451814
   },
   {
    "id": "32b183b0-5351-4ba2-bbbb-01c641e3ae2d",
@@ -3661,8 +3661,8 @@
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
