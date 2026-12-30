@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T09:31:15.125298+00:00",
+ "updated": "2026-12-30T09:33:15.325723+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -2768,7 +2768,7 @@
     {
      "title": "Vega — score streams round 5",
      "busy": true,
-     "updatedAt": 1798623039836
+     "updatedAt": 1798623177147
     },
     {
      "title": "Vega — score streams4",
@@ -2828,7 +2828,7 @@
    ],
    "taskTotal": 244,
    "openTasks": 1,
-   "lastUpdate": 1798623039836
+   "lastUpdate": 1798623177147
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
