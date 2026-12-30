@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T12:55:15.228360+00:00",
+ "updated": "2026-12-30T12:57:15.328877+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1395,12 +1395,12 @@
     {
      "title": "Verify prelondon_momentum",
      "busy": true,
-     "updatedAt": 1798635263284
+     "updatedAt": 1798635408087
     },
     {
      "title": "Gauge — verify asia_liq_sweep_reclaim",
-     "busy": true,
-     "updatedAt": 1798635314591
+     "busy": false,
+     "updatedAt": 1798635337176
     },
     {
      "title": "Finish liq_sweep verify",
@@ -1454,8 +1454,8 @@
     }
    ],
    "taskTotal": 52,
-   "openTasks": 2,
-   "lastUpdate": 1798635314591
+   "openTasks": 1,
+   "lastUpdate": 1798635408087
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
@@ -1871,7 +1871,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": true,
-     "updatedAt": 1798635122205
+     "updatedAt": 1798635403685
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -1891,7 +1891,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 1,
-   "lastUpdate": 1798635228994
+   "lastUpdate": 1798635403685
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
