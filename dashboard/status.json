@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T11:17:15.108593+00:00",
+ "updated": "2026-12-30T11:19:14.992775+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1388,10 +1388,15 @@
    "id": "16ce2ae2-af14-45ad-a496-99baa95bcfc4",
    "name": "Gauge",
    "title": "Verification & Honest Numbers (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Verify box_break_dailyatr",
+     "busy": true,
+     "updatedAt": 1798629554385
+    },
     {
      "title": "Gauge finish box_break verdict",
      "busy": false,
@@ -1446,16 +1451,11 @@
      "title": "Gauge verify 19:50 first-test runs (Asia prior_rtr + Surge hv_ovn)",
      "busy": false,
      "updatedAt": 1798594249340
-    },
-    {
-     "title": "Gauge re-audit batch 3 — deadslot v1.1 + hv_ovn spec",
-     "busy": false,
-     "updatedAt": 1798592035843
     }
    ],
-   "taskTotal": 46,
-   "openTasks": 0,
-   "lastUpdate": 1798624130046
+   "taskTotal": 47,
+   "openTasks": 1,
+   "lastUpdate": 1798629554385
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
@@ -1713,10 +1713,15 @@
    "id": "8052629c-69cb-4608-8fdc-536d3948c74c",
    "name": "Asia",
    "title": "Asia Session Edge Hunter (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Next Asia class spec",
+     "busy": true,
+     "updatedAt": 1798629528498
+    },
     {
      "title": "Asia next spec — 5th hypothesis",
      "busy": false,
@@ -1771,16 +1776,11 @@
      "title": "Asia: next hypothesis spec",
      "busy": false,
      "updatedAt": 1798512454787
-    },
-    {
-     "title": "Asia — next overnight idea",
-     "busy": false,
-     "updatedAt": 1798509529064
     }
    ],
-   "taskTotal": 37,
-   "openTasks": 0,
-   "lastUpdate": 1798626747166
+   "taskTotal": 38,
+   "openTasks": 1,
+   "lastUpdate": 1798629528498
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -1859,8 +1859,8 @@
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -1875,8 +1875,8 @@
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
-     "busy": true,
-     "updatedAt": 1798629425322
+     "busy": false,
+     "updatedAt": 1798629506895
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -1890,8 +1890,8 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 1,
-   "lastUpdate": 1798629425322
+   "openTasks": 0,
+   "lastUpdate": 1798629506895
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
