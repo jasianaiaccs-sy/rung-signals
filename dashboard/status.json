@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T09:45:15.471049+00:00",
+ "updated": "2026-12-30T09:47:15.262215+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1859,8 +1859,8 @@
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -1875,8 +1875,8 @@
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
-     "busy": false,
-     "updatedAt": 1798622243226
+     "busy": true,
+     "updatedAt": 1798624025332
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -1890,8 +1890,8 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 0,
-   "lastUpdate": 1798622243226
+   "openTasks": 1,
+   "lastUpdate": 1798624025332
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
@@ -2330,7 +2330,7 @@
     {
      "title": "Lens — outside streams research r2",
      "busy": true,
-     "updatedAt": 1798623854122
+     "updatedAt": 1798623980128
     },
     {
      "title": "Strategy resume — Lens (Asia candidate) Dec 29 PM",
@@ -2390,7 +2390,7 @@
    ],
    "taskTotal": 14,
    "openTasks": 1,
-   "lastUpdate": 1798623854122
+   "lastUpdate": 1798623980128
   },
   {
    "id": "aa708ea4-bac7-403a-96ac-8427a77b511c",
