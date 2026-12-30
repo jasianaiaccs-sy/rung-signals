@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T11:33:16.135352+00:00",
+ "updated": "2026-12-30T11:35:15.150141+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -803,10 +803,15 @@
    "id": "c306f0dc-2a0e-43f4-bbbd-b77bb671e173",
    "name": "Surge Run",
    "title": "Backtest Runner — Surge (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Surge Run — nqes_disloc died again",
+     "busy": true,
+     "updatedAt": 1798630509715
+    },
     {
      "title": "Surge Run — reconcile nqes_disloc rerun",
      "busy": false,
@@ -861,16 +866,11 @@
      "title": "Overnight ports — grok",
      "busy": false,
      "updatedAt": 1797843004331
-    },
-    {
-     "title": "Overnight ports — kimi",
-     "busy": false,
-     "updatedAt": 1797842988946
     }
    ],
-   "taskTotal": 33,
-   "openTasks": 0,
-   "lastUpdate": 1798630375944
+   "taskTotal": 34,
+   "openTasks": 1,
+   "lastUpdate": 1798630509715
   },
   {
    "id": "6749185c-c66e-4362-957e-cdadb8411d17",
@@ -1393,6 +1393,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Gauge — verify asia_box_break_dailyatr",
+     "busy": true,
+     "updatedAt": 1798630444291
+    },
+    {
      "title": "Verify box_break_dailyatr",
      "busy": true,
      "updatedAt": 1798630370581
@@ -1446,16 +1451,11 @@
      "title": "Gauge spec sanity: Asia handoff_range_fade + Surge nqes_disloc",
      "busy": false,
      "updatedAt": 1798594274429
-    },
-    {
-     "title": "Gauge verify 19:50 first-test runs (Asia prior_rtr + Surge hv_ovn)",
-     "busy": false,
-     "updatedAt": 1798594249340
     }
    ],
-   "taskTotal": 47,
-   "openTasks": 1,
-   "lastUpdate": 1798630370581
+   "taskTotal": 48,
+   "openTasks": 2,
+   "lastUpdate": 1798630444291
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
@@ -1718,6 +1718,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Asia — next hypothesis spec (#6)",
+     "busy": false,
+     "updatedAt": 1798630467378
+    },
+    {
      "title": "Next Asia class spec",
      "busy": false,
      "updatedAt": 1798630125063
@@ -1771,16 +1776,11 @@
      "title": "Atlas overnight queue job 2/4 — Asia chief. FRESH thread, on",
      "busy": false,
      "updatedAt": 1798531632410
-    },
-    {
-     "title": "Asia: next hypothesis spec",
-     "busy": false,
-     "updatedAt": 1798512454787
     }
    ],
-   "taskTotal": 38,
+   "taskTotal": 39,
    "openTasks": 0,
-   "lastUpdate": 1798630125063
+   "lastUpdate": 1798630467378
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -1859,8 +1859,8 @@
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -1870,8 +1870,8 @@
     },
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
-     "busy": true,
-     "updatedAt": 1798630394249
+     "busy": false,
+     "updatedAt": 1798630467392
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -1890,8 +1890,8 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 1,
-   "lastUpdate": 1798630394249
+   "openTasks": 0,
+   "lastUpdate": 1798630467392
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
