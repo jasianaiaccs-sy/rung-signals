@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T09:25:15.407174+00:00",
+ "updated": "2026-12-30T09:27:15.249881+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -3133,7 +3133,7 @@
     {
      "title": "Scout — streams round 5 (silent days)",
      "busy": true,
-     "updatedAt": 1798622708375
+     "updatedAt": 1798622809659
     },
     {
      "title": "Scout — streams round 4 (non-price triggers)",
@@ -3193,7 +3193,7 @@
    ],
    "taskTotal": 68,
    "openTasks": 1,
-   "lastUpdate": 1798622708375
+   "lastUpdate": 1798622809659
   },
   {
    "id": "2321ca95-883c-4ab1-b168-211dd85ebd84",
