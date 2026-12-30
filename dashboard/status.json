@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T08:50:15.364898+00:00",
+ "updated": "2026-12-30T08:51:14.684594+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1388,14 +1388,14 @@
    "id": "16ce2ae2-af14-45ad-a496-99baa95bcfc4",
    "name": "Gauge",
    "title": "Verification & Honest Numbers (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Gauge verify — asia_box_break",
-     "busy": true,
-     "updatedAt": 1798620591700
+     "busy": false,
+     "updatedAt": 1798620659096
     },
     {
      "title": "Gauge verify asia_prior_rtr v1.1",
@@ -1454,8 +1454,8 @@
     }
    ],
    "taskTotal": 45,
-   "openTasks": 1,
-   "lastUpdate": 1798620591700
+   "openTasks": 0,
+   "lastUpdate": 1798620659096
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
@@ -1871,7 +1871,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798619934429
+     "updatedAt": 1798620659058
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -1886,12 +1886,12 @@
     {
      "title": "Main",
      "busy": false,
-     "updatedAt": 1798613475243
+     "updatedAt": 1798620658988
     }
    ],
    "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1798620432741
+   "lastUpdate": 1798620659058
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
