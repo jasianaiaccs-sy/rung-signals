@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T10:21:16.415708+00:00",
+ "updated": "2026-12-30T10:23:16.287712+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1720,7 +1720,7 @@
     {
      "title": "Asia next spec — 5th hypothesis",
      "busy": true,
-     "updatedAt": 1798626003549
+     "updatedAt": 1798626175336
     },
     {
      "title": "Asia next spec — post triple-KILL",
@@ -1780,7 +1780,7 @@
    ],
    "taskTotal": 37,
    "openTasks": 1,
-   "lastUpdate": 1798626003549
+   "lastUpdate": 1798626175336
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -3206,7 +3206,7 @@
     {
      "title": "Audit — verify streams6 keepers",
      "busy": true,
-     "updatedAt": 1798626007691
+     "updatedAt": 1798626165529
     },
     {
      "title": "Audit — verify ONCARRY_S52 funded",
@@ -3266,7 +3266,7 @@
    ],
    "taskTotal": 41,
    "openTasks": 1,
-   "lastUpdate": 1798626007691
+   "lastUpdate": 1798626165529
   },
   {
    "id": "088ca8a3-cea2-4580-896d-9fbcdb734854",
