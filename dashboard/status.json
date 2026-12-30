@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T13:35:15.019327+00:00",
+ "updated": "2026-12-30T13:37:15.098077+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1405,7 +1405,7 @@
     {
      "title": "Finish liq_sweep verify",
      "busy": false,
-     "updatedAt": 1798634765200
+     "updatedAt": 1798637719016
     },
     {
      "title": "Verify liq_sweep_reclaim",
@@ -1455,7 +1455,7 @@
    ],
    "taskTotal": 52,
    "openTasks": 0,
-   "lastUpdate": 1798635486583
+   "lastUpdate": 1798637719016
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
