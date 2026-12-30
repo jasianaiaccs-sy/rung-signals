@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T08:47:14.826190+00:00",
+ "updated": "2026-12-30T08:49:15.496815+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1395,7 +1395,7 @@
     {
      "title": "Gauge verify — asia_box_break",
      "busy": true,
-     "updatedAt": 1798620373237
+     "updatedAt": 1798620535270
     },
     {
      "title": "Gauge verify asia_prior_rtr v1.1",
@@ -1455,7 +1455,7 @@
    ],
    "taskTotal": 45,
    "openTasks": 1,
-   "lastUpdate": 1798620373237
+   "lastUpdate": 1798620535270
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
