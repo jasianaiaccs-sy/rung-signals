@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T10:30:16.166846+00:00",
+ "updated": "2026-12-30T10:31:17.409855+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1720,7 +1720,7 @@
     {
      "title": "Asia next spec — 5th hypothesis",
      "busy": true,
-     "updatedAt": 1798626611863
+     "updatedAt": 1798626674566
     },
     {
      "title": "Asia next spec — post triple-KILL",
@@ -1780,7 +1780,7 @@
    ],
    "taskTotal": 37,
    "openTasks": 1,
-   "lastUpdate": 1798626611863
+   "lastUpdate": 1798626674566
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -2768,7 +2768,7 @@
     {
      "title": "Vega — reconcile streams6 rejects",
      "busy": true,
-     "updatedAt": 1798626593417
+     "updatedAt": 1798626625808
     },
     {
      "title": "Vega — score Lens streams r2",
@@ -2828,7 +2828,7 @@
    ],
    "taskTotal": 246,
    "openTasks": 1,
-   "lastUpdate": 1798626593417
+   "lastUpdate": 1798626625808
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
