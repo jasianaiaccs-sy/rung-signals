@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T12:37:15.163026+00:00",
+ "updated": "2026-12-30T12:39:16.111015+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1128,7 +1128,7 @@
     {
      "title": "Test prelondon_momentum",
      "busy": true,
-     "updatedAt": 1798634229690
+     "updatedAt": 1798634344802
     },
     {
      "title": "Asia Run — bt asia_liq_sweep_reclaim",
@@ -1188,7 +1188,7 @@
    ],
    "taskTotal": 40,
    "openTasks": 1,
-   "lastUpdate": 1798634229690
+   "lastUpdate": 1798634344802
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1395,7 +1395,7 @@
     {
      "title": "Finish liq_sweep verify",
      "busy": true,
-     "updatedAt": 1798634166394
+     "updatedAt": 1798634335382
     },
     {
      "title": "Verify liq_sweep_reclaim",
@@ -1455,7 +1455,7 @@
    ],
    "taskTotal": 50,
    "openTasks": 1,
-   "lastUpdate": 1798634166394
+   "lastUpdate": 1798634335382
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
