@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T20:55:23.677034+00:00",
+ "updated": "2026-12-30T20:55:34.885545+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -984,10 +984,15 @@
    "id": "fd9cd869-62bc-42a8-bd71-cd3fdd3c8efe",
    "name": "York Run",
    "title": "Backtest Runner — York (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Fix york lowvol gate logic",
+     "busy": true,
+     "updatedAt": 1798664132088
+    },
     {
      "title": "Run york lowvol_afternoon_release",
      "busy": false,
@@ -1042,16 +1047,11 @@
      "title": "Overnight ports — kimi",
      "busy": false,
      "updatedAt": 1797842989054
-    },
-    {
-     "title": "@Master · Port assignment from Master — port matrix lives…",
-     "busy": false,
-     "updatedAt": 1797851267769
     }
    ],
-   "taskTotal": 14,
-   "openTasks": 0,
-   "lastUpdate": 1798660987803
+   "taskTotal": 15,
+   "openTasks": 1,
+   "lastUpdate": 1798664132088
   },
   {
    "id": "1dd1b840-3a24-4775-85ee-5a6c31ee559a",
@@ -2041,7 +2041,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": true,
-     "updatedAt": 1798664116191
+     "updatedAt": 1798664132015
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -2061,7 +2061,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 1,
-   "lastUpdate": 1798664116191
+   "lastUpdate": 1798664132015
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
