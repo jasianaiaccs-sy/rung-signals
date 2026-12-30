@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T19:50:16.081276+00:00",
+ "updated": "2026-12-30T19:55:15.841119+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -498,6 +498,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Check pivot ny_or_continuation",
+     "busy": false,
+     "updatedAt": 1798660372314
+    },
+    {
      "title": "Check pivot nyasia_handoff",
      "busy": false,
      "updatedAt": 1798656061349
@@ -551,16 +556,11 @@
      "title": "Pivot Check: close_drive audit",
      "busy": false,
      "updatedAt": 1797764195137
-    },
-    {
-     "title": "Pivot Check — close_drive",
-     "busy": false,
-     "updatedAt": 1797760298078
     }
    ],
-   "taskTotal": 17,
+   "taskTotal": 18,
    "openTasks": 0,
-   "lastUpdate": 1798656061349
+   "lastUpdate": 1798660372314
   },
   {
    "id": "8114767c-206f-443c-b3e7-a54f58ad34f2",
@@ -843,10 +843,15 @@
    "id": "c306f0dc-2a0e-43f4-bbbd-b77bb671e173",
    "name": "Surge Run",
    "title": "Backtest Runner — Surge (Regimes)",
-   "activity": "dead",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Run surge deep_reclaim_ext",
+     "busy": true,
+     "updatedAt": 1798660490731
+    },
     {
      "title": "Fix crash + rerun poc_magnet_hd",
      "busy": false,
@@ -901,16 +906,11 @@
      "title": "Re-dispatch: nqes_disloc run + spec sanity",
      "busy": false,
      "updatedAt": 1798600689328
-    },
-    {
-     "title": "Surge Run nqes_disloc first test",
-     "busy": false,
-     "updatedAt": 1798594282750
     }
    ],
-   "taskTotal": 39,
-   "openTasks": 0,
-   "lastUpdate": 1798657479132
+   "taskTotal": 40,
+   "openTasks": 1,
+   "lastUpdate": 1798660490731
   },
   {
    "id": "6749185c-c66e-4362-957e-cdadb8411d17",
@@ -920,6 +920,11 @@
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Check york postclose_continuation",
+     "busy": false,
+     "updatedAt": 1798660455676
+    },
     {
      "title": "Check york last_hour_midvol_drift",
      "busy": false,
@@ -966,9 +971,9 @@
      "updatedAt": 1798500538604
     }
    ],
-   "taskTotal": 9,
+   "taskTotal": 10,
    "openTasks": 0,
-   "lastUpdate": 1798657762463
+   "lastUpdate": 1798660455676
   },
   {
    "id": "fd9cd869-62bc-42a8-bd71-cd3fdd3c8efe",
@@ -1052,6 +1057,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Check london snapback v2",
+     "busy": false,
+     "updatedAt": 1798660406899
+    },
+    {
      "title": "Check london asia_carry_v4 (retry)",
      "busy": false,
      "updatedAt": 1798655256936
@@ -1077,9 +1087,9 @@
      "updatedAt": 1798654788827
     }
    ],
-   "taskTotal": 5,
+   "taskTotal": 6,
    "openTasks": 0,
-   "lastUpdate": 1798658389480
+   "lastUpdate": 1798660406899
   },
   {
    "id": "ec2e5bf5-4198-4a82-a235-9f107fd86c8c",
@@ -1163,6 +1173,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Check asia tokyo_open_signed_volume",
+     "busy": false,
+     "updatedAt": 1798660425039
+    },
+    {
      "title": "Check asia tokyo_close_risk_tone",
      "busy": false,
      "updatedAt": 1798656125303
@@ -1213,9 +1228,9 @@
      "updatedAt": 1798505519289
     }
    ],
-   "taskTotal": 10,
+   "taskTotal": 11,
    "openTasks": 0,
-   "lastUpdate": 1798656125303
+   "lastUpdate": 1798660425039
   },
   {
    "id": "11c4a9e8-de70-46f2-a47c-71d663ca3d8c",
@@ -1367,10 +1382,15 @@
    "id": "2d311cd2-9112-446c-a1db-424858fb69b4",
    "name": "Pivot",
    "title": "Session Handoffs & Transitions (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Pivot next hypothesis",
+     "busy": true,
+     "updatedAt": 1798660512123
+    },
     {
      "title": "Pivot next hypothesis",
      "busy": false,
@@ -1425,16 +1445,11 @@
      "title": "Pivot lane — close_drive",
      "busy": false,
      "updatedAt": 1797745158995
-    },
-    {
-     "title": "Lane restarts — Volt Surge Calm Pivot",
-     "busy": false,
-     "updatedAt": 1797744575419
     }
    ],
-   "taskTotal": 17,
-   "openTasks": 0,
-   "lastUpdate": 1798656280948
+   "taskTotal": 18,
+   "openTasks": 1,
+   "lastUpdate": 1798660512123
   },
   {
    "id": "a9605212-ec1d-4bea-a9c7-fe00c556e2eb",
@@ -1639,6 +1654,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Surge next hypothesis",
+     "busy": false,
+     "updatedAt": 1798660375273
+    },
+    {
      "title": "Surge: next hypothesis after v2 kill",
      "busy": false,
      "updatedAt": 1798655389396
@@ -1692,25 +1712,25 @@
      "title": "#Surge restart - first overnight test SWPOVN + NR8",
      "busy": false,
      "updatedAt": 1798476854099
-    },
-    {
-     "title": "#Surge — SWPOVN + NR8-overnight test (restart 3/4)",
-     "busy": false,
-     "updatedAt": 1798449636213
     }
    ],
-   "taskTotal": 27,
+   "taskTotal": 28,
    "openTasks": 0,
-   "lastUpdate": 1798657143168
+   "lastUpdate": 1798660375273
   },
   {
    "id": "27cadd1b-0e68-427f-a77f-87f3dc30d613",
    "name": "York",
    "title": "New York Extended Regimes (Regimes)",
-   "activity": "dead",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "York next hypothesis",
+     "busy": true,
+     "updatedAt": 1798660493845
+    },
     {
      "title": "York next hypothesis",
      "busy": false,
@@ -1765,25 +1785,25 @@
      "title": "#ModelGo restart: York lane",
      "busy": false,
      "updatedAt": 1797656005210
-    },
-    {
-     "title": "Adaptive checkpoint resume",
-     "busy": false,
-     "updatedAt": 1797654137758
     }
    ],
-   "taskTotal": 14,
-   "openTasks": 0,
-   "lastUpdate": 1798657143578
+   "taskTotal": 15,
+   "openTasks": 1,
+   "lastUpdate": 1798660493845
   },
   {
    "id": "90e8c562-7663-42c5-bf9d-fe9654613fd1",
    "name": "London",
    "title": "London Session Edge Hunter (Regimes)",
-   "activity": "dead",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "London next hypothesis",
+     "busy": true,
+     "updatedAt": 1798660496770
+    },
     {
      "title": "London: next spec after carry demote",
      "busy": false,
@@ -1840,18 +1860,23 @@
      "updatedAt": 1798653422899
     }
    ],
-   "taskTotal": 11,
-   "openTasks": 0,
-   "lastUpdate": 1798657139433
+   "taskTotal": 12,
+   "openTasks": 1,
+   "lastUpdate": 1798660496770
   },
   {
    "id": "8052629c-69cb-4608-8fdc-536d3948c74c",
    "name": "Asia",
    "title": "Asia Session Edge Hunter (Regimes)",
-   "activity": "dead",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Asia next hypothesis",
+     "busy": true,
+     "updatedAt": 1798660510226
+    },
     {
      "title": "Asia next hypothesis",
      "busy": false,
@@ -1906,16 +1931,11 @@
      "title": "Asia next spec — 5th hypothesis",
      "busy": false,
      "updatedAt": 1798626747166
-    },
-    {
-     "title": "Asia next spec — post triple-KILL",
-     "busy": false,
-     "updatedAt": 1798619309430
     }
    ],
-   "taskTotal": 47,
-   "openTasks": 0,
-   "lastUpdate": 1798656264310
+   "taskTotal": 48,
+   "openTasks": 1,
+   "lastUpdate": 1798660510226
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -2006,7 +2026,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798656659185
+     "updatedAt": 1798660476333
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -2026,7 +2046,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1798660117617
+   "lastUpdate": 1798660476333
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
@@ -3698,7 +3718,7 @@
  ],
  "signals": {
   "asOf": "2026-12-30",
-  "dataThrough": "2026-12-30 14:45 ET",
+  "dataThrough": "2026-12-30 14:50 ET",
   "vixSkip": false,
   "vixPrevClose": 15.55,
   "trailGate": false,
@@ -3783,7 +3803,7 @@
     "primary": false
    }
   ],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-30 14:45 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. 2 setup(s) for 2026-12-30. vixSkip=False (prior VIX close 15.55 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1024.7 pts — warming up, needs 20 logged book-days to arm).",
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-30 14:50 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. 2 setup(s) for 2026-12-30. vixSkip=False (prior VIX close 15.55 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1024.7 pts — warming up, needs 20 logged book-days to arm).",
   "xsym": {
    "YM": {
     "g5PassToday": false,
