@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T08:20:14.935304+00:00",
+ "updated": "2026-12-30T08:21:15.197932+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1128,7 +1128,7 @@
     {
      "title": "Asia prior_rtr v1.1 first test",
      "busy": true,
-     "updatedAt": 1798618790436
+     "updatedAt": 1798618841513
     },
     {
      "title": "Restart stalled jobs — pool reopened",
@@ -1188,7 +1188,7 @@
    ],
    "taskTotal": 35,
    "openTasks": 1,
-   "lastUpdate": 1798618790436
+   "lastUpdate": 1798618841513
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
