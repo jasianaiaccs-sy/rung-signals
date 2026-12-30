@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T09:27:15.249881+00:00",
+ "updated": "2026-12-30T09:29:15.263297+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -3126,14 +3126,14 @@
    "id": "ac395fb1-0202-4f4b-a044-efc52b8877d3",
    "name": "Scout",
    "title": "Edge Hunter (Rung)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Scout — streams round 5 (silent days)",
-     "busy": true,
-     "updatedAt": 1798622809659
+     "busy": false,
+     "updatedAt": 1798622950911
     },
     {
      "title": "Scout — streams round 4 (non-price triggers)",
@@ -3192,8 +3192,8 @@
     }
    ],
    "taskTotal": 68,
-   "openTasks": 1,
-   "lastUpdate": 1798622809659
+   "openTasks": 0,
+   "lastUpdate": 1798622950911
   },
   {
    "id": "2321ca95-883c-4ab1-b168-211dd85ebd84",
@@ -3491,9 +3491,9 @@
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "idle",
-   "busy": false,
-   "waitingForTeammates": true,
+   "activity": "working",
+   "busy": true,
+   "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Executor verification pass",
