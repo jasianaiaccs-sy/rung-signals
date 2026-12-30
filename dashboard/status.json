@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T07:57:14.918441+00:00",
+ "updated": "2026-12-30T07:59:15.307129+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1395,7 +1395,7 @@
     {
      "title": "Restart stalled jobs — pool reopened",
      "busy": true,
-     "updatedAt": 1798617427807
+     "updatedAt": 1798617504602
     },
     {
      "title": "Verify deadslot retest-hold result",
@@ -1455,7 +1455,7 @@
    ],
    "taskTotal": 43,
    "openTasks": 1,
-   "lastUpdate": 1798617427807
+   "lastUpdate": 1798617504602
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
