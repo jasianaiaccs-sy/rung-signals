@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T10:17:16.223377+00:00",
+ "updated": "2026-12-30T10:19:16.144393+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1720,7 +1720,7 @@
     {
      "title": "Asia next spec — 5th hypothesis",
      "busy": true,
-     "updatedAt": 1798625765574
+     "updatedAt": 1798625936916
     },
     {
      "title": "Asia next spec — post triple-KILL",
@@ -1780,7 +1780,7 @@
    ],
    "taskTotal": 37,
    "openTasks": 1,
-   "lastUpdate": 1798625765574
+   "lastUpdate": 1798625936916
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -1859,8 +1859,8 @@
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -1875,8 +1875,8 @@
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
-     "busy": true,
-     "updatedAt": 1798625825340
+     "busy": false,
+     "updatedAt": 1798625848644
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -1890,8 +1890,8 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 1,
-   "lastUpdate": 1798625825340
+   "openTasks": 0,
+   "lastUpdate": 1798625848644
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
@@ -2761,14 +2761,14 @@
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Vega — score Lens streams r2",
-     "busy": true,
-     "updatedAt": 1798625829571
+     "busy": false,
+     "updatedAt": 1798625855813
     },
     {
      "title": "Vega — score streams round 5",
@@ -2827,8 +2827,8 @@
     }
    ],
    "taskTotal": 245,
-   "openTasks": 1,
-   "lastUpdate": 1798625829571
+   "openTasks": 0,
+   "lastUpdate": 1798625855813
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
@@ -3199,10 +3199,15 @@
    "id": "2321ca95-883c-4ab1-b168-211dd85ebd84",
    "name": "Audit",
    "title": "Verification (Rung)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Audit — verify streams6 keepers",
+     "busy": true,
+     "updatedAt": 1798625950973
+    },
     {
      "title": "Audit — verify ONCARRY_S52 funded",
      "busy": false,
@@ -3257,16 +3262,11 @@
      "title": "Audit Q1A280 drop TTM",
      "busy": false,
      "updatedAt": 1797492755488
-    },
-    {
-     "title": "Audit Q1A_ATR280",
-     "busy": false,
-     "updatedAt": 1797491863666
     }
    ],
-   "taskTotal": 40,
-   "openTasks": 0,
-   "lastUpdate": 1798593954778
+   "taskTotal": 41,
+   "openTasks": 1,
+   "lastUpdate": 1798625950973
   },
   {
    "id": "088ca8a3-cea2-4580-896d-9fbcdb734854",
