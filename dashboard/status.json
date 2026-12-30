@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T10:55:15.561988+00:00",
+ "updated": "2026-12-30T10:57:16.269351+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1122,13 +1122,13 @@
    "name": "Asia Run",
    "title": "Backtest Runner — Asia (Regimes)",
    "activity": "waiting-on-you",
-   "busy": true,
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Asia Run — bt asia_box_break_dailyatr",
-     "busy": true,
-     "updatedAt": 1798628114536
+     "busy": false,
+     "updatedAt": 1798628132920
     },
     {
      "title": "Asia Run — box_break first test",
@@ -1187,8 +1187,8 @@
     }
    ],
    "taskTotal": 37,
-   "openTasks": 1,
-   "lastUpdate": 1798628114536
+   "openTasks": 0,
+   "lastUpdate": 1798628132920
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1871,7 +1871,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798627909003
+     "updatedAt": 1798628132936
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -1891,7 +1891,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1798627909003
+   "lastUpdate": 1798628132936
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
@@ -3060,7 +3060,7 @@
     {
      "title": "Ledger — funded blow anatomy",
      "busy": true,
-     "updatedAt": 1798628100097
+     "updatedAt": 1798628223543
     },
     {
      "title": "Ledger — qualifier anatomy (consume)",
@@ -3120,7 +3120,7 @@
    ],
    "taskTotal": 36,
    "openTasks": 1,
-   "lastUpdate": 1798628100097
+   "lastUpdate": 1798628223543
   },
   {
    "id": "ac395fb1-0202-4f4b-a044-efc52b8877d3",
