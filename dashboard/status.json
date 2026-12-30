@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T12:50:14.948991+00:00",
+ "updated": "2026-12-30T12:51:15.292567+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1128,7 +1128,7 @@
     {
      "title": "Test prelondon_momentum",
      "busy": true,
-     "updatedAt": 1798635012945
+     "updatedAt": 1798635038193
     },
     {
      "title": "Asia Run — bt asia_liq_sweep_reclaim",
@@ -1188,7 +1188,7 @@
    ],
    "taskTotal": 40,
    "openTasks": 1,
-   "lastUpdate": 1798635012945
+   "lastUpdate": 1798635038193
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1859,8 +1859,8 @@
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -1870,8 +1870,8 @@
     },
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
-     "busy": false,
-     "updatedAt": 1798631459156
+     "busy": true,
+     "updatedAt": 1798635070689
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -1890,8 +1890,8 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 0,
-   "lastUpdate": 1798634765214
+   "openTasks": 1,
+   "lastUpdate": 1798635070689
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
