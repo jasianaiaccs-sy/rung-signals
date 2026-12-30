@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T15:50:27.709638+00:00",
+ "updated": "2026-12-30T15:55:26.509644+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -566,6 +566,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Fix inf-JSON crash + rerun london_or_continuation",
+     "busy": false,
+     "updatedAt": 1798645960157
+    },
+    {
      "title": "Pivot london_or_continuation test",
      "busy": false,
      "updatedAt": 1798644099026
@@ -588,7 +593,7 @@
     {
      "title": "Pivot close_drive_hf1 run",
      "busy": false,
-     "updatedAt": 1798642355787
+     "updatedAt": 1798645952844
     },
     {
      "title": "@Master · work",
@@ -619,16 +624,11 @@
      "title": "Run: pivot ON H/L break-continuation",
      "busy": false,
      "updatedAt": 1797653205527
-    },
-    {
-     "title": "Run: pivot ON H/L retest fade at NY open",
-     "busy": false,
-     "updatedAt": 1797652983177
     }
    ],
-   "taskTotal": 13,
+   "taskTotal": 14,
    "openTasks": 0,
-   "lastUpdate": 1798644099026
+   "lastUpdate": 1798645960157
   },
   {
    "id": "090e55e0-d64c-40b0-859b-171d65cca200",
@@ -1760,7 +1760,7 @@
     {
      "title": "Asia spec #8 draft",
      "busy": false,
-     "updatedAt": 1798642418850
+     "updatedAt": 1798646016844
     },
     {
      "title": "Asia spec #8 draft",
@@ -1815,7 +1815,7 @@
    ],
    "taskTotal": 45,
    "openTasks": 0,
-   "lastUpdate": 1798642530308
+   "lastUpdate": 1798646016844
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -1906,7 +1906,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798644110248
+     "updatedAt": 1798645968885
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -1926,7 +1926,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1798645639437
+   "lastUpdate": 1798645968885
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
@@ -3598,7 +3598,7 @@
  ],
  "signals": {
   "asOf": "2026-12-30",
-  "dataThrough": "2026-12-30 10:45 ET",
+  "dataThrough": "2026-12-30 10:50 ET",
   "vixSkip": false,
   "vixPrevClose": 15.55,
   "trailGate": false,
@@ -3683,7 +3683,7 @@
     "primary": false
    }
   ],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-30 10:45 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. 2 setup(s) for 2026-12-30. vixSkip=False (prior VIX close 15.55 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1024.7 pts — warming up, needs 20 logged book-days to arm).",
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-30 10:50 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. 2 setup(s) for 2026-12-30. vixSkip=False (prior VIX close 15.55 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 1024.7 pts — warming up, needs 20 logged book-days to arm).",
   "xsym": {
    "YM": {
     "g5PassToday": false,
