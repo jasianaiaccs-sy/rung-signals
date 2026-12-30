@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T09:47:15.262215+00:00",
+ "updated": "2026-12-30T09:49:15.831576+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -803,10 +803,15 @@
    "id": "c306f0dc-2a0e-43f4-bbbd-b77bb671e173",
    "name": "Surge Run",
    "title": "Backtest Runner — Surge (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Surge Run nqes_disloc rerun check",
+     "busy": true,
+     "updatedAt": 1798624138885
+    },
     {
      "title": "Restart stalled jobs — pool reopened",
      "busy": false,
@@ -861,16 +866,11 @@
      "title": "@Master · Port assignment from Master — matrix in C:\\User…",
      "busy": false,
      "updatedAt": 1797851272775
-    },
-    {
-     "title": "Surge Run — next3 backtest",
-     "busy": false,
-     "updatedAt": 1797817054853
     }
    ],
-   "taskTotal": 31,
-   "openTasks": 0,
-   "lastUpdate": 1798618371666
+   "taskTotal": 32,
+   "openTasks": 1,
+   "lastUpdate": 1798624138885
   },
   {
    "id": "6749185c-c66e-4362-957e-cdadb8411d17",
@@ -1393,6 +1393,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Gauge finish box_break verdict",
+     "busy": false,
+     "updatedAt": 1798624130046
+    },
+    {
      "title": "Gauge verify — asia_box_break",
      "busy": false,
      "updatedAt": 1798620659096
@@ -1446,16 +1451,11 @@
      "title": "Gauge re-audit batch 3 — deadslot v1.1 + hv_ovn spec",
      "busy": false,
      "updatedAt": 1798592035843
-    },
-    {
-     "title": "#Gauge re-audit batch 3 — 2026-12-29 07:51",
-     "busy": false,
-     "updatedAt": 1798548831317
     }
    ],
-   "taskTotal": 45,
+   "taskTotal": 46,
    "openTasks": 0,
-   "lastUpdate": 1798620659096
+   "lastUpdate": 1798624130046
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
@@ -1859,8 +1859,8 @@
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -1875,8 +1875,8 @@
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
-     "busy": true,
-     "updatedAt": 1798624025332
+     "busy": false,
+     "updatedAt": 1798624130060
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -1890,8 +1890,8 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 1,
-   "lastUpdate": 1798624025332
+   "openTasks": 0,
+   "lastUpdate": 1798624130060
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
@@ -2323,14 +2323,14 @@
    "id": "656747b2-ea05-4032-bcc3-271b71318526",
    "name": "Lens",
    "title": "Strategy Research (JS ALGO)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Lens — outside streams research r2",
-     "busy": true,
-     "updatedAt": 1798623980128
+     "busy": false,
+     "updatedAt": 1798624104840
     },
     {
      "title": "Strategy resume — Lens (Asia candidate) Dec 29 PM",
@@ -2389,8 +2389,8 @@
     }
    ],
    "taskTotal": 14,
-   "openTasks": 1,
-   "lastUpdate": 1798623980128
+   "openTasks": 0,
+   "lastUpdate": 1798624104840
   },
   {
    "id": "aa708ea4-bac7-403a-96ac-8427a77b511c",
@@ -2761,10 +2761,15 @@
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Vega — score Lens streams r2",
+     "busy": true,
+     "updatedAt": 1798624145287
+    },
     {
      "title": "Vega — score streams round 5",
      "busy": false,
@@ -2819,16 +2824,11 @@
      "title": "Executor verification pass",
      "busy": false,
      "updatedAt": 1798558006727
-    },
-    {
-     "title": "Rung resume — Vega",
-     "busy": false,
-     "updatedAt": 1798538185326
     }
    ],
-   "taskTotal": 244,
-   "openTasks": 0,
-   "lastUpdate": 1798623738761
+   "taskTotal": 245,
+   "openTasks": 1,
+   "lastUpdate": 1798624145287
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
