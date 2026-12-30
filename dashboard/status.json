@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T12:10:14.851477+00:00",
+ "updated": "2026-12-30T12:11:14.622845+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1133,7 +1133,7 @@
     {
      "title": "Test liq_sweep_reclaim",
      "busy": true,
-     "updatedAt": 1798632604335
+     "updatedAt": 1798632659223
     },
     {
      "title": "Asia Run — bt asia_box_break_dailyatr",
@@ -1188,7 +1188,7 @@
    ],
    "taskTotal": 39,
    "openTasks": 1,
-   "lastUpdate": 1798632604335
+   "lastUpdate": 1798632659223
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
