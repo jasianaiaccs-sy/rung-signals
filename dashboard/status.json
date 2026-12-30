@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T08:45:14.723077+00:00",
+ "updated": "2026-12-30T08:47:14.826190+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1395,12 +1395,12 @@
     {
      "title": "Gauge verify — asia_box_break",
      "busy": true,
-     "updatedAt": 1798620239564
+     "updatedAt": 1798620373237
     },
     {
      "title": "Gauge verify asia_prior_rtr v1.1",
-     "busy": true,
-     "updatedAt": 1798620303793
+     "busy": false,
+     "updatedAt": 1798620346261
     },
     {
      "title": "Restart stalled jobs — pool reopened",
@@ -1454,8 +1454,8 @@
     }
    ],
    "taskTotal": 45,
-   "openTasks": 2,
-   "lastUpdate": 1798620303793
+   "openTasks": 1,
+   "lastUpdate": 1798620373237
   },
   {
    "id": "ab9ce2e5-0d99-41de-8cb4-1442083b213f",
@@ -1876,7 +1876,7 @@
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
      "busy": false,
-     "updatedAt": 1798619213527
+     "updatedAt": 1798620432741
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -1891,7 +1891,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1798619934429
+   "lastUpdate": 1798620432741
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
