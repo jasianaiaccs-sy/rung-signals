@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T10:20:15.343415+00:00",
+ "updated": "2026-12-31T10:21:16.319913+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -782,7 +782,7 @@
     {
      "title": "Review surge news_standdown",
      "busy": true,
-     "updatedAt": 1798712408556
+     "updatedAt": 1798712464113
     },
     {
      "title": "Review surge_hv_vwap_fade_001 KILL",
@@ -842,7 +842,7 @@
    ],
    "taskTotal": 24,
    "openTasks": 1,
-   "lastUpdate": 1798712408556
+   "lastUpdate": 1798712464113
   },
   {
    "id": "c306f0dc-2a0e-43f4-bbbd-b77bb671e173",
@@ -1074,7 +1074,7 @@
     {
      "title": "Review london dxy_fix_drift KILL",
      "busy": true,
-     "updatedAt": 1798712408998
+     "updatedAt": 1798712475799
     },
     {
      "title": "Review london_mr_straddle_v1 KILL",
@@ -1134,7 +1134,7 @@
    ],
    "taskTotal": 12,
    "openTasks": 1,
-   "lastUpdate": 1798712408998
+   "lastUpdate": 1798712475799
   },
   {
    "id": "ec2e5bf5-4198-4a82-a235-9f107fd86c8c",
@@ -1293,7 +1293,7 @@
     {
      "title": "Run asia hk_auction_fade",
      "busy": true,
-     "updatedAt": 1798712407881
+     "updatedAt": 1798712464205
     },
     {
      "title": "Re-run tokyo OR fakeout fade",
@@ -1353,7 +1353,7 @@
    ],
    "taskTotal": 51,
    "openTasks": 1,
-   "lastUpdate": 1798712407881
+   "lastUpdate": 1798712464205
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1439,7 +1439,7 @@
     {
      "title": "Pivot next-hypothesis spec",
      "busy": true,
-     "updatedAt": 1798712404150
+     "updatedAt": 1798712457982
     },
     {
      "title": "Pivot next-hypothesis spec",
@@ -1499,7 +1499,7 @@
    ],
    "taskTotal": 32,
    "openTasks": 1,
-   "lastUpdate": 1798712404150
+   "lastUpdate": 1798712457982
   },
   {
    "id": "a9605212-ec1d-4bea-a9c7-fe00c556e2eb",
@@ -1789,7 +1789,7 @@
     {
      "title": "York next-hypothesis spec",
      "busy": true,
-     "updatedAt": 1798712413798
+     "updatedAt": 1798712465547
     },
     {
      "title": "York next-hypothesis spec",
@@ -1849,7 +1849,7 @@
    ],
    "taskTotal": 24,
    "openTasks": 1,
-   "lastUpdate": 1798712413798
+   "lastUpdate": 1798712465547
   },
   {
    "id": "90e8c562-7663-42c5-bf9d-fe9654613fd1",
