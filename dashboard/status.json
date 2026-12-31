@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T10:30:15.390440+00:00",
+ "updated": "2026-12-31T10:31:15.876431+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -498,14 +498,14 @@
    "id": "a6bab680-1af9-415c-8e1d-36b25cbe141d",
    "name": "Pivot Check",
    "title": "Backtest Critic — Pivot (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Review pivot ny_open_inventory",
-     "busy": true,
-     "updatedAt": 1798713010785
+     "busy": false,
+     "updatedAt": 1798713034919
     },
     {
      "title": "Review pivot tokyo_handoff KILL",
@@ -564,8 +564,8 @@
     }
    ],
    "taskTotal": 25,
-   "openTasks": 1,
-   "lastUpdate": 1798713010785
+   "openTasks": 0,
+   "lastUpdate": 1798713034919
   },
   {
    "id": "8114767c-206f-443c-b3e7-a54f58ad34f2",
@@ -855,7 +855,7 @@
     {
      "title": "Run surge vxn_open_drive",
      "busy": true,
-     "updatedAt": 1798712997169
+     "updatedAt": 1798713019328
     },
     {
      "title": "Run surge news_standdown 001",
@@ -915,7 +915,7 @@
    ],
    "taskTotal": 44,
    "openTasks": 1,
-   "lastUpdate": 1798712997169
+   "lastUpdate": 1798713019328
   },
   {
    "id": "6749185c-c66e-4362-957e-cdadb8411d17",
@@ -928,7 +928,7 @@
     {
      "title": "Review york vwap_stretch_fade",
      "busy": true,
-     "updatedAt": 1798713002486
+     "updatedAt": 1798713073660
     },
     {
      "title": "Review york failed_break_reclaim FAIL",
@@ -988,7 +988,7 @@
    ],
    "taskTotal": 18,
    "openTasks": 1,
-   "lastUpdate": 1798713002486
+   "lastUpdate": 1798713073660
   },
   {
    "id": "fd9cd869-62bc-42a8-bd71-cd3fdd3c8efe",
@@ -1935,7 +1935,7 @@
     {
      "title": "Asia next-hypothesis spec",
      "busy": true,
-     "updatedAt": 1798713014604
+     "updatedAt": 1798713068951
     },
     {
      "title": "Asia next-hypothesis spec",
@@ -1995,7 +1995,7 @@
    ],
    "taskTotal": 57,
    "openTasks": 1,
-   "lastUpdate": 1798713014604
+   "lastUpdate": 1798713068951
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -2086,7 +2086,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798712985720
+     "updatedAt": 1798713034935
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -2106,7 +2106,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1798712985720
+   "lastUpdate": 1798713034935
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
