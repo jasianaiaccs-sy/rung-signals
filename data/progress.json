@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31 15:45 ET",
+ "generatedAt": "2026-12-31 15:50 ET",
  "source": "results/forward_paper_log.csv",
  "trackingStart": "2026-12-01",
  "definitions": {
@@ -7,56 +7,56 @@
   "backfilled": "signal computed on sessions already loaded in the CSV when tracking began"
  },
  "totalRows": 1348,
- "closedRows": 1341,
- "openRows": 7,
+ "closedRows": 1348,
+ "openRows": 0,
  "backfilledRows": 732,
  "prospectiveRows": 616,
  "latestSignalDate": "2026-12-31",
  "byCandidate": {
   "MINE_LONDRV12_L2_S4": {
    "rows": 23,
-   "closed": 22,
-   "open": 1,
+   "closed": 23,
+   "open": 0,
    "prospective": 7,
    "backfilled": 16,
-   "netPtsSum": 361.53,
-   "wins": 13
+   "netPtsSum": 397.78,
+   "wins": 14
   },
   "MINE_LONDRV12_L2_S5": {
    "rows": 23,
-   "closed": 22,
-   "open": 1,
+   "closed": 23,
+   "open": 0,
    "prospective": 7,
    "backfilled": 16,
-   "netPtsSum": 397.32,
-   "wins": 14
+   "netPtsSum": 433.57,
+   "wins": 15
   },
   "MINE_LONDRV9_L2_D8_S4": {
    "rows": 23,
-   "closed": 22,
-   "open": 1,
+   "closed": 23,
+   "open": 0,
    "prospective": 7,
    "backfilled": 16,
-   "netPtsSum": 361.53,
-   "wins": 13
+   "netPtsSum": 397.78,
+   "wins": 14
   },
   "MINE_LONDRV9_L2_D8_S8": {
    "rows": 23,
-   "closed": 22,
-   "open": 1,
+   "closed": 23,
+   "open": 0,
    "prospective": 7,
    "backfilled": 16,
-   "netPtsSum": 377.0,
-   "wins": 14
+   "netPtsSum": 413.25,
+   "wins": 15
   },
   "MINE_LONDRV_L2_D8": {
    "rows": 23,
-   "closed": 22,
-   "open": 1,
+   "closed": 23,
+   "open": 0,
    "prospective": 5,
    "backfilled": 18,
-   "netPtsSum": 386.39,
-   "wins": 14
+   "netPtsSum": 422.64,
+   "wins": 15
   },
   "MINE_SWP2_S20_R15_DAY_W0": {
    "rows": 19,
@@ -132,11 +132,11 @@
   },
   "MINE_LONDRV9_L3_MID_D8": {
    "rows": 26,
-   "closed": 25,
-   "open": 1,
+   "closed": 26,
+   "open": 0,
    "prospective": 9,
    "backfilled": 17,
-   "netPtsSum": -158.75,
+   "netPtsSum": -234.75,
    "wins": 11
   },
   "MINE_SWP11_PM_PDBAL": {
@@ -1473,12 +1473,12 @@
   },
   "MINE_ARBSQ_A0_PRE_Q7": {
    "rows": 5,
-   "closed": 4,
-   "open": 1,
+   "closed": 5,
+   "open": 0,
    "prospective": 5,
    "backfilled": 0,
-   "netPtsSum": 28.5,
-   "wins": 2
+   "netPtsSum": 140.0,
+   "wins": 3
   },
   "MINE_NR11_CLVLO": {
    "rows": 3,
@@ -1731,6 +1731,10 @@
   {
    "date": "2026-12-30",
    "net": -3311.0
+  },
+  {
+   "date": "2026-12-31",
+   "net": 216.75
   }
  ],
  "note": "Forward paper tracking only \u00e2\u20ac\u201d delayed Yahoo NQ=F feed, frozen rules, 1-point cost model. Not live trading, not a profitability claim."
