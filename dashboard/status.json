@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T10:00:15.922042+00:00",
+ "updated": "2026-12-31T10:01:15.441943+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -782,7 +782,7 @@
     {
      "title": "Review surge_hv_vwap_fade_001 KILL",
      "busy": true,
-     "updatedAt": 1798711160128
+     "updatedAt": 1798711274164
     },
     {
      "title": "Surge Check audit",
@@ -842,7 +842,7 @@
    ],
    "taskTotal": 23,
    "openTasks": 1,
-   "lastUpdate": 1798711160128
+   "lastUpdate": 1798711274164
   },
   {
    "id": "c306f0dc-2a0e-43f4-bbbd-b77bb671e173",
@@ -1067,14 +1067,14 @@
    "id": "1dd1b840-3a24-4775-85ee-5a6c31ee559a",
    "name": "London Check",
    "title": "Backtest Critic — London (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Review london_mr_straddle_v1 KILL",
-     "busy": true,
-     "updatedAt": 1798711200879
+     "busy": false,
+     "updatedAt": 1798711231463
     },
     {
      "title": "London Check review",
@@ -1128,8 +1128,8 @@
     }
    ],
    "taskTotal": 11,
-   "openTasks": 1,
-   "lastUpdate": 1798711200879
+   "openTasks": 0,
+   "lastUpdate": 1798711231463
   },
   {
    "id": "ec2e5bf5-4198-4a82-a235-9f107fd86c8c",
@@ -1434,7 +1434,7 @@
     {
      "title": "Pivot next-hypothesis spec",
      "busy": true,
-     "updatedAt": 1798711185978
+     "updatedAt": 1798711234154
     },
     {
      "title": "Pivot next hypothesis",
@@ -1494,7 +1494,7 @@
    ],
    "taskTotal": 31,
    "openTasks": 1,
-   "lastUpdate": 1798711185978
+   "lastUpdate": 1798711234154
   },
   {
    "id": "a9605212-ec1d-4bea-a9c7-fe00c556e2eb",
@@ -1777,14 +1777,14 @@
    "id": "27cadd1b-0e68-427f-a77f-87f3dc30d613",
    "name": "York",
    "title": "New York Extended Regimes (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "dead",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "York next-hypothesis spec",
-     "busy": true,
-     "updatedAt": 1798711199090
+     "busy": false,
+     "updatedAt": 1798711263444
     },
     {
      "title": "York next hypothesis",
@@ -1843,8 +1843,8 @@
     }
    ],
    "taskTotal": 23,
-   "openTasks": 1,
-   "lastUpdate": 1798711199090
+   "openTasks": 0,
+   "lastUpdate": 1798711263444
   },
   {
    "id": "90e8c562-7663-42c5-bf9d-fe9654613fd1",
@@ -2081,7 +2081,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798711083686
+     "updatedAt": 1798711263460
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -2101,7 +2101,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1798711083686
+   "lastUpdate": 1798711263460
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
