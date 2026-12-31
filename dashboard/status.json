@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T18:50:17.210030+00:00",
+ "updated": "2026-12-31T18:50:43.119145+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1220,7 +1220,7 @@
     {
      "title": "Asia closure r3 review",
      "busy": true,
-     "updatedAt": 1798743013522
+     "updatedAt": 1798743031532
     },
     {
      "title": "re-review asia closure r3",
@@ -1280,7 +1280,7 @@
    ],
    "taskTotal": 29,
    "openTasks": 1,
-   "lastUpdate": 1798743013522
+   "lastUpdate": 1798743031532
   },
   {
    "id": "11c4a9e8-de70-46f2-a47c-71d663ca3d8c",
