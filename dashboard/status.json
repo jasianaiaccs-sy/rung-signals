@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T13:17:14.901412+00:00",
+ "updated": "2026-12-31T13:19:14.917307+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -571,10 +571,15 @@
    "id": "8114767c-206f-443c-b3e7-a54f58ad34f2",
    "name": "Pivot Run",
    "title": "Backtest Runner — Pivot (Regimes)",
-   "activity": "dead",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Build+run on_size v2 bugfix",
+     "busy": true,
+     "updatedAt": 1798723150834
+    },
     {
      "title": "Run pivot on_size_open",
      "busy": false,
@@ -629,16 +634,11 @@
      "title": "Run pivot_asia_sweep_reclaim",
      "busy": false,
      "updatedAt": 1798653731649
-    },
-    {
-     "title": "Fix bar-count bug + rerun london_or",
-     "busy": false,
-     "updatedAt": 1798649766333
     }
    ],
-   "taskTotal": 26,
-   "openTasks": 0,
-   "lastUpdate": 1798721035858
+   "taskTotal": 27,
+   "openTasks": 1,
+   "lastUpdate": 1798723150834
   },
   {
    "id": "090e55e0-d64c-40b0-859b-171d65cca200",
@@ -1437,6 +1437,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Respec on_size v2 stop fix",
+     "busy": false,
+     "updatedAt": 1798723139362
+    },
+    {
      "title": "Pivot next-hypothesis spec",
      "busy": false,
      "updatedAt": 1798720740003
@@ -1490,16 +1495,11 @@
      "title": "Pivot next hypothesis",
      "busy": false,
      "updatedAt": 1798692321606
-    },
-    {
-     "title": "Pivot v2b fix+rerun",
-     "busy": false,
-     "updatedAt": 1798689408043
     }
    ],
-   "taskTotal": 35,
+   "taskTotal": 36,
    "openTasks": 0,
-   "lastUpdate": 1798720740003
+   "lastUpdate": 1798723139362
   },
   {
    "id": "a9605212-ec1d-4bea-a9c7-fe00c556e2eb",
@@ -2074,8 +2074,8 @@
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -2090,8 +2090,8 @@
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
-     "busy": true,
-     "updatedAt": 1798723033976
+     "busy": false,
+     "updatedAt": 1798723152245
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -2105,8 +2105,8 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 1,
-   "lastUpdate": 1798723033976
+   "openTasks": 0,
+   "lastUpdate": 1798723152245
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
