@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T08:50:14.767451+00:00",
+ "updated": "2026-12-31T08:51:14.857802+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -2081,12 +2081,12 @@
     {
      "title": "Main",
      "busy": false,
-     "updatedAt": 1798699000925
+     "updatedAt": 1798707059014
     }
    ],
    "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1798706840266
+   "lastUpdate": 1798707059014
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
