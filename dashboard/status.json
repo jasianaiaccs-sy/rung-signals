@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T10:10:16.616971+00:00",
+ "updated": "2026-12-31T10:11:16.232890+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1135,14 +1135,14 @@
    "id": "ec2e5bf5-4198-4a82-a235-9f107fd86c8c",
    "name": "London Run",
    "title": "Backtest Runner — London (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Run london dxy_fix_drift v1",
-     "busy": true,
-     "updatedAt": 1798711802037
+     "busy": false,
+     "updatedAt": 1798711861419
     },
     {
      "title": "Run london_mr_straddle_v1",
@@ -1201,8 +1201,8 @@
     }
    ],
    "taskTotal": 26,
-   "openTasks": 1,
-   "lastUpdate": 1798711802037
+   "openTasks": 0,
+   "lastUpdate": 1798711861419
   },
   {
    "id": "b63d842f-f144-4f9f-a787-45f50ddbaae7",
@@ -2081,7 +2081,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798711787118
+     "updatedAt": 1798711861437
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -2101,7 +2101,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1798711787118
+   "lastUpdate": 1798711861437
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
