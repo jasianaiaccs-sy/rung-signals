@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T12:20:16.464986+00:00",
+ "updated": "2026-12-31T12:21:19.443304+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1935,7 +1935,7 @@
     {
      "title": "Asia next-hypothesis spec",
      "busy": true,
-     "updatedAt": 1798719400524
+     "updatedAt": 1798719645833
     },
     {
      "title": "Asia next-hypothesis spec",
@@ -1995,7 +1995,7 @@
    ],
    "taskTotal": 59,
    "openTasks": 1,
-   "lastUpdate": 1798719400524
+   "lastUpdate": 1798719645833
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
