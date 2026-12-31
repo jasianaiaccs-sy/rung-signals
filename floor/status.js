@@ -22,7 +22,7 @@
  */
 
 window.FLOOR_STATUS = {
-  updated: "2026-12-30 18:54 Eastern",
+  updated: "2026-12-30 19:09 Eastern",
   snapshot: true,
   room: "Rung",
   overnight: {"asOf": "2026-12-12", "batches": "156-460 (latest batch 460)", "headline": "? FINAL BEST FUNNEL - eval -> funded (b250 capstone) - eval surg4-noSWP9 -> funded surgCons", "stats": "$1,293.88/mo - first pass 11.1 wk - 0 blown (deterministic single path…", "pending": true, "campaign": "complete", "cap": 250, "done": 322},
@@ -47,7 +47,7 @@ window.FLOOR_STATUS = {
       name: "Vega",
       role: "Research",
       state: "available",
-      doing: "From MausBot · Vega — score streams r7",
+      doing: "From MausBot · Vega — score Hunt K COT_EXT_NYG",
       colour: "#67c7ff",
       seat: [-4.4, 11.5]
     },
@@ -55,7 +55,7 @@ window.FLOOR_STATUS = {
       id: "mausbot",
       name: "MausBot",
       role: "Chief",
-      state: "working",
+      state: "available",
       doing: "From Master · Fleet watchdog notice from Master (Chief of Sta…",
       colour: "#f2c14e",
       seat: [0.0, 11.5]
@@ -74,7 +74,7 @@ window.FLOOR_STATUS = {
       name: "Till",
       role: "Record",
       state: "available",
-      doing: "From MausBot · rung | Restart after model outage",
+      doing: "From MausBot · Till — bring the record current",
       colour: "#ff9f68",
       seat: [8.8, 11.5]
     },
@@ -83,7 +83,7 @@ window.FLOOR_STATUS = {
       name: "Scale",
       role: "Risk",
       state: "available",
-      doing: "From MausBot · Scale · re-verify firm rulebooks + gate",
+      doing: "From MausBot · Scale — finish firm rulebook re-verify",
       colour: "#ff7d8a",
       seat: [-6.6, 5.8]
     },
@@ -92,7 +92,7 @@ window.FLOOR_STATUS = {
       name: "Pocket",
       role: "Mobile",
       state: "available",
-      doing: "From MausBot · Pocket · phone app honesty + offline PWA fix",
+      doing: "From MausBot · Pocket — finish phone app honesty fix",
       colour: "#b6e26b",
       seat: [-2.2, 5.8]
     },
@@ -116,5 +116,5 @@ window.FLOOR_STATUS = {
     },
   ],
 
-  note: "Checked 2026-12-30 18:54 Eastern against the live bot API via refresh_status.py; this page re-reads status.js every 60 seconds, so an open floor picks up each scheduled refresh by itself. The bots do not talk to each other through this page. Nine desks: the eight Rung teammates plus Yard, this floor's own bot. MausBot (Chief of Staff) and Yard are two separate bots. Rung is research only: results are backtest output, never live P&L. Research status: V22_SLOT_UNION is forward-log-only (prospective rows start with the next sessions), not paper-ready; the sealed holdout passed CLEAN 2026-12-11 and the promoted book is frozen; eval lane is live on Topstep; day 3 = first real fill (SWP9 short, stopped -$167.50); day 5 (Dec 18) = zero signals, clean day; copier unfollow done, funded lane now live on PRAC (Friday-blocked today); Q1A addon wire verified for Monday, dormant while ATR > 280."
+  note: "Checked 2026-12-30 19:09 Eastern against the live bot API via refresh_status.py; this page re-reads status.js every 60 seconds, so an open floor picks up each scheduled refresh by itself. The bots do not talk to each other through this page. Nine desks: the eight Rung teammates plus Yard, this floor's own bot. MausBot (Chief of Staff) and Yard are two separate bots. Rung is research only: results are backtest output, never live P&L. Research status: V22_SLOT_UNION is forward-log-only (prospective rows start with the next sessions), not paper-ready; the sealed holdout passed CLEAN 2026-12-11 and the promoted book is frozen; eval lane is live on Topstep; day 3 = first real fill (SWP9 short, stopped -$167.50); day 5 (Dec 18) = zero signals, clean day; copier unfollow done, funded lane now live on PRAC (Friday-blocked today); Q1A addon wire verified for Monday, dormant while ATR > 280."
 };
