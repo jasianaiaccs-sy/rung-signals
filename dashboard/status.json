@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T16:25:20.996922+00:00",
+ "updated": "2026-12-31T16:30:31.113029+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -498,10 +498,15 @@
    "id": "a6bab680-1af9-415c-8e1d-36b25cbe141d",
    "name": "Pivot Check",
    "title": "Backtest Critic — Pivot (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Pivot Check review vol_handoff",
+     "busy": true,
+     "updatedAt": 1798734627677
+    },
     {
      "title": "Pivot Check review globex_first5",
      "busy": false,
@@ -556,16 +561,11 @@
      "title": "Review pivot tokyo_handoff KILL",
      "busy": false,
      "updatedAt": 1798711687019
-    },
-    {
-     "title": "Pivot Check review",
-     "busy": false,
-     "updatedAt": 1798698846733
     }
    ],
-   "taskTotal": 34,
-   "openTasks": 0,
-   "lastUpdate": 1798732749215
+   "taskTotal": 35,
+   "openTasks": 1,
+   "lastUpdate": 1798734627677
   },
   {
    "id": "8114767c-206f-443c-b3e7-a54f58ad34f2",
@@ -1067,10 +1067,15 @@
    "id": "1dd1b840-3a24-4775-85ee-5a6c31ee559a",
    "name": "London Check",
    "title": "Backtest Critic — London (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "London Check verify closure",
+     "busy": true,
+     "updatedAt": 1798734626814
+    },
     {
      "title": "London Check finish verdict",
      "busy": false,
@@ -1125,29 +1130,24 @@
      "title": "Review london dxy_fix_drift KILL",
      "busy": false,
      "updatedAt": 1798712536431
-    },
-    {
-     "title": "Review london_mr_straddle_v1 KILL",
-     "busy": false,
-     "updatedAt": 1798711231463
     }
    ],
-   "taskTotal": 22,
-   "openTasks": 0,
-   "lastUpdate": 1798733900770
+   "taskTotal": 23,
+   "openTasks": 1,
+   "lastUpdate": 1798734626814
   },
   {
    "id": "ec2e5bf5-4198-4a82-a235-9f107fd86c8c",
    "name": "London Run",
    "title": "Backtest Runner — London (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "London Run closure meta",
-     "busy": true,
-     "updatedAt": 1798734317152
+     "busy": false,
+     "updatedAt": 1798734576262
     },
     {
      "title": "Run london me_tom_long",
@@ -1206,8 +1206,8 @@
     }
    ],
    "taskTotal": 42,
-   "openTasks": 1,
-   "lastUpdate": 1798734317152
+   "openTasks": 0,
+   "lastUpdate": 1798734576262
   },
   {
    "id": "b63d842f-f144-4f9f-a787-45f50ddbaae7",
@@ -1286,10 +1286,15 @@
    "id": "11c4a9e8-de70-46f2-a47c-71d663ca3d8c",
    "name": "Asia Run",
    "title": "Backtest Runner — Asia (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Asia Run closure meta",
+     "busy": true,
+     "updatedAt": 1798734626294
+    },
     {
      "title": "Run asia overnight_closure_meta",
      "busy": false,
@@ -1344,16 +1349,11 @@
      "title": "Run asia lunch_reopen",
      "busy": false,
      "updatedAt": 1798713508886
-    },
-    {
-     "title": "Run asia hk_auction_fade",
-     "busy": false,
-     "updatedAt": 1798712578660
     }
    ],
-   "taskTotal": 62,
-   "openTasks": 0,
-   "lastUpdate": 1798733318402
+   "taskTotal": 63,
+   "openTasks": 1,
+   "lastUpdate": 1798734626294
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -2079,8 +2079,8 @@
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -2095,8 +2095,8 @@
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
-     "busy": false,
-     "updatedAt": 1798734235895
+     "busy": true,
+     "updatedAt": 1798734626314
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -2110,8 +2110,8 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 0,
-   "lastUpdate": 1798734235895
+   "openTasks": 1,
+   "lastUpdate": 1798734626314
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
@@ -3783,7 +3783,7 @@
  ],
  "signals": {
   "asOf": "2026-12-31",
-  "dataThrough": "2026-12-31 11:20 ET",
+  "dataThrough": "2026-12-31 11:25 ET",
   "vixSkip": false,
   "vixPrevClose": 16.82,
   "trailGate": false,
@@ -3791,16 +3791,16 @@
   "member_watch": {
    "LONDRV_L2_D8": {
     "flag": false,
-    "state": "CLEAR",
-    "n": 22,
-    "sum": 386.39,
-    "mean": 17.56,
-    "winPct": 0.636
+    "state": "INSUFFICIENT",
+    "n": 17,
+    "sum": null,
+    "mean": null,
+    "winPct": null
    },
    "LONDRV_L3_D8_WIDECALM2": {
     "flag": false,
     "state": "INSUFFICIENT",
-    "n": 13,
+    "n": 9,
     "sum": null,
     "mean": null,
     "winPct": null
@@ -3815,7 +3815,7 @@
    }
   },
   "signals": [],
-  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-31 11:20 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-31 as of 2026-12-31 11:20 ET. vixSkip=False (prior VIX close 16.82 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 942.7 pts < -275.0 = paused, flagged not removed).",
+  "note": "Forward paper tracking (frozen rules, no retuning). Primary: V17_SCRATCH8_NOFRI (v17: E_LQ70_IDB = deduplicated L20_Q70 + INSIDE_DAY_BREAK, 8-bar scratch exit, no Friday trades). Secondary: E_LQ70_IDB base, L20_Q70, E_ALL3. V20_ON_EXP, the V21_* session/regime candidates, V22_SLOT_UNION and the MINE_* mined variants are tracked in the forward log only (unvalidated conditioning/mined candidates, RULES_v20/RULES_v21/RULES_v22_SLOT_UNION/RULES_mine_batch01). SMT_DIV rows are EXPERIMENTAL (in-sample survivor on ~3mo context, two-firm promotion gate, RULES_scout_hf_20261208 H3) — tracking only, Yahoo NQ=F/ES=F 1m feed. Retired members (dead weight, MEMBER_ABLATION_20261208): ARB_A0_LON_BRK_POSTNEWS, LONDRV_L2_D8, LONDRV_L3_D8_WIDECALM2, SWP12_WC2_BAL — emission suppressed from 2026-12-07; history kept. Yahoo NQ=F 5m delayed feed; bars through 2026-12-31 11:25 ET. B5 signals are intraday events — this file reflects the latest bars only; rerun after each refresh. No setup for 2026-12-31 as of 2026-12-31 11:25 ET. vixSkip=False (prior VIX close 16.82 < 14.0 = skip day, flagged not removed). trailGate=False (TRAIL_PN_v1: trailing-20-book-day production PnL 942.7 pts < -275.0 = paused, flagged not removed).",
   "xsym": {
    "YM": {
     "g5PassToday": false,
@@ -3886,7 +3886,7 @@
      "V17_SCRATCH8_NOFRI": {
       "flag": false,
       "state": "INSUFFICIENT",
-      "n": 2,
+      "n": 0,
       "sum": null,
       "mean": null,
       "winPct": null
@@ -3894,7 +3894,7 @@
      "V22_SLOT_UNION": {
       "flag": false,
       "state": "INSUFFICIENT",
-      "n": 1,
+      "n": 0,
       "sum": null,
       "mean": null,
       "winPct": null
@@ -3937,7 +3937,7 @@
      "V17_SCRATCH8_NOFRI": {
       "flag": false,
       "state": "INSUFFICIENT",
-      "n": 2,
+      "n": 0,
       "sum": null,
       "mean": null,
       "winPct": null
