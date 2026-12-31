@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T12:40:15.280529+00:00",
+ "updated": "2026-12-31T12:41:15.539864+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -578,7 +578,7 @@
     {
      "title": "Run pivot on_size_open",
      "busy": true,
-     "updatedAt": 1798720795700
+     "updatedAt": 1798720835174
     },
     {
      "title": "Run pivot tokyo_close_prelondon",
@@ -638,7 +638,7 @@
    ],
    "taskTotal": 26,
    "openTasks": 1,
-   "lastUpdate": 1798720795700
+   "lastUpdate": 1798720835174
   },
   {
    "id": "090e55e0-d64c-40b0-859b-171d65cca200",
@@ -782,7 +782,7 @@
     {
      "title": "Review surge vol_transition",
      "busy": true,
-     "updatedAt": 1798720806416
+     "updatedAt": 1798720846337
     },
     {
      "title": "Review surge hv_window_select",
@@ -842,7 +842,7 @@
    ],
    "taskTotal": 27,
    "openTasks": 1,
-   "lastUpdate": 1798720806416
+   "lastUpdate": 1798720846337
   },
   {
    "id": "c306f0dc-2a0e-43f4-bbbd-b77bb671e173",
@@ -1001,7 +1001,7 @@
     {
      "title": "Run york rty_residual",
      "busy": true,
-     "updatedAt": 1798720814502
+     "updatedAt": 1798720851566
     },
     {
      "title": "Run york 0200 fade",
@@ -1061,7 +1061,7 @@
    ],
    "taskTotal": 28,
    "openTasks": 1,
-   "lastUpdate": 1798720814502
+   "lastUpdate": 1798720851566
   },
   {
    "id": "1dd1b840-3a24-4775-85ee-5a6c31ee559a",
@@ -1855,14 +1855,14 @@
    "id": "90e8c562-7663-42c5-bf9d-fe9654613fd1",
    "name": "London",
    "title": "London Session Edge Hunter (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "dead",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "London next-hypothesis spec",
-     "busy": true,
-     "updatedAt": 1798720802562
+     "busy": false,
+     "updatedAt": 1798720825170
     },
     {
      "title": "London next-hypothesis spec",
@@ -1921,8 +1921,8 @@
     }
    ],
    "taskTotal": 30,
-   "openTasks": 1,
-   "lastUpdate": 1798720802562
+   "openTasks": 0,
+   "lastUpdate": 1798720825170
   },
   {
    "id": "8052629c-69cb-4608-8fdc-536d3948c74c",
@@ -1935,7 +1935,7 @@
     {
      "title": "Asia next-hypothesis spec",
      "busy": true,
-     "updatedAt": 1798720798449
+     "updatedAt": 1798720873912
     },
     {
      "title": "Asia next-hypothesis spec",
@@ -1995,7 +1995,7 @@
    ],
    "taskTotal": 60,
    "openTasks": 1,
-   "lastUpdate": 1798720798449
+   "lastUpdate": 1798720873912
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -2086,7 +2086,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798720788113
+     "updatedAt": 1798720825186
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -2106,7 +2106,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1798720788113
+   "lastUpdate": 1798720825186
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
