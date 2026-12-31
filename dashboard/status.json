@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T12:50:15.100125+00:00",
+ "updated": "2026-12-31T12:51:15.131579+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -498,14 +498,14 @@
    "id": "a6bab680-1af9-415c-8e1d-36b25cbe141d",
    "name": "Pivot Check",
    "title": "Backtest Critic — Pivot (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Review pivot on_size_open",
-     "busy": true,
-     "updatedAt": 1798721413165
+     "busy": false,
+     "updatedAt": 1798721444651
     },
     {
      "title": "Review pivot tokyo_close",
@@ -564,8 +564,8 @@
     }
    ],
    "taskTotal": 28,
-   "openTasks": 1,
-   "lastUpdate": 1798721413165
+   "openTasks": 0,
+   "lastUpdate": 1798721444651
   },
   {
    "id": "8114767c-206f-443c-b3e7-a54f58ad34f2",
@@ -921,14 +921,14 @@
    "id": "6749185c-c66e-4362-957e-cdadb8411d17",
    "name": "York Check",
    "title": "Backtest Critic — York (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "dead",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Review york rty_residual",
-     "busy": true,
-     "updatedAt": 1798721403151
+     "busy": false,
+     "updatedAt": 1798721464601
     },
     {
      "title": "Review york 0200 fade",
@@ -987,8 +987,8 @@
     }
    ],
    "taskTotal": 21,
-   "openTasks": 1,
-   "lastUpdate": 1798721403151
+   "openTasks": 0,
+   "lastUpdate": 1798721464601
   },
   {
    "id": "fd9cd869-62bc-42a8-bd71-cd3fdd3c8efe",
@@ -1140,14 +1140,14 @@
    "id": "ec2e5bf5-4198-4a82-a235-9f107fd86c8c",
    "name": "London Run",
    "title": "Backtest Runner — London (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Run london cash_open_struct",
-     "busy": true,
-     "updatedAt": 1798721398495
+     "busy": false,
+     "updatedAt": 1798721468580
     },
     {
      "title": "Run london wmr_leadin",
@@ -1206,8 +1206,8 @@
     }
    ],
    "taskTotal": 30,
-   "openTasks": 1,
-   "lastUpdate": 1798721398495
+   "openTasks": 0,
+   "lastUpdate": 1798721468580
   },
   {
    "id": "b63d842f-f144-4f9f-a787-45f50ddbaae7",
@@ -1286,14 +1286,14 @@
    "id": "11c4a9e8-de70-46f2-a47c-71d663ca3d8c",
    "name": "Asia Run",
    "title": "Backtest Runner — Asia (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Run asia ym_lunch_fade",
-     "busy": true,
-     "updatedAt": 1798721411848
+     "busy": false,
+     "updatedAt": 1798721468497
     },
     {
      "title": "Run asia sg_reopen",
@@ -1352,8 +1352,8 @@
     }
    ],
    "taskTotal": 55,
-   "openTasks": 1,
-   "lastUpdate": 1798721411848
+   "openTasks": 0,
+   "lastUpdate": 1798721468497
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1709,14 +1709,14 @@
    "id": "579c76c2-5094-49e7-b825-a92dbc51a01d",
    "name": "Surge",
    "title": "High-Volatility Specialist (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "dead",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Surge next-hypothesis spec",
-     "busy": true,
-     "updatedAt": 1798721413527
+     "busy": false,
+     "updatedAt": 1798721468655
     },
     {
      "title": "Surge next-hypothesis spec",
@@ -1775,8 +1775,8 @@
     }
    ],
    "taskTotal": 48,
-   "openTasks": 1,
-   "lastUpdate": 1798721413527
+   "openTasks": 0,
+   "lastUpdate": 1798721468655
   },
   {
    "id": "27cadd1b-0e68-427f-a77f-87f3dc30d613",
@@ -2086,7 +2086,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798721382375
+     "updatedAt": 1798721468374
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -2101,12 +2101,12 @@
     {
      "title": "Main",
      "busy": false,
-     "updatedAt": 1798707059014
+     "updatedAt": 1798721468240
     }
    ],
    "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1798721382375
+   "lastUpdate": 1798721468374
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
