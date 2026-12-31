@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T21:00:17.810230+00:00",
+ "updated": "2026-12-31T21:06:15.578778+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -3721,8 +3721,8 @@
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
