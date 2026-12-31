@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T09:55:15.473684+00:00",
+ "updated": "2026-12-31T09:57:15.309382+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1130,14 +1130,14 @@
    "id": "ec2e5bf5-4198-4a82-a235-9f107fd86c8c",
    "name": "London Run",
    "title": "Backtest Runner — London (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "dead",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Run london_mr_straddle_v1",
-     "busy": true,
-     "updatedAt": 1798710889026
+     "busy": false,
+     "updatedAt": 1798710916632
     },
     {
      "title": "Run london_mr_straddle_v1",
@@ -1196,8 +1196,8 @@
     }
    ],
    "taskTotal": 25,
-   "openTasks": 1,
-   "lastUpdate": 1798710889026
+   "openTasks": 0,
+   "lastUpdate": 1798710916632
   },
   {
    "id": "b63d842f-f144-4f9f-a787-45f50ddbaae7",
@@ -1500,6 +1500,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "ENGINE-OK probe grokBuild",
+     "busy": false,
+     "updatedAt": 1798711007521
+    },
+    {
      "title": "ENGINE-OK probe",
      "busy": false,
      "updatedAt": 1798710700081
@@ -1540,9 +1545,9 @@
      "updatedAt": 1797819313025
     }
    ],
-   "taskTotal": 8,
+   "taskTotal": 9,
    "openTasks": 0,
-   "lastUpdate": 1798710700081
+   "lastUpdate": 1798711007521
   },
   {
    "id": "16ce2ae2-af14-45ad-a496-99baa95bcfc4",
@@ -2059,8 +2064,8 @@
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -2070,8 +2075,8 @@
     },
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
-     "busy": false,
-     "updatedAt": 1798710911214
+     "busy": true,
+     "updatedAt": 1798711029620
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -2090,8 +2095,8 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 0,
-   "lastUpdate": 1798710911214
+   "openTasks": 1,
+   "lastUpdate": 1798711029620
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
