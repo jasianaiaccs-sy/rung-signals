@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T12:10:15.113354+00:00",
+ "updated": "2026-12-31T12:11:15.770318+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -571,10 +571,15 @@
    "id": "8114767c-206f-443c-b3e7-a54f58ad34f2",
    "name": "Pivot Run",
    "title": "Backtest Runner — Pivot (Regimes)",
-   "activity": "dead",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Run pivot tokyo_close_prelondon",
+     "busy": true,
+     "updatedAt": 1798719074571
+    },
     {
      "title": "Run pivot london_close_lunch",
      "busy": false,
@@ -629,16 +634,11 @@
      "title": "Fix inf-JSON crash + rerun london_or_continuation",
      "busy": false,
      "updatedAt": 1798645960157
-    },
-    {
-     "title": "Pivot london_or_continuation test",
-     "busy": false,
-     "updatedAt": 1798644099026
     }
    ],
-   "taskTotal": 24,
-   "openTasks": 0,
-   "lastUpdate": 1798713780563
+   "taskTotal": 25,
+   "openTasks": 1,
+   "lastUpdate": 1798719074571
   },
   {
    "id": "090e55e0-d64c-40b0-859b-171d65cca200",
@@ -775,10 +775,15 @@
    "id": "f28a03b6-e47f-4cd5-92b6-7a332b3a09bd",
    "name": "Surge Check",
    "title": "Backtest Critic — Surge (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Review surge hv_window_select",
+     "busy": true,
+     "updatedAt": 1798719067815
+    },
     {
      "title": "Review surge vxn_open_drive",
      "busy": false,
@@ -833,16 +838,11 @@
      "title": "Surge Check — next3 audit (finish)",
      "busy": false,
      "updatedAt": 1797818513657
-    },
-    {
-     "title": "Surge Check — next3 audit (retry 2)",
-     "busy": false,
-     "updatedAt": 1797818252709
     }
    ],
-   "taskTotal": 25,
-   "openTasks": 0,
-   "lastUpdate": 1798713574704
+   "taskTotal": 26,
+   "openTasks": 1,
+   "lastUpdate": 1798719067815
   },
   {
    "id": "c306f0dc-2a0e-43f4-bbbd-b77bb671e173",
@@ -994,10 +994,15 @@
    "id": "fd9cd869-62bc-42a8-bd71-cd3fdd3c8efe",
    "name": "York Run",
    "title": "Backtest Runner — York (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Run york 0200 fade",
+     "busy": true,
+     "updatedAt": 1798719070490
+    },
     {
      "title": "Run york vxn_leadin_drive",
      "busy": false,
@@ -1052,16 +1057,11 @@
      "title": "Fix york lowvol gate logic",
      "busy": false,
      "updatedAt": 1798674807118
-    },
-    {
-     "title": "Fix york lowvol gate logic",
-     "busy": false,
-     "updatedAt": 1798664165111
     }
    ],
-   "taskTotal": 26,
-   "openTasks": 0,
-   "lastUpdate": 1798713730130
+   "taskTotal": 27,
+   "openTasks": 1,
+   "lastUpdate": 1798719070490
   },
   {
    "id": "1dd1b840-3a24-4775-85ee-5a6c31ee559a",
@@ -1213,14 +1213,14 @@
    "id": "b63d842f-f144-4f9f-a787-45f50ddbaae7",
    "name": "Asia Check",
    "title": "Backtest Critic — Asia (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Review asia fh_range_persistence",
-     "busy": true,
-     "updatedAt": 1798719006704
+     "busy": false,
+     "updatedAt": 1798719030187
     },
     {
      "title": "Review asia lunch_reopen",
@@ -1279,8 +1279,8 @@
     }
    ],
    "taskTotal": 18,
-   "openTasks": 1,
-   "lastUpdate": 1798719006704
+   "openTasks": 0,
+   "lastUpdate": 1798719030187
   },
   {
    "id": "11c4a9e8-de70-46f2-a47c-71d663ca3d8c",
@@ -1855,10 +1855,15 @@
    "id": "90e8c562-7663-42c5-bf9d-fe9654613fd1",
    "name": "London",
    "title": "London Session Edge Hunter (Regimes)",
-   "activity": "dead",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "London next-hypothesis spec",
+     "busy": true,
+     "updatedAt": 1798719072470
+    },
     {
      "title": "London next-hypothesis spec",
      "busy": false,
@@ -1913,25 +1918,25 @@
      "title": "London next hypothesis",
      "busy": false,
      "updatedAt": 1798683888425
-    },
-    {
-     "title": "London next hypothesis",
-     "busy": false,
-     "updatedAt": 1798681949296
     }
    ],
-   "taskTotal": 28,
-   "openTasks": 0,
-   "lastUpdate": 1798713648312
+   "taskTotal": 29,
+   "openTasks": 1,
+   "lastUpdate": 1798719072470
   },
   {
    "id": "8052629c-69cb-4608-8fdc-536d3948c74c",
    "name": "Asia",
    "title": "Asia Session Edge Hunter (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Asia next-hypothesis spec",
+     "busy": true,
+     "updatedAt": 1798719072036
+    },
     {
      "title": "Asia next-hypothesis spec",
      "busy": false,
@@ -1986,16 +1991,11 @@
      "title": "Asia next hypothesis",
      "busy": false,
      "updatedAt": 1798660630177
-    },
-    {
-     "title": "Asia next hypothesis",
-     "busy": false,
-     "updatedAt": 1798656264310
     }
    ],
-   "taskTotal": 58,
-   "openTasks": 0,
-   "lastUpdate": 1798714239812
+   "taskTotal": 59,
+   "openTasks": 1,
+   "lastUpdate": 1798719072036
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -2086,7 +2086,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798718879153
+     "updatedAt": 1798719064585
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -2106,7 +2106,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1798718879153
+   "lastUpdate": 1798719064585
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
