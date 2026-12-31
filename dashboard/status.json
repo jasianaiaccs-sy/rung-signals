@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T12:47:17.132253+00:00",
+ "updated": "2026-12-31T12:49:15.206534+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1928,14 +1928,14 @@
    "id": "8052629c-69cb-4608-8fdc-536d3948c74c",
    "name": "Asia",
    "title": "Asia Session Edge Hunter (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Asia next-hypothesis spec",
-     "busy": true,
-     "updatedAt": 1798721181149
+     "busy": false,
+     "updatedAt": 1798721342402
     },
     {
      "title": "Asia next-hypothesis spec",
@@ -1994,8 +1994,8 @@
     }
    ],
    "taskTotal": 60,
-   "openTasks": 1,
-   "lastUpdate": 1798721181149
+   "openTasks": 0,
+   "lastUpdate": 1798721342402
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -2085,13 +2085,13 @@
     },
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
-     "busy": false,
-     "updatedAt": 1798721035874
+     "busy": true,
+     "updatedAt": 1798721343078
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
-     "busy": true,
-     "updatedAt": 1798721225353
+     "busy": false,
+     "updatedAt": 1798721262522
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -2106,7 +2106,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 1,
-   "lastUpdate": 1798721225353
+   "lastUpdate": 1798721343078
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
