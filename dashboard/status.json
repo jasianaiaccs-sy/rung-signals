@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T13:20:14.720573+00:00",
+ "updated": "2026-12-31T13:21:15.287574+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -571,14 +571,14 @@
    "id": "8114767c-206f-443c-b3e7-a54f58ad34f2",
    "name": "Pivot Run",
    "title": "Backtest Runner — Pivot (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "dead",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Build+run on_size v2 bugfix",
-     "busy": true,
-     "updatedAt": 1798723211811
+     "busy": false,
+     "updatedAt": 1798723271453
     },
     {
      "title": "Run pivot on_size_open",
@@ -637,8 +637,8 @@
     }
    ],
    "taskTotal": 27,
-   "openTasks": 1,
-   "lastUpdate": 1798723211811
+   "openTasks": 0,
+   "lastUpdate": 1798723271453
   },
   {
    "id": "090e55e0-d64c-40b0-859b-171d65cca200",
@@ -2074,8 +2074,8 @@
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -2090,8 +2090,8 @@
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
-     "busy": false,
-     "updatedAt": 1798723152245
+     "busy": true,
+     "updatedAt": 1798723271619
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -2105,8 +2105,8 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 0,
-   "lastUpdate": 1798723152245
+   "openTasks": 1,
+   "lastUpdate": 1798723271619
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
