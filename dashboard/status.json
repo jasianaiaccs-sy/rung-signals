@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T07:57:15.846567+00:00",
+ "updated": "2026-12-31T07:59:14.850992+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -921,14 +921,14 @@
    "id": "6749185c-c66e-4362-957e-cdadb8411d17",
    "name": "York Check",
    "title": "Backtest Critic — York (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "dead",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Review york_early_premarket_impulse_v1",
-     "busy": true,
-     "updatedAt": 1798703828475
+     "busy": false,
+     "updatedAt": 1798703853549
     },
     {
      "title": "York Check review",
@@ -987,8 +987,8 @@
     }
    ],
    "taskTotal": 15,
-   "openTasks": 1,
-   "lastUpdate": 1798703828475
+   "openTasks": 0,
+   "lastUpdate": 1798703853549
   },
   {
    "id": "fd9cd869-62bc-42a8-bd71-cd3fdd3c8efe",
@@ -1422,14 +1422,14 @@
    "id": "2d311cd2-9112-446c-a1db-424858fb69b4",
    "name": "Pivot",
    "title": "Session Handoffs & Transitions (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "dead",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Pivot next hypothesis",
-     "busy": true,
-     "updatedAt": 1798703791605
+     "busy": false,
+     "updatedAt": 1798703837068
     },
     {
      "title": "Pivot next hypothesis",
@@ -1488,8 +1488,8 @@
     }
    ],
    "taskTotal": 29,
-   "openTasks": 1,
-   "lastUpdate": 1798703791605
+   "openTasks": 0,
+   "lastUpdate": 1798703837068
   },
   {
    "id": "a9605212-ec1d-4bea-a9c7-fe00c556e2eb",
@@ -1689,14 +1689,14 @@
    "id": "579c76c2-5094-49e7-b825-a92dbc51a01d",
    "name": "Surge",
    "title": "High-Volatility Specialist (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "dead",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Surge next hypothesis",
-     "busy": true,
-     "updatedAt": 1798703827219
+     "busy": false,
+     "updatedAt": 1798703854098
     },
     {
      "title": "Surge next hypothesis",
@@ -1755,21 +1755,21 @@
     }
    ],
    "taskTotal": 42,
-   "openTasks": 1,
-   "lastUpdate": 1798703827219
+   "openTasks": 0,
+   "lastUpdate": 1798703854098
   },
   {
    "id": "27cadd1b-0e68-427f-a77f-87f3dc30d613",
    "name": "York",
    "title": "New York Extended Regimes (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "dead",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "York next hypothesis",
-     "busy": true,
-     "updatedAt": 1798703818186
+     "busy": false,
+     "updatedAt": 1798703836669
     },
     {
      "title": "York next hypothesis",
@@ -1828,8 +1828,8 @@
     }
    ],
    "taskTotal": 22,
-   "openTasks": 1,
-   "lastUpdate": 1798703818186
+   "openTasks": 0,
+   "lastUpdate": 1798703836669
   },
   {
    "id": "90e8c562-7663-42c5-bf9d-fe9654613fd1",
@@ -2066,7 +2066,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798703798737
+     "updatedAt": 1798703854200
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -2086,7 +2086,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1798703798737
+   "lastUpdate": 1798703854200
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
