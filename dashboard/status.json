@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T12:05:15.302351+00:00",
+ "updated": "2026-12-31T12:07:17.298495+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -848,14 +848,14 @@
    "id": "c306f0dc-2a0e-43f4-bbbd-b77bb671e173",
    "name": "Surge Run",
    "title": "Backtest Runner — Surge (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "dead",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Run surge hv_window_select",
-     "busy": true,
-     "updatedAt": 1798718665492
+     "busy": false,
+     "updatedAt": 1798718756350
     },
     {
      "title": "Run surge vxn_open_drive",
@@ -914,8 +914,8 @@
     }
    ],
    "taskTotal": 45,
-   "openTasks": 1,
-   "lastUpdate": 1798718665492
+   "openTasks": 0,
+   "lastUpdate": 1798718756350
   },
   {
    "id": "6749185c-c66e-4362-957e-cdadb8411d17",
@@ -1074,7 +1074,7 @@
     {
      "title": "Review london vxn_rth_cont",
      "busy": true,
-     "updatedAt": 1798718666062
+     "updatedAt": 1798718822407
     },
     {
      "title": "Review london on_gap_fade",
@@ -1134,7 +1134,7 @@
    ],
    "taskTotal": 14,
    "openTasks": 1,
-   "lastUpdate": 1798718666062
+   "lastUpdate": 1798718822407
   },
   {
    "id": "ec2e5bf5-4198-4a82-a235-9f107fd86c8c",
@@ -1439,7 +1439,7 @@
     {
      "title": "Pivot next-hypothesis spec",
      "busy": true,
-     "updatedAt": 1798718693332
+     "updatedAt": 1798718802733
     },
     {
      "title": "Pivot next-hypothesis spec",
@@ -1499,7 +1499,7 @@
    ],
    "taskTotal": 34,
    "openTasks": 1,
-   "lastUpdate": 1798718693332
+   "lastUpdate": 1798718802733
   },
   {
    "id": "a9605212-ec1d-4bea-a9c7-fe00c556e2eb",
@@ -1782,14 +1782,14 @@
    "id": "27cadd1b-0e68-427f-a77f-87f3dc30d613",
    "name": "York",
    "title": "New York Extended Regimes (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "dead",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "York next-hypothesis spec",
-     "busy": true,
-     "updatedAt": 1798718700357
+     "busy": false,
+     "updatedAt": 1798718763332
     },
     {
      "title": "York next-hypothesis spec",
@@ -1848,8 +1848,8 @@
     }
    ],
    "taskTotal": 26,
-   "openTasks": 1,
-   "lastUpdate": 1798718700357
+   "openTasks": 0,
+   "lastUpdate": 1798718763332
   },
   {
    "id": "90e8c562-7663-42c5-bf9d-fe9654613fd1",
@@ -2086,7 +2086,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798718620493
+     "updatedAt": 1798718763351
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -2106,7 +2106,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1798718620493
+   "lastUpdate": 1798718763351
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
