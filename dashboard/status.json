@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T12:35:21.194447+00:00",
+ "updated": "2026-12-31T12:37:23.060131+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -855,7 +855,7 @@
     {
      "title": "Run surge vol_transition",
      "busy": true,
-     "updatedAt": 1798720514448
+     "updatedAt": 1798720626879
     },
     {
      "title": "Run surge hv_window_select",
@@ -915,7 +915,7 @@
    ],
    "taskTotal": 46,
    "openTasks": 1,
-   "lastUpdate": 1798720514448
+   "lastUpdate": 1798720626879
   },
   {
    "id": "6749185c-c66e-4362-957e-cdadb8411d17",
@@ -1074,7 +1074,7 @@
     {
      "title": "Review london wmr_leadin",
      "busy": true,
-     "updatedAt": 1798720517717
+     "updatedAt": 1798720623285
     },
     {
      "title": "Review london vxn_rth_cont",
@@ -1134,7 +1134,7 @@
    ],
    "taskTotal": 15,
    "openTasks": 1,
-   "lastUpdate": 1798720517717
+   "lastUpdate": 1798720623285
   },
   {
    "id": "ec2e5bf5-4198-4a82-a235-9f107fd86c8c",
@@ -1220,7 +1220,7 @@
     {
      "title": "Review asia sg_reopen",
      "busy": true,
-     "updatedAt": 1798720515419
+     "updatedAt": 1798720614236
     },
     {
      "title": "Review asia fh_range_persistence",
@@ -1280,7 +1280,7 @@
    ],
    "taskTotal": 19,
    "openTasks": 1,
-   "lastUpdate": 1798720515419
+   "lastUpdate": 1798720614236
   },
   {
    "id": "11c4a9e8-de70-46f2-a47c-71d663ca3d8c",
@@ -1439,7 +1439,7 @@
     {
      "title": "Pivot next-hypothesis spec",
      "busy": true,
-     "updatedAt": 1798720515397
+     "updatedAt": 1798720624346
     },
     {
      "title": "Pivot next-hypothesis spec",
@@ -1499,7 +1499,7 @@
    ],
    "taskTotal": 35,
    "openTasks": 1,
-   "lastUpdate": 1798720515397
+   "lastUpdate": 1798720624346
   },
   {
    "id": "a9605212-ec1d-4bea-a9c7-fe00c556e2eb",
@@ -1789,7 +1789,7 @@
     {
      "title": "York next-hypothesis spec",
      "busy": true,
-     "updatedAt": 1798720513222
+     "updatedAt": 1798720601702
     },
     {
      "title": "York next-hypothesis spec",
@@ -1849,7 +1849,7 @@
    ],
    "taskTotal": 27,
    "openTasks": 1,
-   "lastUpdate": 1798720513222
+   "lastUpdate": 1798720601702
   },
   {
    "id": "90e8c562-7663-42c5-bf9d-fe9654613fd1",
