@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T10:31:15.876431+00:00",
+ "updated": "2026-12-31T10:33:16.246906+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -848,14 +848,14 @@
    "id": "c306f0dc-2a0e-43f4-bbbd-b77bb671e173",
    "name": "Surge Run",
    "title": "Backtest Runner — Surge (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "dead",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Run surge vxn_open_drive",
-     "busy": true,
-     "updatedAt": 1798713019328
+     "busy": false,
+     "updatedAt": 1798713121976
     },
     {
      "title": "Run surge news_standdown 001",
@@ -914,21 +914,21 @@
     }
    ],
    "taskTotal": 44,
-   "openTasks": 1,
-   "lastUpdate": 1798713019328
+   "openTasks": 0,
+   "lastUpdate": 1798713121976
   },
   {
    "id": "6749185c-c66e-4362-957e-cdadb8411d17",
    "name": "York Check",
    "title": "Backtest Critic — York (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "dead",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Review york vwap_stretch_fade",
-     "busy": true,
-     "updatedAt": 1798713073660
+     "busy": false,
+     "updatedAt": 1798713076851
     },
     {
      "title": "Review york failed_break_reclaim FAIL",
@@ -987,8 +987,8 @@
     }
    ],
    "taskTotal": 18,
-   "openTasks": 1,
-   "lastUpdate": 1798713073660
+   "openTasks": 0,
+   "lastUpdate": 1798713076851
   },
   {
    "id": "fd9cd869-62bc-42a8-bd71-cd3fdd3c8efe",
@@ -1140,14 +1140,14 @@
    "id": "ec2e5bf5-4198-4a82-a235-9f107fd86c8c",
    "name": "London Run",
    "title": "Backtest Runner — London (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Run london on_gap_fade",
-     "busy": true,
-     "updatedAt": 1798713011330
+     "busy": false,
+     "updatedAt": 1798713145432
     },
     {
      "title": "Run london dxy_fix_drift v1",
@@ -1206,8 +1206,8 @@
     }
    ],
    "taskTotal": 27,
-   "openTasks": 1,
-   "lastUpdate": 1798713011330
+   "openTasks": 0,
+   "lastUpdate": 1798713145432
   },
   {
    "id": "b63d842f-f144-4f9f-a787-45f50ddbaae7",
@@ -2086,7 +2086,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798713034935
+     "updatedAt": 1798713145449
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -2106,7 +2106,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1798713034935
+   "lastUpdate": 1798713145449
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
