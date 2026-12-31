@@ -1,6 +1,6 @@
 {
- "asOf": "2026-12-30",
- "dataThrough": "2026-12-30 16:10 ET",
+ "asOf": "2026-12-31",
+ "dataThrough": "2026-12-31 02:50 ET",
  "book": "funded_champ_c1ac5a_w14a_m14b_m9b",
  "lane": "funded-practice",
  "account": "PRAC-V2 (30768245) \u2014 rehearsal only",
@@ -10,77 +10,18 @@
   "ok": true,
   "why": "ok",
   "version": "2026-12-17.r1",
-  "computed_at": "2026-12-30T16:15:04-05:00",
+  "computed_at": "2026-12-31T02:55:04-05:00",
   "fired": [
-   "m33c_nr4"
+   "w4b_tom_short_block"
   ],
   "down": [],
   "pending": [
+   "w14a_asia_eu_agree",
    "c1a_gapbuy_day"
   ]
  },
- "gateDrops": [
-  {
-   "date": "2026-12-30",
-   "member": "MINE_NR8_VOLDN_DAY_P40",
-   "side": "long",
-   "entryBarTime": "10:40",
-   "entry": 27967.5,
-   "gates": [
-    "M14B"
-   ]
-  }
- ],
- "signals": [
-  {
-   "date": "2026-12-30",
-   "side": "short",
-   "entry": 27908.5,
-   "stop": 27948.5,
-   "target": 27848.5,
-   "session": "RTH",
-   "candidate": "V17_SCRATCH8_NOFRI",
-   "member": "INSIDE_DAY_BREAK",
-   "entryBarTime": "10:45",
-   "riskPts": 40.0,
-   "qty_mnq": 12,
-   "qty_bracket": 6,
-   "qty_runner": 6,
-   "trailArmPts": 50.0,
-   "giveBack": 0.2,
-   "m_combo": 1.0,
-   "sizing": "12 MNQ (ledger ladder mnqC=floor(1000/(40.0*2)), m_combo=1.0 rehearsal): 6 bracket + 6 runner (be50/ty020).",
-   "experimental": false,
-   "vixSkip": false,
-   "book": "funded",
-   "lane": "funded-practice",
-   "executable": true
-  },
-  {
-   "date": "2026-12-30",
-   "side": "short",
-   "entry": 27908.5,
-   "stop": 27948.5,
-   "target": 27848.5,
-   "session": "RTH",
-   "candidate": "V22_SLOT_UNION",
-   "member": "INSIDE_DAY_BREAK",
-   "entryBarTime": "10:45",
-   "riskPts": 40.0,
-   "qty_mnq": 12,
-   "qty_bracket": 6,
-   "qty_runner": 6,
-   "trailArmPts": 50.0,
-   "giveBack": 0.2,
-   "m_combo": 1.0,
-   "sizing": "12 MNQ (ledger ladder mnqC=floor(1000/(40.0*2)), m_combo=1.0 rehearsal): 6 bracket + 6 runner (be50/ty020).",
-   "experimental": false,
-   "vixSkip": false,
-   "book": "funded",
-   "lane": "funded-practice",
-   "executable": true
-  }
- ],
+ "gateDrops": [],
+ "signals": [],
  "watch": [],
- "note": "Funded lane rehearsal plan (PRAC-V2 only \u2014 lane 'funded-practice'). Book: fund_champ_c1ac5a_w14a_m14b_m9b \u2014 champion comb_tophours_be50_ty020 @scale1.0 + C1A/C5A @1MNQ + W14A/M14B/M9B drop-gates on champion legs. Frozen skips: Fridays, Tier-1 news days (fail-closed on feed outage), V22 legs outside tophours (14, 15) UTC (~09-11 ET, frozen hm(t['e']) UTC pin), entries 03:00-15:00 ET, flat by 16:00 ET. Barred dates via curated data/funded_barred_dates.csv (forward approximation \u2014 roll/half-day flags are historical in session_gap_nq, verify vs CME calendar weekly). Sizing: ledger ladder mnqC at m_combo=1.0 (live tilt not derivable \u2014 rehearsal measures mechanics, not exact qty). Runner legs: be50 trail arms at +50 pts MFE, give-back 0.20, bar-close updates. Yahoo NQ=F 5m delayed feed; bars through 2026-12-30 16:10 ET. Signals are intraday events \u2014 rerun after each refresh. 2 funded setup(s) for 2026-12-30. 0 row(s) outside the entry window, 0 V22 leg(s) outside tophours. 1 row(s) suppressed by promoted gate flags. Promoted gates fired: m33c_nr4"
+ "note": "Funded lane rehearsal plan (PRAC-V2 only \u2014 lane 'funded-practice'). Book: fund_champ_c1ac5a_w14a_m14b_m9b \u2014 champion comb_tophours_be50_ty020 @scale1.0 + C1A/C5A @1MNQ + W14A/M14B/M9B drop-gates on champion legs. Frozen skips: Fridays, Tier-1 news days (fail-closed on feed outage), V22 legs outside tophours (14, 15) UTC (~09-11 ET, frozen hm(t['e']) UTC pin), entries 03:00-15:00 ET, flat by 16:00 ET. Barred dates via curated data/funded_barred_dates.csv (forward approximation \u2014 roll/half-day flags are historical in session_gap_nq, verify vs CME calendar weekly). Sizing: ledger ladder mnqC at m_combo=1.0 (live tilt not derivable \u2014 rehearsal measures mechanics, not exact qty). Runner legs: be50 trail arms at +50 pts MFE, give-back 0.20, bar-close updates. Yahoo NQ=F 5m delayed feed; bars through 2026-12-31 02:50 ET. Signals are intraday events \u2014 rerun after each refresh. No funded setup for 2026-12-31 as of 2026-12-31 02:50 ET. 0 row(s) outside the entry window, 0 V22 leg(s) outside tophours. 0 row(s) suppressed by promoted gate flags. Promoted gates fired: w4b_tom_short_block"
 }
