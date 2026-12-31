@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T13:51:15.393916+00:00",
+ "updated": "2026-12-31T13:53:16.312595+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1140,10 +1140,15 @@
    "id": "ec2e5bf5-4198-4a82-a235-9f107fd86c8c",
    "name": "London Run",
    "title": "Backtest Runner — London (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Run london cash_open_struct",
+     "busy": true,
+     "updatedAt": 1798725146143
+    },
     {
      "title": "Run london cash_open_struct",
      "busy": false,
@@ -1198,16 +1203,11 @@
      "title": "LONDON RUN JOB (iceman) — execute pre-registered spec, no tu",
      "busy": false,
      "updatedAt": 1798692546536
-    },
-    {
-     "title": "asia_range_fade v2 causal run",
-     "busy": false,
-     "updatedAt": 1798691639178
     }
    ],
-   "taskTotal": 30,
-   "openTasks": 0,
-   "lastUpdate": 1798721468580
+   "taskTotal": 31,
+   "openTasks": 1,
+   "lastUpdate": 1798725146143
   },
   {
    "id": "b63d842f-f144-4f9f-a787-45f50ddbaae7",
@@ -1286,10 +1286,15 @@
    "id": "11c4a9e8-de70-46f2-a47c-71d663ca3d8c",
    "name": "Asia Run",
    "title": "Backtest Runner — Asia (Regimes)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Run asia ym_lunch_fade",
+     "busy": true,
+     "updatedAt": 1798725116061
+    },
     {
      "title": "Run asia ym_lunch_fade",
      "busy": false,
@@ -1344,16 +1349,11 @@
      "title": "Run asia london_hour1_fade v1",
      "busy": false,
      "updatedAt": 1798682167675
-    },
-    {
-     "title": "Run asia n225_exhaustion_fade",
-     "busy": false,
-     "updatedAt": 1798660823604
     }
    ],
-   "taskTotal": 55,
-   "openTasks": 0,
-   "lastUpdate": 1798721468497
+   "taskTotal": 56,
+   "openTasks": 1,
+   "lastUpdate": 1798725116061
   },
   {
    "id": "d63f20a1-d432-40a0-bf16-d1faf066f0d2",
@@ -1437,6 +1437,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Pivot respec on_size bugfix",
+     "busy": false,
+     "updatedAt": 1798725139666
+    },
+    {
      "title": "Respec on_size v2 stop fix",
      "busy": false,
      "updatedAt": 1798723139362
@@ -1490,16 +1495,11 @@
      "title": "Pivot next hypothesis",
      "busy": false,
      "updatedAt": 1798697944935
-    },
-    {
-     "title": "Pivot next hypothesis",
-     "busy": false,
-     "updatedAt": 1798692321606
     }
    ],
-   "taskTotal": 36,
+   "taskTotal": 37,
    "openTasks": 0,
-   "lastUpdate": 1798723139362
+   "lastUpdate": 1798725139666
   },
   {
    "id": "a9605212-ec1d-4bea-a9c7-fe00c556e2eb",
@@ -1709,10 +1709,15 @@
    "id": "579c76c2-5094-49e7-b825-a92dbc51a01d",
    "name": "Surge",
    "title": "High-Volatility Specialist (Regimes)",
-   "activity": "dead",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "Surge next-hypothesis spec",
+     "busy": true,
+     "updatedAt": 1798725185693
+    },
     {
      "title": "Surge next-hypothesis spec",
      "busy": false,
@@ -1767,25 +1772,25 @@
      "title": "Surge next hypothesis",
      "busy": false,
      "updatedAt": 1798697878009
-    },
-    {
-     "title": "Surge next hypothesis",
-     "busy": false,
-     "updatedAt": 1798696822392
     }
    ],
-   "taskTotal": 48,
-   "openTasks": 0,
-   "lastUpdate": 1798721468655
+   "taskTotal": 49,
+   "openTasks": 1,
+   "lastUpdate": 1798725185693
   },
   {
    "id": "27cadd1b-0e68-427f-a77f-87f3dc30d613",
    "name": "York",
    "title": "New York Extended Regimes (Regimes)",
-   "activity": "dead",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
+    {
+     "title": "York next-hypothesis spec",
+     "busy": true,
+     "updatedAt": 1798725135861
+    },
     {
      "title": "York next-hypothesis spec",
      "busy": false,
@@ -1840,16 +1845,11 @@
      "title": "York next hypothesis",
      "busy": false,
      "updatedAt": 1798692240968
-    },
-    {
-     "title": "York next hypothesis",
-     "busy": false,
-     "updatedAt": 1798690865819
     }
    ],
-   "taskTotal": 27,
-   "openTasks": 0,
-   "lastUpdate": 1798720693193
+   "taskTotal": 28,
+   "openTasks": 1,
+   "lastUpdate": 1798725135861
   },
   {
    "id": "90e8c562-7663-42c5-bf9d-fe9654613fd1",
@@ -2074,8 +2074,8 @@
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -2085,8 +2085,8 @@
     },
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
-     "busy": true,
-     "updatedAt": 1798725059032
+     "busy": false,
+     "updatedAt": 1798725139683
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -2105,8 +2105,8 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 1,
-   "lastUpdate": 1798725059032
+   "openTasks": 0,
+   "lastUpdate": 1798725139683
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
@@ -2981,6 +2981,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Loss-anatomy quick-fix pass",
+     "busy": false,
+     "updatedAt": 1798725087658
+    },
+    {
      "title": "Vega — score Hunt K COT_EXT_NYG",
      "busy": false,
      "updatedAt": 1798675066317
@@ -3034,16 +3039,11 @@
      "title": "Vega — score Scout streams2",
      "busy": false,
      "updatedAt": 1798587582155
-    },
-    {
-     "title": "Score Scout #1 stream + dead-day causal hunt",
-     "busy": false,
-     "updatedAt": 1798585271568
     }
    ],
-   "taskTotal": 248,
+   "taskTotal": 249,
    "openTasks": 0,
-   "lastUpdate": 1798675066317
+   "lastUpdate": 1798725087658
   },
   {
    "id": "aa22038d-a00d-4038-9252-a435a20c2790",
@@ -3273,6 +3273,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Loss-anatomy quick-fix pass",
+     "busy": false,
+     "updatedAt": 1798725087064
+    },
+    {
      "title": "Ledger — funded blow anatomy",
      "busy": false,
      "updatedAt": 1798628357253
@@ -3326,16 +3331,11 @@
      "title": "@MausBot · Rung | restart after model outage",
      "busy": false,
      "updatedAt": 1797655806941
-    },
-    {
-     "title": "AI health check",
-     "busy": false,
-     "updatedAt": 1797654963619
     }
    ],
-   "taskTotal": 36,
+   "taskTotal": 37,
    "openTasks": 0,
-   "lastUpdate": 1798628357253
+   "lastUpdate": 1798725087064
   },
   {
    "id": "ac395fb1-0202-4f4b-a044-efc52b8877d3",
@@ -3706,8 +3706,8 @@
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
