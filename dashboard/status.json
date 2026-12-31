@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T10:05:15.660885+00:00",
+ "updated": "2026-12-31T10:07:15.024919+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -571,14 +571,14 @@
    "id": "8114767c-206f-443c-b3e7-a54f58ad34f2",
    "name": "Pivot Run",
    "title": "Backtest Runner — Pivot (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "dead",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Run pivot tokyo_handoff v1",
-     "busy": true,
-     "updatedAt": 1798711472317
+     "busy": false,
+     "updatedAt": 1798711619863
     },
     {
      "title": "Pivot v2 preopen sweep run",
@@ -637,8 +637,8 @@
     }
    ],
    "taskTotal": 22,
-   "openTasks": 1,
-   "lastUpdate": 1798711472317
+   "openTasks": 0,
+   "lastUpdate": 1798711619863
   },
   {
    "id": "090e55e0-d64c-40b0-859b-171d65cca200",
@@ -1208,14 +1208,14 @@
    "id": "b63d842f-f144-4f9f-a787-45f50ddbaae7",
    "name": "Asia Check",
    "title": "Backtest Critic — Asia (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Review asia_tokyo_or_fakeout_fade KILL",
-     "busy": true,
-     "updatedAt": 1798711504032
+     "busy": false,
+     "updatedAt": 1798711599828
     },
     {
      "title": "Asia Check review",
@@ -1274,8 +1274,8 @@
     }
    ],
    "taskTotal": 15,
-   "openTasks": 1,
-   "lastUpdate": 1798711504032
+   "openTasks": 0,
+   "lastUpdate": 1798711599828
   },
   {
    "id": "11c4a9e8-de70-46f2-a47c-71d663ca3d8c",
@@ -1704,14 +1704,14 @@
    "id": "579c76c2-5094-49e7-b825-a92dbc51a01d",
    "name": "Surge",
    "title": "High-Volatility Specialist (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "dead",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Surge next-hypothesis spec",
-     "busy": true,
-     "updatedAt": 1798711488154
+     "busy": false,
+     "updatedAt": 1798711570406
     },
     {
      "title": "Surge next hypothesis",
@@ -1770,8 +1770,8 @@
     }
    ],
    "taskTotal": 44,
-   "openTasks": 1,
-   "lastUpdate": 1798711488154
+   "openTasks": 0,
+   "lastUpdate": 1798711570406
   },
   {
    "id": "27cadd1b-0e68-427f-a77f-87f3dc30d613",
@@ -2069,8 +2069,8 @@
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -2080,8 +2080,8 @@
     },
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
-     "busy": false,
-     "updatedAt": 1798711510312
+     "busy": true,
+     "updatedAt": 1798711627165
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -2100,8 +2100,8 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 0,
-   "lastUpdate": 1798711510312
+   "openTasks": 1,
+   "lastUpdate": 1798711627165
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
