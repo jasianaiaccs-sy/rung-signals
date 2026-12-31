@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T11:55:16.342301+00:00",
+ "updated": "2026-12-31T11:57:15.996197+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1709,14 +1709,14 @@
    "id": "579c76c2-5094-49e7-b825-a92dbc51a01d",
    "name": "Surge",
    "title": "High-Volatility Specialist (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "dead",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Surge next-hypothesis spec",
-     "busy": true,
-     "updatedAt": 1798718090152
+     "busy": false,
+     "updatedAt": 1798718160148
     },
     {
      "title": "Surge next-hypothesis spec",
@@ -1775,8 +1775,8 @@
     }
    ],
    "taskTotal": 46,
-   "openTasks": 1,
-   "lastUpdate": 1798718090152
+   "openTasks": 0,
+   "lastUpdate": 1798718160148
   },
   {
    "id": "27cadd1b-0e68-427f-a77f-87f3dc30d613",
@@ -2086,7 +2086,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798718085751
+     "updatedAt": 1798718160163
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -2106,7 +2106,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1798718085751
+   "lastUpdate": 1798718160163
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
