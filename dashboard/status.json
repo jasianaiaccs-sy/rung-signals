@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T14:35:29.152230+00:00",
+ "updated": "2026-12-31T14:36:32.032494+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -848,14 +848,14 @@
    "id": "c306f0dc-2a0e-43f4-bbbd-b77bb671e173",
    "name": "Surge Run",
    "title": "Backtest Runner — Surge (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "dead",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Run surge closure meta-test",
-     "busy": true,
-     "updatedAt": 1798727723798
+     "busy": false,
+     "updatedAt": 1798727732789
     },
     {
      "title": "Run surge vol_shape",
@@ -914,8 +914,8 @@
     }
    ],
    "taskTotal": 48,
-   "openTasks": 1,
-   "lastUpdate": 1798727723798
+   "openTasks": 0,
+   "lastUpdate": 1798727732789
   },
   {
    "id": "6749185c-c66e-4362-957e-cdadb8411d17",
@@ -1432,14 +1432,14 @@
    "id": "2d311cd2-9112-446c-a1db-424858fb69b4",
    "name": "Pivot",
    "title": "Session Handoffs & Transitions (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Pivot next-hypothesis spec",
-     "busy": true,
-     "updatedAt": 1798727696545
+     "busy": false,
+     "updatedAt": 1798727785004
     },
     {
      "title": "Pivot next-hypothesis spec",
@@ -1498,8 +1498,8 @@
     }
    ],
    "taskTotal": 39,
-   "openTasks": 1,
-   "lastUpdate": 1798727696545
+   "openTasks": 0,
+   "lastUpdate": 1798727785004
   },
   {
    "id": "a9605212-ec1d-4bea-a9c7-fe00c556e2eb",
@@ -2074,8 +2074,8 @@
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -2085,8 +2085,8 @@
     },
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
-     "busy": false,
-     "updatedAt": 1798727717663
+     "busy": true,
+     "updatedAt": 1798727785205
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -2105,8 +2105,8 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 0,
-   "lastUpdate": 1798727717663
+   "openTasks": 1,
+   "lastUpdate": 1798727785205
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
