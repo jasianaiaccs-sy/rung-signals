@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T12:45:17.686904+00:00",
+ "updated": "2026-12-31T12:47:17.132253+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1935,7 +1935,7 @@
     {
      "title": "Asia next-hypothesis spec",
      "busy": true,
-     "updatedAt": 1798720978847
+     "updatedAt": 1798721181149
     },
     {
      "title": "Asia next-hypothesis spec",
@@ -1995,7 +1995,7 @@
    ],
    "taskTotal": 60,
    "openTasks": 1,
-   "lastUpdate": 1798720978847
+   "lastUpdate": 1798721181149
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -2074,8 +2074,8 @@
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -2090,8 +2090,8 @@
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
-     "busy": false,
-     "updatedAt": 1798719469553
+     "busy": true,
+     "updatedAt": 1798721225353
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -2105,8 +2105,8 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 0,
-   "lastUpdate": 1798721035874
+   "openTasks": 1,
+   "lastUpdate": 1798721225353
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
