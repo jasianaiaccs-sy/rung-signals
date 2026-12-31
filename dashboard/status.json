@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T10:50:14.920972+00:00",
+ "updated": "2026-12-31T10:51:14.812371+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1928,14 +1928,14 @@
    "id": "8052629c-69cb-4608-8fdc-536d3948c74c",
    "name": "Asia",
    "title": "Asia Session Edge Hunter (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Asia next-hypothesis spec",
-     "busy": true,
-     "updatedAt": 1798714029781
+     "busy": false,
+     "updatedAt": 1798714239812
     },
     {
      "title": "Asia next-hypothesis spec",
@@ -1994,8 +1994,8 @@
     }
    ],
    "taskTotal": 58,
-   "openTasks": 1,
-   "lastUpdate": 1798714029781
+   "openTasks": 0,
+   "lastUpdate": 1798714239812
   },
   {
    "id": "d7eb50a9-7a39-4f02-8a7a-70c64152cc02",
@@ -2086,7 +2086,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798713899734
+     "updatedAt": 1798714258990
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -2106,7 +2106,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1798714051228
+   "lastUpdate": 1798714258990
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
