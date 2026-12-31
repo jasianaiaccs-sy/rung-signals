@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T13:21:15.287574+00:00",
+ "updated": "2026-12-31T13:23:14.737205+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -503,6 +503,11 @@
    "waitingForTeammates": false,
    "tasks": [
     {
+     "title": "Review on_size v2 bugfix run",
+     "busy": false,
+     "updatedAt": 1798723334045
+    },
+    {
      "title": "Review pivot on_size_open",
      "busy": false,
      "updatedAt": 1798721444651
@@ -556,16 +561,11 @@
      "title": "Check pivot ny_or_continuation",
      "busy": false,
      "updatedAt": 1798660372314
-    },
-    {
-     "title": "Check pivot nyasia_handoff",
-     "busy": false,
-     "updatedAt": 1798656061349
     }
    ],
-   "taskTotal": 28,
+   "taskTotal": 29,
    "openTasks": 0,
-   "lastUpdate": 1798721444651
+   "lastUpdate": 1798723334045
   },
   {
    "id": "8114767c-206f-443c-b3e7-a54f58ad34f2",
@@ -2074,8 +2074,8 @@
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -2090,8 +2090,8 @@
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
-     "busy": true,
-     "updatedAt": 1798723271619
+     "busy": false,
+     "updatedAt": 1798723339493
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -2105,8 +2105,8 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 1,
-   "lastUpdate": 1798723271619
+   "openTasks": 0,
+   "lastUpdate": 1798723339493
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
