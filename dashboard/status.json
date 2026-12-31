@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T12:07:17.298495+00:00",
+ "updated": "2026-12-31T12:09:16.280111+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -1067,14 +1067,14 @@
    "id": "1dd1b840-3a24-4775-85ee-5a6c31ee559a",
    "name": "London Check",
    "title": "Backtest Critic — London (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Review london vxn_rth_cont",
-     "busy": true,
-     "updatedAt": 1798718822407
+     "busy": false,
+     "updatedAt": 1798718862856
     },
     {
      "title": "Review london on_gap_fade",
@@ -1133,8 +1133,8 @@
     }
    ],
    "taskTotal": 14,
-   "openTasks": 1,
-   "lastUpdate": 1798718822407
+   "openTasks": 0,
+   "lastUpdate": 1798718862856
   },
   {
    "id": "ec2e5bf5-4198-4a82-a235-9f107fd86c8c",
@@ -1220,7 +1220,7 @@
     {
      "title": "Review asia fh_range_persistence",
      "busy": true,
-     "updatedAt": 1798718709741
+     "updatedAt": 1798718891519
     },
     {
      "title": "Review asia lunch_reopen",
@@ -1280,7 +1280,7 @@
    ],
    "taskTotal": 18,
    "openTasks": 1,
-   "lastUpdate": 1798718709741
+   "lastUpdate": 1798718891519
   },
   {
    "id": "11c4a9e8-de70-46f2-a47c-71d663ca3d8c",
@@ -1432,14 +1432,14 @@
    "id": "2d311cd2-9112-446c-a1db-424858fb69b4",
    "name": "Pivot",
    "title": "Session Handoffs & Transitions (Regimes)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Pivot next-hypothesis spec",
-     "busy": true,
-     "updatedAt": 1798718802733
+     "busy": false,
+     "updatedAt": 1798718879137
     },
     {
      "title": "Pivot next-hypothesis spec",
@@ -1498,8 +1498,8 @@
     }
    ],
    "taskTotal": 34,
-   "openTasks": 1,
-   "lastUpdate": 1798718802733
+   "openTasks": 0,
+   "lastUpdate": 1798718879137
   },
   {
    "id": "a9605212-ec1d-4bea-a9c7-fe00c556e2eb",
@@ -2086,7 +2086,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798718763351
+     "updatedAt": 1798718879153
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -2106,7 +2106,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1798718763351
+   "lastUpdate": 1798718879153
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
