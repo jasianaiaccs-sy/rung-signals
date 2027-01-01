@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T07:46:29.817974+00:00",
+ "updated": "2027-01-01T07:55:13.674802+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -2131,12 +2131,12 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798786269325
+     "updatedAt": 1798789870001
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
      "busy": false,
-     "updatedAt": 1798787847087
+     "updatedAt": 1798789636102
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -2151,7 +2151,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1798787847087
+   "lastUpdate": 1798789870001
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
