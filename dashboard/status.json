@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T11:50:14.232829+00:00",
+ "updated": "2027-01-01T11:51:14.182268+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -2120,7 +2120,7 @@
    "name": "Master",
    "title": "",
    "activity": "waiting-on-you",
-   "busy": false,
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -2130,8 +2130,8 @@
     },
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
-     "busy": false,
-     "updatedAt": 1798800673452
+     "busy": true,
+     "updatedAt": 1798804259046
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -2150,8 +2150,8 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 0,
-   "lastUpdate": 1798804046094
+   "openTasks": 1,
+   "lastUpdate": 1798804259046
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
