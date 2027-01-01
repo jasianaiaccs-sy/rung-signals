@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T19:15:15.779183+00:00",
+ "updated": "2027-01-01T19:20:14.540763+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -2136,7 +2136,7 @@
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
      "busy": false,
-     "updatedAt": 1798829240361
+     "updatedAt": 1798831041941
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -2151,7 +2151,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1798829472122
+   "lastUpdate": 1798831041941
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
@@ -3459,8 +3459,8 @@
    "id": "2321ca95-883c-4ab1-b168-211dd85ebd84",
    "name": "Audit",
    "title": "Verification (Rung)",
-   "activity": "working",
-   "busy": true,
+   "activity": "idle",
+   "busy": false,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -3751,9 +3751,9 @@
    "id": "4f9b8dda-f0af-4ddd-8d99-0660eb3ae747",
    "name": "MausBot",
    "title": "",
-   "activity": "idle",
-   "busy": false,
-   "waitingForTeammates": true,
+   "activity": "working",
+   "busy": true,
+   "waitingForTeammates": false,
    "tasks": [
     {
      "title": "Codex dead — repin fleets",
