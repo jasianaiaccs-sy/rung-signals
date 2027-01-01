@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T19:05:14.048560+00:00",
+ "updated": "2027-01-01T19:10:16.055810+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -2119,7 +2119,7 @@
    "id": "8630ac7d-03d7-40b0-ab70-f5303c57f512",
    "name": "Master",
    "title": "",
-   "activity": "waiting-on-you",
+   "activity": "idle",
    "busy": false,
    "waitingForTeammates": false,
    "tasks": [
@@ -3459,8 +3459,8 @@
    "id": "2321ca95-883c-4ab1-b168-211dd85ebd84",
    "name": "Audit",
    "title": "Verification (Rung)",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -3753,7 +3753,7 @@
    "title": "",
    "activity": "idle",
    "busy": false,
-   "waitingForTeammates": false,
+   "waitingForTeammates": true,
    "tasks": [
     {
      "title": "Codex dead — repin fleets",
