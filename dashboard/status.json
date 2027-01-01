@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T18:50:14.247139+00:00",
+ "updated": "2027-01-01T18:55:15.363843+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -2131,7 +2131,7 @@
     {
      "title": "Fleet watchdog — keep every bot working · Dec 27, 9:50 PM",
      "busy": false,
-     "updatedAt": 1798825869989
+     "updatedAt": 1798829472122
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
@@ -2151,7 +2151,7 @@
    ],
    "taskTotal": 5,
    "openTasks": 0,
-   "lastUpdate": 1798829240361
+   "lastUpdate": 1798829472122
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
@@ -3021,8 +3021,8 @@
    "id": "36de7dab-3454-4d25-a2b9-98fac3a0e63c",
    "name": "Vega",
    "title": "Head of Research",
-   "activity": "idle",
-   "busy": false,
+   "activity": "working",
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -3753,7 +3753,7 @@
    "title": "",
    "activity": "idle",
    "busy": false,
-   "waitingForTeammates": false,
+   "waitingForTeammates": true,
    "tasks": [
     {
      "title": "Codex dead — repin fleets",
