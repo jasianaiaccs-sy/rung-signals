@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T12:45:14.635889+00:00",
+ "updated": "2027-01-01T12:47:14.415008+00:00",
  "source": "openmausbot-bots-api+signals+campaign",
  "bots": [
   {
@@ -2120,7 +2120,7 @@
    "name": "Master",
    "title": "",
    "activity": "waiting-on-you",
-   "busy": false,
+   "busy": true,
    "waitingForTeammates": false,
    "tasks": [
     {
@@ -2135,8 +2135,8 @@
     },
     {
      "title": "Master desk work loop · Dec 21, 4:17 AM",
-     "busy": false,
-     "updatedAt": 1798805835385
+     "busy": true,
+     "updatedAt": 1798807625356
     },
     {
      "title": "@Surge Check · DONE — REVIEW_surge_next2.md completed at C:\\Us…",
@@ -2150,8 +2150,8 @@
     }
    ],
    "taskTotal": 5,
-   "openTasks": 0,
-   "lastUpdate": 1798805835385
+   "openTasks": 1,
+   "lastUpdate": 1798807625356
   },
   {
    "id": "07a50291-d976-4f07-8622-5431fb9b1d53",
