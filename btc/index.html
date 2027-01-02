@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Private BTC 5-minute research calls">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<title>BTC 5-min · Rung</title>
+<style>
+:root{color-scheme:dark;--bg:#060606;--panel:rgba(18,18,18,.72);--panel2:#0e0e0e;--line:#2f2f2f;--line2:#383838;--muted:#898989;--muted2:#585858;--text:#f2f2f2;--accent:#ececec;--good:#4ade80;--bad:#f87171;--warn:#f2c078}
+html[data-theme="color"]{--accent:#5eead4}
+html[data-theme="mono"] body{filter:grayscale(1)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 500px at 50% -10%,#1f1f1f 0%,transparent 60%),linear-gradient(#060606,#060606);background-attachment:fixed;color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);-webkit-font-smoothing:antialiased}
+main{max-width:680px;margin:auto;padding:22px 0 34px}
+.brand,.eyebrow{color:var(--accent);font-weight:700;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase}
+.head{display:flex;align-items:center;justify-content:space-between;margin:5px 0 14px;gap:10px}
+h1{font-size:1.75rem;margin:0;letter-spacing:-.05em}
+.date,.sub,footer{color:var(--muted)}
+.card,.gatebox{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;margin:14px 0;box-shadow:0 24px 60px #000a,inset 0 1px 0 #ffffff10}
+.gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px}
+.gatebox{width:min(100%,420px);padding:28px;background:rgba(14,14,14,.9)}
+.gatebox h1{font-size:1.5rem}
+.gatebox p{color:var(--muted)}
+input[type=password]{width:100%;background:#0b0b0b;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;margin:8px 0}
+input[type=password]:focus{border-color:var(--accent);outline:none}
+button{border:0;border-radius:12px;padding:13px 18px;background:var(--accent);color:#04120c;font:700 .95rem system-ui;cursor:pointer}
+.error{color:var(--bad);min-height:1.5em;font-size:.9rem}
+.hidden{display:none!important}
+footer{text-align:center;font-size:.8rem;padding:18px 0}
+.eq{display:inline-flex;gap:3px;align-items:flex-end;height:14px;vertical-align:middle;margin-left:8px}
+.eq i{width:3px;background:var(--accent);border-radius:2px;height:5px;animation:eq 1.3s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.18s}.eq i:nth-child(3){animation-delay:.36s}.eq i:nth-child(4){animation-delay:.54s}.eq i:nth-child(5){animation-delay:.72s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+.navbtn{color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:6px 11px;font-size:.78rem;font-weight:650}
+.badge{display:inline-block;border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);color:var(--warn);border-radius:999px;padding:3px 12px;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:color-mix(in srgb,var(--warn) 8%,transparent)}
+.nowcall{font-size:2.2rem;font-weight:800;letter-spacing:-.04em;margin:.15em 0}
+.nowcall.buy{color:var(--good)}
+.nowcall.sell{color:var(--bad)}
+.nowcall.skip{color:var(--warn)}
+.switchrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 4px}
+.switchrow span{color:var(--muted);font-size:.9rem}
+.switch{min-width:92px}
+.switch.on{background:var(--good);color:#04120c}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.metric{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.metric label{display:block;color:var(--muted);font-size:.66rem;letter-spacing:.09em;text-transform:uppercase}
+.metric strong{font-size:1.15rem;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div id="gate" class="gate"><form class="gatebox" id="gateForm"><p class="eyebrow">Private research desk<span class="eq"><i></i><i></i><i></i><i></i><i></i></span></p><h1>Enter your password</h1><p>Same password as the vault — the 64-character access token still works too.</p><input id="tokenInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="your password" required><button type="submit">Log in</button><div class="error" id="gateError" role="alert"></div></form></div>
+<script>(function(){var SHA='20a7ab4d43cdd2499fe95382973cf32eca556517f726d4f0f569e37824ee5927';async function dig(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0')}).join('')}const VAULT_SEED={v:1,salt:'irkmD2o5oymtGDvHRx9kxA==',iv:'BVFytv6dYXN+7eou',ct:'yV8r+eKgEcBhr3yAebYT8+vr'};function vaultBlobs(){const out=[];try{const b=JSON.parse(localStorage.getItem('rung_vault_v1')||'null');if(b&&b.salt&&b.iv&&b.ct)out.push(b)}catch(e){}if(VAULT_SEED)out.push(VAULT_SEED);return out}async function tryVaultPass(pw){const u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));for(const blob of vaultBlobs()){try{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(blob.salt),iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(blob.iv)},key,u8(blob.ct));return true}catch(e){}}return false}
+function show(){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',show);return}document.getElementById('gate').classList.add('hidden');document.getElementById('app').classList.remove('hidden');if(window.render)window.render()}function bad(){document.getElementById('gateError').textContent='That code did not unlock this desk.'}async function go(t){var raw=(t||'').trim();var hex=raw.toLowerCase();var ok=false;if(/^[0-9a-f]{64}$/.test(hex))ok=await dig(hex)===SHA;if(!ok)ok=await tryVaultPass(raw);if(!ok&&t!==raw)ok=await tryVaultPass(t);if(!ok){bad();return}localStorage.setItem('nq_token',raw);sessionStorage.setItem('nq_unlocked','1');show()}document.getElementById('gateForm').addEventListener('submit',function(e){e.preventDefault();go(document.getElementById('tokenInput').value)});function setVaultBlob(t){var b=null;try{b=JSON.parse(t)}catch(e){}if(!b||!b.salt||!b.iv||!b.ct)return null;localStorage.setItem('rung_vault_v1',JSON.stringify({v:1,salt:b.salt,iv:b.iv,ct:b.ct}));return b}var h=(location.hash||'').slice(1);var vm=h.match(/^vault=(.+)$/);if(vm){try{if(setVaultBlob(decodeURIComponent(vm[1])))history.replaceState(null,'',location.pathname)}catch(e){}}var tok=(h.indexOf('=')>=0?h.split('=').pop():h).trim();if(/^[0-9a-f]{64}$/i.test(tok)){go(tok.toLowerCase());return}var saved=localStorage.getItem('nq_token');if(saved)go(saved)})();</script>
+<main id="app" class="hidden">
+<div class="brand">Rung · BTC desk</div>
+<div class="head"><h1>BTC 5-min</h1><div class="date"><a class="navbtn" href="../hq/">← HQ</a><a class="navbtn" href="../">Signals</a></div></div>
+<div class="card">
+<p class="eyebrow">Live board</p>
+<div class="switchrow"><span>Off means this page pulls nothing. On watches the live price and the 5-minute call.</span><button class="switch" id="liveSwitch" type="button">OFF</button></div>
+<div class="badge" id="statusBadge">NOT PROVEN</div>
+<div class="nowcall skip" id="nowCall">OFF</div>
+<p class="sub" id="nowWhy">Turn the board on to read the latest 5-minute call.</p>
+<div class="metrics">
+<div class="metric"><label>Window</label><strong id="nowWhen">—</strong></div>
+<div class="metric"><label>BTC</label><strong id="nowPx">—</strong></div>
+<div class="metric"><label>Ask</label><strong id="nowAsk">—</strong></div>
+</div>
+<div class="metrics">
+<div class="metric"><label>Stake</label><strong id="nowStake">—</strong></div>
+<div class="metric"><label>Holdout win</label><strong id="holdWr">—</strong></div>
+<div class="metric"><label>Direction</label><strong id="nowDir">—</strong></div>
+</div>
+<div class="metrics">
+<div class="metric"><label>Next window</label><strong id="nextIn">—</strong></div>
+<div class="metric"><label>Feed</label><strong id="feedAge">—</strong></div>
+<div class="metric"><label>Mode</label><strong id="modeLbl">—</strong></div>
+</div>
+</div>
+<div class="card">
+<p class="eyebrow">$25 bankroll</p>
+<p class="sub" id="stakeNote">Paper only. Stake stays $0 on a $25 bankroll: Polymarket’s 5-share minimum is about $3 a ticket, and a 10-loss streak can wipe $25. Fast 20% staking hit the floor on the holdout path.</p>
+</div>
+<div class="card">
+<p class="eyebrow">What the test found</p>
+<p class="sub" id="proofNote">Paper rule: follow the last 60 seconds, skip tiny moves under $20, skip asks over 75¢. Holdout win rate 62.7%, ROI 4.1%. Not proven. 90% is not met.</p>
+</div>
+<footer>Research only. Not financial advice. Polymarket settles on Chainlink, not this page. Live lean uses Binance. Topstep Micro Bitcoin history on this account is delayed, so it is not the 5-minute price.</footer>
+</main>
+<script>
+const RULE={maxAsk:0.75,tinyUsd:20,holdWr:0.6274,minShares:5};
+function etRange(startUnix){
+  const a=new Date(startUnix*1000), b=new Date((startUnix+300)*1000);
+  const opt={hour:'numeric',minute:'2-digit',hour12:true,timeZone:'America/New_York'};
+  return a.toLocaleString('en-US',opt)+'–'+b.toLocaleString('en-US',opt)+' ET';
+}
+function callClass(c){return c==='BUY'?'buy':c==='SELL'?'sell':'skip'}
+function fee(p){return 0.05*p*(1-p)}
+let liveOn=false;
+let liveTimer=null;
+let tickTimer=null;
+let abortCtl=null;
+let lastData=null;
+let reqCount=0;
+function clearTimers(){if(liveTimer){clearInterval(liveTimer);liveTimer=null}if(tickTimer){clearInterval(tickTimer);tickTimer=null}}
+function stopFetches(){if(abortCtl){abortCtl.abort();abortCtl=null}}
+function fmtCountdown(ms){
+  if(ms<0)ms=0;
+  const s=Math.floor(ms/1000);
+  return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+}
+function tick(){
+  if(!liveOn) return;
+  const now=Date.now();
+  const next=Math.ceil((now+1)/300000)*300000;
+  document.getElementById('nextIn').textContent=fmtCountdown(next-now);
+  if(lastData&&lastData.ts){
+    const age=now-new Date(lastData.ts).getTime();
+    document.getElementById('feedAge').textContent=age<60000?Math.floor(age/1000)+'s ago':Math.floor(age/60000)+'m ago';
+  }
+}
+function setText(id,v){document.getElementById(id).textContent=v}
+function blankBoard(why){
+  setText('nowCall','OFF');
+  document.getElementById('nowCall').className='nowcall skip';
+  setText('nowWhy',why);
+  ['nowWhen','nowPx','nowAsk','nowStake','holdWr','nowDir','nextIn','feedAge'].forEach(id=>setText(id,'—'));
+  setText('modeLbl','Off');
+}
+function setBoardOff(){
+  liveOn=false;
+  localStorage.setItem('btc_live','0');
+  clearTimers();
+  stopFetches();
+  const btn=document.getElementById('liveSwitch');
+  btn.textContent='OFF';
+  btn.classList.remove('on');
+  blankBoard('Board is off. This page is not fetching.');
+}
+async function getJson(url){
+  if(!liveOn||!abortCtl) throw new Error('off');
+  reqCount+=1;
+  const r=await fetch(url,{cache:'no-store',signal:abortCtl.signal});
+  if(!r.ok) throw new Error('http '+r.status);
+  return r.json();
+}
+function pxAt(closes, sec){
+  for(let s=sec;s>sec-5;s--){if(closes[s]!=null) return closes[s]}
+  return null;
+}
+async function liveSignal(){
+  const now=Math.floor(Date.now()/1000);
+  const start=Math.floor(now/300)*300;
+  const ones=await getJson('https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1s&limit=1000&endTime='+(start*1000-1));
+  const closes={};
+  for(const r of ones){
+    const sec=Math.floor(r[0]/1000);
+    if(sec<start) closes[sec]=Number(r[4]);
+  }
+  const keys=Object.keys(closes);
+  if(!keys.length) return {label:'FEED DOWN',action:'SKIP',reason:'Price feed is down. No Binance prints before this window.',window_start:start,btc_price:null};
+  const lastSec=Math.max.apply(null,keys.map(Number));
+  const pxNow=pxAt(closes,start-1);
+  const px60=pxAt(closes,start-60);
+  const livePx=closes[lastSec];
+  if(pxNow==null||px60==null) return {label:'FEED DOWN',action:'SKIP',reason:'Price feed is down. Missing the last 60 seconds.',window_start:start,btc_price:livePx};
+  const ret60=pxNow-px60;
+  const lean=ret60>=0?'Up':'Down';
+  let events;
+  try{
+    events=await getJson('https://gamma-api.polymarket.com/events?slug=btc-updown-5m-'+start);
+  }catch(e){
+    return {label:'FEED DOWN',action:'SKIP',reason:'Feed down. Could not read the Polymarket market.',window_start:start,btc_price:livePx,direction:lean.toLowerCase()};
+  }
+  if(!events||!events.length||!events[0].markets||!events[0].markets.length){
+    return {label:'NO MARKET',action:'SKIP',reason:'No Polymarket market found for this window.',window_start:start,btc_price:livePx,direction:lean.toLowerCase()};
+  }
+  let ids=events[0].markets[0].clobTokenIds;
+  if(typeof ids==='string') ids=JSON.parse(ids);
+  if(!ids||ids.length<2) return {label:'NO MARKET',action:'SKIP',reason:'No Polymarket market found for this window.',window_start:start,btc_price:livePx};
+  async function bestAsk(tid){
+    const book=await getJson('https://clob.polymarket.com/book?token_id='+tid);
+    const asks=book.asks||[];
+    if(!asks.length) return null;
+    return Math.min.apply(null,asks.map(x=>Number(x.price)));
+  }
+  let upAsk, downAsk;
+  try{
+    upAsk=await bestAsk(ids[0]);
+    downAsk=await bestAsk(ids[1]);
+  }catch(e){
+    return {label:'FEED DOWN',action:'SKIP',reason:'Feed down. Could not read the Polymarket ask.',window_start:start,btc_price:livePx,direction:lean.toLowerCase()};
+  }
+  const ask=lean==='Up'?upAsk:downAsk;
+  const base={
+    ts:new Date().toISOString(),
+    window_start:start,
+    window_end:start+300,
+    btc_price:livePx,
+    direction:lean.toLowerCase(),
+    up_ask:upAsk,
+    down_ask:downAsk,
+    market_odds:ask,
+    confidence:RULE.holdWr,
+    status:'NOT PROVEN',
+    paper_only:true,
+    stake_usd:0
+  };
+  if(Math.abs(ret60)<RULE.tinyUsd){
+    return Object.assign(base,{action:'SKIP',label:'SKIP',reason:'Last 60 seconds moved less than $20. Sit out.'});
+  }
+  if(ask==null){
+    return Object.assign(base,{action:'SKIP',label:'SKIP',reason:'No live ask on the book.'});
+  }
+  if(ask>RULE.maxAsk){
+    return Object.assign(base,{action:'SKIP',label:'SKIP',reason:'Ask '+(ask*100).toFixed(1)+'¢ is above the 75¢ cap. Sit out.'});
+  }
+  const action=lean==='Up'?'BUY':'SELL';
+  const minTicket=RULE.minShares*(ask+fee(ask));
+  return Object.assign(base,{
+    action,
+    label:action,
+    reason:'Paper call. Last 60 seconds leaned '+lean.toLowerCase()+'. Ask '+(ask*100).toFixed(1)+'¢. Holdout win rate 62.7%. Not proven.',
+    stake_note:'Do not stake. $25 cannot survive the 5-share minimum (about $'+minTicket.toFixed(2)+' on this ask).'
+  });
+}
+function paint(data){
+  lastData=data;
+  const action=data.label||data.action||'SKIP';
+  const el=document.getElementById('nowCall');
+  let title=action;
+  if((data.action==='BUY'||data.action==='SELL')&&data.market_odds!=null){
+    title=data.action+' · '+(Number(data.market_odds)*100).toFixed(1)+'¢';
+  }
+  el.textContent=title;
+  el.className='nowcall '+callClass(data.action);
+  setText('nowWhy',data.reason||'');
+  setText('nowWhen',data.window_start?etRange(data.window_start):'—');
+  setText('nowPx',data.btc_price?Number(data.btc_price).toFixed(0):'—');
+  setText('nowAsk',data.market_odds==null?'—':(Number(data.market_odds)*100).toFixed(1)+'¢');
+  setText('nowStake','$0');
+  setText('holdWr',data.confidence==null?'—':(100*Number(data.confidence)).toFixed(2)+'%');
+  setText('nowDir',data.direction||'—');
+  setText('statusBadge',data.status||'NOT PROVEN');
+  setText('modeLbl','On');
+  if(data.stake_note) setText('stakeNote',data.stake_note+' Paper only. Fast 20% staking hit the $10 floor on the holdout path.');
+  tick();
+}
+async function render(){
+  if(!liveOn) return;
+  try{
+    const data=await liveSignal();
+    if(!liveOn) return;
+    paint(data);
+  }catch(e){
+    if(!liveOn|| (e&&e.name==='AbortError')) return;
+    paint({action:'SKIP',label:'FEED DOWN',reason:'Feed down. Could not refresh the live call.',ts:new Date().toISOString()});
+  }
+}
+function setBoardOn(){
+  liveOn=true;
+  localStorage.setItem('btc_live','1');
+  stopFetches();
+  abortCtl=new AbortController();
+  const btn=document.getElementById('liveSwitch');
+  btn.textContent='ON';
+  btn.classList.add('on');
+  setText('modeLbl','On');
+  setText('nowWhy','Pulling live price and the current window…');
+  render();
+  clearTimers();
+  liveTimer=setInterval(render,10000);
+  tickTimer=setInterval(tick,1000);
+}
+window.render=render;
+window.__btcReqCount=()=>reqCount;
+document.getElementById('liveSwitch').addEventListener('click',function(){if(liveOn)setBoardOff();else setBoardOn()});
+if(localStorage.getItem('btc_live')==='1')setBoardOn();else setBoardOff();
+</script>
+<div id="rungThemeBox" style="position:fixed;right:10px;bottom:10px;z-index:999;opacity:.55"><select id="rungTheme" title="Colors" style="background:#111;color:#fff;border:1px solid #333;border-radius:8px;font:11px system-ui;padding:4px 8px"><option value="dark">Black</option><option value="color">Original</option><option value="mono">Mono</option></select></div>
+<script>(function(){var d=document.documentElement,s=document.getElementById('rungTheme'),v=localStorage.getItem('rung_theme')||'dark';d.setAttribute('data-theme',v);s.value=v;s.addEventListener('change',function(){d.setAttribute('data-theme',s.value);localStorage.setItem('rung_theme',s.value)})})();</script>
+</body>
+</html>
